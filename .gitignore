@@ -1,0 +1,5 @@
+art/out/*.png
+art/out/*.json
+tests/*.png
+__pycache__/
+.DS_Store

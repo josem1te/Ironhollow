@@ -1,0 +1,48 @@
+# Ironhollow — briefing for Claude Code
+
+The owner is Alonzo. He designs and playtests on his phone; you build. Treat yourself as co-developer: if a request is outdated, conflicts with what's built, or would hurt the game, say so plainly and propose the better version. He wants honesty over agreement.
+
+## Start here
+Read `docs/FIRST-TASKS.md` first: eleven fixes from Alonzo's phone playtest and a review pass, in order. Then `docs/ROADMAP.md`.
+
+## Product
+Mobile Souls-style boss rush, aiming to ship. "Throwback but new": 16-bit-style dark pixel art, HD-2D (2D sprites in a lit isometric three.js arena).
+The signature hook we're building toward (see docs/ROADMAP.md):
+- **Shaping the battlefield**: earth walls today; later stairs and layered arenas, and a different building style per hero.
+- **Echoes of your deaths**: your last failed attempt returns as a ghost ally.
+
+## Architecture (game/index.html, one file, about 2,600 lines)
+- three.js r149 from CDN (`vendor/three.min.js` for offline). The whole game script is wrapped in a block `{ ... }`, so nothing is global. To poke state from tests, inject a hook such as `window.__H={G:()=>G}` just before `resetActors(0);` near the forge code.
+- **Rendering:** the scene renders to a low-resolution target, then a posterize post pass gives the pixel look ("Pixel look" setting). Telegraph materials use `depthTest:false` with `renderOrder` 19–20, so they always draw above sprites. Keep it that way.
+- **Heroes:** Vael, Wren, Isolde and Ashka are code-drawn sprites built at load by `pxKit` (`SPRITE_BUILDERS.kit`).
+  - Frames are 96×80. Back-view rows carry a `B` suffix. `setFrame(V,row,i,flip)` draws a frame, `sprFace` handles facing, and `sprTrail` draws weapon trails.
+  - A 3D Vael (`V3`) still exists behind the T toggle.
+- **Bosses:** the six bosses are Warden, Colossus, Wraith, beast (displayed as "The Demon King"), Seraph and Dragon (displayed as "Storm Wyrm"). Internal ids are unchanged on purpose, because game logic checks `BD.id`.
+  - Painted bosses use PNG grid sheets (8 columns) described by `ART_BOSS` meta: rows `{name:[start,count]}`, `R`, `FW`, `FH`, `ax`/`ay` anchor, `arch` (maps attack keys to row archetypes), `fx`, and `wsc` (world scale).
+  - Each boss has a phase-2 sheet (`<file>2.png`). `getBSpr(i,p2)` builds a sprite and `bSetFrame` draws a frame, using `<row>B` back rows when `V.back` is set.
+  - `bFace` eases facing and plays a squash turn when the boss switches left/right or front/back. `bossFrame` picks rows from boss state; `bossIntro` plays entrances.
+  - `BOSS_SPRITES` (fully code-drawn bosses) is still embedded but unused for the art bosses.
+  - The "Bosses: 2D/3D" setting toggles the old 3D models; keep both working.
+- **Loading:** sprite sheets preload behind a "Forging…" overlay (`artReady`). Never build a sheet mid-fight.
+- **Menu:** hub views `[data-view=home|fight|pil]` switched by `goView`, a Settings sheet `#sheet`, and boss cards in `#bosses [data-b]`. Tier cards `#tiers [data-t]` start a fight. Landscape phones get a left-panel menu.
+- **Armory:** `#ar` / `openAr`. On landscape phones it splits: preview on the left, options on the right.
+- **Cast lineup** (`openCast`): heroes or bosses, a Phase 2 toggle, and a Turn button that walks a boss through all 8 directions.
+
+## Rules that have held so far
+- Art passes are **rendering only**: combat, hitboxes, HP/poise, damage and timings stay unchanged unless Alonzo asks for a gameplay change.
+- Keep old implementations behind toggles; revert by flipping the toggle, not by restoring a backup.
+- Work in phases and show each one before continuing.
+- No new lore in player-facing text until the lore bible is approved.
+
+## Testing
+- Syntax: extract the last `<script>` from `index.html` and run `node --check`.
+- Smoke test: `python tests/smoke_fights.py` (Playwright with swiftshader WebGL; it serves `game/` on :8765). It must report no page errors.
+- Check phone layouts at 844×390 and 740×360 (landscape) and 390×844 (portrait).
+- WebGL can't use images opened from `file://`. Always test through a local server.
+
+## Known issues / debts
+- About 7MB of boss PNGs load before the first fight. Consider loading phase-2 sheets after the menu appears, or WebP.
+- Heroes are chunkier, code-drawn pixel art and don't yet match the painted bosses. Planned: give the heroes the boss treatment (reference art → rig).
+- The Demon King art is a placeholder and must be replaced with an original design before release.
+- Only idle, move and flight rows have back views. Attack rows are front-only, which is fine because bosses face the player when they attack.
+- One giant file: split into modules when moving to a build step, or port to Godot after the vertical slice.
