@@ -2198,8 +2198,12 @@ Object.assign(ART_BOSS.warden,{arch:{slam:'slam',swipe:'swipe',charge:'charge',s
 Object.assign(ART_BOSS.beast,{arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl'},fx:[1,.2,.15],wsc:.82});
 Object.assign(ART_BOSS.wraith,{wsc:.75});
 Object.assign(ART_BOSS.colossus,{arch:{slam:'slam',swipe:'swipe',charge:'charge',geyser:'cast',leap:'leap',fireballs:'cast',ring:'cast'},fx:[1,.55,.15],wsc:.85});
-const ARTIMG={};for(const id in ART_BOSS)for(const p of ['','2']){const im=new Image();im.src=ART_BOSS[id].file+p+'.png';ARTIMG[id+p]=im}
-const artReady=id=>!ART_BOSS[id]||(ARTIMG[id].complete&&ARTIMG[id].naturalWidth>0&&ARTIMG[id+'2'].complete&&ARTIMG[id+'2'].naturalWidth>0);
+// mini-bosses (Cast lineup only until chapters exist): one sheet, no phase 2. Not in BOSSES, so the war table, gate and Pilgrimage ignore them.
+ART_BOSS.acolyte={p1:{rows:{idle:[0,6],move:[6,6],w_swipe:[12,3],a_swipe:[15,3],w_cast:[18,3],a_cast:[21,3],stagger:[24,2],death:[26,4],idleB:[30,6],moveB:[36,6]},R:6},FW:230,FH:196,C:8,ax:96,ay:188,file:'acolyte',mini:1,wsc:.74,arch:{swipe:'swipe',cast:'cast'},fx:[1,.55,.2]};
+const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0}];
+const ARTIMG={};for(const id in ART_BOSS)for(const p of (ART_BOSS[id].mini?['']:['','2'])){const im=new Image();im.src=ART_BOSS[id].file+p+'.png';ARTIMG[id+p]=im}
+const artReady=id=>!ART_BOSS[id]||(ARTIMG[id].complete&&ARTIMG[id].naturalWidth>0&&(ART_BOSS[id].mini||ARTIMG[id+'2'].complete&&ARTIMG[id+'2'].naturalWidth>0));
+const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
 // boss footwork (v0.21): between attacks, bosses in range circle the hero and step back when crowded. Speeds are fractions of their walk speed.
@@ -2401,9 +2405,9 @@ function animV3(V,p,h,run,dt,tt){
 const V3=makeVael3D();setV3Weapon(V3,'gsword');const VMODE='sprite',spriteOn=true;// 3D Vael retired; V3 stays hidden
 $('castbtn').addEventListener('click',openCast);$('castBack').addEventListener('click',closeCast);$('castNext').addEventListener('click',()=>{if(castMode==='bosses'){castBT=0;castBI++;return}castT=0;castI++;if(castI%CAST_SEQ.length===0)castD++});
 $('castTurn').addEventListener('click',()=>{castTurn=!castTurn;castBT=0;$('castTurn').classList.toggle('pri',castTurn)});
-$('castMode').addEventListener('click',()=>{castMode=castMode==='heroes'?'bosses':'heroes';$('castMode').textContent=castMode==='heroes'?'Bosses':'Heroes';$('castBoss').hidden=castMode!=='bosses';$('castP2').hidden=castMode!=='bosses';$('castTurn').hidden=castMode!=='bosses';castBT=0;castBI=0;setArena(castMode==='bosses'?castB:0)});
+$('castMode').addEventListener('click',()=>{castMode=castMode==='heroes'?'bosses':'heroes';$('castMode').textContent=castMode==='heroes'?'Bosses':'Heroes';$('castBoss').hidden=castMode!=='bosses';$('castP2').hidden=castMode!=='bosses';$('castTurn').hidden=castMode!=='bosses';castBT=0;castBI=0;setArena(castMode==='bosses'?castArena(castB):0)});
 $('castP2').addEventListener('click',()=>{castP2=!castP2;$('castP2').textContent=castP2?'Phase 1':'Phase 2';castBT=0});
-$('castBoss').addEventListener('click',()=>{castB=(castB+1)%BOSSES.length;castBT=0;castBI=0;setArena(castB)});
+$('castBoss').addEventListener('click',()=>{castB=(castB+1)%castList().length;castBT=0;castBI=0;setArena(castArena(castB))});
 {const c=$('bosses'),d=$('bdots');const up=()=>{const n=c.children.length;if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);const w=c.scrollWidth-c.clientWidth,k=w>0?Math.round(c.scrollLeft/w*(n-1)):0;[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));c.classList.toggle('atEnd',w<=4||c.scrollLeft>=w-4)};c.addEventListener('scroll',up,{passive:true});new MutationObserver(up).observe(c,{childList:true});addEventListener('resize',up);up()}
 $('sidebtn').textContent='Boss side views: '+(BVIEW.side?'on':'off');$('sidebtn').addEventListener('click',()=>{BVIEW.side=!BVIEW.side;try{localStorage.setItem('ih22-side',BVIEW.side?'on':'off')}catch(e){}$('sidebtn').textContent='Boss side views: '+(BVIEW.side?'on':'off')});
 $('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off');$('footbtn').addEventListener('click',()=>{FOOT.on=!FOOT.on;try{localStorage.setItem('ih21-foot',FOOT.on?'on':'off')}catch(e){}$('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off')});
@@ -3366,7 +3370,7 @@ const BSPR={},BSU={flash:{value:0},tint:{value:new THREE.Color(0,0,0)}};
 // v0.33 hit flash (task 4): an 80 ms warm brighten that keeps the boss's own colours, instead of a 65% mix toward white that turned
 // the Seraph and Wyrm into pale ghosts. HIT_TINT=false brings back the old white mix.
 const HIT_TINT=true,HITF_GLSL=HIT_TINT?'{vec3 c2=cc+tint;diffuseColor.rgb=c2*(1.+vec3(.7,.55,.35)*flash)+vec3(.03,.016,.004)*flash;}':'diffuseColor.rgb=mix(cc+tint,vec3(1.),flash);';
-function getBSpr(i,p2){const id=BOSSES[i].id,skey=id+(p2?'2':'');if(BSPR[skey])return BSPR[skey];
+function getBSpr(i,p2){const id=castList()[i].id;if(ART_BOSS[id]&&ART_BOSS[id].mini)p2=false;const skey=id+(p2?'2':'');if(BSPR[skey])return BSPR[skey];
  if(ART_BOSS[id]){const A=ART_BOSS[id],M=A[p2?'p2':'p1'],img=ARTIMG[skey],tex=new THREE.Texture(img);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/A.C,1/M.R);
   const order=Object.keys(M.rows),b={FW:A.FW,FH:A.FH,ax:A.ax,ay:A.ay,arch:A.arch,fx:A.fx,wsc:A.wsc||1,order,rows:Object.fromEntries(order.map(k=>[k,new Array(M.rows[k][1])]))};
   const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5}),key=new THREE.Vector3(9,9,9);
@@ -3455,8 +3459,8 @@ function castBoss(V,dt,tt){castBT+=dt;const rows=V.b.order.filter(k=>!/[BS]$/.te
  if(!castTurn&&castBT>(loop?3:n*per+1.2)){castBT=0;castBI++}
  V.sp.scale.set(V.b.FW*.04*(V.b.wsc||1),V.b.FH*.04*(V.b.wsc||1),1);V.sp.position.set(0,/flap|hover|glide|dive|flare/.test(row)&&!/seraph/.test(V.id)?1.6:0,.6);let tm=1;if(castTurn){const ang=Math.floor(castBT/1.1)*PI/4;tm=bFace(V,ang,dt,true)}else{V.flip=false;V.back=V.side=false;V.turnT=0;V.vf=null}
  const fi=loop?Math.floor(castBT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castBT-.3)/per));bSetFrame(V,row,fi,V.flip);V.sp.scale.x*=tm;V.mat.opacity=1;V.sp.visible=true;BSU.flash.value=0;BSU.tint.value.setRGB(0,0,0);
- bContact.visible=true;bContact.position.set(0,.03,.6);bContact.scale.setScalar(BOSSES[castB].r*(V.sp.position.y>0?.6:1));
- $('castLbl').textContent=BOSSES[castB].n.replace('The ','')+(castP2?' (phase 2)':'')+' · '+(castTurn?'turning, '+['front','front-right','right','back-right','back','back-left','left','front-left'][Math.floor(castBT/1.1)%8]:(ROWN[row]||row));if(castBI%V.b.order.length===0&&castBT<.05&&V.id===BOSSES[castB].id)toast(BLORE[BOSSES[castB].id],3000)}
+ bContact.visible=true;bContact.position.set(0,.03,.6);const CBk=castList()[castB],mini=castB>=BOSSES.length;$('castP2').hidden=mini;bContact.scale.setScalar(CBk.r*(V.sp.position.y>0?.6:1));
+ $('castLbl').textContent=CBk.n.replace('The ','')+(mini?' (mini-boss)':castP2?' (phase 2)':'')+' · '+(castTurn?'turning, '+['front','front-right','right','back-right','back','back-left','left','front-left'][Math.floor(castBT/1.1)%8]:(ROWN[row]||row));if(castBI%V.b.order.length===0&&castBT<.05&&V.id===CBk.id&&BLORE[CBk.id])toast(BLORE[CBk.id],3000)}
 const BLORE={warden:'It guarded the cathedral long after the last prayer. It does not remember why.',colossus:'The deep forges never cooled. Neither did the thing that tended them.',wraith:'Buried with her scythe. The grave did not keep her.',beast:'The lamps of the street gutter when he passes. Something in his chest is still burning.',seraph:'An angel sworn to a god that fell. She still answers its last command: let none pass.',dragon:'Born in the eye of a storm. Every wingbeat is a thunderclap.'};
 const ROWN={idle:'idle',move:'move',w_slam:'slam tell',a_slam:'slam',w_swipe:'swipe tell',a_swipe:'swipe',w_charge:'charge tell',a_charge:'charge',w_cast:'cast tell',a_cast:'cast',w_leap:'leap tell',a_leap:'leap',w_sink:'burrow',emerge:'emerge',w_howl:'howl tell',a_howl:'howl',w_bite:'bite tell',a_bite:'bite',w_breath:'breath tell',a_breath:'breath',hover:'hover-cast',glide:'glide',dive:'dive',land:'landing',flap:'wingbeat',flare:'flare',stagger:'stagger',death:'death'};
 
@@ -3656,7 +3660,7 @@ resetActors(0);if(HUB.on)enterHub();
 // forge every sprite sheet up front (one boss per tick so the bar can paint), then warm the shaders once
 (function forge(){const steps=['Heroes',...BOSSES.map(b=>b.n.replace('The ','')),'Tempering'];let i=0;
  const tick=()=>{if(i===0){for(const k in SPR)try{R.initTexture&&R.initTexture(SPR[k].tex)}catch(e){}}else if(i<=BOSSES.length){if(!artReady(BOSSES[i-1].id)){setTimeout(tick,80);return}getBSpr(i-1)}
-  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);let j=0;const bg=()=>{if(j>=BOSSES.length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
+  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);let j=0;const bg=()=>{if(j>=castList().length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
   i++;$('fbi').style.width=(i/steps.length*100)+'%';$('fgl').textContent=steps[Math.min(i,steps.length-1)];setTimeout(tick,30)};
  setTimeout(tick,60)})();
 requestAnimationFrame(loop);
