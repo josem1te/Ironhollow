@@ -348,7 +348,11 @@ const PRICE={rend:800,fangs:800,axe:700,spear:700,xbow:900,fire:500,bleed:500,fr
 let SAVE={echo:500,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
-const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id);
+// v0.29 FREE_LOOK: while true, every helm, cape and colour is free to wear (Alonzo is still choosing styles);
+// set it to false to bring the echo prices back. Weapons and infusions keep their prices either way.
+const FREE_LOOK=true;
+const isLook=id=>[HELMS,CAPES,PALS].some(L=>L.some(o=>o.id===id));
+const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
 // weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
 // so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
 const UPG={max:5,dmg:.06,cost:[300,600,1000,1500,2200]};
@@ -804,7 +808,7 @@ const HALL={x0:-8.9,x1:9,z0:-7.7,z1:6.3,wallN:-8.7,wallW:-9.7,fire:{x:-6.1,z:-7.
 const hallG=new THREE.Group();hubG.add(hallG);const hallFx={sigils:[],pins:[],torches:[],shafts:[],motes:[],portal:null};
 HUBST.find(s=>s.id==='forge').hallAt={x:-7.5,z:2.2,ry:PI/2};
 HUBST.find(s=>s.id==='shrine').hallAt={x:6.1,z:-6.3,ry:0};
-HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:1.75,n:'War table'};
+HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:2.1,n:'War table'};
 {const g=hallG,nos=o=>{o.castShadow=false;return o},
  wallM=M(0x4a4248,{roughness:1}),wallD=M(0x2c262a,{roughness:1}),trim=M(0x5e565c,{roughness:.95}),floorA=M(0x342e31,{roughness:1}),floorB=M(0x2b2629,{roughness:1}),
  rug=M(0x4a1018,{roughness:1}),rugT=M(0x8a6a2a,{roughness:.8}),wood=M(0x3e2818,{roughness:1}),woodD=M(0x24170e,{roughness:1}),iron=M(0x2e2e34,{roughness:.45,metalness:.6}),
@@ -818,7 +822,14 @@ HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:1.75,n:'War table'};
  nos(mesh(new THREE.PlaneGeometry(XB-XA,ZB-ZA).rotateX(-PI/2),floorB,(XA+XB)/2,0,(ZA+ZB)/2,g)).receiveShadow=true;
  // beyond the cut-away sides: fallen masonry fading into the dark
  {const rb=inst(dod(1),wallD,26,true);for(let i=0;i<26;i++){const side=i%2,x=side?XB+1+Math.random()*5:XA+2+Math.random()*(XB-XA),z=side?ZA+2+Math.random()*(ZB-ZA):ZB+1+Math.random()*5,s=.25+Math.random()*.55;mx.position.set(x,s*.3,z);mx.rotation.set(Math.random()*3,Math.random()*3,0);mx.scale.set(s,s*.7,s);mx.updateMatrix();rb.setMatrixAt(rb.count++,mx.matrix)}}
- const tA=inst(ub,floorA,180),tB=inst(ub,floorB,180);for(let x=XA+.9;x<XB-.5;x+=1.6)for(let z=ZA+.9;z<ZB-.5;z+=1.6){const t=((Math.round(x/1.6)+Math.round(z/1.6))&1)?tA:tB;if(t.count<180)put(t,x+(Math.random()-.5)*.04,.015,z,1.52,.03,1.52)}
+ // v0.29: a seeded random so the hall's cracks, vines and broken tiles come out the same every visit
+ let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+ const broken=[];
+ const tA=inst(ub,floorA,180),tB=inst(ub,floorB,180);for(let x=XA+.9;x<XB-.5;x+=1.6)for(let z=ZA+.9;z<ZB-.5;z+=1.6){const t=((Math.round(x/1.6)+Math.round(z/1.6))&1)?tA:tB;
+  // tiles near the cut-away sides and the far corners are sometimes missing or heaved up; the middle of the hall stays whole
+  const edge=x>5.5||z>3.6||x<-7.5||z<-7.2,onRug=Math.abs(x)<1.3&&z<1,nearSt=Math.hypot(x+7.5,z-2.2)<2.2||Math.hypot(x-6.1,z+6.3)<2.2||Math.hypot(x-HALL.fire.x,z-HALL.fire.z)<2.4;
+  if(edge&&!onRug&&!nearSt&&R()<.22){broken.push([x,z]);continue}
+  const heave=edge&&!onRug&&R()<.18;if(t.count<180){mx.position.set(x+(R()-.5)*.04,heave?.05:.015,z);mx.rotation.set(heave?(R()-.5)*.12:0,(R()-.5)*(heave?.2:.02),heave?(R()-.5)*.12:0);mx.scale.set(1.52,.03,1.52);mx.updateMatrix();t.setMatrixAt(t.count++,mx.matrix)}}
  nos(mesh(new THREE.BoxGeometry(2.2,.02,9.6),rug,0,.035,-3.9,g)).receiveShadow=true;for(const sx of [-1.02,1.02])nos(mesh(new THREE.BoxGeometry(.1,.025,9.6),rugT,sx,.04,-3.9,g));
  // far walls: north (with the doorway) and west; a cornice and a plinth along both
  const walls=inst(ub,wallM,6),bands=inst(ub,wallD,8);
@@ -869,25 +880,80 @@ HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:1.75,n:'War table'};
   for(const sx of [-.55,.55])nos(mesh(new THREE.BoxGeometry(.08,.5,.5),iron,sx,.25,.95,f));
   for(let i=0;i<3;i++){const l=nos(mesh(new THREE.CylinderGeometry(.11,.13,1.3,6),woodD,0,.16+i*.07,.7+(i-1)*.12,f));l.rotation.set(0,(i-1)*.25,PI/2)}
   hallFx.hearthLight=glow(0xff6a1a,3.2,.35);hallFx.hearthLight.position.set(0,1,1.6);f.add(hallFx.hearthLight)}
- // the war table: heavy oak on trestles, a painted map of the six arenas, a pin per boss (lit once felled), candles at the corners
+ // the war table (v0.29: round): a stone drum on a carved pedestal, a round painted map of the six arenas with a pin per boss
+ // around it (lit once felled), and candles on its rim
  {const st=HUBST.find(s=>s.id==='gate');const t=new THREE.Group();st.g.add(t);st.hall=t;t.position.set(0,0,0);
-  mesh(new THREE.BoxGeometry(3.6,.16,2.1),wood,0,1.02,0,t).receiveShadow=true;for(const sx of [-1.4,1.4]){mesh(new THREE.BoxGeometry(.22,.95,1.7),woodD,sx,.47,0,t);mesh(new THREE.BoxGeometry(.5,.12,1.9),woodD,sx,.06,0,t)}
-  mesh(new THREE.BoxGeometry(2.6,.12,.14),woodD,0,.4,0,t);
-  const cv=document.createElement('canvas');cv.width=256;cv.height=150;const c=cv.getContext('2d');c.fillStyle='#8a7350';c.fillRect(0,0,256,150);
-  for(let i=0;i<500;i++){c.fillStyle=`rgba(${60+Math.random()*40|0},${40+Math.random()*30|0},20,${Math.random()*.12})`;c.fillRect(Math.random()*256,Math.random()*150,2+Math.random()*6,2+Math.random()*6)}
-  c.strokeStyle='rgba(50,30,16,.55)';c.lineWidth=2;c.beginPath();c.moveTo(20,120);c.bezierCurveTo(70,60,120,140,160,70);c.bezierCurveTo(190,30,220,60,236,24);c.stroke();
-  c.strokeStyle='rgba(50,30,16,.35)';c.lineWidth=1;for(let i=0;i<5;i++){c.beginPath();c.arc(40+i*45,30+((i*37)%90),10+i*3,0,PI*2);c.stroke()}
-  c.strokeStyle='rgba(40,24,12,.8)';c.lineWidth=4;c.strokeRect(4,4,248,142);
-  const tex=new THREE.CanvasTexture(cv);tex.magFilter=THREE.NearestFilter;const map=nos(mesh(new THREE.PlaneGeometry(3.1,1.8).rotateX(-PI/2),new THREE.MeshStandardMaterial({map:tex,roughness:1}),0,1.105,0,t));map.receiveShadow=true;
-  const spots=[[-1.25,.55],[-.6,-.45],[-.05,.5],[.55,-.15],[1.05,.55],[1.25,-.55]];
-  spots.forEach(([x,z],i)=>{const pm=new THREE.MeshStandardMaterial({color:0x3a3438,roughness:.6});nos(mesh(new THREE.ConeGeometry(.11,.44,6),pm,x,1.33,z,t));const hd=nos(mesh(new THREE.SphereGeometry(.12,8,6),pm,x,1.6,z,t));
-   const gl=glow(0xffffff,.95,0);gl.position.set(x,1.62,z);t.add(gl);hallFx.pins.push({m:pm,g:gl,i})});
-  const wax=M(0xd8ccb0,{roughness:.8});for(const [x,z] of [[-1.6,-.85],[1.6,.85],[-1.6,.85]]){nos(mesh(new THREE.CylinderGeometry(.05,.06,.3,6),wax,x,1.25,z,t));const f=glow(0xffc070,.28,.95);f.position.set(x,1.47,z);f.userData.b=Math.random()*9;t.add(f);hallFx.torches.push(f)}
+  const stone=M(0x5a5258,{roughness:.95}),stoneD=M(0x342e33,{roughness:1});
+  mesh(new THREE.CylinderGeometry(1.75,1.85,.22,10),stone,0,1.0,0,t).receiveShadow=true;mesh(new THREE.CylinderGeometry(1.86,1.86,.08,10),stoneD,0,.87,0,t);
+  mesh(new THREE.CylinderGeometry(.55,.75,.8,8),stoneD,0,.45,0,t);mesh(new THREE.CylinderGeometry(1.05,1.15,.14,8),stone,0,.07,0,t);
+  for(let i=0;i<4;i++){const a=i*PI/2+PI/4,b=mesh(new THREE.BoxGeometry(.28,.7,.5),stone,Math.sin(a)*.72,.42,Math.cos(a)*.72,t);b.rotation.y=a}
+  const cv=document.createElement('canvas');cv.width=256;cv.height=256;const c=cv.getContext('2d');c.fillStyle='#8a7350';c.beginPath();c.arc(128,128,124,0,PI*2);c.fill();
+  for(let i=0;i<600;i++){c.fillStyle=`rgba(${60+Math.random()*40|0},${40+Math.random()*30|0},20,${Math.random()*.12})`;c.fillRect(Math.random()*256,Math.random()*256,2+Math.random()*6,2+Math.random()*6)}
+  c.strokeStyle='rgba(50,30,16,.55)';c.lineWidth=2;c.beginPath();for(let i=0;i<=6;i++){const a=i/6*PI*2-PI/2,r=i%2?70:88;c[i?'lineTo':'moveTo'](128+Math.cos(a)*r,128+Math.sin(a)*r)}c.stroke();
+  c.strokeStyle='rgba(50,30,16,.35)';c.lineWidth=1;for(const r of [40,100]){c.beginPath();c.arc(128,128,r,0,PI*2);c.stroke()}
+  c.strokeStyle='rgba(40,24,12,.85)';c.lineWidth=6;c.beginPath();c.arc(128,128,122,0,PI*2);c.stroke();
+  const tex=new THREE.CanvasTexture(cv);tex.magFilter=THREE.NearestFilter;const map=nos(mesh(new THREE.CircleGeometry(1.55,24).rotateX(-PI/2),new THREE.MeshStandardMaterial({map:tex,roughness:1,transparent:true}),0,1.115,0,t));map.receiveShadow=true;
+  for(let i=0;i<6;i++){const a=i/6*PI*2-PI/2,r=i%2?.82:1.03,x=Math.cos(a)*r,z=Math.sin(a)*r;
+   const pm=new THREE.MeshStandardMaterial({color:0x3a3438,roughness:.6});nos(mesh(new THREE.ConeGeometry(.11,.44,6),pm,x,1.34,z,t));nos(mesh(new THREE.SphereGeometry(.12,8,6),pm,x,1.6,z,t));
+   const gl=glow(0xffffff,.95,0);gl.position.set(x,1.62,z);t.add(gl);hallFx.pins.push({m:pm,g:gl,i})}
+  const wax=M(0xd8ccb0,{roughness:.8});for(let i=0;i<4;i++){const a=i*PI/2+PI/4,x=Math.cos(a)*1.66,z=Math.sin(a)*1.66;nos(mesh(new THREE.CylinderGeometry(.05,.06,.3,6),wax,x,1.26,z,t));const f=glow(0xffc070,.28,.95);f.position.set(x,1.48,z);f.userData.b=Math.random()*9;t.add(f);hallFx.torches.push(f)}
   const cl=new THREE.PointLight(0xffb060,.9,6,2);cl.position.set(0,2.4,0);t.add(cl)}
+ // ---- v0.29 dressing: cracks, broken tiles, vines, candelabras, chains, an empty suit of armour, shields, cobwebs
+ {const crackM=new THREE.MeshBasicMaterial({color:0x0c090a}),crk=inst(ub,crackM,260);
+  const crack=(x,z,n,len)=>{let a=R()*PI*2;for(let i=0;i<n&&crk.count<260;i++){const l=len*(.6+R()*.6),nx=x+Math.sin(a)*l,nz=z+Math.cos(a)*l;put(crk,(x+nx)/2,.033,(z+nz)/2,.045,.01,l,a);
+    if(R()<.3&&crk.count<259){const b=a+(R()<.5?1:-1)*(.6+R()*.5),bl=l*.6;put(crk,nx+Math.sin(b)*bl/2,.033,nz+Math.cos(b)*bl/2,.035,.01,bl,b)}x=nx;z=nz;a+=(R()-.5)*1.1}};
+  for(let i=0;i<34;i++){let x=XA+1+R()*(XB-XA-2),z=ZA+1+R()*(ZB-ZA-2);if(Math.abs(x)<1.3&&z<1&&z>-8.7)x+=x<0?-1.6:1.6;crack(x,z,3+(R()*4|0),.42)}
+  for(const [x,z] of broken)crack(x+(R()-.5)*.6,z+(R()-.5)*.6,4,.5);
+  // missing tiles: a dark hollow with chips of stone in it, and a broken half-tile tipped against the edge
+  const hole=inst(ub,M(0x141012,{roughness:1}),40),chip=inst(dod(1),floorA,120,true);
+  for(const [x,z] of broken){put(hole,x,.005,z,1.5,.01,1.5);for(let k=0;k<3;k++){const s=.1+R()*.16;mx.position.set(x+(R()-.5)*1.1,s*.4,z+(R()-.5)*1.1);mx.rotation.set(R()*3,R()*3,R()*3);mx.scale.set(s,s*.6,s);mx.updateMatrix();chip.setMatrixAt(chip.count++,mx.matrix)}
+   const tt=tB;if(R()<.55&&tt.count<180){mx.position.set(x+(R()-.5)*.5,.06,z+(R()-.5)*.5);mx.rotation.set((R()-.5)*.22,R()*3,(R()-.5)*.22);mx.scale.set(.75,.05,.6);mx.updateMatrix();tt.setMatrixAt(tt.count++,mx.matrix)}}
+  // ivy: stems that wander up the far walls and columns, thick in the corners, plus curtains hanging over the cornice
+  const leafG=new THREE.PlaneGeometry(.36,.28),leafA=new THREE.MeshLambertMaterial({color:0x2a4424,side:THREE.DoubleSide}),leafB=new THREE.MeshLambertMaterial({color:0x3c5a2a,side:THREE.DoubleSide}),
+   stemM=M(0x2a2216,{roughness:1}),LA=inst(leafG,leafA,1100),LB=inst(leafG,leafB,1100),ST=inst(ub,stemM,500);
+  // wall: 'N' (north, faces +z) or 'W' (west, faces +x); u runs along the wall, v is height; off is the distance out from the wall
+  const vine=(wall,u0,v0,dir,len,off)=>{let u=u0,v=v0;const at=(uu,vv,o)=>wall==='N'?[uu,vv,HALL.wallN+o]:[HALL.wallW+o,vv,uu];
+   for(let i=0;i<len;i++){let du=(R()-.5)*.42;const dv=dir*(.2+R()*.12);if(off>.1&&Math.abs(u+du-u0)>.32)du=-du;const nu=u+du,nv=v+dv;if(nv<.1||nv>WH-.1)break;
+    const [x0,y0,z0]=at(u,v,off),[x1,y1,z1]=at(nu,nv,off);mx.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);mx.rotation.set(0,0,0);
+    const sl=Math.hypot(du,dv);if(wall==='N'){mx.rotation.z=Math.atan2(-du,dv)}else{mx.rotation.x=Math.atan2(du,dv)}mx.scale.set(.05,sl,.05);mx.updateMatrix();if(ST.count<500)ST.setMatrixAt(ST.count++,mx.matrix);
+    for(let k=0;k<3;k++){const L=R()<.5?LA:LB;if(L.count>=1100)continue;const lu=nu+(R()-.5)*.45,lv=nv+(R()-.5)*.25,[lx,ly,lz]=at(lu,lv,off+.02+R()*.05);
+     mx.position.set(lx,ly,lz);mx.rotation.set(0,wall==='N'?0:PI/2,0);mx.rotateZ(R()*PI*2);mx.rotateX((R()-.5)*.8);const s=.7+R()*.6;mx.scale.set(s,s,s);mx.updateMatrix();L.setMatrixAt(L.count++,mx.matrix)}
+    u=nu;v=nv}};
+  // north wall: both corners, the column at x 3.4, the doorway pillars; west wall: both ends and the column at z -5.4
+  for(const [u,n] of [[-10,26],[-9.4,22],[-8.9,18],[9.6,24],[9.1,18],[3.4,20],[-3.5,12],[-2.9,10],[2.9,12]])vine('N',u,.15,1,n,u===3.4||u===-8.9?.48:.03);
+  for(const [u,n] of [[-8.2,24],[-7.6,16],[7.1,22],[6.2,14],[-5.4,18]])vine('W',u,.15,1,n,u===-5.4?.48:.03);
+  for(const [u,n] of [[-7.6,14],[-1.2,8],[4.4,12],[8.6,10]])vine('N',u,WH-.3,-1,n,.08);for(const [u,n] of [[-6.5,12],[0,8],[6.4,10]])vine('W',u,WH-.3,-1,n,.08);
+  // iron candelabras: a tall stand, a ring of three candles
+  const cand=(x,z)=>{nos(mesh(new THREE.CylinderGeometry(.05,.07,2.1,6),iron,x,1.05,z,g));for(let i=0;i<3;i++){const a=i/3*PI*2,f=nos(mesh(new THREE.BoxGeometry(.06,.06,.55),iron,x+Math.sin(a)*.22,.08,z+Math.cos(a)*.22,g));f.rotation.y=a}
+   nos(mesh(new THREE.TorusGeometry(.32,.03,4,12).rotateX(PI/2),iron,x,2.1,z,g));const wax=M(0xd8ccb0,{roughness:.8});
+   for(let i=0;i<3;i++){const a=i/3*PI*2+.4,cx=x+Math.sin(a)*.32,cz=z+Math.cos(a)*.32;nos(mesh(new THREE.CylinderGeometry(.045,.05,.28,6),wax,cx,2.26,cz,g));const fl=glow(0xffc070,.3,.95);fl.position.set(cx,2.48,cz);fl.userData.b=R()*9;g.add(fl);hallFx.torches.push(fl)}
+   const gl=glow(0xff9a4a,1.6,.18);gl.position.set(x,2.4,z);g.add(gl)};
+  cand(-3.6,-6.9);cand(3.6,-6.9);cand(-8.3,-3.3);
+  HALL.extra=[{x:-3.6,z:-6.9,r:.35},{x:3.6,z:-6.9,r:.35},{x:-8.3,z:-3.3,r:.35},{x:8.3,z:-7.4,r:.55}];
+  // chains hanging from the upper wall: alternating links
+  const chain=(wall,u,top,n)=>{for(let i=0;i<n;i++){const y=top-i*.2,l=nos(mesh(new THREE.TorusGeometry(.07,.022,4,8),iron,wall==='N'?u:HALL.wallW+.12,y,wall==='N'?HALL.wallN+.12:u,g));l.rotation.y=(wall==='N'?0:PI/2)+(i%2?PI/2:0)}
+   const hk=nos(mesh(new THREE.BoxGeometry(.06,.3,.06),iron,wall==='N'?u:HALL.wallW+.12,top-n*.2-.05,wall==='N'?HALL.wallN+.12:u,g));hk.rotation.z=.3};
+  chain('N',4.6,7,12);chain('N',5.0,7,8);chain('W',-0.2,7,11);chain('W',-2.4,7,8);chain('W',6.2,7,9);
+  torch(HALL.wallW+.45,-5.4,PI/2);
+  // an empty suit of armour on a plinth by the north-east corner, holding a sword point-down
+  {const a=new THREE.Group();a.position.set(8.3,0,-7.4);g.add(a);const st=M(0x6a6c74,{roughness:.35,metalness:.7}),dk=M(0x2c2c32,{roughness:.5,metalness:.6});
+   mesh(new THREE.BoxGeometry(1,.3,1),wallD,0,.15,0,a);for(const sx of [-.13,.13])mesh(new THREE.BoxGeometry(.18,.85,.2),st,sx,.72,0,a);mesh(new THREE.BoxGeometry(.5,.22,.3),dk,0,1.22,0,a);
+   mesh(new THREE.BoxGeometry(.56,.62,.34),st,0,1.62,0,a);for(const sx of [-.36,.36]){mesh(new THREE.SphereGeometry(.15,8,6),st,sx,1.88,0,a);mesh(new THREE.BoxGeometry(.13,.62,.15),st,sx*1.05,1.5,.06,a)}
+   mesh(new THREE.CylinderGeometry(.17,.19,.36,8),st,0,2.13,0,a);nos(mesh(new THREE.BoxGeometry(.24,.035,.02),soot,0,2.15,.18,a));mesh(new THREE.ConeGeometry(.07,.25,4),cloth,0,2.42,0,a);
+   mesh(new THREE.BoxGeometry(.07,1.15,.02),st,0,.83,.34,a);mesh(new THREE.BoxGeometry(.36,.06,.06),dk,0,1.43,.34,a);mesh(new THREE.BoxGeometry(.05,.24,.05),dk,0,1.57,.34,a)}
+  // shields and crossed swords on the west wall above the forge
+  {const sh=(z,y,m)=>{const s=nos(mesh(new THREE.CylinderGeometry(.42,.42,.06,12).rotateZ(PI/2),m,HALL.wallW+.08,y,z,g));nos(mesh(new THREE.CylinderGeometry(.1,.1,.08,8).rotateZ(PI/2),gold,HALL.wallW+.12,y,z,g))};
+   for(const s of [-1,1]){const b=nos(mesh(new THREE.BoxGeometry(.04,1.5,.08),M(0x8a8c94,{roughness:.3,metalness:.7}),HALL.wallW+.08,2.5,6.05,g));b.rotation.x=s*.7}sh(6.05,2.5,cloth)}
+  // cobwebs in the upper corners: a canvas web on a transparent plane
+  {const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d');c.strokeStyle='rgba(220,215,225,.5)';c.lineWidth=1;
+   for(let i=0;i<7;i++){const a=i/6*PI/2;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*64,Math.sin(a)*64);c.stroke()}for(let r=10;r<64;r+=10){c.beginPath();for(let i=0;i<=6;i++){const a=i/6*PI/2,rr=r*(.9+.1*Math.sin(i*2));c[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr)}c.stroke()}
+   const wm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,side:THREE.DoubleSide});
+   const web=(x,y,z,ry,s)=>{const w=nos(mesh(new THREE.PlaneGeometry(1,1),wm,x,y,z,g));w.rotation.set(0,ry,PI);w.scale.setScalar(s)};
+   web(HALL.wallW+.55,WH-.85,HALL.wallN+.55,PI/4,1.5);web(-8.4,WH-.7,HALL.wallN+.06,0,1.2);web(9.3,WH-.7,HALL.wallN+.06,PI,1.1);web(HALL.wallW+.06,WH-.7,6.9,PI/2,1.2);web(-3.0,WH-.7,HALL.wallN+.06,0,.9)}}
  // dust in the window light
  for(let i=0;i<18;i++){const m=glow(0xe8d8c8,.09,.5);m.userData={p:Math.random()*9,x:-8+Math.random()*16,z:-7+Math.random()*12,y:.6+Math.random()*3.5};g.add(m);hallFx.motes.push(m)}}
 function hallSolids(){const f=HUBST.find(s=>s.id==='forge').hallAt,sh=HUBST.find(s=>s.id==='shrine').hallAt,t=HUBST.find(s=>s.id==='gate').hallAt;
- return [{x:f.x,z:f.z,r:1.25},{x:sh.x,z:sh.z,r:1.05},{x:t.x-.95,z:t.z,r:1.05},{x:t.x+.95,z:t.z,r:1.05},{x:HALL.fire.x,z:HALL.fire.z,r:1.5},{x:-2.3,z:HALL.wallN+.2,r:.6},{x:2.3,z:HALL.wallN+.2,r:.6}]}
+ return [{x:f.x,z:f.z,r:1.25},{x:sh.x,z:sh.z,r:1.05},{x:t.x,z:t.z,r:1.85},{x:HALL.fire.x,z:HALL.fire.z,r:1.5},{x:-2.3,z:HALL.wallN+.2,r:.6},{x:2.3,z:HALL.wallN+.2,r:.6}].concat(HALL.extra||[])}
 function hubSigils(){const f=felledSet();for(const s of hubFx.sigils.concat(hallFx.sigils)){const b=BOSSES[s.i],on=!!f[b.id];s.on=on;s.m.color.set(on?b.col:0x4a4248);s.g.material.color.set(b.col);s.g.material.opacity=on?.85:0}
  for(const p of hallFx.pins){const b=BOSSES[p.i],on=!!f[b.id];p.on=on;p.m.color.set(on?b.col:0x3a3438);p.m.emissive.set(on?b.col:0);p.m.emissiveIntensity=on?.6:0;p.g.material.color.set(b.col);p.g.material.opacity=on?.7:0}}
 function applyHubArt(redraw){const m=HUBART.mode,hall=m==='hall';HUBART.on=m!=='old';hubArtG.visible=m==='court';hubCourt.visible=!hall;hallG.visible=hall;

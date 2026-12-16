@@ -34,6 +34,9 @@ LEGL = P([(380,1120),(640,1120),(660,1460),(540,1630),(300,1630),(350,1400)])
 LEGR = P([(780,1120),(1000,1120),(1060,1400),(1085,1630),(780,1630),(760,1400)])
 alpha = src[..., 3] > 0
 BODY = alpha & ~HEAD & ~ARML & ~ARMR & ~LEGL & ~LEGR
+# v0.29: the torso outline. When an arm swings away it leaves a gap where it covered the body; only the part of the gap
+# inside this outline gets filled, so no dark ghost of the whole arm (claws, spikes) shows behind him any more
+TORSO = P([(470,400),(960,420),(1010,700),(990,1130),(430,1130),(440,700)])
 s = lambda x, y: (x*S, y*S)
 HP, ALP, ARP, LLP, LRP = s(720, 745), s(440, 620), s(990, 660), s(520, 1130), s(880, 1130)
 CHEST = s(720, 860)
@@ -69,8 +72,8 @@ def frame(t=0, al=0, ar=0, ll=0, lr=0, ha=0, hdy=0, hsy=1.0, dx=0, dy=0, sx=1.0,
         Rig.over(f, hd2)
         f = f[:, ::-1].copy()
     else:
-        Rig.over(f, dk(PT(ARMR, ARP, 0), .3))  # dark fill so a raised arm never leaves a hole
-        Rig.over(f, dk(PT(ARML, ALP, 0), .3))
+        Rig.over(f, dk(PT(ARMR & TORSO, ARP, 0), .55))  # fill the torso under a raised arm so it never leaves a hole
+        Rig.over(f, dk(PT(ARML & TORSO, ALP, 0), .55))
         Rig.over(f, PT(LEGL, LLP, ll)); Rig.over(f, PT(LEGR, LRP, lr))
         Rig.over(f, PT(BODY, (0, 0)))
         Rig.over(f, PT(HEAD, HP, ha, ddy=hdy, ssy=hsy))
