@@ -99,10 +99,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <button id="hprompt" hidden><b id="hpn"></b><small id="hps"></small></button>
 </div>
 <!-- shrine (v0.25): levels and ability slots -->
-<div id="shr" hidden><div class="shh"><button class="btn" id="shBack">‹ Back</button><b>Shrine</b><span class="ech" id="shech"></span></div><div id="shBody"></div></div>
+<div id="desc" hidden><div class="dwrap"><div class="shh"><button class="btn" id="dBack">‹ Back</button><b>The Descent</b><span class="ech" id="dech"></span></div><div id="dBody"></div></div></div><div id="shr" hidden><div class="shh"><button class="btn" id="shBack">‹ Back</button><b>Shrine</b><span class="ech" id="shech"></span></div><div id="shBody"></div></div>
 <style>
 #shr{position:fixed;z-index:6;right:0;top:0;bottom:0;width:min(440px,52vw);overflow-y:auto;background:rgba(16,10,20,.95);border-left:1px solid rgba(122,180,255,.35);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) 14px;color:var(--ink)}
-#shr[hidden]{display:none}
+#shr[hidden]{display:none}#desc{position:fixed;z-index:6;inset:0;overflow-y:auto;background:rgba(10,6,12,.95);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));color:var(--ink)}#desc[hidden]{display:none}.dwrap{max-width:620px;margin:0 auto}.dwrap .shh b{font:900 20px Cinzel,serif;flex:1;min-width:0}#desc .shh .ech{margin-left:auto;font-size:13px}.dtier{display:flex;gap:6px;margin:4px 0 10px}.dtier .btn{flex:1;padding:8px 4px}.dtier .on{border-color:var(--gold);color:var(--gold)}.drest{border:1px solid rgba(232,194,90,.45);border-radius:12px;padding:10px 12px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(255,140,60,.2),transparent 70%)}.drest h3{font:900 18px Cinzel,serif;margin:0}.drest p{margin:4px 0 0;color:var(--dim);font-size:13px}.souls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.souls span{font:11px Silkscreen,monospace;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:2px 8px}.dline{width:2px;height:14px;margin:0 auto;background:rgba(232,194,90,.35)}.dch{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03)}.dch.lockd{opacity:.5}.dch h3{font:900 16px Cinzel,serif;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dch h3 small{font:11px Silkscreen,monospace;color:var(--dim)}.dnote{margin:0;color:var(--dim);font-size:13px}.dn{display:flex;gap:6px}.dn button{flex:1;min-width:0;text-align:left;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--ink);padding:7px 8px;font:600 13px Inter,sans-serif;line-height:1.2}.dn button small{display:block;font:9px Silkscreen,monospace;color:var(--dim);margin-bottom:3px}.dn button em{display:block;font-style:normal;font-size:11px;color:var(--dim)}.dn .done{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(0,0,0,.4))}.dn .cur,.dn .open{border-color:var(--c)}.dn .cur{animation:dpulse 1.4s ease-in-out infinite}.dn .lock,.dn .soon{opacity:.45}@keyframes dpulse{50%{box-shadow:0 0 14px var(--c)}}#dPur{margin-top:10px;width:100%}
 @media (orientation:portrait){#shr{left:0;top:auto;width:auto;height:64vh;border-left:0;border-top:1px solid rgba(122,180,255,.35);border-radius:16px 16px 0 0;padding-left:calc(14px + env(safe-area-inset-left))}}
 #shr .shh{display:flex;align-items:center;gap:12px;margin-bottom:8px}#shr .shh b{font:900 20px Cinzel,serif;flex:1}
 #shr h2{font:900 22px Cinzel,serif;margin:4px 0}#shr h2 small{font:500 13px Inter,sans-serif;color:var(--dim)}#shr h3{margin:14px 0 6px;font:700 14px Cinzel,serif;color:#9cc4ff}
@@ -279,7 +279,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -367,7 +367,7 @@ const CAN_BUZZ=typeof navigator!=='undefined'&&typeof navigator.vibrate==='funct
 const buzz=p=>{if(!CAN_BUZZ||!OPTS.hap)return;try{navigator.vibrate(p)}catch(e){}};
 const isLook=id=>[HELMS,CAPES,PALS].some(L=>L.some(o=>o.id===id));
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
-// weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
+// weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs embers and needs that many different bosses felled,
 // so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
 const UPG={max:5,dmg:.06,cost:[300,600,1000,1500,2200]};
 // v0.31 kill grades: up to 45 points for time against a par (from the boss's health), up to 45 for damage taken against
@@ -381,7 +381,7 @@ const bestGr=(id,ti,pur)=>((SAVE.gr||{})[id+ti+(pur?'p':'')]);
 const BIDS=['warden','colossus','wraith','beast','seraph','dragon'];
 const wLvl=id=>(SAVE.up&&SAVE.up[id])||0;
 // bosses felled: recorded on each win, plus any clear already in the best-times table from before upgrades existed
-// Shrine levels (v0.25): echoes buy levels (+2 max health each since v0.26) and levels open up to three ability slots. The level cap starts at 2
+// Shrine levels (v0.25): embers buy levels (+2 max health each since v0.26) and levels open up to three ability slots. The level cap starts at 2
 // and rises 2 per boss felled. Abilities are small perks or trade-offs, so levelling widens choices more than it adds raw power.
 const LVL={max:10,hp:2,slots:[1,4,7],cost:L=>300+200*L};
 const ABIL=[{id:'parry',n:'Wide parry',d:'Parry window 25% wider.'},{id:'rally',n:'Deep rally',d:'Rally regains 30% more health.'},{id:'breath',n:'Quick breath',d:'Stamina recovers 20% faster.'},{id:'rite',n:'Short rite',d:'Skill cooldown 15% shorter.'},{id:'pouch',n:'Extra pouch',d:'+1 quick item each fight.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight, but 10 less max health.'},{id:'glass',n:'Glass edge',d:'+15% damage, but 20 less max health.'},{id:'iron',n:'Iron skin',d:'+20 max health, but 8% less damage.'}];
@@ -393,6 +393,30 @@ const slotsN=()=>LVL.slots.filter(l=>(SAVE.lvl||0)>=l).length;
 const abOn=()=>(SAVE.ab||[]).slice(0,slotsN());
 function felledSet(){const f=Object.assign({},SAVE.felled||{});try{for(const k in best)for(const b of BIDS)if(k.includes(b))f[b]=1}catch(e){}return f}
 function felledN(){const f=felledSet();return BIDS.filter(b=>f[b]).length}
+// ---------- THE DESCENT (v0.43, a structure Alonzo asked for). Six chapters walked in order; each is
+// gatekeeper (required) -> optional side mini-boss -> fog gate -> main boss. Progress lives in SAVE.desc
+// {gk,side,boss:{id:1},ti}. Gatekeepers are fallen knights drawn from Vael's sheet with their own palette
+// (`kit`) until painted art exists. `DESC.on` (ih43-desc) brings back the free boss pick at the war table.
+const DESC={on:true};try{DESC.on=localStorage.getItem('ih43-desc')!=='off'}catch(e){}
+const KPAL=(cl,tr)=>({2:'#121418',3:'#262a30',4:'#40464e',5:'#727a84',6:cl[0],7:cl[1],8:cl[2],9:cl[3],10:tr[0],11:tr[1],12:tr[2],13:tr[3],18:'#8a94a4'});
+const BRASS=['#2e2412','#5a4620','#8a7038','#b89a5a'],IRON=['#1c1e22','#34383e','#5a6068','#8a929c'];
+const GKS=[['aldric','Aldric',['swipe','dash','slam'],['#1a0608','#360c12','#561420','#762030'],BRASS],
+ ['branna','Branna',['swipe','slam','geyser'],['#1c0a04','#3a1608','#62260c','#8a3a14'],BRASS],
+ ['caspian','Caspian',['swipe','dash','hands','blink'],['#061212','#0c2222','#163838','#245050'],IRON],
+ ['dain','Dain',['swipe','dash','leap','slam'],['#120808','#261010','#3c1a14','#56261c'],BRASS],
+ ['elian','Elian',['swipe','dash','nova','swords'],['#2a2620','#4a443a','#7a7262','#a8a090'],['#3a2a10','#7a5a20','#c09a40','#ecd080']],
+ ['fenwick','Fenwick',['swipe','dash','storm','leap'],['#0a0e18','#141c2c','#202c44','#2e3e5e'],IRON]].map(([id,n,moves,cl,tr],i)=>({id,n,arena:BOSSES[i].arena,col:BOSSES[i].col,r:.8,hpM:.45,weak:'',resist:'',moves,kit:KPAL(cl,tr),ksc:1.25,d:'',tip:'A fallen knight bars the way down. Watch the glint, parry the sword, roll the lunge.'}));
+const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.55,moves:['swipe','hands','orbs'],tip:'Stay close: the candle flares before every cast.'},
+ {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',soon:1},
+ {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.7,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
+ {id:'choir',n:'Choir of Two',soon:1},{id:'kite',n:'The Kite Knight',soon:1}].map((s,i)=>Object.assign({arena:BOSSES[i].arena,col:BOSSES[i].col,weak:'',resist:'',d:''},s));
+const CH=BOSSES.map((boss,i)=>({i,boss,gk:GKS[i],side:SIDES[i]}));
+let FOE=null,GKV=null;// FOE {ch,k:'gk'|'side'|'boss',bd}: the Descent fight in progress
+function descS(){if(!SAVE.desc)SAVE.desc={gk:{},side:{},boss:{},ti:1};return SAVE.desc}
+const chOpen=i=>i===0||!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSES.every(b=>descS().boss[b.id]);
+function descNode(ch,k){const D=descS(),c=CH[ch];if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
+ if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
+
 const HELMS=[{id:'class',n:'Class headgear',d:'The headgear this hero was found in.'},{id:'crown',n:'Thorn crown',d:'A circlet of iron thorns. Kingship without a kingdom.'},{id:'tricorn',n:'Hunter tricorn',d:'Wide-brimmed hunter hat and a cloth mask against the stench of the streets.'},{id:'beak',n:'Plague mask',d:'A plague doctor mask. The herbs in the beak stopped working long ago.'},{id:'horned',n:'Horned helm',d:'Forged for a warlord of the north. The horns are real.'},{id:'hood',n:'Pilgrim hood',d:'Rough-spun cowl. Anonymity is its own armor.'}];
 const CAPES=[{id:'class',n:'Class cloak',d:'The cloak this hero was found in.'},{id:'tatter',n:'Tattered cloak',d:'Shredded by a hundred battles, never replaced.'},{id:'coat',n:'Hunter coat',d:'Long coat with split tails, cut for running down beasts.'},{id:'royal',n:'Royal mantle',d:'Heavy mantle trimmed in white fur, from a court long fallen.'},{id:'none',n:'No cape',d:'Nothing to catch on, nothing to slow you.'}];
 const ITEMS=[{id:'bomb',n:'Firebomb',c:4,col:'#ff8a3a',d:'Lobbed at the boss. Bursts into flame, sets him burning and scatters minions.'},{id:'knives',n:'Throwing knives',c:12,col:'#c8c8d0',d:'Quick to throw. Little damage, but they chip his poise and stagger minions.'},{id:'ward',n:'Ward incense',c:2,col:'#c8a0ff',d:'Halves all damage you take for 10 seconds.'}];
@@ -440,7 +464,7 @@ function drawMenu(){
  $('bosses').innerHTML=BOSSES.map((b,i)=>`<button class="card ${i===sel.b?'sel':''}" data-b="${i}" style="--c:${b.col}"><h2>${b.n.replace('The ','')}<span>${b.arena}</span></h2><p>${b.d}</p><p class="el">Weak to <em>${ELN[b.weak]}</em>${b.resist?` · resists <s>${ELN[b.resist]}</s>`:''}</p>${TIERS.some((t,j)=>bestGr(b.id,j,PUR.on)!=null)?`<p class="grs">${TIERS.map((t,j)=>{const s=bestGr(b.id,j,PUR.on);return `<span>${t.n}<b class="gl g${grL(s)||'C'}">${s!=null?grL(s):'·'}</b></span>`}).join('')}</p>`:''}</button>`).join('');
  $('purbtn').textContent='Purist: '+(PUR.on?'on':'off');$('purbtn').classList.toggle('on',PUR.on);
  $('tiers').innerHTML=TIERS.map((t,i)=>{const k=H.id+BOSSES[sel.b].id+i+(PUR.on?'p':'');return `<button class="card" data-t="${i}"><h2>${t.n}<span>Tier ${i+1}</span></h2><p>${t.d}</p><div class="pips">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="best">${best[k]?'Best with '+H.n+': '+fmt(best[k]):'Not cleared with '+H.n+' yet'}${(()=>{const s=bestGr(BOSSES[sel.b].id,i,PUR.on);return s!=null?` · best grade <b class="gl g${grL(s)}">${grL(s)}</b>`:''})()}</div></button>`}).join('');
- $('pxbtn').textContent='Pixel look: '+(pixel?'on':'off');$('mech').textContent=SAVE.echo+' echoes';
+ $('pxbtn').textContent='Pixel look: '+(pixel?'on':'off');$('mech').textContent=SAVE.echo+' embers';
  {const pg=SAVE.pg||{},hardOk=felledN()>=6,bt=(i,h)=>{const o=pg[i+(h?'h':'')];return o?`<small> <b class="gl g${grL(o.s)}">${grL(o.s)}</b> ${fmt(o.t)}</small>`:''};
   $('pil').innerHTML=TIERS.map((t,i)=>`<button class="btn ${i===1?'pri':''}" data-run="${i}">${t.n}${bt(i,0)}</button>`).join('')+
    `<p class="pilh">Hard pilgrimage: your wounds carry over and only one flask comes back between fights.${hardOk?'':' Fell all six bosses to unlock it.'}</p>`+
@@ -1096,7 +1120,7 @@ function showroom(on){room.visible=on;if(on){ARENAS.forEach(a=>a.g.visible=false
 const hubG=new THREE.Group();hubG.visible=false;S.add(hubG);
 const HUBR=9;
 const HUBST=[{id:'forge',n:'Forge',s:'Armory: weapons, infusions and gear',x:-5.4,z:-1.2,col:0xff7a2a,css:'#ff7a2a'},
- {id:'gate',n:'Boss gate',s:'Choose a foe and a difficulty',x:0,z:-6.8,col:0xff3a4a,css:'#ff4a5a'},
+ {id:'gate',n:'Boss gate',s:'The Descent: choose your path down',x:0,z:-6.8,col:0xff3a4a,css:'#ff4a5a'},
  {id:'shrine',n:'Shrine',s:'Levels, abilities and the Pilgrimage',x:5.4,z:-1.2,col:0x6aa8ff,css:'#7ab4ff'}];
 const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
 // v0.28: the courtyard's ground, colonnade and bonfire ring live in hubCourt so the castle hall can replace them
@@ -2413,6 +2437,7 @@ $('castP2').addEventListener('click',()=>{castP2=!castP2;$('castP2').textContent
 $('castBoss').addEventListener('click',()=>{castB=(castB+1)%castList().length;castBT=0;castBI=0;setArena(castArena(castB))});
 {const c=$('bosses'),d=$('bdots');const up=()=>{const n=c.children.length;if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);const w=c.scrollWidth-c.clientWidth,k=w>0?Math.round(c.scrollLeft/w*(n-1)):0;[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));c.classList.toggle('atEnd',w<=4||c.scrollLeft>=w-4)};c.addEventListener('scroll',up,{passive:true});new MutationObserver(up).observe(c,{childList:true});addEventListener('resize',up);up()}
 $('sidebtn').textContent='Boss side views: '+(BVIEW.side?'on':'off');$('sidebtn').addEventListener('click',()=>{BVIEW.side=!BVIEW.side;try{localStorage.setItem('ih22-side',BVIEW.side?'on':'off')}catch(e){}$('sidebtn').textContent='Boss side views: '+(BVIEW.side?'on':'off')});
+$('descbtn').textContent='War table: '+(DESC.on?'Descent':'free pick');$('descbtn').addEventListener('click',()=>{DESC.on=!DESC.on;try{localStorage.setItem('ih43-desc',DESC.on?'on':'off')}catch(e){}$('descbtn').textContent='War table: '+(DESC.on?'Descent':'free pick')});
 $('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off');$('footbtn').addEventListener('click',()=>{FOOT.on=!FOOT.on;try{localStorage.setItem('ih21-foot',FOOT.on?'on':'off')}catch(e){}$('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off')});
 function setFrame(V,row,i,flip){if(V.back&&V.rowI[row+'B']!=null)row+='B';V.curRow=row;V.curFi=i;V.curFlip=flip;const r=V.rowI[row],n=V.b.rows[row].length;i=Math.max(0,Math.min(n-1,i|0));const t=V.tex;t.repeat.x=(flip?-1:1)/V.C;t.offset.x=(i+(flip?1:0))/V.C;t.offset.y=1-(r+1)/V.R;V.sp.center.x=flip?1-40/V.b.FW:40/V.b.FW;V.curFi=Math.max(0,Math.min(n-1,i|0))}
 function spriteFrame(V,p,h,run,dt,tt){
@@ -2565,7 +2590,7 @@ let G=null,P,B,H,BD,BMod,walls=[],orbs=[],rings=[],fxs=[],parts=[],nums=[],shots
 const K={},J={id:null,x:0,y:0,ox:0,oy:0};
 
 function resetActors(ti){
- const T=TIERS[ti],h=HEROES[sel.h];H=HM[sel.h];BD=BOSSES[sel.b];BMod=BM[sel.b];setArena(sel.b);
+ const T=TIERS[ti],h=HEROES[sel.h];H=HM[sel.h];BD=FOE&&FOE.bd||BOSSES[sel.b];BMod=BM[sel.b];setArena(sel.b);
  HM.forEach(x=>{x.g.visible=false;x.m.rotation.set(0,0,0);x.m.position.y=.9;x.m.scale.set(1,1,1)});BM.forEach(x=>x.g.visible=false);BMod.g.visible=true;
  P={pos:new THREE.Vector3(0,0,6),face:PI,hp:h.hp,max:h.hp,st:100,sd:0,atk:null,step:0,combo:0,dodge:null,inv:0,hurt:0,kb:new THREE.Vector3(),moving:false,dead:false,hold:false,chg:0,cd:0,flasks:3,drink:null,full:false,ic:(ITEMS.find(x=>x.id===LOOK[h.id].item)||ITEMS[0]).c,ward:0};
  if(LAY&&LAY.h0)LAY.h.forEach((q,k)=>{q[2]=LAY.h0[k];LAY.pm[k].scale.set(q[2],1,q[2])});doomMesh.visible=false;
@@ -2586,11 +2611,12 @@ function clearWorld(){
  walls=[];orbs=[];rings=[];fxs=[];shots=[];parts=[];nums=[];pools=[];meteors=[];
 }
 function start(ti){
+ if(RUN||TRIAL)FOE=null;
  if(UI==='hub'){leaveHub();UI='menu'}
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
- G.pur=PUR.on&&!RUN;
+ G.pur=PUR.on&&!RUN&&!(FOE&&!descDone());
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
   if(h('parry'))G.pwm*=1.25;if(h('rally'))G.rlm*=1.3;if(h('breath'))G.stm*=1.2;if(h('rite'))G.cdm*=.85;if(h('pouch'))P.ic+=1;
@@ -2601,8 +2627,8 @@ function start(ti){
  if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
  G.trial=!!TRIAL&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
- $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
- $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
+ $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
  $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on','intro');
@@ -2611,11 +2637,11 @@ function start(ti){
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){if(G)G.run=false;RUN=null;FOE=null;if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
-function drawHubUI(){hubSigils();$('hech').textContent=SAVE.echo+' echoes';$('hquick').innerHTML=HUBST.map(s=>`<button data-st="${s.id}" style="--c:${s.css}"><i></i>${s.n}</button>`).join('')+`<button data-st="cast" style="--c:#c8c0d0"><i></i>Cast lineup</button>`}
+function drawHubUI(){hubSigils();$('hech').textContent=SAVE.echo+' embers';$('hquick').innerHTML=HUBST.map(s=>`<button data-st="${s.id}" style="--c:${s.css}"><i></i>${s.n}</button>`).join('')+`<button data-st="cast" style="--c:#c8c0d0"><i></i>Cast lineup</button>`}
 function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI()}
 function leaveHub(){$('hubui').hidden=true;$('ctl').classList.remove('on','hubm','panel');showHub(false);hubPanel=null;hubNear=null;J.x=J.y=0;J.id=null;$('base').style.display='none';if(P)P.moving=false}
 // a station opens its panel; the menu sheet slides over the courtyard and its Back button returns here
@@ -2624,18 +2650,19 @@ function useStation(id){if(UI!=='hub')return;sfx('echo');
  if(id==='cast'){leaveHub();openCast();return}
  hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;
  if(id==='shrine'){drawShrine();$('shr').hidden=false;return}
+ if(id==='gate'&&DESC.on){drawDesc();$('desc').hidden=false;return}
  drawMenu();$('menu').hidden=false;goView('fight')}
-function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('shr').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
+function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('shr').hidden=true;$('desc').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
 hubClose=closeHubPanel;
 // ---------- Shrine panel (v0.25)
-function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('shech').textContent=SAVE.echo+' echoes';
+function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('shech').textContent=SAVE.echo+' embers';
  let h=`<h2>Level ${L} <small>of ${LVL.max} · cap ${cap}</small></h2><p>${L?`<b>+${LVL.hp*L} max health</b> from levels. `:''}${sn} of ${LVL.slots.length} ability slots open.</p><div class="lvb">`;
  if(L>=LVL.max)h+='<p><b>Highest level reached.</b></p>';
  else if(L>=cap)h+=`<p><b>Level cap reached.</b> Fell another boss to raise the level cap (each one raises it by 2).</p>`;
- else{const c=LVL.cost(L),ns=LVL.slots.indexOf(L+1);h+=`<p>Next: <b>level ${L+1}</b>, +${LVL.hp} max health${ns>=0?`, and <b>opens ability slot ${ns+1}</b>`:''}.</p><button class="btn pri" id="lvUp" ${SAVE.echo>=c?'':'disabled'}>Level up · ${c} echoes</button>`}
+ else{const c=LVL.cost(L),ns=LVL.slots.indexOf(L+1);h+=`<p>Next: <b>level ${L+1}</b>, +${LVL.hp} max health${ns>=0?`, and <b>opens ability slot ${ns+1}</b>`:''}.</p><button class="btn pri" id="lvUp" ${SAVE.echo>=c?'':'disabled'}>Level up · ${c} embers</button>`}
  h+=`</div><h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?ABIL.find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
  h+=`<h3>Abilities</h3><p>${sn?'Tap to equip or remove. Changes apply from the next fight.':'Reach level 1 to open your first slot.'}</p><div class="abl">${ABIL.map(a=>`<button class="ab ${on.includes(a.id)?'on':''}" data-ab="${a.id}" ${sn?'':'disabled'}><b>${a.n}</b><small>${a.d}</small></button>`).join('')}</div>`;
- h+=`<button class="btn pil" id="shPil">Pilgrimage: all six bosses, back to back ›</button>`;
+ if(DESC.on&&!descDone())h+='<p class="pilh">The Pilgrimage opens once all six souls are redeemed in the Descent.</p>';else h+=`<button class="btn pil" id="shPil">Pilgrimage: all six bosses, back to back ›</button>`;
  $('shBody').innerHTML=h}
 $('shBack').addEventListener('click',()=>closeHubPanel());
 $('shBody').addEventListener('click',e=>{
@@ -2677,10 +2704,10 @@ function drawAr(){
  const H=HEROES[sel.h],lk=LOOK[H.id];document.documentElement.style.setProperty('--hero',H.col);
  $('arTabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${arTab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
  const src={class:HEROES.map((h,i)=>({id:i,n:h.n,s:h.role,on:i===sel.h})),wpn:WPNS.filter(w=>w.for.includes(H.id)),inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab];
- $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} echoes</small>`:''}</button>`}).join('');
+ $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} embers</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} echoes.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} echoes</button><button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button><button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
  if(spriteOn&&SPR[H.id]&&['helm','cape','pal'].includes(arTab))top+=`<p><b>Pixel art:</b> ${H.n} is drawn as a sprite. Helm, cape and color choices will return as sprite layers in a later pass. For now ${H.id==='vael'||H.id==='wren'?'':''}the class look is shown. Switch Heroes to 3D on the main menu to see these choices.</p>`;
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
@@ -2691,12 +2718,12 @@ function upgHTML(o){const L=wLvl(o.id),F=felledN(),pc=n=>Math.round(n*UPG.dmg*10
  let h=`<div class="upg"><h3>Forge level <b>+${L}</b> <small>of +${UPG.max}</small></h3><div class="pips">${[...Array(UPG.max)].map((_,i)=>`<i class="${i<L?'on':''}"></i>`).join('')}</div><p>${L?`+${pc(L)}% damage with this weapon.`:'Not reforged yet.'}</p>`;
  if(L>=UPG.max)h+='<p>Fully reforged.</p>';
  else{const c=UPG.cost[L],need=L+1,ok=F>=need,afford=SAVE.echo>=c;
-  h+=`<p>Next: +${need}, for +${pc(need)}% damage. Costs ${c} echoes${ok?'':`, and needs ${need} different ${need>1?'bosses':'boss'} felled (you have ${F})`}. You have ${SAVE.echo} echoes.</p><button class="btn pri" id="upg" data-id="${o.id}" ${ok&&afford?'':'disabled'}>Reforge to +${need} · ${c} echoes</button>`}
+  h+=`<p>Next: +${need}, for +${pc(need)}% damage. Costs ${c} embers${ok?'':`, and needs ${need} different ${need>1?'bosses':'boss'} felled (you have ${F})`}. You have ${SAVE.echo} embers.</p><button class="btn pri" id="upg" data-id="${o.id}" ${ok&&afford?'':'disabled'}>Reforge to +${need} · ${c} embers</button>`}
  return h+'</div>'}
 function openAr(){UI='armory';MODE.ui='armory';size();arYaw=0;arIdle=9;$('menu').hidden=true;$('ar').hidden=false;resetActors(0);showroom(true);drawAr()}
 // v0.28: anything tried on but not owned goes back to a default when you leave the Armory or a trial fight
 function revertLook(){const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}
-// Trial fight: take a locked item into a real fight on the lowest tier; no echoes, felled bosses, best times or bloodstains
+// Trial fight: take a locked item into a real fight on the lowest tier; no embers, felled bosses, best times or bloodstains
 let TRIAL=null;
 function startTrial(){TRIAL={};RUN=null;UI='menu';MODE.ui='menu';$('ar').hidden=true;showroom(false);size();start(0)}
 function closeAr(){UI='menu';MODE.ui='menu';revertLook();size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu();if(HUB.on)enterHub()}
@@ -2716,7 +2743,7 @@ $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
 $('quit').addEventListener('click',toMenu);
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
-$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
+$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
@@ -3027,7 +3054,7 @@ function startMove(k,tele,quick){
  const b=B;b.last=b.atk=k;b.s='wind';const q=quick?.6:1,wr=BD.id==='wraith';
  const t0=(kind,a,c)=>{const t=mkTele(kind,a,c);t.position.x=b.pos.x;t.position.z=b.pos.z;t.rotation.y=b.face;return t};
  if(k==='slam'){b.t=1*tele*q;b.tel=t0('circle',b.r+2.6)}
- else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph';b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:bs?3:3.4),wr?2.7:bs?2:2.2)}
+ else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph'||!!BD.kit;b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:BD.kit?2.6:bs?3:3.4),wr?2.7:bs?2:2.2)}
  else if(k==='charge'){b.t=1*tele;b.tel=t0('line',b.r*1.4,18)}
  else if(k==='dash'){b.t=.75*tele;b.tel=t0('line',b.r*1.6,16)}
  else if(k==='spikes'||k==='geyser'||k==='hands'){b.t=(k==='hands'?.85:1)*tele;const n=G.T.spikes+(b.p2?2:0)-(k==='geyser'?1:0),R=k==='geyser'?1.45:1.15;b.pts=[{x:P.pos.x,z:P.pos.z}];
@@ -3063,12 +3090,12 @@ function exec(tele){
   if(BD.id==='colossus')pool(b.pos.x+Math.sin(b.face)*1.6,b.pos.z+Math.cos(b.face)*1.6,2.4,4.5);
   b.s='rec';b.t=1.15*T.rec;
  }else if(k==='swipe'){
-  const wr=BD.id==='wraith',R2=b.r+(wr?3.9:3.4),arc=wr?1.35:1.15;sfx('heavy');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.4);
+  const wr=BD.id==='wraith',R2=b.r+(wr?3.9:BD.kit?2.6:3.4),arc=wr?1.35:BD.kit?1:1.15;sfx('heavy');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.4);
   const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z;
   if(Math.hypot(dx,dz)<R2+.4&&Math.abs(angDiff(b.face,Math.atan2(dx,dz)))<arc&&P.inv<=0){if(tryParry(b.pos))return;hurt(wr?17:20,b.pos,false)}
   if(!wr)walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z;if(Math.hypot(wx,wz)<R2+1.2&&Math.abs(angDiff(b.face,Math.atan2(wx,wz)))<arc)dmgWall(w,1)});
   if(BD.id==='colossus')for(let i=0;i<3;i++){const a=b.face+(i-1)*.7;pool(b.pos.x+Math.sin(a)*(b.r+2),b.pos.z+Math.cos(a)*(b.r+2),1.1,3)}
-  if(BD.id==='beast'||BD.id==='seraph'){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if((b.cn||0)<1+T.tier&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
+  if(BD.id==='beast'||BD.id==='seraph'||BD.kit){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if((b.cn||0)<1+T.tier&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
   else if(!b.chained&&(wr?Math.random()<.6:(T.combo&&Math.random()<.5))){b.chained=true;startMove(wr?'swipe':'slam',tele,true);b.chained=true}else{b.s='rec';b.t=.75*T.rec}
  }else if(k==='spikes'||k==='geyser'||k==='hands'){
   sfx('crack');let hit=false;for(const q of b.pts){spikeAt(q.x,q.z);if(k==='geyser')pool(q.x,q.z,1.2,2.5);if(!hit&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<b.ptR+.1){hit=true;hurt(k==='geyser'?20:18,q,false)}
@@ -3217,7 +3244,7 @@ function mkAvatar(x,z){const g=new THREE.Group(),mt=new THREE.MeshBasicMaterial(
 
 function mkStain(x,z){const g=new THREE.Group();const d=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:0x7a0a14,transparent:true,opacity:.85,depthWrite:false}));d.scale.set(.9,1,.9);d.position.y=.04;g.add(d);const gl=glow(0xff3a3a,2.2,.8);gl.position.y=.6;g.add(gl);g.position.set(x,0,z);S.add(g);stain={g,x,z}}
 function upStain(dt,tt){if(!stain)return;stain.g.children[1].material.opacity=.5+.35*Math.sin(tt*3);if(Math.random()<.25)burst(stain.x+(Math.random()-.5)*.6,.2,stain.z+(Math.random()-.5)*.6,0xff4a4a,1,.4,.3,false,.8,-1.5);
- if(live()&&SAVE.lost&&dist(P.pos,stain)<1.3){const a=SAVE.lost.amt;SAVE.echo+=a;SAVE.lost=null;saveS();sfx('echo');flash(stain.x,1,stain.z,0xffe08a,5);burst(stain.x,1,stain.z,0xffe08a,20,4,.5);toast('Recovered '+a+' echoes',2200);S.remove(stain.g);stain=null}}
+ if(live()&&SAVE.lost&&dist(P.pos,stain)<1.3){const a=SAVE.lost.amt;SAVE.echo+=a;SAVE.lost=null;saveS();sfx('echo');flash(stain.x,1,stain.z,0xffe08a,5);burst(stain.x,1,stain.z,0xffe08a,20,4,.5);toast('Recovered '+a+' embers',2200);S.remove(stain.g);stain=null}}
 function makeHound(){const g=new THREE.Group(),m=new THREE.Group();g.add(m);
  const fur=M(0x3a2e2a,{roughness:1}),fur2=M(0x241c1a,{roughness:1}),eye=new THREE.MeshBasicMaterial({color:0xff3a2a});
  mesh(cap(.27,.85).rotateX(PI/2),fur,0,.72,0,m);mesh(dod(.3),fur2,0,.84,.5,m).scale.set(1,.9,1.1);
@@ -3333,7 +3360,7 @@ function upFx(dt){
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;
+ sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE)descS()[FOE.k][BD.id]=1;
    G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
    if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
     if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}stampOn(BD.n.replace('The ','')+' felled',false);
@@ -3341,7 +3368,7 @@ function win(){
  setTimeout(()=>showEnd(true),1300);
 }
 function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('on');$('ctl').classList.remove('on');const nb=BOSSES[RUN.order[RUN.i+1]];
- $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} echoes. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
+ $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} embers. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
 function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red on':'on';setTimeout(()=>s.className=red?'red':'',1700)}
 function lose(){if(G.over)return;G.over=true;P.dead=true;killTele();sfx('die');
@@ -3352,12 +3379,13 @@ function showEnd(won){
  const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'You died';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
- $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Echoes</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
- if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} echoes where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the echoes with it.':'');
+ $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
+ if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
  if(RUN&&won&&RUN.i<5){e.hidden=true;showRest();return}
  if(RUN){$('eh').textContent=won?(RUN.hard?'Hard pilgrimage complete':'Pilgrimage complete'):$('eh').textContent;
-  if(won&&RUN.gs!=null)$('est').innerHTML=`<div class="grd"><b class="gl g${grL(RUN.gs)}">${grL(RUN.gs)}</b>${RUN.gNew?'New best run':'Run grade'}</div><div><b>${fmt(RUN.tt)}</b>Total time</div><div><b>+${G.earn}</b>Echoes</div><div><b>${RUN.sc.map(grL).join(' ')}</b>Fight grades</div>`;$('es').textContent=(won?'All six bosses felled. ':`The pilgrimage ended at boss ${RUN.i+1} of 6. `)+$('es').textContent;$('erow').innerHTML='<button class="btn pri" data-a="run">New pilgrimage</button><button class="btn" data-a="menu">Menu</button>';return}
- if(G.trial){$('est').innerHTML=$('est').innerHTML.replace(/<div><b>\+0<\/b>Echoes<\/div>/,'');$('es').textContent=(won?BD.n+' felled in a trial fight.':`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`)+' Trial fights earn and cost nothing.';
+  if(won&&RUN.gs!=null)$('est').innerHTML=`<div class="grd"><b class="gl g${grL(RUN.gs)}">${grL(RUN.gs)}</b>${RUN.gNew?'New best run':'Run grade'}</div><div><b>${fmt(RUN.tt)}</b>Total time</div><div><b>+${G.earn}</b>Embers</div><div><b>${RUN.sc.map(grL).join(' ')}</b>Fight grades</div>`;$('es').textContent=(won?'All six bosses felled. ':`The pilgrimage ended at boss ${RUN.i+1} of 6. `)+$('es').textContent;$('erow').innerHTML='<button class="btn pri" data-a="run">New pilgrimage</button><button class="btn" data-a="menu">Menu</button>';return}
+ if(FOE&&!G.trial){descEnd(won);return}
+ if(G.trial){$('est').innerHTML=$('est').innerHTML.replace(/<div><b>\+0<\/b>Embers<\/div>/,'');$('es').textContent=(won?BD.n+' felled in a trial fight.':`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`)+' Trial fights earn and cost nothing.';
   $('erow').innerHTML='<button class="btn pri" data-a="retry">Try again</button><button class="btn" data-a="ar">Back to Armory</button><button class="btn" data-a="menu">Leave</button>';return}
  const b=[];if(won&&G.ti<2)b.push('<button class="btn pri" data-a="next">Next tier</button>');
  b.push(`<button class="btn ${b.length?'':'pri'}" data-a="retry">${won?'Fight again':'Try again'}</button>`,'<button class="btn" data-a="menu">Menu</button>');
@@ -3421,9 +3449,51 @@ function bossFrame(V,b,run,dt,tt){const id=V.id,F=b.fl,arch=V.b.arch[b.atk]||'ca
  return LF('idle',6)}
 let FORGED=false;const BHIT={k:0,x:0,z:1};
 const MOUTH_PX={x:228,y:160};// the Wyrm's mouth in its 300x284 frames, read from the breath rows of wyrm.png
-function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.visible=false;if(!FORGED)return;
+// ---------- the Descent (v0.43): map, travel, end-of-fight paths, knight gatekeeper sprite
+function descFight(ch,k){const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:null;
+ if(bd&&bd.kit){if(!GKV){GKV=mkSpr('vael');GKV.trail.visible=false}if(GKV.pid!==bd.id){sprPaint(GKV,bd.kit);GKV.pid=bd.id}}
+ if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=ch;save();$('desc').hidden=true;hubPanel=null;start(descS().ti??1)}
+function drawDesc(){const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]);$('dech').textContent=SAVE.echo+' embers';
+ const node=(ch,k)=>{const c=CH[ch],f=k==='gk'?c.gk:k==='side'?c.side:c.boss,st=descNode(ch,k),g=st==='done'?bestGr(f.id,ti,false):null;
+  return `<button class="${st}" style="--c:${c.boss.col}" ${st==='lock'||st==='soon'?'disabled':''} data-ch="${ch}" data-k="${k}"><small>${k==='gk'?'Gatekeeper':k==='side'?'Side path · optional':'Beyond the fog'}</small>${st==='lock'?'???':f.n.replace('The ','')}${st==='soon'?'<em>art to come</em>':''}${g!=null?` <b class="gl g${grL(g)}">${grL(g)}</b>`:''}</button>`};
+ let h=`<div class="dtier">${TIERS.map((t,i)=>`<button class="btn ${i===ti?'on':''}" data-ti="${i}">${t.n}</button>`).join('')}</div>`;
+ h+=`<div class="drest"><h3>Hollow Rest</h3><p>${sv.length?'Seated at the fire:':'No souls rest at the fire yet.'}</p>${sv.length?`<div class="souls">${sv.map(b=>`<span style="--c:${b.col}">${b.n.replace('The ','')}</span>`).join('')}</div>`:''}</div>`;
+ CH.forEach((c,i)=>{const op=chOpen(i);h+=`<div class="dline"></div><div class="dch ${op?'':'lockd'}"><h3>${op?c.boss.arena:'???'}<small>Chapter ${i+1}${D.boss[c.boss.id]?' · redeemed':''}</small></h3><div class="dn">${node(i,'gk')}${node(i,'side')}${node(i,'boss')}</div></div>`});
+ h+=`<div class="dline"></div><div class="dch lockd"><h3>${descDone()?'Eclipse Cathedral':'???'}<small>Finale · ${sv.length}/6 souls</small></h3><p class="dnote">A sealed gate. It opens for all six souls and the seventh fragment. Not built yet.</p></div>`;
+ if(descDone())h+=`<button class="btn" id="dPur">Purist: ${PUR.on?'on':'off'}</button>`;
+ $('dBody').innerHTML=h}
+$('dBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+ if(t.dataset.ti){descS().ti=+t.dataset.ti;saveS();drawDesc();return}
+ if(t.id==='dPur'){PUR.on=!PUR.on;try{localStorage.setItem('ih26-pur',PUR.on?'on':'off')}catch(e){}drawDesc();return}
+ if(t.dataset.k)descFight(+t.dataset.ch,t.dataset.k)});
+$('dBack').addEventListener('click',()=>closeHubPanel());
+function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',''),D=descS(),b=[],B_=(a,t,p)=>`<button class="btn ${p?'pri':''}" data-a="${a}">${t}</button>`;
+ if(won){
+  if(f.k==='gk'){$('es').textContent=`${nm} has fallen. The fog gate to ${c.boss.n} stands open.`;b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
+  else if(f.k==='side'){$('es').textContent=`${nm} has fallen.`;b.push(B_('fog','Enter the fog',1))}
+  else{$('eh').textContent=nm+' redeemed';$('es').textContent=`${c.boss.n}'s soul now rests at the fire in the Hollow Rest.`+(f.ch<5?` ${CH[f.ch+1].boss.arena} lies below.`:' All six souls are redeemed.')}}
+ else{if(f.k==='boss'){$('es').textContent+=` ${c.gk.n} stays fallen. You wake at the fog gate.`;b.push(B_('fog','Try again at the fog gate',1))}
+  else $('es').textContent+=` You wake in the Hollow Rest, and ${nm} rises again.`}
+ b.push(B_('rest','Return to the Hollow Rest',!b.length));$('erow').innerHTML=b.join('')}
+function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.T.sc:1);V.sp.visible=V.sh.visible=true;
+ V.sp.position.set(bm.g.position.x,bm.g.position.y,bm.g.position.z);V.sh.position.set(b.pos.x,.035,b.pos.z);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.sh.scale.set(1.25*sc,1,.75*sc);
+ V.mat.opacity=b.vis??1;sprFace(V,run?b.face:Math.sin(tt*.35)*.5+.5);
+ const NR=r=>V.b.rows[r].length,lp=V.klp||(V.klp=new THREE.Vector3()),sp=Math.hypot(b.pos.x-lp.x,b.pos.z-lp.z)/Math.max(dt,1e-3);lp.copy(b.pos);
+ if(b.s!==V.kps){V.kps=b.s;V.krt=0;if(b.s==='wind')V.kc=((V.kc||0)+1)%2}V.krt=(V.krt||0)+dt;
+ const A=b.atk,sw=A==='dash'||A==='charge'?'s3':A==='slam'||A==='leap'||A==='nova'?'heavy':A==='swipe'?(V.kc?'s2':'s1'):'heavy';
+ let row='idle',fi=Math.floor(tt*5)%NR('idle');
+ if(run&&b.dead){V.kd=(V.kd||0)+dt;row='death';fi=Math.min(NR('death')-1,Math.floor(V.kd/.22))}
+ else if(run&&G.intro<=0){V.kd=0;
+  if(b.s==='stun'){row='hurt';fi=Math.floor(tt*3)%2}
+  else if(b.s==='wind'){row=sw;fi=0}
+  else if(b.s==='act'){row=sw;fi=b.air?0:1}
+  else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
+  else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
+ setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82)}
+function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false;if(!FORGED)return;
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
- const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2));if(UI==='cast')return castBoss(V,dt,tt);
+ if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
+ const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);
  if(bm.g.visible===false&&!(bm.fade))return;
  const sc=(G&&G.T?G.T.sc:1)*(V.b.wsc||1);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);
  V.sp.position.set(bm.g.position.x,bm.g.position.y+(V.id==='seraph'?.35:0),bm.g.position.z);
@@ -3582,7 +3652,7 @@ const camT=new THREE.Vector3(),tmp=new THREE.Vector3();
 // fight framing (v0.21): aim between hero and boss, and pull back (eased, capped) until the boss's head clears the HUD
 // and both stay inside the screen. Beyond the cap, an edge arrow points at the boss. NDC limits: top leaves room for the boss bar.
 const CAMF={w:.3,top:.6,topL:.68,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5},_pv=new THREE.Vector3();
-function curBossSpr(){for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
+function curBossSpr(){if(GKV&&GKV.sp.visible)return GKV;for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
 function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
 function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr(),TOP=camTop();let t=G.czT||0;
  const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];
@@ -3640,7 +3710,7 @@ function updateCam(dt,tt){
 let lagB=1,lagP=1;
 const el={ic:$('ic'),it:$('itm'),prl:$('prl'),bhp:$('bhp'),blag:$('blag'),bpo:$('bpo'),php:$('php'),plag:$('plag'),pst:$('pst'),wc:$('wc'),bB:$('bB'),bS:$('bS'),sc:$('sc'),fl:$('flask'),fc:$('fc')};
 function hud(dt){
- if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' echoes';$('runt').textContent=RUN?`Run ${RUN.i+1}/6 · ${fmt(RUN.tt+(G.over?0:G.t))}`:'';
+ if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' embers';$('runt').textContent=RUN?`Run ${RUN.i+1}/6 · ${fmt(RUN.tt+(G.over?0:G.t))}`:'';
  const bh=B.hp/B.max,ph=P.hp/P.max;
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
