@@ -688,7 +688,9 @@ const HUBST=[{id:'forge',n:'Forge',s:'Armory: weapons, infusions and gear',x:-5.
  {id:'gate',n:'Boss gate',s:'Choose a foe and a difficulty',x:0,z:-6.8,col:0xff3a4a,css:'#ff4a5a'},
  {id:'shrine',n:'Shrine',s:'Levels, abilities and the Pilgrimage',x:5.4,z:-1.2,col:0x6aa8ff,css:'#7ab4ff'}];
 const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
-{const g=hubG,stone=M(0x4a4246,{roughness:1}),dark=M(0x262024,{roughness:1}),moss=M(0x3a4a30,{roughness:1}),wood=M(0x4a3020,{roughness:1}),iron=M(0x2a2a30,{roughness:.5,metalness:.5});
+// v0.28: the courtyard's ground, colonnade and bonfire ring live in hubCourt so the castle hall can replace them
+const hubCourt=new THREE.Group();hubG.add(hubCourt);const FIREP={x:0,z:0};
+{const g=hubCourt,stone=M(0x4a4246,{roughness:1}),dark=M(0x262024,{roughness:1}),moss=M(0x3a4a30,{roughness:1}),wood=M(0x4a3020,{roughness:1}),iron=M(0x2a2a30,{roughness:.5,metalness:.5});
  const fl=new THREE.Mesh(new THREE.CircleGeometry(HUBR+1.6,56).rotateX(-PI/2),M(0x2e282c,{roughness:1,flatShading:false}));fl.receiveShadow=true;g.add(fl);
  // flagstones: rings of slightly different tones so the floor reads as laid stone, not a flat disc
  const FLM=[0x3a3236,0x403a3c,0x36302f,0x34402e].map(c=>M(c,{roughness:1}));
@@ -700,11 +702,11 @@ const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
  // bonfire: a ring of stones, crossed logs, flame sprites and a warm light
  for(let i=0;i<9;i++){const a=i/9*PI*2;mesh(new THREE.DodecahedronGeometry(.32),dark,Math.cos(a)*.95,.18,Math.sin(a)*.95,g)}
  for(let i=0;i<4;i++){const l=mesh(new THREE.CylinderGeometry(.09,.11,1.5,6),wood,0,.28,0,g);l.rotation.set(PI/2-.35,i*PI/4,0)}
- hubFire=new THREE.Group();hubFire.position.set(0,.5,0);g.add(hubFire);
+ hubFire=new THREE.Group();hubFire.position.set(0,.5,0);hubG.add(hubFire);
  for(let i=0;i<5;i++){const f=glow(i<2?0xffe0a0:0xff7a2a,1.1-i*.12,.9);f.position.set((Math.random()-.5)*.3,.2+i*.18,(Math.random()-.5)*.3);f.userData.b=Math.random()*9;hubFire.add(f)}
- const fire=new THREE.PointLight(0xff8a3a,2.6,16,1.6);fire.position.set(0,1.4,0);g.add(fire);hubFire.userData.L=fire;
- for(let i=0;i<14;i++){const e=glow(0xff8a3a,.14,.9);e.position.set((Math.random()-.5)*.6,.6+Math.random()*3,(Math.random()-.5)*.6);e.userData.p=Math.random()*9;g.add(e);hubEmb.push(e)}
- for(const st of HUBST){const sg=new THREE.Group();sg.position.set(st.x,0,st.z);sg.rotation.y=Math.atan2(-st.x,-st.z);g.add(sg);st.g=sg;
+ const fire=new THREE.PointLight(0xff8a3a,2.6,16,1.6);fire.position.set(0,1.4,0);hubG.add(fire);hubFire.userData.L=fire;
+ for(let i=0;i<14;i++){const e=glow(0xff8a3a,.14,.9);e.position.set((Math.random()-.5)*.6,.6+Math.random()*3,(Math.random()-.5)*.6);e.userData.p=Math.random()*9;hubG.add(e);hubEmb.push(e)}
+ for(const st of HUBST){const sg=new THREE.Group();sg.position.set(st.x,0,st.z);sg.rotation.y=Math.atan2(-st.x,-st.z);hubG.add(sg);st.g=sg;st.courtAt={x:st.x,z:st.z,ry:sg.rotation.y,n:st.n};
   // v0.23 blockout props live in st.old; the v0.27 art pass builds st.art beside them ("Hub art" setting)
   const o=new THREE.Group();sg.add(o);st.old=o;
   if(st.id==='forge'){mesh(new THREE.BoxGeometry(1.8,1.3,1.3),dark,0,.65,-.9,o);mesh(new THREE.BoxGeometry(.6,2.2,.6),stone,-.5,2.2,-1.1,o);const mo=mesh(new THREE.PlaneGeometry(.9,.55),new THREE.MeshBasicMaterial({color:0xff6a1a}),0,.55,-.24,o);mo.castShadow=false;
@@ -718,7 +720,8 @@ const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
   const ca=Math.cos(sg.rotation.y),sa=Math.sin(sg.rotation.y);st.px=st.x+sa*1.05;st.pz=st.z+ca*1.05}}
 // ---------- hub art (v0.27): set pieces, courtyard dressing and a skyline. Rendering only: walking, colliders and stations are unchanged
 // apart from two brazier colliders by the gate. The "Hub art" setting shows the v0.23 blockout instead (st.old vs st.art).
-const HUBART={on:true};try{HUBART.on=localStorage.getItem('ih27-hubart')!=='old'}catch(e){}
+// v0.28: three looks, cycled by the "Hub look" setting (ih28-hub): 'hall' (castle hall, default), 'court' (v0.27 courtyard), 'old' (v0.23 blockout)
+const HUBART={on:true,mode:'hall'};try{const v=localStorage.getItem('ih28-hub');if(v==='court'||v==='old')HUBART.mode=v}catch(e){}HUBART.on=HUBART.mode!=='old';
 const hubArtG=new THREE.Group();hubG.add(hubArtG);const hubFx={sparks:[],candles:[],motes:[],sigils:[],coals:null,smoke:null,fires:[]};
 {const g=hubArtG,
  stone=M(0x5a5258,{roughness:1}),stoneD=M(0x2e282c,{roughness:1}),pale=M(0x8e8894,{roughness:.9}),
@@ -790,10 +793,119 @@ const hubArtG=new THREE.Group();hubG.add(hubArtG);const hubFx={sparks:[],candles
   put(skyB,x,h/2-1,z,w,h,w);if(Math.random()<.6)put(skyC,x,h-1+h*.2,z,w*.75,h*.4,w*.75);
   if(Math.random()<.35){const ry=Math.atan2(-x,-z);put(winI,x-Math.sin(ry)*-w*.51,h*.55,z-Math.cos(ry)*-w*.51,.35,1.2,1,ry)}}
  const moon=glow(0xd8d0ff,16,.35);moon.position.set(-26,24,-48);g.add(moon);const moon2=glow(0xffffff,5,.6);moon2.position.copy(moon.position);g.add(moon2)}
-function hubSigils(){const f=felledSet();for(const s of hubFx.sigils){const b=BOSSES[s.i],on=!!f[b.id];s.on=on;s.m.color.set(on?b.col:0x4a4248);s.g.material.color.set(b.col);s.g.material.opacity=on?.85:0}}
-function applyHubArt(){hubArtG.visible=HUBART.on;for(const st of HUBST){st.old.visible=!HUBART.on;st.art.visible=HUBART.on}}
+const SOLID_COURT=hubSolid.slice();
+// ---------- castle hall (v0.28): a cutaway gothic hall seen from inside. Only the two far walls (north and west, away from the camera)
+// stand full height; the near sides are low footings and broken column stubs so nothing blocks the view. The war table in the middle
+// picks the boss (it is the old Boss gate station), the arched doorway in the north wall is the way out, and the bonfire becomes the
+// fireplace. Forge and Shrine keep their v0.27 set pieces, moved against the walls.
+const HALL={x0:-8.9,x1:9,z0:-7.7,z1:6.3,wallN:-8.7,wallW:-9.7,fire:{x:-6.1,z:-7.85}};
+const hallG=new THREE.Group();hubG.add(hallG);const hallFx={sigils:[],pins:[],torches:[],shafts:[],motes:[],portal:null};
+HUBST.find(s=>s.id==='forge').hallAt={x:-7.5,z:2.2,ry:PI/2};
+HUBST.find(s=>s.id==='shrine').hallAt={x:6.1,z:-6.3,ry:0};
+HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:1.75,n:'War table'};
+{const g=hallG,nos=o=>{o.castShadow=false;return o},
+ wallM=M(0x4a4248,{roughness:1}),wallD=M(0x2c262a,{roughness:1}),trim=M(0x5e565c,{roughness:.95}),floorA=M(0x342e31,{roughness:1}),floorB=M(0x2b2629,{roughness:1}),
+ rug=M(0x4a1018,{roughness:1}),rugT=M(0x8a6a2a,{roughness:.8}),wood=M(0x3e2818,{roughness:1}),woodD=M(0x24170e,{roughness:1}),iron=M(0x2e2e34,{roughness:.45,metalness:.6}),
+ cloth=M(0x5a1418,{roughness:1,side:THREE.DoubleSide}),clothB=M(0x1c2a4a,{roughness:1,side:THREE.DoubleSide}),gold=M(0x8a6a2a,{roughness:.6,metalness:.4}),soot=new THREE.MeshBasicMaterial({color:0x0a0708});
+ const ub=new THREE.BoxGeometry(1,1,1),mx=new THREE.Object3D(),
+  inst=(geo,mat,n,shadow)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!shadow;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m},
+  put=(m,x,y,z,sx,sy,sz,ry)=>{mx.position.set(x,y,z);mx.rotation.set(0,ry||0,0);mx.scale.set(sx,sy,sz);mx.updateMatrix();m.setMatrixAt(m.count++,mx.matrix)};
+ const XA=-10.6,XB=10.4,ZA=-9.6,ZB=7.4,WH=7.6;
+ // floor: a dark base, square flagstones in two tones, and a red runner from the doorway to the table
+ const base=nos(mesh(new THREE.PlaneGeometry(XB-XA+16,ZB-ZA+16).rotateX(-PI/2),M(0x161214,{roughness:1}),(XA+XB)/2+8,-.01,(ZA+ZB)/2+8,g));base.receiveShadow=true;
+ nos(mesh(new THREE.PlaneGeometry(XB-XA,ZB-ZA).rotateX(-PI/2),floorB,(XA+XB)/2,0,(ZA+ZB)/2,g)).receiveShadow=true;
+ // beyond the cut-away sides: fallen masonry fading into the dark
+ {const rb=inst(dod(1),wallD,26,true);for(let i=0;i<26;i++){const side=i%2,x=side?XB+1+Math.random()*5:XA+2+Math.random()*(XB-XA),z=side?ZA+2+Math.random()*(ZB-ZA):ZB+1+Math.random()*5,s=.25+Math.random()*.55;mx.position.set(x,s*.3,z);mx.rotation.set(Math.random()*3,Math.random()*3,0);mx.scale.set(s,s*.7,s);mx.updateMatrix();rb.setMatrixAt(rb.count++,mx.matrix)}}
+ const tA=inst(ub,floorA,180),tB=inst(ub,floorB,180);for(let x=XA+.9;x<XB-.5;x+=1.6)for(let z=ZA+.9;z<ZB-.5;z+=1.6){const t=((Math.round(x/1.6)+Math.round(z/1.6))&1)?tA:tB;if(t.count<180)put(t,x+(Math.random()-.5)*.04,.015,z,1.52,.03,1.52)}
+ nos(mesh(new THREE.BoxGeometry(2.2,.02,9.6),rug,0,.035,-3.9,g)).receiveShadow=true;for(const sx of [-1.02,1.02])nos(mesh(new THREE.BoxGeometry(.1,.025,9.6),rugT,sx,.04,-3.9,g));
+ // far walls: north (with the doorway) and west; a cornice and a plinth along both
+ const walls=inst(ub,wallM,6),bands=inst(ub,wallD,8);
+ put(walls,(XA-1.2+ -2.3)/2,WH/2,HALL.wallN-.5,(-2.3-(XA-1.2)),WH,1);put(walls,(2.3+XB)/2,WH/2,HALL.wallN-.5,XB-2.3,WH,1);put(walls,0,(5.6+WH)/2,HALL.wallN-.5,4.6,WH-5.6,1);
+ put(walls,HALL.wallW-.5,WH/2,(ZA+ZB)/2-.6,1,WH,ZB-ZA+1.2);
+ put(bands,(XA+XB)/2-.6,WH-.2,HALL.wallN+.05,XB-XA+1.2,.4,.3);put(bands,HALL.wallW+.05,WH-.2,(ZA+ZB)/2,.3,.4,ZB-ZA);
+ put(bands,(XA-1.2+ -2.3)/2,.25,HALL.wallN+.05,(-2.3-(XA-1.2)),.5,.3);put(bands,(2.3+XB)/2,.25,HALL.wallN+.05,XB-2.3,.5,.3);put(bands,HALL.wallW+.05,.25,(ZA+ZB)/2,.3,.5,ZB-ZA);
+ // near sides: a low footing and the stubs of broken columns: the cutaway
+ put(bands,(XA+XB)/2,.3,ZB,XB-XA,.6,.8);put(bands,XB,.3,(ZA+ZB)/2,.8,.6,ZB-ZA);
+ // engaged columns with bases and capitals along both far walls, stubs on the near sides
+ const colS=inst(ub,trim,24),colB=inst(ub,wallD,24),colC=inst(ub,wallD,24);
+ const col=(x,z,h)=>{put(colB,x,.3,z,1.15,.6,1.15);put(colS,x,h/2,z,.8,h,.8,PI/4*0);if(h>3)put(colC,x,h-.15,z,1.1,.35,1.1)};
+ for(const x of [-8.9,-3.4,3.4,8.9])col(x,HALL.wallN+.05,WH-.4);for(const z of [-5.4,-1.2,3,7])col(HALL.wallW+.05,z,WH-.4);
+ for(const x of [-6,-1.5,3.5,8])col(x,ZB,.5+Math.random()*.9);for(const z of [-5.5,-1,3.5])col(XB,z,.5+Math.random()*.9);
+ // lancet windows: stained glass in deep red and night blue, each with a slanting shaft of light
+ const winR=new THREE.MeshBasicMaterial({color:0x8a1e1a}),winBl=new THREE.MeshBasicMaterial({color:0x26407a}),winF=new THREE.MeshBasicMaterial({color:0x0e0a0c});
+ const lancet=(x,z,ry,m)=>{const w=new THREE.Group();w.position.set(x,0,z);w.rotation.y=ry;g.add(w);
+  nos(mesh(new THREE.PlaneGeometry(1.35,3.3),winF,0,4.35,0,w));nos(mesh(new THREE.PlaneGeometry(1,2.8),m,0,4.25,.01,w));const tp=nos(mesh(new THREE.PlaneGeometry(.71,.71),m,0,5.65,.01,w));tp.rotation.z=PI/4;
+  nos(mesh(new THREE.PlaneGeometry(.06,2.8),winF,0,4.25,.02,w));nos(mesh(new THREE.PlaneGeometry(1,.06),winF,0,4.6,.02,w));
+  const gl=glow(m===winR?0xff4a3a:0x5a7aff,2.6,.22);gl.position.set(0,4.4,.4);w.add(gl);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.1,6.5),new THREE.MeshBasicMaterial({color:m===winR?0xff6a4a:0x7a9aff,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  sh.position.set(0,2.3,1.9);sh.rotation.x=-.62;w.add(sh);hallFx.shafts.push(sh)};
+ lancet(6.1,HALL.wallN+.01,0,winR);lancet(HALL.wallW+.01,-3.3,PI/2,winR);lancet(HALL.wallW+.01,1,PI/2,winBl);lancet(HALL.wallW+.01,5,PI/2,winR);
+ // banners between the columns
+ const banner=(x,z,ry,m)=>{const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=ry;g.add(b);nos(mesh(new THREE.BoxGeometry(1.3,.08,.08),iron,0,6.7,.12,b));
+  nos(mesh(jitter(new THREE.PlaneGeometry(1.05,3.1,2,6),.05,99),m,0,5.1,.16,b));const tip=nos(mesh(new THREE.PlaneGeometry(.74,.74),m,0,3.55,.16,b));tip.rotation.z=PI/4;nos(mesh(new THREE.PlaneGeometry(1.05,.12),gold,0,6.5,.18,b))};
+ banner(HALL.wallW+.01,-7.2,PI/2,clothB);banner(HALL.wallW+.01,3,PI/2,cloth);
+ // wall torches on the columns
+ const torch=(x,z,ry)=>{const t=new THREE.Group();t.position.set(x,0,z);t.rotation.y=ry;g.add(t);nos(mesh(new THREE.BoxGeometry(.1,.5,.1),iron,0,2.9,.55,t)).rotation.x=.5;nos(mesh(new THREE.CylinderGeometry(.13,.07,.2,6),iron,0,3.2,.68,t));
+  const f=glow(0xff8a3a,.75,.95);f.position.set(0,3.45,.7);t.add(f);f.userData.b=Math.random()*9;hallFx.torches.push(f)};
+ for(const x of [-8.9,8.9,-3.4,3.4])torch(x,HALL.wallN+.45,0);for(const z of [-1.2,7])torch(HALL.wallW+.45,z,PI/2);
+ const tl1=new THREE.PointLight(0xff8a3a,1.1,9,1.8);tl1.position.set(3.4,3.3,-7.9);g.add(tl1);const tl2=new THREE.PointLight(0xff8a3a,1.1,9,1.8);tl2.position.set(-8.6,3.3,-1.2);g.add(tl2);
+ // doorway: the way out to the fights. A pointed arch with six lamps, one per boss, a dark passage and a red glow beyond
+ {const d=new THREE.Group();d.position.set(0,0,HALL.wallN);g.add(d);
+  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(.9,.4,1.3),wallD,sx*2.3,.2,.1,d);mesh(jitter(new THREE.BoxGeometry(.7,4.6,1.1,1,4,1),.04,99),trim,sx*2.3,2.6,.05,d);mesh(new THREE.BoxGeometry(.9,.3,1.25),wallD,sx*2.3,4.95,.05,d);
+   const arm=mesh(new THREE.BoxGeometry(.55,2.4,1.1),trim,sx*1.1,5.85,.05,d);arm.rotation.z=sx*.78}
+  mesh(new THREE.BoxGeometry(.55,.7,1.2),wallD,0,6.7,.05,d);
+  nos(mesh(new THREE.PlaneGeometry(3.9,5.2),soot,0,2.6,-.6,d));const pt=new THREE.Mesh(new THREE.PlaneGeometry(3.6,4.9),new THREE.MeshBasicMaterial({color:0xff3a4a,transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false}));pt.position.set(0,2.4,-.5);d.add(pt);hallFx.portal=pt;
+  const dg=glow(0xff3a4a,3.2,.35);dg.position.set(0,1.2,-.2);d.add(dg);const dl=new THREE.PointLight(0xff4a3a,1.2,7,2);dl.position.set(0,1.6,.8);d.add(dl);
+  nos(mesh(new THREE.BoxGeometry(3.9,.04,1.8),wallD,0,.02,-.2,d));
+  [0,1,2,3,4,5].forEach(i=>{const sx=i<3?-1:1,x=sx*2.3,y=[1.6,2.5,3.4][i%3];const dm=new THREE.MeshBasicMaterial({color:0x4a4248});nos(mesh(new THREE.CircleGeometry(.17,12),dm,x,y,.62,d));
+   const gl=glow(0xffffff,1,0);gl.position.set(x,y,.7);d.add(gl);hallFx.sigils.push({m:dm,g:gl,i,ph:i*1.1})})}
+ // fireplace in the north wall: stone surround, a sooty mouth, andirons and logs; the bonfire's flames and light move in here
+ {const f=new THREE.Group();f.position.set(HALL.fire.x,0,HALL.wallN);g.add(f);
+  for(const sx of [-1.4,1.4])mesh(new THREE.BoxGeometry(.6,2.5,1.3),wallD,sx,1.25,.55,f);mesh(new THREE.BoxGeometry(3.4,.9,1.3),wallD,0,2.05,.55,f);mesh(new THREE.BoxGeometry(3.8,.3,1.55),trim,0,2.6,.6,f);
+  nos(mesh(new THREE.PlaneGeometry(2.2,1.7),soot,0,.85,.06,f));nos(mesh(new THREE.BoxGeometry(2.2,.04,1.2),soot,0,.02,.6,f));
+  mesh(new THREE.CylinderGeometry(.9,1.6,3.4,4,1,true),wallD,0,4.45,.45,f).rotation.y=PI/4;
+  for(const sx of [-.55,.55])nos(mesh(new THREE.BoxGeometry(.08,.5,.5),iron,sx,.25,.95,f));
+  for(let i=0;i<3;i++){const l=nos(mesh(new THREE.CylinderGeometry(.11,.13,1.3,6),woodD,0,.16+i*.07,.7+(i-1)*.12,f));l.rotation.set(0,(i-1)*.25,PI/2)}
+  hallFx.hearthLight=glow(0xff6a1a,3.2,.35);hallFx.hearthLight.position.set(0,1,1.6);f.add(hallFx.hearthLight)}
+ // the war table: heavy oak on trestles, a painted map of the six arenas, a pin per boss (lit once felled), candles at the corners
+ {const st=HUBST.find(s=>s.id==='gate');const t=new THREE.Group();st.g.add(t);st.hall=t;t.position.set(0,0,0);
+  mesh(new THREE.BoxGeometry(3.6,.16,2.1),wood,0,1.02,0,t).receiveShadow=true;for(const sx of [-1.4,1.4]){mesh(new THREE.BoxGeometry(.22,.95,1.7),woodD,sx,.47,0,t);mesh(new THREE.BoxGeometry(.5,.12,1.9),woodD,sx,.06,0,t)}
+  mesh(new THREE.BoxGeometry(2.6,.12,.14),woodD,0,.4,0,t);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=150;const c=cv.getContext('2d');c.fillStyle='#8a7350';c.fillRect(0,0,256,150);
+  for(let i=0;i<500;i++){c.fillStyle=`rgba(${60+Math.random()*40|0},${40+Math.random()*30|0},20,${Math.random()*.12})`;c.fillRect(Math.random()*256,Math.random()*150,2+Math.random()*6,2+Math.random()*6)}
+  c.strokeStyle='rgba(50,30,16,.55)';c.lineWidth=2;c.beginPath();c.moveTo(20,120);c.bezierCurveTo(70,60,120,140,160,70);c.bezierCurveTo(190,30,220,60,236,24);c.stroke();
+  c.strokeStyle='rgba(50,30,16,.35)';c.lineWidth=1;for(let i=0;i<5;i++){c.beginPath();c.arc(40+i*45,30+((i*37)%90),10+i*3,0,PI*2);c.stroke()}
+  c.strokeStyle='rgba(40,24,12,.8)';c.lineWidth=4;c.strokeRect(4,4,248,142);
+  const tex=new THREE.CanvasTexture(cv);tex.magFilter=THREE.NearestFilter;const map=nos(mesh(new THREE.PlaneGeometry(3.1,1.8).rotateX(-PI/2),new THREE.MeshStandardMaterial({map:tex,roughness:1}),0,1.105,0,t));map.receiveShadow=true;
+  const spots=[[-1.25,.55],[-.6,-.45],[-.05,.5],[.55,-.15],[1.05,.55],[1.25,-.55]];
+  spots.forEach(([x,z],i)=>{const pm=new THREE.MeshStandardMaterial({color:0x3a3438,roughness:.6});nos(mesh(new THREE.ConeGeometry(.11,.44,6),pm,x,1.33,z,t));const hd=nos(mesh(new THREE.SphereGeometry(.12,8,6),pm,x,1.6,z,t));
+   const gl=glow(0xffffff,.95,0);gl.position.set(x,1.62,z);t.add(gl);hallFx.pins.push({m:pm,g:gl,i})});
+  const wax=M(0xd8ccb0,{roughness:.8});for(const [x,z] of [[-1.6,-.85],[1.6,.85],[-1.6,.85]]){nos(mesh(new THREE.CylinderGeometry(.05,.06,.3,6),wax,x,1.25,z,t));const f=glow(0xffc070,.28,.95);f.position.set(x,1.47,z);f.userData.b=Math.random()*9;t.add(f);hallFx.torches.push(f)}
+  const cl=new THREE.PointLight(0xffb060,.9,6,2);cl.position.set(0,2.4,0);t.add(cl)}
+ // dust in the window light
+ for(let i=0;i<18;i++){const m=glow(0xe8d8c8,.09,.5);m.userData={p:Math.random()*9,x:-8+Math.random()*16,z:-7+Math.random()*12,y:.6+Math.random()*3.5};g.add(m);hallFx.motes.push(m)}}
+function hallSolids(){const f=HUBST.find(s=>s.id==='forge').hallAt,sh=HUBST.find(s=>s.id==='shrine').hallAt,t=HUBST.find(s=>s.id==='gate').hallAt;
+ return [{x:f.x,z:f.z,r:1.25},{x:sh.x,z:sh.z,r:1.05},{x:t.x-.95,z:t.z,r:1.05},{x:t.x+.95,z:t.z,r:1.05},{x:HALL.fire.x,z:HALL.fire.z,r:1.5},{x:-2.3,z:HALL.wallN+.2,r:.6},{x:2.3,z:HALL.wallN+.2,r:.6}]}
+function hubSigils(){const f=felledSet();for(const s of hubFx.sigils.concat(hallFx.sigils)){const b=BOSSES[s.i],on=!!f[b.id];s.on=on;s.m.color.set(on?b.col:0x4a4248);s.g.material.color.set(b.col);s.g.material.opacity=on?.85:0}
+ for(const p of hallFx.pins){const b=BOSSES[p.i],on=!!f[b.id];p.on=on;p.m.color.set(on?b.col:0x3a3438);p.m.emissive.set(on?b.col:0);p.m.emissiveIntensity=on?.6:0;p.g.material.color.set(b.col);p.g.material.opacity=on?.7:0}}
+function applyHubArt(redraw){const m=HUBART.mode,hall=m==='hall';HUBART.on=m!=='old';hubArtG.visible=m==='court';hubCourt.visible=!hall;hallG.visible=hall;
+ for(const st of HUBST){const L=hall?st.hallAt:st.courtAt,rc=L.reach||1.05;st.x=L.x;st.z=L.z;st.n=L.n||st.courtAt.n;st.g.position.set(L.x,0,L.z);st.g.rotation.y=L.ry;
+  st.old.visible=m==='old';st.art.visible=m==='court'||(hall&&st.id!=='gate');if(st.hall)st.hall.visible=hall;if(st.portal)st.portal.visible=!hall;st.ring.position.z=rc;
+  st.px=L.x+Math.sin(L.ry)*rc;st.pz=L.z+Math.cos(L.ry)*rc}
+ if(hall){FIREP.x=HALL.fire.x;FIREP.z=HALL.wallN+.7}else{FIREP.x=0;FIREP.z=0}
+ hubFire.position.set(FIREP.x,hall?.3:.5,FIREP.z);hubFire.scale.setScalar(hall?.8:1);hubFire.userData.L.position.set(FIREP.x,1.4,FIREP.z+(hall?1.2:0));for(const e of hubEmb)e.position.set(FIREP.x,.6+Math.random()*3,FIREP.z);
+ hubSolid.length=0;if(hall)hubSolid.push(...hallSolids());else hubSolid.push(...SOLID_COURT.filter(o=>!o.art||m==='court'));
+ if(redraw)drawHubUI()}
 applyHubArt();
-function hubArtTick(dt,tt){if(!HUBART.on)return;
+function hallTick(dt,tt){if(HUBART.mode!=='hall')return;
+ for(const f of hallFx.torches){const k=1+Math.sin(tt*11+f.userData.b)*.14;f.scale.setScalar((f.userData.s0||(f.userData.s0=f.scale.x))*k)}
+ if(hallFx.hearthLight)hallFx.hearthLight.material.opacity=.3+Math.sin(tt*7)*.06+Math.sin(tt*17)*.04;
+ if(hallFx.portal)hallFx.portal.material.opacity=.12+.05*Math.sin(tt*2.2);
+ for(const s of hallFx.shafts)s.material.opacity=.06+.02*Math.sin(tt*.6+s.position.x);
+ for(const m of hallFx.motes){const u=m.userData;m.position.set(u.x+Math.sin(tt*.2+u.p)*1.2,u.y+Math.sin(tt*.5+u.p)*.5,u.z+Math.cos(tt*.18+u.p)*1.2);m.material.opacity=.2+.25*(.5+.5*Math.sin(tt*1.1+u.p))}
+ for(const s of hallFx.sigils)if(s.on)s.g.material.opacity=.65+.25*Math.sin(tt*1.8+s.ph);
+ for(const p of hallFx.pins)if(p.on)p.g.material.opacity=.5+.25*Math.sin(tt*2+p.i)}
+function hubArtTick(dt,tt){hallTick(dt,tt);if(HUBART.mode!=='court')return;
  if(hubFx.coals)hubFx.coals.material.opacity=.7+Math.sin(tt*5)*.1+Math.sin(tt*13)*.06;
  if(hubFx.smoke){const k=(tt*.25)%1;hubFx.smoke.position.y=3.9+k*2.4;hubFx.smoke.material.opacity=.22*(1-k);hubFx.smoke.scale.setScalar(1.2+k*1.6)}
  for(const f of hubFx.fires){const k=1+Math.sin(tt*9+f.userData.b)*.12;f.scale.set(1.6*k,1.8*k,1)}
@@ -803,7 +915,8 @@ function hubArtTick(dt,tt){if(!HUBART.on)return;
  // sparks: short bursts off the anvil, as if someone just struck it
  for(const s of hubFx.sparks){const u=s.userData;if(u.life>0){u.life-=dt;u.v.y-=9*dt;s.position.addScaledVector(u.v,dt);s.material.opacity=Math.min(1,u.life*3);if(u.life<=0||s.position.y<.05){s.visible=false;u.life=0;u.wait=1.2+Math.random()*1.8}}
   else{u.wait-=dt;if(u.wait<=0){s.visible=true;u.life=.5+Math.random()*.4;s.position.set(1.15,.76,-.05);u.v.set((Math.random()-.5)*2.2,1.8+Math.random()*1.8,(Math.random()-.5)*2.2)}}}}
-function showHub(on){hubG.visible=on;if(on){room.visible=false;ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x07060c);skyU.mid.value.set(0x2a1a2a);skyU.low.value.set(0x0c080c);S.fog.color.set(0x140c12);S.fog.near=16;S.fog.far=40;hemi.color.set(0xb8a0c0);hemi.groundColor.set(0x140a10);hemi.intensity=.4;sun.color.set(0x9a8ab8);sun.intensity=.35;rim.color.set(0xff8a3a);rim.intensity=.6}}
+function showHub(on){hubG.visible=on;if(on){room.visible=false;ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x07060c);skyU.mid.value.set(0x2a1a2a);skyU.low.value.set(0x0c080c);S.fog.color.set(0x140c12);S.fog.near=16;S.fog.far=40;hemi.color.set(0xb8a0c0);hemi.groundColor.set(0x140a10);hemi.intensity=.4;sun.color.set(0x9a8ab8);sun.intensity=.35;rim.color.set(0xff8a3a);rim.intensity=.6;
+ if(HUBART.mode==='hall'){hemi.color.set(0xd8b8a8);hemi.groundColor.set(0x2a1a18);hemi.intensity=.75;sun.color.set(0xb0a0c8);sun.intensity=.3;S.fog.near=22;S.fog.far=48}}}
 function setArena(i){room.visible=false;ARENAS.forEach((a,j)=>a.g.visible=i===j);const a=ARENAS[i];LAY=a.L;solids=a.solids;skyU.top.value.set(a.sky[0]);skyU.mid.value.set(a.sky[1]);skyU.low.value.set(a.sky[2]);S.fog.color.set(a.fog);S.fog.near=a.fn;S.fog.far=a.ff;hemi.color.set(a.hemi[0]);hemi.groundColor.set(a.hemi[1]);hemi.intensity=a.hemi[2];sun.color.set(a.sun[0]);sun.intensity=a.sun[1]*1.12;rim.color.set(a.rim||0xe0404e);rim.intensity=a.rimI||.9}
 
 // ---------- heroes
@@ -1962,7 +2075,7 @@ function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('
  $('shBody').innerHTML=h}
 $('shBack').addEventListener('click',()=>closeHubPanel());
 $('shBody').addEventListener('click',e=>{
- if(e.target.closest('#lvUp')){const L=SAVE.lvl||0,c=LVL.cost(L);if(L>=lvlCap()||SAVE.echo<c)return;SAVE.echo-=c;SAVE.lvl=L+1;saveS();sfx('echo');burst(5.4,1.4,-1.2,0x7ab4ff,20,3,.5);toast('Level '+(L+1)+(LVL.slots.includes(L+1)?' · a new ability slot opens':''),2200);drawShrine();return}
+ if(e.target.closest('#lvUp')){const L=SAVE.lvl||0,c=LVL.cost(L);if(L>=lvlCap()||SAVE.echo<c)return;SAVE.echo-=c;SAVE.lvl=L+1;saveS();sfx('echo');{const s=HUBST.find(x=>x.id==='shrine');burst(s.x,1.4,s.z,0x7ab4ff,20,3,.5)}toast('Level '+(L+1)+(LVL.slots.includes(L+1)?' · a new ability slot opens':''),2200);drawShrine();return}
  if(e.target.closest('#shPil')){$('shr').hidden=true;drawMenu();$('menu').hidden=false;goView('pil');return}
  const b=e.target.closest('[data-ab]');if(!b||b.disabled)return;const id=b.dataset.ab;let a=abOn();
  if(a.includes(id))a=a.filter(x=>x!==id);else if(a.length<slotsN())a.push(id);else{toast('All slots are full. Tap an equipped ability to remove it.',2000);return}
@@ -1978,15 +2091,17 @@ function upHub(dt,tt){
  const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
  for(const o of hubSolid){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
- {const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
+ if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
+ else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
  let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
  if(near!==hubNear){hubNear=near;const b=$('hprompt');b.hidden=!near||!!hubPanel;if(near){$('hpn').textContent=near.n;$('hps').textContent=near.s;b.style.setProperty('--c',near.css)}}
  // fire flicker, rising embers, the gate's portal breathing, the shrine orb bobbing
  const L=hubFire.userData.L;L.intensity=2.4+Math.sin(tt*11)*.25+Math.sin(tt*23)*.15;hubFire.children.forEach((f,i)=>{const k=1+Math.sin(tt*(7+i*2)+f.userData.b)*.12;f.scale.set(k*(1.1-i*.12),k*(1.3-i*.12),1)});
- for(const e of hubEmb){e.position.y+=dt*(.7+e.userData.p*.08);e.position.x+=Math.sin(tt*2+e.userData.p)*dt*.3;if(e.position.y>4.2){e.position.set((Math.random()-.5)*.6,.6,(Math.random()-.5)*.6)}}
+ for(const e of hubEmb){e.position.y+=dt*(.7+e.userData.p*.08);e.position.x+=Math.sin(tt*2+e.userData.p)*dt*.3;if(e.position.y>(HUBART.mode==='hall'?2.6:4.2)){e.position.set(FIREP.x+(Math.random()-.5)*.6,.6,FIREP.z+(Math.random()-.5)*.6)}}
  for(const s of HUBST){if(s.portal)s.portal.material.opacity=.36+.1*Math.sin(tt*2.2);if(s.orb)s.orb.position.y=2.2+Math.sin(tt*1.6)*.12}hubArtTick(dt,tt)}
-$('hubartbtn').textContent='Hub art: '+(HUBART.on?'new':'old');$('hubartbtn').addEventListener('click',()=>{HUBART.on=!HUBART.on;try{localStorage.setItem('ih27-hubart',HUBART.on?'new':'old')}catch(e){}$('hubartbtn').textContent='Hub art: '+(HUBART.on?'new':'old');applyHubArt()});
+{const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
+ $('hubartbtn').addEventListener('click',()=>{HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
  if(G&&G.run)return;if(HUB.on&&UI==='menu')enterHub();else if(!HUB.on&&UI==='hub'){leaveHub();UI='menu';$('menu').hidden=false;goView('home');resetActors(0);drawMenu()}});
 let UI='menu',arTab='class',arYaw=0,arDrag=null,arIdle=9;
