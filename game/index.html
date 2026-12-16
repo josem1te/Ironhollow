@@ -416,6 +416,7 @@ const WPNS=[
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
 const VAEL_WK=['rend','axe','spear'];// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
+const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses
 const INFS=[{id:'none',n:'Uninfused',col:'#9a9aa8',hex:0xffffff,d:'Your weapon as it was forged. Uses your class element.'},
  {id:'fire',n:'Fire',col:'#ff8a3a',hex:0xff7a2a,el:'fire',d:'Hits build up heat. When it peaks, the boss burns for 5 seconds.'},
  {id:'bleed',n:'Bleed',col:'#d0283a',hex:0xd0283a,el:'phys',d:'Hits open wounds. When it peaks, it bursts for 30 plus 7% of max health.'},
@@ -1275,11 +1276,19 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
   r.s2=T({lean:-.05,cr:3,aF:-.1,eF:1.7,sw:.25,sl:22,aB:.4,lF:.35,kF:.35,lB:-.35,cape:.25},{lean:.12,aF:1.85,eF:0,sw:-.35,sl:12,aB:1.2,eB:.5,lF:.45,lB:-.4,cape:.4,flut:2},{lean:.05,aF:1.7,eF:.2,sw:-.3,sl:10,aB:1,lF:.4,lB:-.35,cape:.35,flut:3});
   r.s3=T({lean:-.25,cr:3,aF:-.45,eF:1.8,sw:.15,sl:24,aB:.3,lF:.3,lB:-.4,cape:.25},{lean:.45,cr:5,aF:1.35,eF:0,sw:.18,sl:14,aB:1.2,eB:.4,lF:.95,kF:.45,lB:-.75,kB:.2,cape:.75,flut:3,tab:-3},{lean:.4,cr:5,aF:1.25,eF:.15,sw:.22,sl:13,aB:1.1,lF:.9,kF:.45,lB:-.7,kB:.2,cape:.7,flut:3,tab:-3});
   r.heavy=T({lean:-.32,cr:3,aF:-.7,eF:1.6,sw:-.05,sl:28,aB:.2,lF:.25,lB:-.45,cape:.2},{lean:.5,cr:5,aF:1.5,eF:0,sw:0,sl:16,aB:1.3,eB:.3,lF:1.0,kF:.5,lB:-.8,kB:.3,cape:.9,flut:4,tab:-4},{lean:.48,cr:6,aF:1.45,eF:.05,sw:.03,sl:15,aB:1.2,lF:.95,kF:.55,lB:-.8,kB:.3,cape:.95,flut:4,tab:-4})};
- for(const wk of VAEL_WK){const dw=q=>draw(Object.assign({},q,{wk})),r=make(dw);if(wk==='spear'&&SPEAR_THRUST)spearRows(dw,r);for(const k of ORDER){rows[wk+'_'+k]=r[k];order.push(wk+'_'+k)}}
+ // v0.33 axe chops: light 1, light 3 and the heavy raise the axe behind the head and bring it straight down in front
+ // (light 2 keeps the rising backswing). The blade's edge leads the swing.
+ const axeRows=(dr,r)=>{const T=(a,b,c)=>[dr(pose(a)),dr(pose(b)),dr(pose(c))];
+  r.s1=T({lean:-.18,cr:1,aF:2.6,eF:.5,sw:-2.55,slen:32,aB:.6,lF:.25,lB:-.35,cape:.2},{lean:.3,cr:3,aF:1.7,eF:.05,sw:.15,aB:.9,lF:.6,kF:.25,lB:-.5,cape:.5,flut:1,tab:-2},{lean:.42,cr:5,aF:.95,eF:.15,sw:1.25,aB:.9,lF:.7,kF:.45,lB:-.6,kB:.2,cape:.6,flut:2,tab:-3});
+  r.s3=T({lean:-.25,cr:2,aF:2.7,eF:.5,sw:-2.65,slen:31,aB:.5,lF:.3,lB:-.4,cape:.25},{lean:.38,cr:4,aF:1.6,eF:0,sw:.3,aB:1,lF:.7,kF:.3,lB:-.6,cape:.6,flut:2,tab:-3},{lean:.5,cr:7,aF:.8,eF:.1,sw:1.4,aB:1,lF:.8,kF:.6,lB:-.7,kB:.3,cape:.7,flut:3,tab:-3});
+  r.heavy=T({lean:-.35,cr:3,aF:2.8,eF:.55,sw:-2.75,slen:31,aB:2.8,eB:.4,lF:.3,lB:-.5,cape:.2},{lean:.45,cr:5,aF:1.55,eF:0,sw:.35,aB:1.4,eB:.2,lF:.85,kF:.45,lB:-.75,kB:.3,cape:.85,flut:3,tab:-4},{lean:.55,cr:9,aF:.75,eF:.1,sw:1.45,aB:1,lF:.95,kF:.8,lB:-.8,kB:.5,cape:1,flut:4,tab:-4})};
+ for(const wk of VAEL_WK){const dw=q=>draw(Object.assign({},q,{wk})),r=make(dw);if(wk==='spear'&&SPEAR_THRUST)spearRows(dw,r);if(wk==='axe'&&AXE_CHOP)axeRows(dw,r);for(const k of ORDER){rows[wk+'_'+k]=r[k];order.push(wk+'_'+k)}}
  const post=R=>{const {smear}=K_,sm=(g,a0,a1,r0,r1,dy)=>smear(g,44,37+(dy||0),r0,r1,a0,a1);for(const p of ['',...VAEL_WK.map(w=>w+'_')])for(const s of ['','B']){
   // thrusts get two straight speed lines along the shaft (either side of it) instead of an arc
   if(p==='spear_'&&SPEAR_THRUST){const {streak}=K_;for(const r of ['s1','s2','s3','heavy']){const g=R[p+r+s][1],t=g.tip;if(!t)continue;const a=Math.atan2(t[1]-t[3],t[0]-t[2]),px=-Math.sin(a),py=Math.cos(a),L=r==='heavy'?26:20;
     for(const o of [-3.5,3.5])streak(g,t[2]+Math.cos(a)*7+px*o,t[3]+Math.sin(a)*7+py*o,a,L,r==='heavy'?2.4:1.8)}continue}
+  // chops get a tall arc from overhead down to the floor in front
+  if(p==='axe_'&&AXE_CHOP){sm(R[p+'s1'+s][1],-1.65,1.15,24,32,2);sm(R[p+'s2'+s][1],1.1,-1.15,24,30);sm(R[p+'s3'+s][1],-1.85,1.25,24,33,2);sm(R[p+'heavy'+s][1],-2.05,1.4,25,35,3);continue}
   const k=p==='spear_'?6:p==='axe_'?-2:0;sm(R[p+'s1'+s][1],-1.5,.35,27+k,33+k,4);sm(R[p+'s2'+s][1],1.1,-1.15,26+k,32+k);sm(R[p+'s3'+s][1],-2.3,.5,26+k,35+k);sm(R[p+'heavy'+s][1],-2.2,.35,27+k,36+k,2)}};
  return {PAL,order,rows,post,trail:[.88,.25,.3],acc:0xe0404e};
 }
@@ -2979,18 +2988,21 @@ const bContact=new THREE.Mesh(new THREE.CircleGeometry(.9,24).rotateX(-PI/2),new
 
 // ---------- boss sprites (HD-2D): built on demand, 3D models stay for logic but move to a hidden render layer
 const BSPR={},BSU={flash:{value:0},tint:{value:new THREE.Color(0,0,0)}};
+// v0.33 hit flash (task 4): an 80 ms warm brighten that keeps the boss's own colours, instead of a 65% mix toward white that turned
+// the Seraph and Wyrm into pale ghosts. HIT_TINT=false brings back the old white mix.
+const HIT_TINT=true,HITF_GLSL=HIT_TINT?'{vec3 c2=cc+tint;diffuseColor.rgb=c2*(1.+vec3(.7,.55,.35)*flash)+vec3(.03,.016,.004)*flash;}':'diffuseColor.rgb=mix(cc+tint,vec3(1.),flash);';
 function getBSpr(i,p2){const id=BOSSES[i].id,skey=id+(p2?'2':'');if(BSPR[skey])return BSPR[skey];
  if(ART_BOSS[id]){const A=ART_BOSS[id],M=A[p2?'p2':'p1'],img=ARTIMG[skey],tex=new THREE.Texture(img);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/A.C,1/M.R);
   const order=Object.keys(M.rows),b={FW:A.FW,FH:A.FH,ax:A.ax,ay:A.ay,arch:A.arch,fx:A.fx,wsc:A.wsc||1,order,rows:Object.fromEntries(order.map(k=>[k,new Array(M.rows[k][1])]))};
   const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5}),key=new THREE.Vector3(9,9,9);
-  mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;diffuseColor.rgb=mix(cc+tint,vec3(1.),flash);}')};
+  mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;'+HITF_GLSL+'}')};
   const sp=new THREE.Sprite(mat);sp.center.set(b.ax/b.FW,1-b.ay/b.FH);sp.renderOrder=1;S.add(sp);sp.visible=false;try{R.initTexture&&R.initTexture(tex)}catch(e){}
   return BSPR[skey]={id,b,grid:M.rows,C:A.C,R:M.R,tex,mat,sp,rowI:Object.fromEntries(order.map((k,j)=>[k,j])),flip:false,dtd:0,lp:new THREE.Vector3(),wasFly:false,wasUnder:false,landT:0,emT:0,recT:0,prevS:''}}const b=BOSS_SPRITES[id](p2?1:0),C=6,R_=b.order.length,cv=document.createElement('canvas');cv.width=b.FW*C;cv.height=b.FH*R_;const cx=cv.getContext('2d'),im=cx.createImageData(cv.width,cv.height);
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
  b.order.forEach((k,r)=>b.rows[k].forEach((g,c)=>{for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++){const v=g[y*b.FW+x];if(!v)continue;const q=pal[v],j=((r*b.FH+y)*cv.width+c*b.FW+x)*4;im.data[j]=q[0];im.data[j+1]=q[1];im.data[j+2]=q[2];im.data[j+3]=255}}));cx.putImageData(im,0,0);
  const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/C,1/R_);
  const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5});const rk=pal[18],key=new THREE.Vector3(rk[0]/255,rk[1]/255,rk[2]/255);
- mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;diffuseColor.rgb=mix(cc+tint,vec3(1.),flash);}')};
+ mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;'+HITF_GLSL+'}')};
  const sp=new THREE.Sprite(mat);sp.center.set(b.ax/b.FW,1-b.ay/b.FH);sp.renderOrder=1;S.add(sp);sp.visible=false;
  try{R.initTexture&&R.initTexture(tex)}catch(e){}
  return BSPR[skey]={id,b,C,R:R_,tex,mat,sp,rowI:Object.fromEntries(b.order.map((k,i)=>[k,i])),flip:false,dtd:0,lp:new THREE.Vector3(),wasFly:false,wasUnder:false,landT:0,emT:0,recT:0,prevS:''}}
@@ -3046,7 +3058,7 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.
  {_cr.setFromMatrixColumn(cam.matrixWorld,0);const sx=run&&row==='move'?(V.vx||0)*_cr.x+(V.vz||0)*_cr.z:0,tgt=Math.max(-.07,Math.min(.07,-sx*.022));V.lean=(V.lean||0)+(tgt-(V.lean||0))*(1-Math.exp(-8*dt));V.mat.rotation+=V.lean}
  const vis=bm.fade?(bm.cv==null?1:bm.cv):1;V.mat.opacity=vis;V.sp.visible=vis>.03&&!(run&&b.under&&V.emT<=0);
  // hit flash and status tints mirror the 3D emissive feedback
- const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';BSU.flash.value=run&&b.flash>0?.65:0;
+ const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';BSU.flash.value=HIT_TINT?(run&&b.flash>.04?(b.flash-.04)/.08:0):(run&&b.flash>0?.65:0);
  const tc=BSU.tint.value;if(ice)tc.setRGB(.05,.18,.3);else if(stun)tc.setRGB(.12+.08*Math.sin(tt*10),.1+.06*Math.sin(tt*10),0);else if(run&&b.burn>0)tc.setRGB(.16+.08*Math.sin(tt*14),.06,0);else if(run&&b.fb>0)tc.setRGB(0,.08,.16);else if(run&&b.s==='wind')tc.setRGB(...V.b.fx.map(x=>x*.07*(.5+.5*Math.sin(tt*16))));else tc.setRGB(0,0,0);
  // shed feathers on the Seraph's silent dive
  if(run&&V.id==='seraph'&&V.row==='dive'&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);

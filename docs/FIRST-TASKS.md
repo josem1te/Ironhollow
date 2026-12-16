@@ -31,7 +31,7 @@ Ashka and Vael are small and dark against the floors, and vanish under the Wyrm 
 - Add a faint ground ring under the hero in that accent color, drawn under telegraphs so it never hides them.
 - Telegraphs must still draw above everything else (renderOrder 19–20 rule).
 
-## 4. Boss hit flash: tint, not ghost
+## 4. ~~Boss hit flash: tint, not ghost~~ Done in v0.33
 On a hit, the boss shader's flash uniform is set to `.65` (`BSU.flash.value=run&&b.flash>0?.65:0`), which mixes the whole sprite toward white, so the Seraph and Wyrm look like pale ghosts.
 - Replace it with a short (about 60–80 ms) brighten, or a warm/white tint biased toward the sprite's edges. Stay well below a full white mix.
 - Keep the stagger and freeze tints as they are.
