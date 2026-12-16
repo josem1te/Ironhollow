@@ -279,7 +279,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -578,7 +578,7 @@ function platform(g,c,L){
   const sh=new THREE.Shape();for(let i=0;i<16;i++){const a=i/16*PI*2,r=i%2?1.1:2.6;sh[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
   const st=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-PI/2),im);st.position.y=-.045;g.add(st)}
  const tm=M(c.f[1],{roughness:1});
- const tile=(x,z,sz)=>{const t=new THREE.Mesh(new THREE.BoxGeometry(sz,.06,sz*.8),tm);t.position.set(x,-.06,z);t.rotation.y=Math.random()*3;t.receiveShadow=true;g.add(t)};
+ const tile=(x,z,sz)=>{if(c.notiles)return;const t=new THREE.Mesh(new THREE.BoxGeometry(sz,.06,sz*.8),tm);t.position.set(x,-.06,z);t.rotation.y=Math.random()*3;t.receiveShadow=true;g.add(t)};
  for(let i=0;i<60;i++){const a=Math.random()*PI*2,r=3+Math.random()*(R0-4);tile(Math.cos(a)*r,Math.sin(a)*r,.6+Math.random()*.9)}
  // side platforms
  L.c.slice(1).forEach(([x,z,r],k)=>{const cl=mesh(jitter(new THREE.CylinderGeometry(r,r*.8,5,22,2),.35,99),side,x,-2.56,z,g);cl.receiveShadow=true;
@@ -618,6 +618,101 @@ function buildCathedral(g,ai,L){
  clouds(g,0x3a2a32,0x1a0a0e);
  addAmb(g,ai,30,()=>glow(0xff4a2a,.3,.9),'rise',44);addAmb(g,ai,18,()=>glow(0x8a8090,5,.13,true),'fog',50);
 }
+// v0.34 gothic arenas: the Warden's Eclipse Cathedral is the first. Rendering only: the floor layout (L), pits and bridges are the
+// classic ones and nothing here is a collider. ARENA_ART.mode ('gothic' | 'classic', stored as ih34-arena) picks the look;
+// an arena with build2 keeps both looks in a.gC / a.gG and applyArenaArt shows one.
+const ARENA_ART={mode:'gothic'};try{if(localStorage.getItem('ih34-arena')==='classic')ARENA_ART.mode='classic'}catch(e){}
+function buildCathedralGothic(g,ai,L){
+ let sd=917;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2];
+ platform(g,{side:0x262029,under:0x1a1520,f:[0x19161c,0x19161c,0x19161c],plain:1,notiles:1},L);
+ const D=new THREE.Object3D(),C=new THREE.Color(),nos=o=>{o.castShadow=false;return o};
+ const inst=(geo,mat,n,sh)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
+ const put=(m,x,y,z,sx,sy,sz,ry,rx,rz,c)=>{if(m.count>=m.instanceMatrix.count)return;D.position.set(x,y,z);D.rotation.set(rx||0,ry||0,rz||0);D.scale.set(sx,sy,sz);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);if(c)m.setColorAt(m.count,c);m.count++};
+ const pitNear=(x,z,p)=>L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+p);
+ const stoneM=M(0x4a4452,{roughness:1}),stoneD=M(0x2c2632,{roughness:1}),dark=M(0x16111a,{roughness:1}),iron=M(0x2a2428,{metalness:.5,roughness:.5});
+ const blk=inst(new THREE.BoxGeometry(1,1,1),stoneM,140,true),shaft=inst(new THREE.CylinderGeometry(1,1,1,7),stoneM,160,true),
+  pin=inst(new THREE.ConeGeometry(1,1,4).rotateY(PI/4),stoneD,40,true),rub=inst(dod(1),stoneM,90,true);
+ // flagstone floor: a world-aligned grid (it reads as diamonds from the camera), slabs with seams, a few cracked in two,
+ // some missing near the rim with rubble in the hole; the middle is one round sigil stone
+ const slab=inst(new THREE.BoxGeometry(1,1,1),M(0xffffff,{roughness:.95}),900),SZ=1.5;
+ const slabCol=()=>{const k=rnd();return C.setHex(k<.06?0x2e2a34:k<.16?0x423b45:0x37323d).multiplyScalar(.94+rnd()*.1)};
+ L.c.forEach(([cx,cz,r],ci)=>{for(let x=Math.floor((cx-r)/SZ)*SZ+SZ/2;x<cx+r;x+=SZ)for(let z=Math.floor((cz-r)/SZ)*SZ+SZ/2;z<cz+r;z+=SZ){
+  const d=Math.hypot(x-cx,z-cz);if(d>r-1.05||pitNear(x,z,.95)||(ci===0&&d<3.75))continue;const y=-.075+rnd()*.018,ry=(rnd()-.5)*.05;
+  if(d>r-3.4&&rnd()<.13){put(rub,x+(rnd()-.5)*.6,-.08,z+(rnd()-.5)*.6,.3+rnd()*.25,.16,.3+rnd()*.25,rnd()*3);continue}
+  if(rnd()<.09){const a=rnd()<.5;for(const s of [-1,1])put(slab,x+(a?s*.36:0),y-.012*(s+1),z+(a?0:s*.36),a?.66:1.38,.1,a?1.38:.66,ry+s*.04,a?0:s*.05,a?s*.05:0,slabCol());continue}
+  put(slab,x,y,z,1.38,.1,1.38,ry,0,0,slabCol())}});
+ // cracks: thin dark lines across the slabs
+ const crk=inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x0c090e}),70);
+ for(let i=0;i<46;i++){const a=rnd()*PI*2,r=4.2+rnd()*(R0-5.5),x=Math.cos(a)*r,z=Math.sin(a)*r;if(pitNear(x,z,1))continue;let ang=rnd()*PI;
+  for(let k=0;k<2+Math.floor(rnd()*2);k++){const l=.5+rnd()*.9;put(crk,x+Math.cos(ang)*l*k*.95,-.0155,z-Math.sin(ang)*l*k*.95,l,1,.045,ang);ang+=(rnd()-.5)*1.2}}
+ // the eclipse sigil (replaces the classic star): a carved round stone, a dark disc ringed by a thin burning corona, faint rays
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x2e2934,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const inl=(c,e,o)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.7,roughness:.6,transparent:true,opacity:o});
+ const ring=(r0,r1,m,y)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),m);o.position.y=y;o.receiveShadow=true;g.add(o);return o};
+ ring(3.28,3.44,inl(0x5a2a26,0x2a0604,.55),-.019);ring(3.5,3.58,inl(0x3a2a30,0x100406,.5),-.019);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1.95,48).rotateX(-PI/2),M(0x26202b,{roughness:.9,flatShading:false}));disc.position.y=-.018;disc.receiveShadow=true;g.add(disc);ring(.9,1.0,inl(0x3a2a30,0x140406,.45),-.0175);
+ const cor=ring(1.95,2.1,inl(0xc83a26,0x8a1406,.85),-.017);
+ {const sh=[];for(let i=0;i<24;i++){const a=i/24*PI*2,r1=i%2?2.75:3.15,w=.07,s=new THREE.Shape();s.moveTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);s.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);s.lineTo(Math.cos(a+w)*2.22,Math.sin(a+w)*2.22);s.lineTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);sh.push(s)}
+  const ry=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-PI/2),inl(0x7a2a22,0x4a0806,.5));ry.position.y=-.018;g.add(ry)}
+ g.userData.corona=cor;
+ // the nave arcade: on the far half, clustered piers joined by pointed arches with pinnacles; on the near half (towards the camera)
+ // only broken stumps, so nothing tall stands between the camera and the fight
+ const pier=(x,z,a,h,broken)=>{put(blk,x,.28,z,1.5,.56,1.5,-a);put(shaft,x,h/2,z,.42,h,.42,-a);
+  for(let k=0;k<4;k++){const q=k/4*PI*2+PI/4-a,hh=broken?h*(.55+rnd()*.5):h;put(shaft,x+Math.cos(q)*.44,hh/2,z+Math.sin(q)*.44,.15,hh,.15)}
+  if(!broken){put(blk,x,h+.18,z,1.35,.36,1.35,-a);put(pin,x,h+1.4,z,.55,2.2,.55,-a)}
+  else for(let k=0;k<3;k++)put(rub,x+(rnd()-.5)*1.6,.02,z+(rnd()-.5)*1.6,.22+rnd()*.25,.18+rnd()*.15,.22+rnd()*.25,rnd()*3)};
+ const far=[];edgeRing(g,14,(x,z,a,isFar,i)=>{if(isFar){pier(x,z,a,10);far.push([x,z,a,i])}else pier(x,z,a,.7+rnd()*1.1,true)},L);
+ const archG=(()=>{const s=new THREE.Shape(),w=.86,h=1.55,c=(h*h-w*w)/(2*w),r=c+w,a1=Math.atan2(h,-c),n=12;s.moveTo(-1,0);s.lineTo(-w,0);
+  for(let i=1;i<=n;i++){const a=PI-(PI-a1)*i/n;s.lineTo(c+r*Math.cos(a),r*Math.sin(a))}for(let i=1;i<=n;i++){const a=(PI-a1)-(PI-a1)*i/n;s.lineTo(-c+r*Math.cos(a),r*Math.sin(a))}
+  s.lineTo(1,0);s.lineTo(1,2.1);s.lineTo(-1,2.1);s.lineTo(-1,0);return new THREE.ExtrudeGeometry(s,{depth:.8,bevelEnabled:false}).translate(0,0,-.4)})();
+ const arch=inst(archG,stoneM,12,true),bannerM=M(0x5a0c10,{roughness:1,side:THREE.DoubleSide,emissive:0x1a0204});
+ const banG=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-3);s.lineTo(.25,-2.55);s.lineTo(0,-3.2);s.lineTo(-.22,-2.7);s.lineTo(-.5,-3.05);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})();
+ let nb=0;for(let k=0;k+1<far.length;k++){const [x1,z1,,i1]=far[k],[x2,z2,,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
+  put(arch,mx,4.4,mz,dd/2,2.65,1,ry);put(blk,mx,10.05,mz,dd+.9,.32,1.05,ry);
+  if(nb<3&&k%2===0){const b=new THREE.Mesh(banG,bannerM);b.position.set(mx*.96,8.2,mz*.96);b.rotation.y=ry;b.scale.set(1.25,1.15,1);b.castShadow=true;g.add(b);nb++}}
+ // side platforms: a few broken piers along their rims
+ L.c.slice(1).forEach(([cx,cz,r])=>{for(let i=0;i<4;i++){const a=rnd()*PI*2;pier(cx+Math.cos(a)*(r-.7),cz+Math.sin(a)*(r-.7),a,1+rnd()*3.2,true)}});
+ // braziers where the classic ones stand
+ const brazier=(x,z,lit)=>{mesh(new THREE.CylinderGeometry(.12,.2,1.4,6),iron,x,.7,z,g);mesh(new THREE.CylinderGeometry(.55,.25,.4,8),iron,x,1.5,z,g);
+  const f=glow(0xff5a2a,2.2,.95);f.position.set(x,1.9,z);g.add(f);const f2=glow(0xffc06a,1,.9);f2.position.set(x,1.85,z);g.add(f2);if(lit){const l=new THREE.PointLight(0xff5a2a,1.4,12,2);l.position.set(x,2.6,z);g.add(l)}};
+ [[9,9,1],[-9,-9,1],[9,-9,0],[-9,9,1]].forEach(([x,z,l])=>brazier(x,z,l));brazier(-25,-7+4,1);brazier(3+4,-26,1);
+ // the collapsed nave beyond the far rim: broken floor slabs and fallen drums hanging in the dark below the edge
+ const clear=(x,z)=>L.c.slice(1).every(([cx,cz,r])=>Math.hypot(x-cx,z-cz)>r+2.2)&&L.b.every(b=>segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]}).d>b[4]/2+2);
+ for(let i=0,n=0;i<120&&n<22;i++){const a=-3*PI/4+(rnd()-.5)*2.6,r=R0+2.5+rnd()*8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!clear(x,z))continue;n++;
+  if(n%4===0)put(shaft,x,-2-rnd()*4,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.6);else put(blk,x,-1.5-rnd()*5,z,1.5+rnd()*2.5,.35+rnd()*.3,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.5,(rnd()-.5)*.5)}
+ // the apse: a great west front between the two side platforms, with a rose window, lancets, buttresses and a gable
+ const glassR=new THREE.MeshBasicMaterial({color:0x8a1c16}),glassB=new THREE.MeshBasicMaterial({color:0x22345e}),glassF=new THREE.MeshBasicMaterial({color:0x0c080c});
+ const ap=new THREE.Group();ap.position.set(Math.cos(-3*PI/4)*34,0,Math.sin(-3*PI/4)*34);ap.lookAt(0,0,0);g.add(ap);
+ mesh(new THREE.BoxGeometry(22,36,2.6),dark,0,0,0,ap);
+ {const s=new THREE.Shape();s.moveTo(-11,0);s.lineTo(11,0);s.lineTo(0,9);s.lineTo(-11,0);mesh(new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false}).translate(0,0,-1.3),dark,0,18,0,ap)}
+ for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,40,5),dark,sx*12.4,-1,0,ap);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*12.4,22,0,ap).rotation.y=PI/4}
+ const lw=(px,py,w,h,m)=>{nos(mesh(new THREE.PlaneGeometry(w+.5,h+.4),glassF,px,py,1.32,ap));nos(mesh(new THREE.PlaneGeometry(w,h),m,px,py,1.34,ap));
+  const t=nos(mesh(new THREE.PlaneGeometry(w*.71,w*.71),m,px,py+h/2,1.34,ap));t.rotation.z=PI/4;nos(mesh(new THREE.PlaneGeometry(.12,h),glassF,px,py,1.36,ap))};
+ lw(-6.5,-1,2.2,9,glassR);lw(6.5,-1,2.2,9,glassR);lw(-3,-5,1.6,6,glassB);lw(3,-5,1.6,6,glassB);lw(0,-6.5,1.8,5,glassR);
+ {const rw=new THREE.Group();rw.position.set(0,9.5,1.32);ap.add(rw);nos(mesh(new THREE.CircleGeometry(4.6,40),glassF,0,0,0,rw));nos(mesh(new THREE.CircleGeometry(4,40),glassR,0,0,.02,rw));
+  nos(mesh(new THREE.CircleGeometry(1.3,24),glassB,0,0,.04,rw));nos(mesh(new THREE.RingGeometry(1.3,1.55,28),glassF,0,0,.05,rw));
+  for(let i=0;i<12;i++){const s=nos(mesh(new THREE.PlaneGeometry(.16,2.6),glassF,Math.cos(i/12*PI*2)*2.7,Math.sin(i/12*PI*2)*2.7,.05,rw));s.rotation.z=i/12*PI*2-PI/2}
+  const gl=glow(0xff3a1a,12,.35);gl.position.set(0,0,1.5);rw.add(gl)}
+ // ruined outer walls behind the side platforms, each with a lit lancet
+ for(let i=0;i<9;i++){const a=-3*PI/4+(i-4)*.26+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
+  mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6){nos(mesh(new THREE.PlaneGeometry(1.6,5),i%3?glassR:glassB,0,h-5,1.12,wg))}
+  mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
+ // light from the windows: three slanting shafts falling onto the nave floor, and a soft pool where each lands
+ const shM=new THREE.MeshBasicMaterial({color:0xff6a4a,transparent:true,opacity:.055,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
+  poolM=new THREE.MeshBasicMaterial({color:0xff4a2a,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false});
+ g.userData.shafts=[];[[-4.5,-7.5,2.4],[-8.5,-2,1.8],[-1,-10,1.6]].forEach(([x,z,w])=>{const sg=new THREE.Group();sg.position.set(x,0,z);sg.rotation.order='YXZ';sg.rotation.y=PI/4;sg.rotation.x=-.5;g.add(sg);
+  const s=nos(mesh(new THREE.PlaneGeometry(w,24).translate(0,12,0),shM,0,0,0,sg));s.renderOrder=3;g.userData.shafts.push(s);
+  const p=nos(mesh(new THREE.CircleGeometry(w*.9,24).rotateX(-PI/2),poolM,x,-.012,z,g));p.scale.z=1.4;p.rotation.y=PI/4});
+ // the saint's statue, the eclipse and the clouds below, as in the classic look
+ const sgp=new THREE.Group();sgp.position.set(-50,-8,-16);sgp.rotation.y=1.2;g.add(sgp);
+ mesh(new THREE.BoxGeometry(5,14,4),dark,0,7,0,sgp);mesh(sph(2),dark,0,16,0,sgp);mesh(new THREE.TorusGeometry(3,.25,4,16),dark,0,16.5,-.8,sgp);
+ for(let i=0;i<14;i++){const a=i/14*PI*2,sp=mesh(new THREE.ConeGeometry(.25,1.4,4),dark,Math.cos(a)*3.7,16.5+Math.sin(a)*3.7,-.8,sgp);sp.rotation.z=a-PI/2}
+ const ec=new THREE.Group();ec.position.set(-70,48,-70);g.add(ec);ec.add(glow(0xff2a1a,46,.9));const eb=new THREE.Mesh(new THREE.CircleGeometry(11,32),new THREE.MeshBasicMaterial({color:0x080406,fog:false}));eb.lookAt(0,0,0);ec.add(eb);
+ clouds(g,0x3a2a32,0x1a0a0e);
+ addAmb(g,ai,26,()=>glow(0xff4a2a,.3,.9),'rise',44);addAmb(g,ai,16,()=>glow(0x8a8090,5,.13,true),'fog',50);addAmb(g,ai,20,()=>glow(0xc0a0a0,.16,.6,true),'ash',40);
+ for(const m of [blk,shaft,pin,rub,slab,crk,arch]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+}
+function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
 function buildMolten(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x2a2222,0x322828,0x3a2e2c],inlay:0xc8501a,inlayE:0x8a2a00,pit:0xff5a0a},L);
  const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);
@@ -695,7 +790,7 @@ function buildStorm(g,ai,L){
  addAmb(g,ai,60,()=>glow(0x9ab0c8,.18,.6,true),'rain',46);addAmb(g,ai,16,()=>glow(0x6a6a7a,7,.16,true),'fog',50);
 }
 const ARENAS=[
- {sky:[0x14080e,0x7a1c1c,0x1c1018],fog:0x2a161c,fn:34,ff:95,hemi:[0xa88a9a,0x1a0c10,.6],sun:[0xff9a80,.8],rock:0x5a5058,rim:0xe0404e,build:buildCathedral,
+ {sky:[0x14080e,0x7a1c1c,0x1c1018],fog:0x2a161c,fn:34,ff:95,hemi:[0xa88a9a,0x1a0c10,.6],sun:[0xff9a80,.8],rock:0x5a5058,rim:0xe0404e,build:buildCathedral,build2:buildCathedralGothic,
   L:{c:[[0,0,15],[-25,-7,8],[3,-26,8],[19,11,5.5]],b:[[-14,-3,-18,-5,3.2],[1.5,-14.5,2.5,-19,3.2],[12,7,15,9.5,2.6]],h:[[6,-5,2.2],[-7,4,1.8],[-25,-7,2.2]]}},
  {sky:[0x120604,0xff5a12,0x3a0c04],fog:0x4a1606,fn:32,ff:90,hemi:[0xffb08a,0x2a0a04,.55],sun:[0xffb070,.75],rock:0x4a3632,rim:0xff7a2a,build:buildMolten,
   L:{c:[[0,0,13.5],[-20,-11,6.5],[10,-21,6],[20,7,5.5],[-12,19,5]],b:[[-11.5,-6,-15,-8.5,2.4],[5.5,-12.5,8,-16,2.4],[12.5,4.5,15.5,5.5,2.4],[-7,11.5,-9.5,15,2.4]],h:[[-5,-5,1.8],[6,4,1.5]]}},
@@ -707,7 +802,7 @@ const ARENAS=[
   L:{c:[[0,0,16],[-26,-6,7],[4,-27,7]],b:[[-15,-3,-19.5,-5,3.4],[1.5,-15.5,3,-20.5,3.4]],h:[[8,6,1.8],[-8,-7,1.6]]}},
  {sky:[0x14161c,0x5a5c66,0x101216],fog:0x3a3c44,fn:30,ff:92,hemi:[0xc8d0e0,0x18181c,.6],sun:[0xd8e0ff,.7],rock:0x7a7a7c,rim:0x8ab4ff,build:buildStorm,
   L:{c:[[0,0,18],[-29,-4,6]],b:[[-17,-2,-23.5,-3.5,3]],h:[[11,-9,2],[-10,10,1.8]]}}];
-ARENAS.forEach((a,i)=>{a.g=new THREE.Group();a.solids=[];a.build(a.g,i,a.L,a);a.g.visible=false;S.add(a.g)});
+ARENAS.forEach((a,i)=>{a.g=new THREE.Group();a.solids=[];if(a.build2){a.gC=new THREE.Group();a.gG=new THREE.Group();a.g.add(a.gC,a.gG);a.build(a.gC,i,a.L,a);a.pmC=a.L.pm;a.build2(a.gG,i,a.L,a);a.pmG=a.L.pm}else a.build(a.g,i,a.L,a);a.g.visible=false;S.add(a.g)});applyArenaArt();
 const room=new THREE.Group();room.visible=false;S.add(room);
 {const fl=new THREE.Mesh(new THREE.CircleGeometry(3.2,40).rotateX(-PI/2),M(0x2a2428,{roughness:1,flatShading:false}));fl.receiveShadow=true;room.add(fl);
  const rg=new THREE.Mesh(new THREE.RingGeometry(3.02,3.2,64).rotateX(-PI/2),M(0x8a6a3a,{emissive:0x2a1a06,flatShading:false}));rg.position.y=.01;room.add(rg);
@@ -2285,6 +2380,8 @@ function upHub(dt,tt){
  const L=hubFire.userData.L;L.intensity=2.4+Math.sin(tt*11)*.25+Math.sin(tt*23)*.15;hubFire.children.forEach((f,i)=>{const k=1+Math.sin(tt*(7+i*2)+f.userData.b)*.12;f.scale.set(k*(1.1-i*.12),k*(1.3-i*.12),1)});
  for(const e of hubEmb){e.position.y+=dt*(.7+e.userData.p*.08);e.position.x+=Math.sin(tt*2+e.userData.p)*dt*.3;if(e.position.y>(HUBART.mode==='hall'?2.6:4.2)){e.position.set(FIREP.x+(Math.random()-.5)*.6,.6,FIREP.z+(Math.random()-.5)*.6)}}
  for(const s of HUBST){if(s.portal)s.portal.material.opacity=.36+.1*Math.sin(tt*2.2);if(s.orb)s.orb.position.y=2.2+Math.sin(tt*1.6)*.12}hubArtTick(dt,tt)}
+{const lab=()=>$('arenabtn').textContent='Arena look: '+(ARENA_ART.mode==='gothic'?'Gothic':'Classic');lab();
+ $('arenabtn').addEventListener('click',()=>{ARENA_ART.mode=ARENA_ART.mode==='gothic'?'classic':'gothic';try{localStorage.setItem('ih34-arena',ARENA_ART.mode)}catch(e){}lab();applyArenaArt()})}
 {const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
  $('hubartbtn').addEventListener('click',()=>{HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
