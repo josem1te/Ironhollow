@@ -260,13 +260,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
     <div class="carousel" id="bosses"></div><div class="cdots" id="bdots"></div>
     <h3 class="lab">Difficulty <small>tap one to enter the arena</small></h3>
     <div class="grid tiers" id="tiers"></div>
+    <div class="purrow"><button class="tog" id="purbtn">Purist: off</button><small>Purist fights ignore weapon upgrades, Shrine levels and abilities, and keep separate best times.</small></div>
    </section>
+   <style>.purrow{display:flex;align-items:center;gap:10px;margin-top:10px}.purrow small{font-size:12px;color:var(--dim)}#purbtn{white-space:nowrap;flex:none}#purbtn.on{border-color:#e8c25a;color:#e8c25a}</style>
    <section class="view" data-view="pil">
     <div class="vhead"><button class="btn back" data-go="home">‹ Back</button><h3 class="lab">Pilgrimage</h3></div>
     <div class="card pil"><p>Face all six bosses back to back. Rest between fights and take one blessing each time. Die and the pilgrimage ends.</p><div class="row" id="pil" style="justify-content:flex-start"></div></div>
    </section>
   </div>
-  <p class="proto">Prototype v0.25 · best times save on this device</p>
+  <p class="proto">Prototype v0.26 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
 <div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
@@ -349,14 +351,17 @@ const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id);
 // weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
 // so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
-const UPG={max:5,dmg:.08,cost:[300,600,1000,1500,2200]};
+const UPG={max:5,dmg:.06,cost:[300,600,1000,1500,2200]};
 const BIDS=['warden','colossus','wraith','beast','seraph','dragon'];
 const wLvl=id=>(SAVE.up&&SAVE.up[id])||0;
 // bosses felled: recorded on each win, plus any clear already in the best-times table from before upgrades existed
-// Shrine levels (v0.25): echoes buy levels (+3 max health each) and levels open up to three ability slots. The level cap starts at 2
+// Shrine levels (v0.25): echoes buy levels (+2 max health each since v0.26) and levels open up to three ability slots. The level cap starts at 2
 // and rises 2 per boss felled. Abilities are small perks or trade-offs, so levelling widens choices more than it adds raw power.
-const LVL={max:10,hp:3,slots:[1,4,7],cost:L=>300+200*L};
-const ABIL=[{id:'parry',n:'Wide parry',d:'Parry window 25% wider.'},{id:'rally',n:'Deep rally',d:'Rally regains 30% more health.'},{id:'breath',n:'Quick breath',d:'Stamina recovers 20% faster.'},{id:'rite',n:'Short rite',d:'Skill cooldown 15% shorter.'},{id:'pouch',n:'Extra pouch',d:'+1 quick item each fight.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight, but 10 less max health.'},{id:'glass',n:'Glass edge',d:'+15% damage, but 20 less max health.'},{id:'iron',n:'Iron skin',d:'+25 max health, but 8% less damage.'}];
+const LVL={max:10,hp:2,slots:[1,4,7],cost:L=>300+200*L};
+const ABIL=[{id:'parry',n:'Wide parry',d:'Parry window 25% wider.'},{id:'rally',n:'Deep rally',d:'Rally regains 30% more health.'},{id:'breath',n:'Quick breath',d:'Stamina recovers 20% faster.'},{id:'rite',n:'Short rite',d:'Skill cooldown 15% shorter.'},{id:'pouch',n:'Extra pouch',d:'+1 quick item each fight.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight, but 10 less max health.'},{id:'glass',n:'Glass edge',d:'+15% damage, but 20 less max health.'},{id:'iron',n:'Iron skin',d:'+20 max health, but 8% less damage.'}];
+// balance pass (v0.26): Purist fights ignore upgrades, levels and abilities and keep their own best times; the Pilgrimage caps total damage at 2x
+const PUR={on:false};try{PUR.on=localStorage.getItem('ih26-pur')==='on'}catch(e){}
+const PIL_DMG_CAP=2;
 const lvlCap=()=>Math.min(LVL.max,2+2*felledN());
 const slotsN=()=>LVL.slots.filter(l=>(SAVE.lvl||0)>=l).length;
 const abOn=()=>(SAVE.ab||[]).slice(0,slotsN());
@@ -398,10 +403,12 @@ function drawMenu(){
  const H=HEROES[sel.h];document.documentElement.style.setProperty('--hero',H.col);
  {const lk=LOOK[H.id];$('heroSum').innerHTML=`<div><h2>${H.n}<span>${H.role}</span></h2><p>${[WPNS.find(x=>x.id===lk.wpn).n+(lk.inf!=='none'?' ('+INFS.find(x=>x.id===lk.inf).n.toLowerCase()+')':''),HELMS.find(x=>x.id===lk.helm).n,CAPES.find(x=>x.id===lk.cape).n,PALS.find(x=>x.id===lk.pal).n,ITEMS.find(x=>x.id===lk.item).n].join(' · ')}</p></div><span class="go">Armory ›</span>`;$('heroSum').style.setProperty('--c',H.col)}
  $('bosses').innerHTML=BOSSES.map((b,i)=>`<button class="card ${i===sel.b?'sel':''}" data-b="${i}" style="--c:${b.col}"><h2>${b.n.replace('The ','')}<span>${b.arena}</span></h2><p>${b.d}</p><p class="el">Weak to <em>${ELN[b.weak]}</em>${b.resist?` · resists <s>${ELN[b.resist]}</s>`:''}</p></button>`).join('');
- $('tiers').innerHTML=TIERS.map((t,i)=>{const k=H.id+BOSSES[sel.b].id+i;return `<button class="card" data-t="${i}"><h2>${t.n}<span>Tier ${i+1}</span></h2><p>${t.d}</p><div class="pips">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="best">${best[k]?'Best with '+H.n+': '+fmt(best[k]):'Not cleared with '+H.n+' yet'}</div></button>`}).join('');
+ $('purbtn').textContent='Purist: '+(PUR.on?'on':'off');$('purbtn').classList.toggle('on',PUR.on);
+ $('tiers').innerHTML=TIERS.map((t,i)=>{const k=H.id+BOSSES[sel.b].id+i+(PUR.on?'p':'');return `<button class="card" data-t="${i}"><h2>${t.n}<span>Tier ${i+1}</span></h2><p>${t.d}</p><div class="pips">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="best">${best[k]?'Best with '+H.n+': '+fmt(best[k]):'Not cleared with '+H.n+' yet'}</div></button>`}).join('');
  $('pxbtn').textContent='Pixel look: '+(pixel?'on':'off');$('mech').textContent=SAVE.echo+' echoes';
  $('pil').innerHTML=TIERS.map((t,i)=>`<button class="btn ${i===1?'pri':''}" data-run="${i}">${t.n}</button>`).join('');
 }
+$('purbtn').addEventListener('click',()=>{PUR.on=!PUR.on;try{localStorage.setItem('ih26-pur',PUR.on?'on':'off')}catch(e){}drawMenu()});
 drawMenu();
 let VIEW='home',hubPanel=null,hubClose=null;
 function goView(v){const prev=VIEW;VIEW=v;document.querySelectorAll('#menu .view').forEach(s=>{const on=s.dataset.view===v;s.classList.toggle('on',on);s.classList.toggle('back-out',!on&&s.dataset.view===prev&&v!=='home')});const mi=document.getElementById('menu');if(mi)mi.scrollTo({top:0,behavior:'smooth'});if(v==='fight'){const c=document.querySelector('#bosses .sel');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}}
@@ -1811,13 +1818,15 @@ function start(ti){
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
- {const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
+ G.pur=PUR.on&&!RUN;
+ if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
   if(h('parry'))G.pwm*=1.25;if(h('rally'))G.rlm*=1.3;if(h('breath'))G.stm*=1.2;if(h('rite'))G.cdm*=.85;if(h('pouch'))P.ic+=1;
-  if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=25;G.dm*=.92}
-  P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}
+  if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
+  P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}}
+ if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
  if(SAVE.lost&&SAVE.lost.b===sel.b)mkStain(SAVE.lost.x,SAVE.lost.z);
- $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
@@ -2523,7 +2532,7 @@ function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
  sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;saveS();stampOn(BD.n.replace('The ','')+' felled',false);
- const k=HEROES[sel.h].id+BD.id+G.ti;if(!best[k]||G.t<best[k]){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
+ const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!best[k]||G.t<best[k]){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
  setTimeout(()=>showEnd(true),1300);
 }
 function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('on');$('ctl').classList.remove('on');const nb=BOSSES[RUN.order[RUN.i+1]];
