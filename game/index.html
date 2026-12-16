@@ -170,7 +170,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #cue{position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:3;font:700 16px Cinzel,serif;color:var(--gold);text-shadow:0 2px 6px #000;pointer-events:none;opacity:0;transition:opacity .2s}#cue.on{opacity:1}
 .boons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px;text-align:left}
 .boon{background:rgba(32,22,36,.95);border:2px solid rgba(232,194,90,.35);border-radius:12px;padding:14px}.boon:hover{border-color:var(--gold)}.boon h2{font-size:19px;color:var(--gold)}.boon p{margin:6px 0 0;font-size:14px;color:var(--dim)}
-.unl{margin-top:12px;width:100%}
+.unl{margin-top:12px;width:100%}#trial{margin-top:8px}.tnote{font-size:12px;opacity:.7;margin-top:6px}
 .li.lk{opacity:.6}
 .tog{background:rgba(32,22,36,.92);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:40px}
 
@@ -1915,8 +1915,9 @@ function start(ti){
   if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
   P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}}
  if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
- if(SAVE.lost&&SAVE.lost.b===sel.b)mkStain(SAVE.lost.x,SAVE.lost.z);
- $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ G.trial=!!TRIAL&&!RUN;
+ if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
+ $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
@@ -1926,7 +1927,7 @@ function start(ti){
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){if(G)G.run=false;RUN=null;if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
@@ -1990,7 +1991,7 @@ function drawAr(){
  $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} echoes</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} echoes.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} echoes</button>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} echoes.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} echoes</button><button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
  if(spriteOn&&SPR[H.id]&&['helm','cape','pal'].includes(arTab))top+=`<p><b>Pixel art:</b> ${H.n} is drawn as a sprite. Helm, cape and color choices will return as sprite layers in a later pass. For now ${H.id==='vael'||H.id==='wren'?'':''}the class look is shown. Switch Heroes to 3D on the main menu to see these choices.</p>`;
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
@@ -2004,7 +2005,12 @@ function upgHTML(o){const L=wLvl(o.id),F=felledN(),pc=n=>Math.round(n*UPG.dmg*10
   h+=`<p>Next: +${need}, for +${pc(need)}% damage. Costs ${c} echoes${ok?'':`, and needs ${need} different ${need>1?'bosses':'boss'} felled (you have ${F})`}. You have ${SAVE.echo} echoes.</p><button class="btn pri" id="upg" data-id="${o.id}" ${ok&&afford?'':'disabled'}>Reforge to +${need} · ${c} echoes</button>`}
  return h+'</div>'}
 function openAr(){UI='armory';MODE.ui='armory';size();arYaw=0;arIdle=9;$('menu').hidden=true;$('ar').hidden=false;resetActors(0);showroom(true);drawAr()}
-function closeAr(){UI='menu';MODE.ui='menu';{const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu();if(HUB.on)enterHub()}
+// v0.28: anything tried on but not owned goes back to a default when you leave the Armory or a trial fight
+function revertLook(){const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}
+// Trial fight: take a locked item into a real fight on the lowest tier; no echoes, felled bosses, best times or bloodstains
+let TRIAL=null;
+function startTrial(){TRIAL={};RUN=null;UI='menu';MODE.ui='menu';$('ar').hidden=true;showroom(false);size();start(0)}
+function closeAr(){UI='menu';MODE.ui='menu';revertLook();size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu();if(HUB.on)enterHub()}
 $('heroSum').addEventListener('click',openAr);$('hubAr').addEventListener('click',openAr);$('arBack').addEventListener('click',closeAr);$('arDone').addEventListener('click',closeAr);
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('#unl');if(!b)return;const id=b.dataset.id;if(SAVE.echo>=PRICE[id]){SAVE.echo-=PRICE[id];SAVE.own.push(id);saveS();sfx('echo');drawAr()}});
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('#upg');if(!b||b.disabled)return;const id=b.dataset.id,L=wLvl(id);if(L>=UPG.max)return;const c=UPG.cost[L];if(SAVE.echo<c||felledN()<L+1)return;
@@ -2019,7 +2025,8 @@ $('pil').addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(
 $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');if(!b||!RUN)return;RUN.boons[b.dataset.boon]++;RUN.i++;sel.b=RUN.order[RUN.i];sfx('echo');start(RUN.tier)});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
 $('quit').addEventListener('click',toMenu);
-$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='run'){const t=RUN.tier;RUN={tier:t,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
+$('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
+$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN={tier:t,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
@@ -2632,8 +2639,8 @@ function upFx(dt){
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;saveS();stampOn(BD.n.replace('The ','')+' felled',false);
- const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!best[k]||G.t<best[k]){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
+ sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;saveS()}stampOn(BD.n.replace('The ','')+' felled',false);
+ const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!G.trial&&(!best[k]||G.t<best[k])){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
  setTimeout(()=>showEnd(true),1300);
 }
 function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('on');$('ctl').classList.remove('on');const nb=BOSSES[RUN.order[RUN.i+1]];
@@ -2641,7 +2648,7 @@ function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
 function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red on':'on';setTimeout(()=>s.className=red?'red':'',1700)}
 function lose(){if(G.over)return;G.over=true;P.dead=true;killTele();sfx('die');
- G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS();
+ if(G.trial){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
  stampOn(P.fell?'You fell':'You died',true);setTimeout(()=>showEnd(false),1800)}
 function showEnd(won){
  if(!G||!G.run)return;
@@ -2652,6 +2659,8 @@ function showEnd(won){
  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} echoes where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the echoes with it.':'');
  if(RUN&&won&&RUN.i<5){e.hidden=true;showRest();return}
  if(RUN){$('eh').textContent=won?'Pilgrimage complete':$('eh').textContent;$('es').textContent=(won?'All six bosses felled. ':`The pilgrimage ended at boss ${RUN.i+1} of 6. `)+$('es').textContent;$('erow').innerHTML='<button class="btn pri" data-a="run">New pilgrimage</button><button class="btn" data-a="menu">Menu</button>';return}
+ if(G.trial){$('est').innerHTML=$('est').innerHTML.replace(/<div><b>\+0<\/b>Echoes<\/div>/,'');$('es').textContent=(won?BD.n+' felled in a trial fight.':`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`)+' Trial fights earn and cost nothing.';
+  $('erow').innerHTML='<button class="btn pri" data-a="retry">Try again</button><button class="btn" data-a="ar">Back to Armory</button><button class="btn" data-a="menu">Leave</button>';return}
  const b=[];if(won&&G.ti<2)b.push('<button class="btn pri" data-a="next">Next tier</button>');
  b.push(`<button class="btn ${b.length?'':'pri'}" data-a="retry">${won?'Fight again':'Try again'}</button>`,'<button class="btn" data-a="menu">Menu</button>');
  $('erow').innerHTML=b.join('');
