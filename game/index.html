@@ -2067,7 +2067,12 @@ function num(x,y,z,t,cls){const d=document.createElement('div');d.className='num
 function shock(x,z,R,c,d){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:c||0xffd0a0,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,.35,z);S.add(m);fxs.push({m,t:0,d:d||.32,R,k:'shock',own:1})}
 function slash(x,z,face,r0,r1,len,c,y){const g=new THREE.RingGeometry(r0,r1,20,1,-PI/2-len/2,len).rotateX(-PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,y||1,z);m.rotation.y=face;S.add(m);fxs.push({m,t:0,d:.24,k:'fade',own:1,geo:g})}
 function spikeAt(x,z){const m=new THREE.Mesh(BD.id==='wraith'?handG:spikeG,BMod.spike);m.position.set(x,0,z);m.scale.set(BD.id==='colossus'?1.3:1,.01,BD.id==='colossus'?1.3:1);m.rotation.y=Math.random()*3;m.rotation.z=(Math.random()-.5)*.3;m.castShadow=true;S.add(m);fxs.push({m,t:0,d:.9,k:'spike'})}
-function pool(x,z,r,life){const g=new THREE.Group();const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:0xff5a0a,transparent:true,opacity:.9,depthWrite:false}));m.scale.set(r,1,r);m.position.y=.04+Math.random()*.01;g.add(m);const gl=glow(0xff6a1a,r*2.2,.6);gl.position.y=.4;g.add(gl);g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0})}
+function pool(x,z,r,life,fire){const g=new THREE.Group();const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:fire?0x1e0a06:0xff5a0a,transparent:true,opacity:fire?.55:.9,depthWrite:false}));m.scale.set(r,1,r);m.position.y=.04+Math.random()*.01;g.add(m);const gl=glow(0xff6a1a,r*(fire?1.6:2.2),fire?.35:.6);gl.position.y=.4;g.add(gl);
+ // v0.28: the Wyrm's fire leaves scorched ground with licking flames, not a molten pool (same damage area and timing)
+ const fl=[];if(fire)for(let k=0;k<8;k++){const f=glow(k%3===0?0xffd070:k%2?0xff4a1a:0xff8a2a,1,1);const a=Math.random()*PI*2,rr=Math.random()*r*.85;f.position.set(Math.cos(a)*rr,.3,Math.sin(a)*rr);f.userData={p:Math.random()*9,s:.9+Math.random()*.6,v:1+Math.random()*.9};g.add(f);fl.push(f)}
+ g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0,o0:fire?.55:.9,o1:fire?.3:.45,fl})}
+// a fire particle sent from one point toward another (the Wyrm's mouth to the ground)
+function jet(fx,fy,fz,tx,ty,tz,c,sz,life){const m=glow(c,sz*(.7+Math.random()*.6),1);m.position.set(fx,fy,fz);S.add(m);const L=life*(.8+Math.random()*.4),sp=(.85+Math.random()*.3)/L;parts.push({m,vx:(tx-fx)*sp,vy:(ty-fy)*sp,vz:(tz-fz)*sp,l:L,L,g:0,s0:m.scale.x})}
 
 // telegraphs
 function mkTele(kind,a,b,pts,col){
@@ -2416,7 +2421,10 @@ function actUpdate(dt,spd,tele){
   else{av.userData.k=Math.max(0,1-b.at/.6);if(b.at>.6){S.remove(av);b.av=null;b.s='rec';b.t=.8*T.rec}}
   return}
  if(k==='breath'){b.at+=dt;const q=Math.min(1,b.at/b.ad),ang=b.bA+(b.bB-b.bA)*q;b.breathA=ang;const hx=b.pos.x+Math.sin(ang)*b.r*1.1,hz=b.pos.z+Math.cos(ang)*b.r*1.1;
-  for(let j=0;j<3;j++){const dd=Math.random()*11,sp=(Math.random()-.5)*.35;burst(hx+Math.sin(ang+sp)*dd,1+Math.random()*.6,hz+Math.cos(ang+sp)*dd,Math.random()<.5?0xff4a5a:0xffa040,1,1.2,1.1,false,.35,-1)}
+  // v0.28: the breath streams out of the sprite's mouth (b.mouth, set in bossSprite) along the same cone that deals damage
+  if(b.mouth){const mo=b.mouth;for(let j=0;j<4;j++){const dd=4+Math.random()*8,sp=(Math.random()-.5)*.35;jet(mo.x,mo.y,mo.z,hx+Math.sin(ang+sp)*dd,.4+Math.random()*.8,hz+Math.cos(ang+sp)*dd,j%2?0xff4a3a:0xffa040,1.3,.32)}
+   if(Math.random()<.5){const dd=3+Math.random()*9,sp=(Math.random()-.5)*.3;burst(hx+Math.sin(ang+sp)*dd,.4,hz+Math.cos(ang+sp)*dd,0xff7a2a,1,1,.9,false,.35,-1)}}
+  else for(let j=0;j<3;j++){const dd=Math.random()*11,sp=(Math.random()-.5)*.35;burst(hx+Math.sin(ang+sp)*dd,1+Math.random()*.6,hz+Math.cos(ang+sp)*dd,Math.random()<.5?0xff4a5a:0xffa040,1,1.2,1.1,false,.35,-1)}
   b.bt-=dt;if(b.bt<=0){b.bt=.2;sfx('fire',.6);const dx=P.pos.x-hx,dz=P.pos.z-hz,dd=Math.hypot(dx,dz);if(dd<12&&Math.abs(angDiff(ang,Math.atan2(dx,dz)))<.32&&P.inv<=0&&!wallBlocks(hx,hz,P.pos.x,P.pos.z))hurt(9,{x:hx,z:hz},false)
    walls.forEach(w=>{const wx=w.x-hx,wz=w.z-hz;if(Math.hypot(wx,wz)<12&&Math.abs(angDiff(ang,Math.atan2(wx,wz)))<.3&&Math.random()<.3)burst(w.x,1.5,w.z,0xffa040,4,3,.6)})}
   if(q>=1){b.breathA=null;b.s='rec';b.t=1*T.rec}return}
@@ -2430,7 +2438,8 @@ function actUpdate(dt,spd,tele){
   else if(F.ph==='flare'){F.rate=2;F.amp=.55;F.lift=3;F.flare=Math.min(1,F.flare+dt*4);alt(5.2,2);F.spd=ease(F.spd,0,4);const ca=Math.atan2(F.cx,F.cz),df=angDiff(F.hd,ca),st=Math.max(-2.5*dt,Math.min(2.5*dt,df));F.hd+=st;F.turn=st/Math.max(dt,1e-4);b.pos.x+=(F.sx-b.pos.x)*Math.min(1,dt*3);b.pos.z+=(F.sz-b.pos.z)*Math.min(1,dt*3);teleUpd(F.t/b.wt);
    if(F.t>=b.wt){killTele();F.ph='strafe';F.t=0;F.hd=Math.atan2(F.cx,F.cz);F.trav=0;F.flare=0;sfx('roar')}}
   else if(F.ph==='strafe'){F.rate=.45;F.amp=.18;F.lift=.5;F.fold=Math.min(.7,F.fold+dt*4);alt(2.4,4);F.spd=ease(F.spd,18,5);F.turn=0;F.trav+=F.spd*dt;
-   b.trailT-=dt;if(b.trailT<=0){b.trailT=.09;if(onGround(b.pos.x,b.pos.z,0))pool(b.pos.x,b.pos.z,1.2,3);burst(b.pos.x,b.y,b.pos.z,0xff6a3a,4,2,1.1,false,.4,-1)}
+   b.trailT-=dt;if(b.trailT<=0){b.trailT=.09;if(onGround(b.pos.x,b.pos.z,0))pool(b.pos.x,b.pos.z,1.2,3,true);
+    if(b.mouth){for(let j=0;j<3;j++)jet(b.mouth.x,b.mouth.y,b.mouth.z,b.pos.x+(Math.random()-.5)*1.2,.2,b.pos.z+(Math.random()-.5)*1.2,j?0xff6a3a:0xffb050,1,.22)}else burst(b.pos.x,b.y,b.pos.z,0xff6a3a,4,2,1.1,false,.4,-1)}
    const pd=dist(P.pos,b.pos);if(!b.hitP&&P.inv<=0&&pd<1.8){b.hitP=true;hurt(22,b.pos,true)}
    if(!b.gust&&pd<3.4&&b.y<3.6){b.gust=true;const sx2=P.pos.x-b.pos.x,sz2=P.pos.z-b.pos.z,l=Math.hypot(sx2,sz2)||1;P.kb.set(sx2/l*6,0,sz2/l*6);burst(P.pos.x,.3,P.pos.z,0x9a9088,10,4,.7,true,.5,4)}
    if(F.trav>=30||Math.hypot(b.pos.x,b.pos.z)>27){F.ph='rise';F.t=0;let lx=P.pos.x,lz=P.pos.z;for(let tr=0;tr<24;tr++){const a=Math.random()*PI*2,r=5+Math.random()*3;const x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;if(onGround(x,z,b.r*.7)){lx=x;lz=z;break}}F.lx=lx;F.lz=lz}}
@@ -2489,7 +2498,8 @@ function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.posi
 function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.5*B.spd*dt;r.m.scale.set(r.r,1.2,r.r);
  if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;hurt(20,{x:r.x,z:r.z},false)}
  if(r.r>32){S.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}}
-function upPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.l-=dt;const k=Math.min(1,q.l/.5);q.m.children[0].material.opacity=.9*k;q.m.children[1].material.opacity=(.45+.15*Math.sin(q.l*9))*k;
+function upPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.l-=dt;const k=Math.min(1,q.l/.5);q.m.children[0].material.opacity=(q.o0||.9)*k;q.m.children[1].material.opacity=((q.o1||.45)+.15*Math.sin(q.l*9))*k;
+ if(q.fl)for(const f of q.fl){const u=f.userData,c=((q.L-q.l)*u.v+u.p)%1;f.position.y=.2+c*1.5;f.material.opacity=k*Math.min(1,(1-c)*1.6);const s=u.s*(1-c*.55)*(1+.18*Math.sin(q.l*17+u.p));f.scale.set(s*.75,s*1.5,1)}
  if(Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<q.r+.2&&!P.dodge){q.tick-=dt;if(q.tick<=0){q.tick=.5;scorch(5)}}
  if(q.l<=0){S.remove(q.m);q.m.children[0].material.dispose();pools.splice(i,1)}}}
 function upWalls(dt){for(const w of walls)if(w.rise<1){w.rise=Math.min(1,w.rise+dt*7);const k=w.rise;w.m.position.y=-2.6+2.6*(k<1?Math.min(1.08,Math.sin(k*PI*.6)*1.1):1);if(Math.random()<.5)burst(w.x+(Math.random()-.5)*3*Math.cos(w.m.rotation.y),.1,w.z-(Math.random()-.5)*3*Math.sin(w.m.rotation.y),0x9a8270,1,2,.7,true)}}
@@ -2700,6 +2710,7 @@ function bossFrame(V,b,run,dt,tt){const id=V.id,F=b.fl,arch=V.b.arch[b.atk]||'ca
   const fps=id==='beast'?12:id==='dragon'?8:9,ref=2.5*(b.spd||1);V.mph=(V.mph||0)+dt*fps*Math.max(.45,Math.min(1.35,sp/ref));return['move',Math.floor(V.mph)%V.b.rows.move.length]}
  return LF('idle',6)}
 let FORGED=false;const BHIT={k:0,x:0,z:1};
+const MOUTH_PX={x:228,y:160};// the Wyrm's mouth in its 300x284 frames, read from the breath rows of wyrm.png
 function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.visible=false;if(!FORGED)return;
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2));if(UI==='cast')return castBoss(V,dt,tt);
@@ -2708,6 +2719,8 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.
  V.sp.position.set(bm.g.position.x,bm.g.position.y+(V.id==='seraph'?.35:0),bm.g.position.z);
  const tm=bFace(V,run?b.face:Math.sin(tt*.35)*.5+.5,dt,true);
  let [row,fi]=bossFrame(V,b,run,dt,tt);if(run&&G.intro>0){const r2=bossIntro(V,b,dt,tt);if(r2){row=r2[0];fi=r2[1]}}else V.ifx=0;bSetFrame(V,row,fi,V.flip);V.sp.scale.x*=tm;
+ // the Wyrm's mouth in world space, from its pixel position in the sheet (art faces right; flipped sprites face left on screen)
+ if(run&&V.id==='dragon'){const px=.04*sc,mx=(MOUTH_PX.x-V.b.ax)*px*(V.flip?-1:1)*tm,my=(V.b.ay-MOUTH_PX.y)*px;_cr.setFromMatrixColumn(cam.matrixWorld,0);b.mouth=b.mouth||new THREE.Vector3();b.mouth.set(V.sp.position.x+_cr.x*mx,V.sp.position.y+my,V.sp.position.z+_cr.z*mx)}else if(b)b.mouth=null;
  {const gy=bm.g.position.y;if((V.ly||0)>.5&&gy<.05)V.sq=1;V.ly=gy;if(V.sq>0){V.sq=Math.max(0,V.sq-dt*5);const k=V.sq*V.sq;V.sp.scale.y*=1-.13*k;V.sp.scale.x*=1+.1*k}}
  V.mat.rotation=0;if(BHIT.k>0&&run){BHIT.k=Math.max(0,BHIT.k-dt*5);const k=BHIT.k*BHIT.k,l=Math.hypot(BHIT.x,BHIT.z)||1;V.sp.position.x+=BHIT.x/l*k*.45;V.sp.position.z+=BHIT.z/l*k*.45;_cr.setFromMatrixColumn(cam.matrixWorld,0);const sx=(BHIT.x*_cr.x+BHIT.z*_cr.z)/l;V.mat.rotation=-sx*k*.14;V.sp.scale.x*=1+.08*k;V.sp.scale.y*=1-.06*k}
  if(row==='idle'){V.sp.scale.y*=1+.025*Math.sin(tt*2.4);V.sp.scale.x*=1-.012*Math.sin(tt*2.4)}else if(row==='move'){const n=V.b.rows.move.length,ph=((V.mph||0)%n)/n;V.sp.position.y+=Math.abs(Math.sin(ph*PI*2))*.06;
