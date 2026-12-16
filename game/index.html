@@ -712,6 +712,86 @@ function buildCathedralGothic(g,ai,L){
  addAmb(g,ai,26,()=>glow(0xff4a2a,.3,.9),'rise',44);addAmb(g,ai,16,()=>glow(0x8a8090,5,.13,true),'fog',50);addAmb(g,ai,20,()=>glow(0xc0a0a0,.16,.6,true),'ash',40);
  for(const m of [blk,shaft,pin,rub,slab,crk,arch]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 }
+// v0.35 shared kit for the gothic arenas after the Warden's: seeded random, instancing, a flagstone floor and the nave arcade
+// (tall piers with pointed arches on the far half, broken stumps on the near half). o: {stone, stoneD, ember} materials/options.
+let _gArch=null;const gothArchG=()=>_gArch||(_gArch=(()=>{const s=new THREE.Shape(),w=.86,h=1.55,c=(h*h-w*w)/(2*w),r=c+w,a1=Math.atan2(h,-c),n=12;s.moveTo(-1,0);s.lineTo(-w,0);
+ for(let i=1;i<=n;i++){const a=PI-(PI-a1)*i/n;s.lineTo(c+r*Math.cos(a),r*Math.sin(a))}for(let i=1;i<=n;i++){const a=(PI-a1)-(PI-a1)*i/n;s.lineTo(-c+r*Math.cos(a),r*Math.sin(a))}
+ s.lineTo(1,0);s.lineTo(1,2.1);s.lineTo(-1,2.1);s.lineTo(-1,0);return new THREE.ExtrudeGeometry(s,{depth:.8,bevelEnabled:false}).translate(0,0,-.4)})());
+function gothKit(g,L,seed,o){
+ let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2],D=new THREE.Object3D(),C=new THREE.Color(),all=[];
+ const inst=(geo,mat,n,sh)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;g.add(m);all.push(m);return m};
+ const put=(m,x,y,z,sx,sy,sz,ry,rx,rz,c)=>{if(m.count>=m.instanceMatrix.count)return;D.position.set(x,y,z);D.rotation.set(rx||0,ry||0,rz||0);D.scale.set(sx,sy,sz);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);if(c)m.setColorAt(m.count,c);m.count++};
+ const pitNear=(x,z,p)=>L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+p);
+ const K={rnd,R0,C,inst,put,pitNear,nos:x=>{x.castShadow=false;return x},
+  blk:inst(new THREE.BoxGeometry(1,1,1),o.stone,170,true),shaft:inst(new THREE.CylinderGeometry(1,1,1,7),o.stone,180,true),
+  pin:inst(new THREE.ConeGeometry(1,1,4).rotateY(PI/4),o.stoneD,40,true),rub:inst(dod(1),o.stone,110,true),
+  clear:(x,z,m)=>L.c.slice(1).every(([cx,cz,r])=>Math.hypot(x-cx,z-cz)>r+(m||2.2))&&L.b.every(b=>segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]}).d>b[4]/2+(m||2)),
+  done(){for(const m of all){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}};
+ // flagstones on a world grid; midR leaves the middle for the sigil stone. With o.ember a dim glowing layer sits under the slabs so the
+ // seams glow, and missing slabs become sunken broken ones instead of holes (a hole would glow like lava and read as a hazard).
+ K.floor=(colFn,midR)=>{const slab=inst(new THREE.BoxGeometry(1,1,1),M(0xffffff,{roughness:.95}),900),SZ=1.5;
+  if(o.ember)L.c.forEach(([cx,cz,r])=>{const e=new THREE.Mesh(new THREE.CircleGeometry(r-1.0,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:o.ember}));e.position.set(cx,-.072,cz);g.add(e)});
+  L.c.forEach(([cx,cz,r],ci)=>{for(let x=Math.floor((cx-r)/SZ)*SZ+SZ/2;x<cx+r;x+=SZ)for(let z=Math.floor((cz-r)/SZ)*SZ+SZ/2;z<cz+r;z+=SZ){
+   const d=Math.hypot(x-cx,z-cz);if(d>r-1.05||pitNear(x,z,.95)||(ci===0&&d<midR))continue;const y=-.075+rnd()*.018,ry=(rnd()-.5)*.05;
+   if(d>r-3.4&&rnd()<.13){if(o.ember)put(slab,x,y-.03,z,1.3,.1,1.3,ry+.3,(rnd()-.5)*.12,(rnd()-.5)*.12,colFn().multiplyScalar(.7));put(K.rub,x+(rnd()-.5)*.6,-.06,z+(rnd()-.5)*.6,.3+rnd()*.25,.16,.3+rnd()*.25,rnd()*3);continue}
+   if(rnd()<.09){const a=rnd()<.5;for(const s of [-1,1])put(slab,x+(a?s*.36:0),y-.012*(s+1),z+(a?0:s*.36),a?.66:1.38,.1,a?1.38:.66,ry+s*.04,a?0:s*.05,a?s*.05:0,colFn());continue}
+   put(slab,x,y,z,1.38,.1,1.38,ry,0,0,colFn())}})};
+ K.cracks=(mat,n)=>{const crk=inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),mat,n+30);
+  for(let i=0;i<n;i++){const a=rnd()*PI*2,r=4.2+rnd()*(R0-5.5),x=Math.cos(a)*r,z=Math.sin(a)*r;if(pitNear(x,z,1))continue;let ang=rnd()*PI;
+   for(let k=0;k<2+Math.floor(rnd()*2);k++){const l=.5+rnd()*.9;put(crk,x+Math.cos(ang)*l*k*.95,-.0155,z-Math.sin(ang)*l*k*.95,l,1,.045,ang);ang+=(rnd()-.5)*1.2}}};
+ K.pier=(x,z,a,h,broken)=>{put(K.blk,x,.28,z,1.5,.56,1.5,-a);put(K.shaft,x,h/2,z,.42,h,.42,-a);
+  for(let k=0;k<4;k++){const q=k/4*PI*2+PI/4-a,hh=broken?h*(.55+rnd()*.5):h;put(K.shaft,x+Math.cos(q)*.44,hh/2,z+Math.sin(q)*.44,.15,hh,.15)}
+  if(!broken){put(K.blk,x,h+.18,z,1.35,.36,1.35,-a);put(K.pin,x,h+1.4,z,.55,2.2,.55,-a)}
+  else for(let k=0;k<3;k++)put(K.rub,x+(rnd()-.5)*1.6,.02,z+(rnd()-.5)*1.6,.22+rnd()*.25,.18+rnd()*.15,.22+rnd()*.25,rnd()*3)};
+ // the arcade: returns the arch mid-points (for hanging things) as [x,z,ry]
+ K.arcade=(n,h)=>{const far=[],mids=[],arch=inst(gothArchG(),o.stone,14,true);
+  edgeRing(g,n,(x,z,a,isFar,i)=>{if(isFar){K.pier(x,z,a,h);far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
+  for(let k=0;k+1<far.length;k++){const [x1,z1,i1]=far[k],[x2,z2,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
+   put(arch,mx,h-5.6,mz,dd/2,2.65,1,ry);put(K.blk,mx,h+.05,mz,dd+.9,.32,1.05,ry);mids.push([mx,mz,ry])}
+  return mids};
+ K.sideStumps=()=>L.c.slice(1).forEach(([cx,cz,r])=>{for(let i=0;i<4;i++){const a=rnd()*PI*2;K.pier(cx+Math.cos(a)*(r-.7),cz+Math.sin(a)*(r-.7),a,1+rnd()*3.2,true)}});
+ return K}
+// Molten Deep (Colossus): a drowned foundry-cathedral. Basalt flagstones with ember-lit seams, a bronze forge-wheel sigil, a basalt
+// arcade with chained crucibles, and beyond the far rim a great furnace front pouring two lavafalls into the lava sea.
+function buildMoltenGothic(g,ai,L){
+ platform(g,{side:0x221818,under:0x170f0f,f:[0x140e0e,0x140e0e,0x140e0e],plain:1,notiles:1,pit:0xff5a0a},L);
+ const stone=M(0x3a302e,{roughness:1}),K=gothKit(g,L,4243,{stone,stoneD:M(0x221a1a,{roughness:1}),ember:0x260803}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);
+ const crust=K.inst(dod(1),M(0x2a1a16,{roughness:1}),60);for(let i=0;i<46;i++){const a=rnd()*PI*2,r=24+rnd()*40;K.put(crust,Math.cos(a)*r,-4,Math.sin(a)*r,1+rnd()*2.5,.28,1+rnd()*2.5,rnd()*3)}
+ K.floor(()=>{const k=rnd();return K.C.setHex(k<.08?0x2a2222:k<.2?0x3a2e2c:0x322827).multiplyScalar(.94+rnd()*.1)},3.75);
+ K.cracks(new THREE.MeshBasicMaterial({color:0x8a2a10}),30);
+ // the forge-wheel sigil: basalt disc, bronze rings and eight spokes (dull bronze, not lava orange, so it never reads as a hazard)
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x2a2222,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const brz=M(0x3e3028,{metalness:.3,roughness:.8,flatShading:false});
+ const ring=(r0,r1,y)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),brz);o.position.y=y;o.receiveShadow=true;g.add(o)};
+ ring(3.2,3.42,-.019);ring(1.05,1.25,-.019);ring(.3,.45,-.019);
+ for(let i=0;i<8;i++){const a=i/8*PI*2,s=K.nos(mesh(new THREE.BoxGeometry(.16,.02,1.9),brz,Math.cos(a)*2.2,-.019,Math.sin(a)*2.2,g));s.rotation.y=-a+PI/2;s.receiveShadow=true;
+  const t=K.nos(mesh(new THREE.BoxGeometry(.5,.02,.5),brz,Math.cos(a)*3.0,-.018,Math.sin(a)*3.0,g));t.rotation.y=-a+PI/4}
+ // the arcade, with iron chains hanging from three arches, each holding a glowing crucible
+ const mids=K.arcade(16,9.5),iron=M(0x1c1616,{metalness:.6,roughness:.5}),chain=K.inst(new THREE.BoxGeometry(1,1,1),iron,40);
+ mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,len=3+rnd()*1.5;K.put(chain,x,9.2-len/2,z,.08,len,.08);
+  mesh(new THREE.CylinderGeometry(.42,.3,.5,8),iron,x,9.2-len-.25,z,g);const gl=glow(0xff6a1a,1.6,.9);gl.position.set(x,9.2-len,z);g.add(gl)});
+ K.sideStumps();
+ // collapsed foundry floor half-sunk in the lava sea below the far rim
+ for(let i=0,n=0;i<140&&n<24;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
+  if(n%4===0)K.put(K.shaft,x,-3.6,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.3);else K.put(K.blk,x,-3.7-rnd()*.4,z,1.5+rnd()*2.5,.5+rnd()*.4,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.4,(rnd()-.5)*.4)}
+ // the great furnace: a basalt front in the gap between the two far side platforms, with a glowing furnace mouth and two lavafalls
+ const dark=M(0x1a1212,{roughness:1}),hot=new THREE.MeshBasicMaterial({color:0xff6a1a}),fall=new THREE.MeshBasicMaterial({color:0xff4a0a}),fa=-1.87;
+ const fr=new THREE.Group();fr.position.set(Math.cos(fa)*31,0,Math.sin(fa)*31);fr.lookAt(0,0,0);g.add(fr);
+ mesh(new THREE.BoxGeometry(24,40,3),dark,0,0,0,fr);
+ {const s=new THREE.Shape();s.moveTo(-12,0);s.lineTo(12,0);s.lineTo(0,8);s.lineTo(-12,0);mesh(new THREE.ExtrudeGeometry(s,{depth:3,bevelEnabled:false}).translate(0,0,-1.5),dark,0,20,0,fr)}
+ for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,44,5),dark,sx*13.4,-2,0,fr);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*13.4,23,0,fr).rotation.y=PI/4;
+  nos(mesh(new THREE.PlaneGeometry(2.2,12),fall,sx*7.5,0,1.6,fr));const fg=glow(0xff7a2a,6,.5);fg.position.set(sx*7.5,-3,2.5);fr.add(fg);
+  nos(mesh(new THREE.BoxGeometry(3.2,.8,1.4),dark,sx*7.5,6.2,1.6,fr))}
+ nos(mesh(new THREE.PlaneGeometry(8,12),hot,0,1,1.52,fr));const fm=mesh(gothArchG(),dark,0,-5,1.2,fr);fm.scale.set(5.2,7.2,1.2);
+ const mg=glow(0xff8a2a,22,.55);mg.position.set(0,2,4);fr.add(mg);
+ for(let i=0;i<5;i++)nos(mesh(new THREE.BoxGeometry(.25,9,.3),M(0x0e0a0a,{roughness:1}),-3+i*1.5,0,1.7,fr));
+ // ruined foundry walls further out, with glowing slit windows
+ for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*18,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
+  mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),hot,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
+ for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l)}
+ addAmb(g,ai,48,i=>glow(i%3?0xff7a2a:0xffc04a,.32,1),'rise',48);addAmb(g,ai,12,()=>glow(0x5a2a1a,6,.14,true),'fog',50);addAmb(g,ai,14,()=>glow(0x6a5a5a,.2,.6,true),'ash',40);
+ K.done()}
 function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
 function buildMolten(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x2a2222,0x322828,0x3a2e2c],inlay:0xc8501a,inlayE:0x8a2a00,pit:0xff5a0a},L);
@@ -792,7 +872,7 @@ function buildStorm(g,ai,L){
 const ARENAS=[
  {sky:[0x14080e,0x7a1c1c,0x1c1018],fog:0x2a161c,fn:34,ff:95,hemi:[0xa88a9a,0x1a0c10,.6],sun:[0xff9a80,.8],rock:0x5a5058,rim:0xe0404e,build:buildCathedral,build2:buildCathedralGothic,
   L:{c:[[0,0,15],[-25,-7,8],[3,-26,8],[19,11,5.5]],b:[[-14,-3,-18,-5,3.2],[1.5,-14.5,2.5,-19,3.2],[12,7,15,9.5,2.6]],h:[[6,-5,2.2],[-7,4,1.8],[-25,-7,2.2]]}},
- {sky:[0x120604,0xff5a12,0x3a0c04],fog:0x4a1606,fn:32,ff:90,hemi:[0xffb08a,0x2a0a04,.55],sun:[0xffb070,.75],rock:0x4a3632,rim:0xff7a2a,build:buildMolten,
+ {sky:[0x120604,0xff5a12,0x3a0c04],fog:0x4a1606,fn:32,ff:90,hemi:[0xffb08a,0x2a0a04,.55],sun:[0xffb070,.75],rock:0x4a3632,rim:0xff7a2a,build:buildMolten,build2:buildMoltenGothic,
   L:{c:[[0,0,13.5],[-20,-11,6.5],[10,-21,6],[20,7,5.5],[-12,19,5]],b:[[-11.5,-6,-15,-8.5,2.4],[5.5,-12.5,8,-16,2.4],[12.5,4.5,15.5,5.5,2.4],[-7,11.5,-9.5,15,2.4]],h:[[-5,-5,1.8],[6,4,1.5]]}},
  {sky:[0x040a12,0x1d5a58,0x08141a],fog:0x10282a,fn:30,ff:90,hemi:[0x9ae0d8,0x081414,.6],sun:[0xc8f4ff,.6],rock:0x56625e,rim:0x5af0e0,build:buildVale,
   L:{c:[[0,0,14.5],[-23,4,7],[1,-24,7],[17,-15,5]],b:[[-14,2,-17,3,3],[.5,-14,1,-18,3],[11,-9.5,13.5,-11.5,2.6]],h:[[5,5,1.4],[-6,-4,1.4],[8,-6,1.2],[-23,4,1.5],[1,-24,1.6]]}},
