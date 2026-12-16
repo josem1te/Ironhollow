@@ -344,7 +344,7 @@ const BOSSES=[
  {id:'seraph',n:'The Crimson Seraph',arena:'Sanctum of Embers',col:'#e8c25a',r:1.15,hpM:.95,weak:'storm',resist:'fire',d:'A winged saint in crimson. Golden blade combos, rains of light-swords, and dives from the sky.',moves:['swipe','dash','nova','swords','fly','avatar','ring'],tip:'Ranged hits knock her out of the sky. Swords fall in rows: find the gap. Parry her dive for a huge opening.'},
  {id:'dragon',n:'The Storm Wyrm',arena:'Stormcrown Ruins',col:'#ff4a5a',r:2.4,hpM:1.6,weak:'frost',resist:'storm',d:'An ancient storm dragon. Sweeping breath, red lightning, tail sweeps and strafing flights.',moves:['bite','tail','breath','storm','buffet','flyrun','warp'],tip:'Raise an earth wall and hide behind it: walls block his breath. Never stand behind him.'}];
 const BOONS=[{id:'dmg',n:'Whetstone',d:'+15% damage.'},{id:'hp',n:'Heart of iron',d:'+20 max health.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight.'},{id:'st',n:'Second wind',d:'Stamina recovers 25% faster.'},{id:'cd',n:'Quickened rite',d:'Skill cooldown 25% shorter.'},{id:'rally',n:'Bloodlust',d:'Rally regains 50% more health.'},{id:'parry',n:'Steady hand',d:'Parry window 40% wider.'},{id:'item',n:'Deep pockets',d:'+2 quick items each fight.'}];
-const PRICE={axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
+const PRICE={rend:800,axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
 let SAVE={echo:500,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
@@ -379,6 +379,7 @@ const TIERS=[
 const ELN={phys:'physical',storm:'storm',frost:'frost',fire:'fire'};
 const WPNS=[
  {id:'gsword',n:'Ruin greatsword',for:['vael'],t:'melee',d:'The blade he swore on. Balanced, long and cruel.',m:{dmg:1,spd:1,poise:1,reach:0,arc:1,lunge:1},s:'Balanced reach, speed and poise.'},
+ {id:'rend',n:'Bloodletter',for:['vael'],t:'melee',d:'A thin, dark blade. The cuts keep bleeding after it lands.',m:{dmg:.9,spd:.88,poise:.75,reach:.1,arc:1,lunge:1.1},bleed:.8,s:'12% faster swings, lighter poise damage. Every hit builds bleed, even uninfused.',look:{pal:{14:'#12050a',15:'#2e0812',16:'#6a1020',17:'#d8384a'},trail:[.8,.05,.12],mist:0x5a0410}},
  {id:'axe',n:'Headsman axe',for:['vael'],t:'melee',d:'Heavy enough to end an argument. Slow, short, and it breaks guards.',m:{dmg:1.35,spd:1.25,poise:1.6,reach:-.1,arc:1.15,lunge:.8},s:'+35% damage, +60% poise damage, 25% slower swings.'},
  {id:'spear',n:'Pilgrim spear',for:['vael'],t:'melee',d:'Carried to the cathedral by a hundred dead pilgrims. Long and narrow.',m:{dmg:.9,spd:.85,poise:.8,reach:1.3,arc:.55,lunge:1.6},s:'Much longer reach and lunge, faster thrusts, narrow arc.'},
  {id:'xbow',n:'Siege crossbow',for:['vael','wren'],t:'ranged',d:'A wall-breaker cut down to carry. Slow bolts that hit like a hammer.',s:'Slow, heavy bolts. Hold for a piercing bolt.'},
@@ -395,6 +396,8 @@ let best={},sel={h:0,b:0},pixel=true,LOOK={};
 try{best=JSON.parse(localStorage.getItem('ih3-best')||'{}')||{};const s=JSON.parse(localStorage.getItem('ih3-sel')||'null');if(s&&HEROES[s.h]&&BOSSES[s.b])sel=s;pixel=localStorage.getItem('ih3-px')!=='0';LOOK=JSON.parse(localStorage.getItem('ih5-look')||'{}')||{}}catch(e){}
 HEROES.forEach(h=>{LOOK[h.id]=Object.assign({helm:'class',cape:'class',pal:'class',item:'bomb',wpn:WDEF[h.id],inf:'none'},LOOK[h.id]||{});if(!WPNS.some(w=>w.id===LOOK[h.id].wpn&&w.for.includes(h.id)))LOOK[h.id].wpn=WDEF[h.id];if(!INFS.some(x=>x.id===LOOK[h.id].inf))LOOK[h.id].inf='none'});
 const curW=()=>WPNS.find(w=>w.id===LOOK[HEROES[sel.h].id].wpn)||WPNS[0],curI=()=>INFS.find(x=>x.id===LOOK[HEROES[sel.h].id].inf)||INFS[0];
+// v0.28: a weapon with built-in bleed (W.bleed) builds the bleed meter on its own; with the Bleed infusion it builds faster; another infusion replaces it
+const effI=()=>{const I=curI();return curW().bleed&&I.id==='none'?INFS.find(x=>x.id==='bleed'):I},effRate=()=>{const W=curW(),I=curI();return W.bleed?(I.id==='none'?W.bleed:I.id==='bleed'?1+W.bleed:1):1};
 const heroEl=()=>curI().el||HEROES[sel.h].el;
 const wtype=kind=>{const h=HEROES[sel.h];return kind!=='skill'&&LOOK[h.id].wpn==='xbow'?'bow':h.w};
 const saveLook=()=>{try{localStorage.setItem('ih5-look',JSON.stringify(LOOK))}catch(e){}};
@@ -1568,15 +1571,19 @@ function mkSpr(id){const b=SPRITE_BUILDERS[id](),C=6,R=b.order.length,cv=documen
  const trail=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));trail.frustumCulled=false;trail.visible=false;trail.renderOrder=3;S.add(trail);
  return {id,b,C,R,tex,mat,sp,sh,cv,rowI:Object.fromEntries(b.order.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
 const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h);const VS=SPR.vael;
+// v0.28: weapons with a `look` recolor the sprite's weapon ramp (palette slots 14-17), the swing trail and add a mist off the tip
+function sprPaint(V,over){const b=V.b,cv=V.cv,cx=cv.getContext('2d'),im=cx.createImageData(cv.width,cv.height);const pal=b.PAL.map((h,i)=>{h=(over&&over[i])||h;return h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null});
+ b.order.forEach((k,r)=>b.rows[k].forEach((g,c)=>{for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++){const v=g[y*b.FW+x];if(!v)continue;const q=pal[v],i=((r*b.FH+y)*cv.width+c*b.FW+x)*4;im.data[i]=q[0];im.data[i+1]=q[1];im.data[i+2]=q[2];im.data[i+3]=255}}));cx.putImageData(im,0,0);V.tex.needsUpdate=true}
+function wpnLook(V,h){const W=WPNS.find(w=>w.id===LOOK[h.id].wpn),L=W&&W.look,k=L?W.id:'';if(V.wk===k)return;const was=V.wk;V.wk=k;if(L||was)sprPaint(V,L&&L.pal);V.trailC=L&&L.trail;V.mist=L&&L.mist}
 const _ac=new THREE.Color(),_cr=new THREE.Vector3(),_cu=new THREE.Vector3(),_cd=new THREE.Vector3(),_w1=new THREE.Vector3(),_w2=new THREE.Vector3();
 function sprW(V,px,py,out){const sc=V.sp.scale.x/V.b.FW;out.copy(V.sp.position).addScaledVector(_cr,(px-40)*(V.curFlip?-1:1)*sc).addScaledVector(_cu,(V.b.FH-3-py)*sc);return out}
 // face the sprite toward the screen direction it is moving/attacking in; back rows when facing away from the camera
 function sprFace(V,fa){cam.getWorldDirection(_cd);_cd.y=0;_cd.normalize();const fx=Math.sin(fa),fz=Math.cos(fa),scx=fx*-_cd.z+fz*_cd.x,dep=fx*_cd.x+fz*_cd.z;if(Math.abs(scx)>.12)V.flip=scx<0;if(dep>.3)V.back=true;else if(dep<.05)V.back=false}
 // weapon trail: per-frame tip pixels, arc-interpolated between frames, projected into the world
-function sprTrail(V,row,fi,active,dt){const col=V.b.trail;_cr.setFromMatrixColumn(cam.matrixWorld,0);_cu.setFromMatrixColumn(cam.matrixWorld,1);const S2=V.samples;
+function sprTrail(V,row,fi,active,dt){const col=V.trailC||V.b.trail;_cr.setFromMatrixColumn(cam.matrixWorld,0);_cu.setFromMatrixColumn(cam.matrixWorld,1);const S2=V.samples;
  const g=active&&col?V.b.rows[row][fi]:null;
  if(g&&g.tip){const k=row+':'+fi,L=V.last;if(!L||L.k!==k){const piv=[40,40];const steps=L&&L.row===row?7:1;for(let s=1;s<=steps;s++){const u=s/steps,lerpP=(a,b)=>{if(!L||L.row!==row)return b;const pa=Math.atan2(a[1]-piv[1],a[0]-piv[0]),pb=Math.atan2(b[1]-piv[1],b[0]-piv[0]);let d=pb-pa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const ra=Math.hypot(a[0]-piv[0],a[1]-piv[1]),rb=Math.hypot(b[0]-piv[0],b[1]-piv[1]),an=pa+d*u,r=ra+(rb-ra)*u;return [piv[0]+Math.cos(an)*r,piv[1]+Math.sin(an)*r]};
-   const h=lerpP(L?[L.t[0],L.t[1]]:null,[g.tip[0],g.tip[1]]),t=lerpP(L?[L.t[2],L.t[3]]:null,[g.tip[2],g.tip[3]]);sprW(V,h[0],h[1],_w1);sprW(V,t[0],t[1],_w2);S2.push([_w1.x,_w1.y,_w1.z,_w2.x,_w2.y,_w2.z]);if(S2.length>V.TN)S2.shift()}V.last={k,row,t:g.tip}}}
+   const h=lerpP(L?[L.t[0],L.t[1]]:null,[g.tip[0],g.tip[1]]),t=lerpP(L?[L.t[2],L.t[3]]:null,[g.tip[2],g.tip[3]]);sprW(V,h[0],h[1],_w1);sprW(V,t[0],t[1],_w2);S2.push([_w1.x,_w1.y,_w1.z,_w2.x,_w2.y,_w2.z]);if(S2.length>V.TN)S2.shift();if(V.mist&&Math.random()<.45)burst(_w2.x,_w2.y,_w2.z,V.mist,1,.7,.32,true,.5,1.2)}V.last={k,row,t:g.tip}}}
  else{V.last=null;if(S2.length)S2.splice(0,Math.max(1,Math.ceil(S2.length*dt*12)))}
  if(S2.length>1&&col){const P2=V.tg.attributes.position.array,C2=V.tg.attributes.color.array,n=S2.length;for(let k=0;k<V.TN;k++){const q=S2[Math.min(n-1,k)],fa=k<n?k/(n-1):0;P2.set(q,k*6);C2.set([col[0]*fa*.45,col[1]*fa*.45,col[2]*fa*.45,col[0]*fa*.9,col[1]*fa*.9,col[2]*fa*.9],k*6)}V.tg.attributes.position.needsUpdate=V.tg.attributes.color.needsUpdate=true;V.trail.visible=true}else V.trail.visible=false}
 // ---------- 3D Vael v2 (stylized low-poly, 128px canvas-painted pixel textures) — alternate to sprite Vael
@@ -2258,7 +2265,7 @@ function upShots(dt){
   if(k>=1){S.remove(q.m);S.remove(q.mk);meteors.splice(i,1);sfx('explode');sfx('boom');flash(q.x,1,q.z,0xffc060,10,.25);shock(q.x,q.z,3.6,0xff7a2a,.4);burst(q.x,.6,q.z,0xffa04a,30,8,.9);burst(q.x,.4,q.z,0x3a2a22,14,7,.7,true,.9,14);smoke(q.x,.8,q.z,12,0x2a1e1e,2.2);decal(q.x,q.z,3.2,0x0a0504,6,.8);lingerFire(q.x,q.z,2,3);G.shake=Math.max(G.shake,.7);slow(.16);
    aoeMins(q.x,q.z,3.4,60);if(!gone()&&!B.dead&&Math.hypot(B.pos.x-q.x,B.pos.z-q.z)<B.r+2.6){hitBoss(55,40,q.x,q.z,0xff8a2a,true,'fire');burnBoss(4)}}}
 }
-function infBuild(dmg){const I=curI();if(I.id==='none'||B.dead||!G||!G.run)return;B.bu=(B.bu||0)+dmg*.6;B.bs=0;const th=100*(1+.2*G.T.tier);if(B.bu<th)return;B.bu=0;const x=B.pos.x,z=B.pos.z;
+function infBuild(dmg){const I=effI();if(I.id==='none'||B.dead||!G||!G.run)return;B.bu=(B.bu||0)+dmg*.6*effRate();B.bs=0;const th=100*(1+.2*G.T.tier);if(B.bu<th)return;B.bu=0;const x=B.pos.x,z=B.pos.z;
  if(I.id==='fire'){if(BD.resist==='fire'){num(x,5,z,'Resisted','');return}B.burn=Math.max(B.burn,5);num(x,5,z,'Ignited','crit big');flash(x,2,z,0xff7a2a,5);burst(x,2,z,0xff7a2a,20,5,.6);sfx('fire')}
  else if(I.id==='bleed'){const d=Math.round(30+B.max*.07);sfx('visceral');burst(x,2,z,0x9a0a14,30,6,.6,true,.9,12);decal(x,z,2,0x4a0408,8,.7);hitBoss(d,0,x,z,0xd0283a,true,'');num(x,5.4,z,'Hemorrhage','crit big')}
  else if(I.id==='frost'){B.fb=6;sfx('ice');iceBurst(x,z,10,B.r+.6,.7);num(x,5,z,'Frostbite','crit big')}
@@ -2818,7 +2825,7 @@ function animModels(dt,tt){
  for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=false;if(!V0active(k))SPR[k].trail.visible=false}
  {const arm=UI==='armory';SPRU.rimCol.value.copy(rim.color);SPRU.rimMix.value=arm?0:.8;if(arm)SPRU.amb.value.setRGB(1,1,1);else{const c=hemi.color,m=Math.max(c.r,c.g,c.b,.01);SPRU.amb.value.setRGB(1,1,1).lerp(_ac.setRGB(c.r/m,c.g/m,c.b/m),.3).multiplyScalar(1.05)}}
  const useV3=h.id==='vael'&&VMODE==='3d',V=spriteOn&&!useV3?SPR[h.id]:null;
- if(V){hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
+ if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
   setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(s1|s2|s3|heavy)/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
@@ -2938,7 +2945,7 @@ function hud(dt){
  if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' echoes';
  const bh=B.hp/B.max,ph=P.hp/P.max;
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
- el.bhp.style.width=bh*100+'%';el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=curI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
+ el.bhp.style.width=bh*100+'%';el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
  el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';
  el.wc.textContent=walls.length+'/3';el.bB.classList.toggle('no',P.st<22);
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=P.cd>0?Math.ceil(P.cd)+'s':'ready';
