@@ -383,7 +383,7 @@ const TIERS=[
 const ELN={phys:'physical',storm:'storm',frost:'frost',fire:'fire'};
 const WPNS=[
  {id:'gsword',n:'Ruin greatsword',for:['vael'],t:'melee',d:'The blade he swore on. Balanced, long and cruel.',m:{dmg:1,spd:1,poise:1,reach:0,arc:1,lunge:1},s:'Balanced reach, speed and poise.'},
- {id:'rend',n:'Bloodletter',for:['vael'],t:'melee',d:'A thin, dark blade. The cuts keep bleeding after it lands.',m:{dmg:.9,spd:.88,poise:.75,reach:.1,arc:1,lunge:1.1},bleed:.8,s:'12% faster swings, lighter poise damage. Every hit builds bleed, even uninfused.',look:{pal:{14:'#12050a',15:'#2e0812',16:'#6a1020',17:'#d8384a'},trail:[.8,.05,.12],mist:0x5a0410}},
+ {id:'rend',n:'Bloodletter',for:['vael'],t:'melee',d:'A jagged blade, crusted with old blood. The cuts keep bleeding after it lands.',m:{dmg:.9,spd:.88,poise:.75,reach:.1,arc:1,lunge:1.1},bleed:.8,s:'12% faster swings, lighter poise damage. Every hit builds bleed, even uninfused.',look:{pal:{14:'#160a0c',15:'#3e2a2c',16:'#6e5654',17:'#c2aca6'},trail:[.8,.05,.12],mist:0x5a0410}},
  {id:'axe',n:'Headsman axe',for:['vael'],t:'melee',d:'Heavy enough to end an argument. Slow, short, and it breaks guards.',m:{dmg:1.35,spd:1.25,poise:1.6,reach:-.1,arc:1.15,lunge:.8},s:'+35% damage, +60% poise damage, 25% slower swings.'},
  {id:'spear',n:'Pilgrim spear',for:['vael'],t:'melee',d:'Carried to the cathedral by a hundred dead pilgrims. Long and narrow.',m:{dmg:.9,spd:.85,poise:.8,reach:1.3,arc:.55,lunge:1.6},s:'Much longer reach and lunge, faster thrusts, narrow arc.'},
  {id:'xbow',n:'Siege crossbow',for:['vael','wren'],t:'ranged',d:'A wall-breaker cut down to carry. Slow bolts that hit like a hammer.',s:'Slow, heavy bolts. Hold for a piercing bolt.'},
@@ -392,6 +392,7 @@ const WPNS=[
  {id:'frostaff',n:'Rime staff',for:['isolde'],t:'staff',d:'A staff that has never once been warm.',s:'Homing frost bolts.'},
  {id:'embstaff',n:'Ember staff',for:['ashka'],t:'staff',d:'The coal at its tip has burned since before she was born.',s:'Burning fireballs.'}];
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
+const VAEL_WK=['rend','axe','spear'];// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const INFS=[{id:'none',n:'Uninfused',col:'#9a9aa8',hex:0xffffff,d:'Your weapon as it was forged. Uses your class element.'},
  {id:'fire',n:'Fire',col:'#ff8a3a',hex:0xff7a2a,el:'fire',d:'Hits build up heat. When it peaks, the boss burns for 5 seconds.'},
  {id:'bleed',n:'Bleed',col:'#d0283a',hex:0xd0283a,el:'phys',d:'Hits open wounds. When it peaks, it bursts for 30 plus 7% of max health.'},
@@ -1173,13 +1174,38 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
    const len=q.slen||34;seg(g,h[0]+dx*3,h[1]+dy*3,h[0]+dx*(len-6),h[1]+dy*(len-6),4,SR);seg(g,h[0]+dx*(len-7),h[1]+dy*(len-7),h[0]+dx*len,h[1]+dy*len,2.4,SR);
    seg(g,h[0]+dx*6,h[1]+dy*6,h[0]+dx*(len-9),h[1]+dy*(len-9),1,[11,12,12,13],false);
    for(let i=8;i<len-10;i+=7)put(g,h[0]+dx*i,h[1]+dy*i,13);setTip(g,[h[0]+dx*4,h[1]+dy*4],[h[0]+dx*len,h[1]+dy*len])};
+  // v0.30 weapon shapes (q.wk): each Vael weapon gets its own silhouette; poses are shared with the greatsword
+  const weapon=()=>{if(q.sw==null)return;const wk=q.wk;if(!wk)return sword();const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand,
+    at=(u,v)=>[h[0]+dx*u+px*v,h[1]+dy*u+py*v],S=(u0,v0,u1,v1,w,r,e)=>{const p0=at(u0,v0),p1=at(u1,v1);seg(g,p0[0],p0[1],p1[0],p1[1],w,r,e)},Pt=(u,v,c)=>{const p=at(u,v);put(g,p[0],p[1],c)},Pl=(pts,r)=>poly(g,pts.map(([u,v])=>at(u,v)),r);
+   if(wk==='rend'){// Bloodletter: a jagged, serrated blade crusted with blood, wrapped grip, hooked pommel
+    const len=(q.slen||34)+1;
+    S(-5,0,2,0,3,LR);for(let i=-4;i<2;i+=2)Pt(i,.8,15);S(-5,0,-7,2.2,2,SR,false);Pt(-7.4,2.6,17);
+    S(2,-4,2,4,2,SR,false);S(2,4,5,6.5,1.6,SR,false);S(2,-4,4,-5.5,1.4,SR,false);
+    Pl([[3,-3.2],[len*.5,-3.8],[len-5,-2.2],[len,0],[len-5,2],[len*.5,3.4],[3,3]],SR);
+    for(let i=6,k=0;i<len-5;i+=3.5,k++){const s=k%2?1:-1,w=2.6+(k%3===0?1.6:0);S(i,s*3,i+2.8,s*(3+w),1.8,SR,false);Pt(i+2.8,s*(3+w),16)}
+    for(let i=5;i<len-4;i+=2)Pt(i,Math.sin(i*.7)*1.1,i%4?11:12);for(const [u,v] of [[9,2],[15,-2],[21,1.5],[27,-1.5]])if(u<len-3)Pt(u,v,12);
+    setTip(g,at(4,0),at(len,0));return}
+   if(wk==='axe'){// war axe: long iron-bound haft, one great crescent blade with a hooked spur behind
+    const len=(q.slen||34)*.95,c=len-5;
+    blob(g,...at(-7,0),1.6,1.6,SR,false);S(-6,0,len-1,0,3,LR);for(const u of [-4,len*.45,c-4])S(u,-1.8,u,1.8,1.4,SR,false);
+    const K=1.45,A=(u,v)=>[c+u*K,v*K];
+    Pl([A(-4,1.2),A(-9,6),A(-8,9.5),A(-4,11),A(1,11.6),A(6,10.6),A(8,8),A(4,4.5),A(3,1.2)],SR);
+    const E=(a,b)=>S(...A(...a),...A(...b),1.4,[17,17],false);E([-8,9.5],[-4,11]);E([-4,11],[1,11.6]);E([1,11.6],[6,10.6]);Pt(...A(-2,6),14);Pt(...A(1,7),14);Pt(...A(-1,4),14);
+    Pl([A(-1,-1.2),A(1,-6),A(4,-7.5),A(2.5,-5),A(2,-1.2)],SR);S(...A(2,0),...A(6,0),2.4,SR,false);Pt(...A(6.3,0),17);
+    setTip(g,at(c,0),at(...A(1,11.6)));return}
+   if(wk==='spear'){// pilgrim spear: long ash shaft, iron butt cap, lugs and a leaf blade
+    const len=(q.slen||34)*1.3;
+    S(-14,0,len-9,0,2.4,LR);blob(g,...at(-14.5,0),1.4,1.4,SR,false);S(len-11,-3,len-11,3,1.6,SR,false);Pt(len-12,3.6,12);Pt(len-13,4.2,11);
+    Pl([[len-10,-1.5],[len-6,-3.2],[len-2,-2],[len+2,0],[len-2,2],[len-6,3.2],[len-10,1.5]],SR);S(len-9,0,len+1,0,1,[17,17],false);
+    setTip(g,at(len-10,0),at(len+2,0));return}
+   sword()};
   const cape=over=>{if(q.curl)return;const cl=q.cape||0,f=q.flut||0,t=P(-5,-19),t2=P(4,-18),bot=Math.min(78,hy+21-cl*7);
    const x0=over?hx+9-cl*3:hx+3-cl*5,x1=over?hx-11-cl*14:hx-12-cl*15;
    const pts=[over?P(7,-18):t2,[x0,bot-3]];for(let i=0;i<=8;i++){const u=i/8,x=x0+(x1-x0)*u,y=bot-5*u*cl+(i%2?-4:1)+Math.sin(f+i*1.7)*1.5;pts.push([x,y])}pts.push([x1-2,hy-4-cl*6]);pts.push(P(-9,-14));pts.push(t);poly(g,pts,CR);
    seg(g,x0-1,bot-6,x1+3,bot-6-5*cl,1,[10,10,11,11],false);if(over){seg(g,...P(1,-17),hx+1-cl*6,bot-4,1,[6,6],false);seg(g,...P(-4,-17),hx-6-cl*9,bot-5,1,[6,6],false)}};
   const hold=()=>{const [e,hn]=limb(sh,q.aF??.3,q.eF??.25,8,8,5,AR);blob(g,hn[0],hn[1],2.3,2.3,AR);q.hand=hn};
   if(!back)cape(false);
-  if(q.swBack){hold();sword()}
+  if(q.swBack){hold();weapon()}
   leg(q.lB??-.15,q.kB??.1,-2,AD);
   blob(g,shB[0]-1,shB[1],5.2,4,AD);const [, hb]=limb(shB,q.aB??-.1,q.eB??.3,8,8,5,AD);blob(g,hb[0],hb[1],2.2,2.2,AD);
   poly(g,[P(-8,-18),P(9,-18),P(6,-2),P(-5,-2)],AR);
@@ -1195,17 +1221,22 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
   seg(g,...P(-5.5,-31.5),...P(7.5,-31.5),2,[3,4,5],false);
   [[-5,5],[-3,8],[-1,4],[1,10],[3,5],[5,8],[7,4]].forEach(([x,h])=>{const b=P(x,-32),t=P(x,-32-h);seg(g,b[0],b[1],t[0],t[1],1.6,[3,4,5],false);put(g,t[0],t[1],17)});
   blob(g,sh[0]+1,sh[1],6.4,4.6,AR);blob(g,sh[0]+2,sh[1]+4,5.2,3.6,AR);blob(g,sh[0]+2.6,sh[1]+7.2,4,2.8,AR);seg(g,sh[0]-4,sh[1]-2,sh[0]+6,sh[1]-3,1,[5,5],false);
-  if(!q.swBack){hold();sword()}
+  if(!q.swBack){hold();weapon()}
   return g}
- const base={},pose=o=>Object.assign({},base,o),rows={};
+ const base={},pose=o=>Object.assign({},base,o);
+ // one full set of rows per weapon shape, all from the same poses (dr = draw with the weapon kind mixed in)
+ const make=draw=>{const rows={};
  idleRun(draw,base,rows,{idle:i=>({aF:.35,eF:.2,sw:.78}),run:s=>({aF:-.35+s*.2,eF:.2,sw:2.35})});
  rows.s1=[draw(pose({lean:-.1,aF:-.2,eF:.3,sw:2.7,slen:32,swBack:true,aB:.2,lF:.2,lB:-.3,cape:.2})),draw(pose({lean:.22,cr:2,aF:1.55,eF:.05,sw:-.08,aB:.7,lF:.55,kF:.2,lB:-.45,cape:.45,flut:1,tab:-2})),draw(pose({lean:.3,cr:2,aF:1.15,eF:.1,sw:.65,aB:.8,lF:.5,kF:.2,lB:-.45,cape:.55,flut:2,tab:-2}))];
  rows.s2=[draw(pose({lean:.15,cr:4,aF:.55,eF:.2,sw:1.4,slen:32,aB:.3,lF:.4,kF:.4,lB:-.4,cape:.3,flut:1})),draw(pose({lean:-.08,cr:1,aF:2.55,eF:.05,sw:-1.05,slen:31,aB:.4,lF:.35,lB:-.3,cape:.35,flut:2})),draw(pose({lean:-.16,aF:3.0,eF:.05,sw:-1.55,slen:30,aB:.2,lF:.25,lB:-.25,cape:.25,flut:3}))];
  rows.s3=[draw(pose({lean:-.22,cr:2,aF:3.0,eF:.1,sw:-2.35,slen:32,swBack:true,aB:.5,lF:.3,lB:-.4,cape:.25})),draw(pose({lean:.3,cr:3,aF:1.65,eF:0,sw:.2,aB:.9,lF:.65,kF:.25,lB:-.55,cape:.6,flut:2,tab:-3})),draw(pose({lean:.38,cr:4,aF:1.05,eF:.1,sw:1.0,aB:.9,lF:.65,kF:.35,lB:-.55,cape:.6,flut:3,tab:-3}))];
  rows.heavy=[draw(pose({lean:-.22,cr:2,aF:3.0,eF:.1,sw:-2.35,slen:32,swBack:true,aB:.5,lF:.3,lB:-.4,cape:.25})),draw(pose({lean:.34,cr:3,aF:1.7,eF:0,sw:.05,aB:1,lF:.75,kF:.25,lB:-.6,cape:.7,flut:2,tab:-3})),draw(pose({lean:.46,cr:6,aF:.85,eF:.15,sw:1.3,aB:1.1,lF:.8,kF:.6,lB:-.7,kB:.3,cape:.95,flut:4,tab:-4}))];
  commonRows(o=>draw(Object.assign({sw:o.curl?null:o.down?1.45:o.hurt?.3:1.2,slen:o.down?30:34},o)),base,rows);
- const post=R=>{const {smear}=K_,sm=(g,a0,a1,r0,r1,dy)=>smear(g,44,37+(dy||0),r0,r1,a0,a1);for(const s of ['','B']){sm(R['s1'+s][1],-1.5,.35,27,33,4);sm(R['s2'+s][1],1.1,-1.15,26,32);sm(R['s3'+s][1],-2.3,.5,26,35);sm(R['heavy'+s][1],-2.2,.35,27,36,2)}};
- return {PAL,order:ORDER,rows,post,trail:[.88,.25,.3],acc:0xe0404e};
+ return rows};
+ const rows=make(draw),order=ORDER.slice();
+ for(const wk of VAEL_WK){const r=make(q=>draw(Object.assign({},q,{wk})));for(const k of ORDER){rows[wk+'_'+k]=r[k];order.push(wk+'_'+k)}}
+ const post=R=>{const {smear}=K_,sm=(g,a0,a1,r0,r1,dy)=>smear(g,44,37+(dy||0),r0,r1,a0,a1);for(const p of ['',...VAEL_WK.map(w=>w+'_')])for(const s of ['','B']){const k=p==='spear_'?6:p==='axe_'?-2:0;sm(R[p+'s1'+s][1],-1.5,.35,27+k,33+k,4);sm(R[p+'s2'+s][1],1.1,-1.15,26+k,32+k);sm(R[p+'s3'+s][1],-2.3,.5,26+k,35+k);sm(R[p+'heavy'+s][1],-2.2,.35,27+k,36+k,2)}};
+ return {PAL,order,rows,post,trail:[.88,.25,.3],acc:0xe0404e};
 }
 
 // ================= WREN · storm ranger · electric blue-white =================
@@ -3043,7 +3074,8 @@ function animModels(dt,tt){
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
   if(h.id==='wren'&&LOOK.wren.wpn==='fangs'&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw')))row=DAGROW[row];
-  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(s1|s2|s3|heavy|k[123h])/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
+  if(h.id==='vael'&&VAEL_WK.includes(LOOK.vael.wpn)&&V.rowI[LOOK.vael.wpn+'_'+row]!=null)row=LOOK.vael.wpn+'_'+row;
+  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}
  V3.g.visible=false;
  if(!V){const cs=SPR.vael.sh;cs.visible=!p.fell&&!(run&&p.dead&&false);cs.position.set(hm.g.position.x,.035,hm.g.position.z);const air=Math.max(0,(useV3?V3.m.position.y:hm.m.position.y)-.98);const k=Math.max(.5,1-air*.6)*(UI==='armory'?.85:1);cs.scale.set(1.25*k,1,.75*k*1.1)}
