@@ -1687,6 +1687,24 @@ const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h);con
 // v0.28: weapons with a `look` recolor the sprite's weapon ramp (palette slots 14-17), the swing trail and add a mist off the tip
 function sprPaint(V,over){const b=V.b,cv=V.cv,cx=cv.getContext('2d'),im=cx.createImageData(cv.width,cv.height);const pal=b.PAL.map((h,i)=>{h=(over&&over[i])||h;return h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null});
  b.order.forEach((k,r)=>b.rows[k].forEach((g,c)=>{for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++){const v=g[y*b.FW+x];if(!v)continue;const q=pal[v],i=((r*b.FH+y)*cv.width+c*b.FW+x)*4;im.data[i]=q[0];im.data[i+1]=q[1];im.data[i+2]=q[2];im.data[i+3]=255}}));cx.putImageData(im,0,0);V.tex.needsUpdate=true}
+// ---------- hub NPCs (v0.28): a knight at the forge and a mage at the shrine, built from the hero kit with their own palettes.
+// No names or dialogue until the lore bible. Placed in their station's local space, so they follow the station in every hub look.
+const NPCS=[];
+{const knight={2:'#1c2026',3:'#363c46',4:'#5a626e',5:'#98a2ae',6:'#0c1018',7:'#141e2c',8:'#1e2c42',9:'#2a3e5c',10:'#4a3410',11:'#8a6a20',12:'#d8b040',13:'#ffe08a',18:'#a8b4c8'},
+  mage={2:'#140a1c',3:'#26123a',4:'#3c1e5a',5:'#5a2e82',6:'#0c0610',7:'#180c22',8:'#261436',9:'#34204a',10:'#5a3a10',11:'#a07020',12:'#e8c25a',13:'#fff0b0',18:'#b8a0e0'};
+ const add=(id,pal,st,lx,lz,face,act)=>{const V=mkSpr(id);sprPaint(V,pal);V.trail.visible=false;NPCS.push({V,st,lx,lz,face,act,t:0,next:1.5+Math.random()*2,ph:Math.random()*9,hit:false})};
+ add('vael',knight,'forge',1.95,.35,-PI/2,'strike');add('isolde',mage,'shrine',-1.75,.35,PI*.75,'idle')}
+const _nv=new THREE.Vector3();
+function npcPos(n){const st=HUBST.find(s=>s.id===n.st);st.g.updateMatrixWorld();return st.g.localToWorld(_nv.set(n.lx,0,n.lz))}
+function npcTick(dt,tt){const on=UI==='hub'&&HUBART.mode!=='old';
+ for(const n of NPCS){const V=n.V;V.sp.visible=V.sh.visible=on;if(!on)continue;const st=HUBST.find(s=>s.id===n.st),w=npcPos(n);
+  V.sp.position.set(w.x,0,w.z);V.sh.position.set(w.x,.035,w.z);sprFace(V,st.g.rotation.y+n.face);V.sp.scale.set(V.b.FW*.04,V.b.FH*.04,1);V.mat.color.setRGB(1,1,1);V.mat.rotation=0;
+  let row='idle',fi=Math.floor((tt*4.5+n.ph))%V.b.rows.idle.length;
+  if(n.act==='strike'){n.next-=dt;if(n.next<=0){n.t+=dt;const T=n.t;if(T<.45)fi=0;else if(T<.58)fi=1;else fi=2;row='heavy';
+    if(T>=.58&&!n.hit){n.hit=true;const a=st.g.localToWorld(_nv.set(1.15,.8,-.05));burst(a.x,a.y,a.z,0xffc06a,10,3.2,.3,false,.45,7);burst(a.x,a.y,a.z,0xff7a2a,5,2,.4,false,.35,4);sfx('hit',.25)}
+    if(T>1.1){n.t=0;n.hit=false;n.next=1.8+Math.random()*2.4}}}
+  else if(st.orb){st.orb.material.opacity=.75+.2*Math.sin(tt*2+n.ph)}
+  setFrame(V,row,fi,V.flip)}}
 function wpnLook(V,h){const W=WPNS.find(w=>w.id===LOOK[h.id].wpn),L=W&&W.look,k=L?W.id:'';if(V.wk===k)return;const was=V.wk;V.wk=k;if(L||was)sprPaint(V,L&&L.pal);V.trailC=L&&L.trail;V.mist=L&&L.mist}
 const _ac=new THREE.Color(),_cr=new THREE.Vector3(),_cu=new THREE.Vector3(),_cd=new THREE.Vector3(),_w1=new THREE.Vector3(),_w2=new THREE.Vector3();
 function sprW(V,px,py,out){const sc=V.sp.scale.x/V.b.FW;out.copy(V.sp.position).addScaledVector(_cr,(px-40)*(V.curFlip?-1:1)*sc).addScaledVector(_cu,(V.b.FH-3-py)*sc);return out}
@@ -2091,6 +2109,7 @@ function upHub(dt,tt){
  const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
  for(const o of hubSolid){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
+ if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
  if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
@@ -2938,6 +2957,7 @@ function animModels(dt,tt){
  if(hm.flame){const f=.7+Math.random()*.25;hm.flame.scale.set(f,f*1.3,1)}
  hm.A.emissive.setRGB(p.hurt>0?.7:0,p.hurt>0?.1:0,p.hurt>0?.1:0);
  for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=false;if(!V0active(k))SPR[k].trail.visible=false}
+ npcTick(dt,tt);
  {const arm=UI==='armory';SPRU.rimCol.value.copy(rim.color);SPRU.rimMix.value=arm?0:.8;if(arm)SPRU.amb.value.setRGB(1,1,1);else{const c=hemi.color,m=Math.max(c.r,c.g,c.b,.01);SPRU.amb.value.setRGB(1,1,1).lerp(_ac.setRGB(c.r/m,c.g/m,c.b/m),.3).multiplyScalar(1.05)}}
  const useV3=h.id==='vael'&&VMODE==='3d',V=spriteOn&&!useV3?SPR[h.id]:null;
  if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
