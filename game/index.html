@@ -29,6 +29,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #hud.on{display:block}
 .boss{max-width:560px;margin:0 auto 10px;padding:0 64px;text-align:center}
 .boss b{font-family:Cinzel,serif;font-size:15px;text-shadow:0 2px 6px #000}
+.boss{transition:opacity .3s}#hud.bunder .boss{opacity:.4}
 .bar{position:relative;height:10px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.22);overflow:hidden;margin-top:4px}
 .bar i{position:absolute;inset:0 auto 0 0;width:100%}
 .bar .lag{background:var(--gold);opacity:.75}
@@ -65,7 +66,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 <div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div>
 
 <style>
-#ctl{display:none}#ctl.on{display:block}
+#ctl{display:none}#ctl.on{display:block}#ctl{transition:opacity .35s}#ctl.intro{opacity:0;pointer-events:none}#ctl.intro *{pointer-events:none}
 #pad{position:fixed;left:0;bottom:0;width:55%;height:68%;touch-action:none}
 #base{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);transform:translate(-50%,-50%);display:none;pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(243,236,228,.55);transform:translate(-50%,-50%)}
@@ -183,6 +184,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
  .lab{margin:8px 0 6px;font-size:16px}
  .proto{display:none}
  #toast{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));max-width:min(380px,42vw);font-size:13px}
+ /* the boss tip sits under the boss bar instead of over the floor where attacks land */
+ #toast.tip{top:calc(62px + env(safe-area-inset-top));bottom:auto}
+ /* slimmer boss bar so tall and flying bosses have more headroom */
+ .boss{max-width:min(46vw,460px);margin-bottom:4px}.boss b{font-size:13px}.boss .bar{height:7px!important;margin-top:3px}
  #hint{display:none}
  .sheetIn{max-height:96vh;border-radius:16px;margin:auto}#sheet{align-items:center}
 }
@@ -1711,12 +1716,13 @@ function start(ti){
  $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
- $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on');
+ $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on','intro');
  G.tip=BD.tip;
 }
-function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;toast(G.tip,5200)}
+// combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
+function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;$('intro').hidden=true;$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu()}
+function toMenu(){if(G)G.run=false;RUN=null;$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu()}
 let UI='menu',arTab='class',arYaw=0,arDrag=null,arIdle=9;
 const TABS=[['class','Class'],['wpn','Weapon'],['inf','Infusion'],['helm','Head'],['cape','Cape'],['pal','Colors'],['item','Item']];
 function drawAr(){
@@ -1748,7 +1754,7 @@ $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 $('quit').addEventListener('click',toMenu);
 $('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='run'){const t=RUN.tier;RUN={tier:t,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
-let tT;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
+let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
 
 // ---------- input
@@ -2578,17 +2584,21 @@ function animModels(dt,tt){
 const camT=new THREE.Vector3(),tmp=new THREE.Vector3();
 // fight framing (v0.21): aim between hero and boss, and pull back (eased, capped) until the boss's head clears the HUD
 // and both stay inside the screen. Beyond the cap, an edge arrow points at the boss. NDC limits: top leaves room for the boss bar.
-const CAMF={w:.3,top:.6,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5},_pv=new THREE.Vector3();
+const CAMF={w:.3,top:.6,topL:.68,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5},_pv=new THREE.Vector3();
 function curBossSpr(){for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
-function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr();let t=G.czT||0;
+function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
+function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr(),TOP=camTop();let t=G.czT||0;
  const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];
- let out=false,tight=false,hi=-9,lo=9;for(const q of pts){const v=_pv.set(q[0],q[1],q[2]).project(cam);if(v.z>1){out=true;continue}hi=Math.max(hi,v.y);lo=Math.min(lo,v.y);
-  if(v.y>CAMF.top||v.y<CAMF.bot||Math.abs(v.x)>CAMF.side)out=true;if(v.y>CAMF.top-.15||v.y<CAMF.bot+.1||Math.abs(v.x)>CAMF.side-.12)tight=true}
+ let out=false,tight=false,hi=-9,lo=9;for(const q of pts){const v=_pv.set(q[0],q[1],q[2]).project(cam);if(q===pts[0])G.headY=v.z>1?9:v.y;if(v.z>1){out=true;continue}hi=Math.max(hi,v.y);lo=Math.min(lo,v.y);
+  if(v.y>TOP||v.y<CAMF.bot||Math.abs(v.x)>CAMF.side)out=true;if(v.y>TOP-.15||v.y<CAMF.bot+.1||Math.abs(v.x)>CAMF.side-.12)tight=true}
  // tilt first: if only the top is crowded and there's room at the bottom, aim higher (scene slides down) instead of zooming out
- const room=lo-CAMF.bot;let c=G.cyT||0;if(hi>CAMF.top&&room>.08)c+=CAMF.tilt*dt;else if(room<.03)c-=CAMF.tilt*dt;else if(hi<CAMF.top-.2)c-=CAMF.tilt*.3*dt;G.cyT=Math.max(0,Math.min(CAMF.tiltMax,c));
+ const room=lo-CAMF.bot;let c=G.cyT||0;if(hi>TOP&&room>.08)c+=CAMF.tilt*dt;else if(room<.03)c-=CAMF.tilt*dt;else if(hi<TOP-.2)c-=CAMF.tilt*.3*dt;G.cyT=Math.max(0,Math.min(CAMF.tiltMax,c));
  if(out&&(room<=.08||G.cyT>=CAMF.tiltMax-.01))t+=CAMF.grow*dt;else if(!tight)t-=CAMF.shrink*dt;G.czT=Math.max(0,Math.min(mx,t));return G.czT}
 // off-screen pointer: when the boss is fully out of view, an arrow at the screen edge points toward it
-function bossArrow(){const el=$('barrow');if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under)){el.style.display='none';return}
+function bossArrow(){const el=$('barrow');
+ // HUD: the boss bar turns see-through while the boss's head is under it; the boss tip leaves on the first attack, dodge or parry
+ $('hud').classList.toggle('bunder',!!(G&&G.run&&!G.over&&!(G.intro>0)&&G.headY>camTop()-.04));
+ if(G&&G.tipAt&&performance.now()-G.tipAt>1200&&(P.atk||P.dodge||P.parry)){G.tipAt=0;const t=$('toast');if(t.classList.contains('tip'))t.classList.remove('on')}if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under)){el.style.display='none';return}
  const bs=curBossSpr(),by=bs?bs.sp.position.y:0,bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,v=_pv.set(B.pos.x,by+bh*.5,B.pos.z).project(cam);let x=v.x,y=v.y;if(v.z>1){x=-x;y=-y}
  if(Math.abs(x)<1.02&&Math.abs(y)<1.02&&v.z<=1){el.style.display='none';return}
  const k=Math.max(Math.abs(x)/.86,Math.abs(y)/.8),px=(x/k*.5+.5)*innerWidth,py=(-y/k*.5+.5)*innerHeight;

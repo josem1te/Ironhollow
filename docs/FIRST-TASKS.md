@@ -53,11 +53,11 @@ A lightning flash washed the whole screen white during the Wyrm fight. Big point
 In the Stormcrown arena, 14 untextured fallen columns are scattered across the floor (the loop that places `CylinderGeometry(.5,.55,2.5,10)` rotated flat). They read as obstacles but aren't solid, and they clash with the pixel art.
 - Remove them from the fighting area for now. Phase 3 dresses this arena properly.
 
-## 9. Boss intro card overlaps the combat buttons
+## 9. ~~Boss intro card overlaps the combat buttons~~ Done in v0.21: combat buttons are hidden until the intro ends.
 During a boss entrance, the big boss name, arena name and quote sit under the Parry, Wall and Spin buttons (seen at 844×390).
 - Hide the combat buttons until the intro ends (or the player taps to skip), or move the card above them. Either is fine; pick whichever looks cleaner at all three test sizes.
 
-## 10. Tutorial tip covers where attacks land
+## 10. ~~Tutorial tip covers where attacks land~~ Done in v0.21: in landscape the tip sits under the boss bar, and it leaves on the first attack, dodge or parry.
 The tip box ("Raise a wall in his charge path…") sits at the bottom middle of the screen, which is where many telegraphs land.
 - Move it higher (under the HP bars), and fade it out after a few seconds or on the player's next action.
 
