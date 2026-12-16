@@ -41,7 +41,7 @@ Also agreed:
 | §13 Demon King, back views, Wraith 75%, landscape menus | Done (v0.20). |
 | §14 parry + riposte | Mostly exists already (parry, visceral). Review, don't rebuild. |
 | §15 phase-2 transformations | Exists (phase-2 sheets and forms). Extend rather than rebuild. |
-| §16 hub/currency | Keep the hub and "death returns you to the bonfire." **Drop "embers"**: echoes are already the currency. |
+| §16 hub/currency | **Hub v1 built (v0.23):** walkable courtyard with Forge, Boss gate and Shrine; death returns you to the bonfire. Echoes stay the only currency. Next: weapon upgrades (+0 to +5, echoes plus one material per boss), then Shrine levels that open ability slots (sidegrades, small stat bumps) so levels don't flatten the difficulty tiers, then hub art after the lore bible. Saves are browser-only: cloud saves before release. |
 | §17 sound | Exists (Web Audio). Polish later. |
 | §18 haptics/grades/boss rush | Boss rush = **Pilgrimage, already built**. Haptics and grades are still to do. |
 | §12 story | Lore bible next. Trim delivery to intro cards, item lore and death screen for launch; the journal, NPC echoes and opening cinematic come after launch. |

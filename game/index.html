@@ -86,8 +86,31 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 </style>
 <div id="ctl">
   <div id="pad"></div><div id="base"><div id="knob"></div></div><div id="hint">Drag here to move · hold Attack to charge</div>
+  <div id="hhint">Drag here to walk</div>
   <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bB">Wall<small id="wc">0/3</small></button></div>
 </div>
+<!-- hub (v0.23): walkable courtyard; stations open the existing panels -->
+<div id="hubui" hidden>
+  <div class="htop"><b class="hname">Ironhollow</b><div class="row"><span class="ech" id="hech"></span><button class="tog" id="hset">Settings</button></div></div>
+  <div class="hquick" id="hquick"></div>
+  <button id="hprompt" hidden><b id="hpn"></b><small id="hps"></small></button>
+</div>
+<style>
+#hubui{position:fixed;inset:0;z-index:4;pointer-events:none}#hubui[hidden]{display:none}
+#hubui .htop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,6,12,.75),rgba(10,6,12,0))}
+#hubui .hname{font:900 22px Cinzel,serif;color:var(--ink);text-shadow:0 0 16px rgba(255,60,60,.5)}
+#hubui .htop .row{display:flex;gap:10px;align-items:center}#hubui button{pointer-events:auto}
+.hquick{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(62px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 28px)}
+.hquick button{background:rgba(32,22,36,.85);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;min-height:36px;color:var(--ink)}
+.hquick button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+#hprompt{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));min-width:190px;min-height:64px;padding:10px 18px;border-radius:16px;background:rgba(32,22,36,.94);border:2px solid var(--c,#e8c25a);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 0 24px color-mix(in srgb,var(--c,#e8c25a) 45%,transparent);animation:hpin .25s ease-out}
+#hprompt[hidden]{display:none}#hprompt b{font-size:17px}#hprompt small{font-size:13px;color:var(--dim)}
+@keyframes hpin{from{transform:translateY(10px);opacity:0}}
+#hhint{display:none}#ctl.hubm #btns,#ctl.hubm #hint{display:none}#ctl.hubm #hhint{display:block;position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink);text-shadow:0 1px 3px #000;pointer-events:none}
+#ctl.hubm.panel{display:none}#ctl.hubm.walked #hhint{display:none}
+@media (orientation:portrait){#hprompt{bottom:calc(52px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){#hprompt{animation:none}}
+</style>
 
 <style>
 .ov{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(18,12,20,0) 0%,rgba(18,12,20,.35) 26%,rgba(18,12,20,.94) 52%);overflow-y:auto;touch-action:pan-y}
@@ -226,10 +249,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
     <div class="card pil"><p>Face all six bosses back to back. Rest between fights and take one blessing each time. Die and the pilgrimage ends.</p><div class="row" id="pil" style="justify-content:flex-start"></div></div>
    </section>
   </div>
-  <p class="proto">Prototype v0.22 · best times save on this device</p>
+  <p class="proto">Prototype v0.23 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -344,9 +367,9 @@ function drawMenu(){
  $('pil').innerHTML=TIERS.map((t,i)=>`<button class="btn ${i===1?'pri':''}" data-run="${i}">${t.n}</button>`).join('');
 }
 drawMenu();
-let VIEW='home';
+let VIEW='home',hubPanel=null,hubClose=null;
 function goView(v){const prev=VIEW;VIEW=v;document.querySelectorAll('#menu .view').forEach(s=>{const on=s.dataset.view===v;s.classList.toggle('on',on);s.classList.toggle('back-out',!on&&s.dataset.view===prev&&v!=='home')});const mi=document.getElementById('menu');if(mi)mi.scrollTo({top:0,behavior:'smooth'});if(v==='fight'){const c=document.querySelector('#bosses .sel');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}}
-document.getElementById('menu').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goView(g.dataset.go)});
+document.getElementById('menu').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(hubPanel&&hubClose&&g.dataset.go==='home'){hubClose();return}goView(g.dataset.go)});
 $('setbtn').addEventListener('click',()=>{$('sheet').hidden=false});$('sheetX').addEventListener('click',()=>{$('sheet').hidden=true});$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').hidden=true});
 
 if(typeof THREE==='undefined'){$('tiers').innerHTML='<p class="sub">The 3D engine did not load. Check your connection and reload.</p>'}else{
@@ -609,6 +632,42 @@ const room=new THREE.Group();room.visible=false;S.add(room);
  for(let i=0;i<16;i++){const f=glow(0x8a8090,4,.1,true);f.position.set((Math.random()-.5)*12,Math.random()*1.6,-2-Math.random()*5);room.add(f)}
  for(let i=0;i<12;i++){const f=glow(0xff6a3a,.2,.9);f.position.set((Math.random()-.5)*6,.3+Math.random()*3,-1-Math.random()*3);f.userData.p=Math.random()*9;room.add(f)}}
 function showroom(on){room.visible=on;if(on){ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x0a080c);skyU.mid.value.set(0x1c1218);skyU.low.value.set(0x08060a);S.fog.color.set(0x0c0a0e);S.fog.near=8;S.fog.far=26;hemi.color.set(0xb0a0b8);hemi.groundColor.set(0x100810);hemi.intensity=.35;sun.intensity=.25}else setArena(sel.b)}
+
+// ---------- hub (v0.23): a ruined courtyard around a bonfire. Walk to a station to open its panel.
+// Placeholder names until the lore bible: Forge (armory), Boss gate (single fight), Shrine (pilgrimage; levels come here next).
+const hubG=new THREE.Group();hubG.visible=false;S.add(hubG);
+const HUBR=9;
+const HUBST=[{id:'forge',n:'Forge',s:'Armory: weapons, infusions and gear',x:-5.4,z:-1.2,col:0xff7a2a,css:'#ff7a2a'},
+ {id:'gate',n:'Boss gate',s:'Choose a foe and a difficulty',x:0,z:-6.8,col:0xff3a4a,css:'#ff4a5a'},
+ {id:'shrine',n:'Shrine',s:'Pilgrimage: all six bosses, back to back',x:5.4,z:-1.2,col:0x6aa8ff,css:'#7ab4ff'}];
+const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
+{const g=hubG,stone=M(0x4a4246,{roughness:1}),dark=M(0x262024,{roughness:1}),moss=M(0x3a4a30,{roughness:1}),wood=M(0x4a3020,{roughness:1}),iron=M(0x2a2a30,{roughness:.5,metalness:.5});
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(HUBR+1.6,56).rotateX(-PI/2),M(0x2e282c,{roughness:1,flatShading:false}));fl.receiveShadow=true;g.add(fl);
+ // flagstones: rings of slightly different tones so the floor reads as laid stone, not a flat disc
+ const FLM=[0x3a3236,0x403a3c,0x36302f,0x34402e].map(c=>M(c,{roughness:1}));
+ for(let r=2.4;r<HUBR+1.4;r+=1.6){const n=Math.round(r*3.2);for(let i=0;i<n;i++){if(Math.random()<.18)continue;const a0=i/n*PI*2,a1=(i+.86)/n*PI*2,t=new THREE.Mesh(new THREE.RingGeometry(r,r+1.45,3,1,a0,a1-a0).rotateX(-PI/2),FLM[Math.random()<.15?3:i%3]);t.position.y=.01+Math.random()*.01;t.receiveShadow=true;g.add(t)}}
+ // broken colonnade round the edge, leaving the gate side open
+ for(let i=0;i<20;i++){const a=i/20*PI*2;if(Math.abs(Math.atan2(Math.sin(a),-Math.cos(a)))<.35)continue;const x=Math.sin(a)*(HUBR+.9),z=Math.cos(a)*(HUBR+.9),h=i%3===0?.6+Math.random()*.5:1.8+Math.random()*2.4;
+  const p=mesh(new THREE.BoxGeometry(.9,h,.9),i%4===1?moss:stone,x,h/2,z,g);p.rotation.y=a;p.receiveShadow=true;mesh(new THREE.BoxGeometry(1.1,.25,1.1),dark,x,.12,z,g).rotation.y=a;
+  if(h<1.2){const b=mesh(new THREE.BoxGeometry(.8,.8,1.8),stone,x+Math.cos(a)*1.4,.4,z-Math.sin(a)*1.4,g);b.rotation.set(0,a+.5,.15)}}
+ // bonfire: a ring of stones, crossed logs, flame sprites and a warm light
+ for(let i=0;i<9;i++){const a=i/9*PI*2;mesh(new THREE.DodecahedronGeometry(.32),dark,Math.cos(a)*.95,.18,Math.sin(a)*.95,g)}
+ for(let i=0;i<4;i++){const l=mesh(new THREE.CylinderGeometry(.09,.11,1.5,6),wood,0,.28,0,g);l.rotation.set(PI/2-.35,i*PI/4,0)}
+ hubFire=new THREE.Group();hubFire.position.set(0,.5,0);g.add(hubFire);
+ for(let i=0;i<5;i++){const f=glow(i<2?0xffe0a0:0xff7a2a,1.1-i*.12,.9);f.position.set((Math.random()-.5)*.3,.2+i*.18,(Math.random()-.5)*.3);f.userData.b=Math.random()*9;hubFire.add(f)}
+ const fire=new THREE.PointLight(0xff8a3a,2.6,16,1.6);fire.position.set(0,1.4,0);g.add(fire);hubFire.userData.L=fire;
+ for(let i=0;i<14;i++){const e=glow(0xff8a3a,.14,.9);e.position.set((Math.random()-.5)*.6,.6+Math.random()*3,(Math.random()-.5)*.6);e.userData.p=Math.random()*9;g.add(e);hubEmb.push(e)}
+ for(const st of HUBST){const sg=new THREE.Group();sg.position.set(st.x,0,st.z);sg.rotation.y=Math.atan2(-st.x,-st.z);g.add(sg);st.g=sg;
+  if(st.id==='forge'){mesh(new THREE.BoxGeometry(1.8,1.3,1.3),dark,0,.65,-.9,sg);mesh(new THREE.BoxGeometry(.6,2.2,.6),stone,-.5,2.2,-1.1,sg);const mo=mesh(new THREE.PlaneGeometry(.9,.55),new THREE.MeshBasicMaterial({color:0xff6a1a}),0,.55,-.24,sg);mo.castShadow=false;
+   mesh(new THREE.CylinderGeometry(.32,.38,.55,8),wood,.9,.27,.3,sg);mesh(new THREE.BoxGeometry(.75,.22,.32),iron,.9,.66,.3,sg);mesh(new THREE.BoxGeometry(.25,.1,.26),iron,1.33,.7,.3,sg);hubSolid.push({x:st.x,z:st.z,r:1.25})}
+  else if(st.id==='gate'){for(const sx of [-1.7,1.7]){mesh(new THREE.BoxGeometry(.8,4.2,.8),stone,sx,2.1,-.4,sg);mesh(new THREE.BoxGeometry(1,.3,1),dark,sx,4.25,-.4,sg)}mesh(new THREE.BoxGeometry(4.4,.55,.9),stone,0,4.55,-.4,sg);
+   const pm=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.9),new THREE.MeshBasicMaterial({color:0xff3a4a,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));pm.position.set(0,2,-.4);sg.add(pm);st.portal=pm;hubSolid.push({x:st.x-1.7,z:st.z-.4,r:.6},{x:st.x+1.7,z:st.z-.4,r:.6})}
+  else{mesh(new THREE.CylinderGeometry(.9,1.05,.4,8),stone,0,.2,-.6,sg);mesh(new THREE.CylinderGeometry(.32,.5,2.3,6),dark,0,1.55,-.6,sg);mesh(new THREE.ConeGeometry(.55,.8,6),dark,0,3.05,-.6,sg);const orb=glow(st.col,1.3,.9);orb.position.set(0,2.2,-.15);sg.add(orb);st.orb=orb;hubSolid.push({x:st.x,z:st.z,r:1.05})}
+  const L=new THREE.PointLight(st.col,1.5,7,1.8);L.position.set(0,1.8,.4);sg.add(L);
+  const rg=new THREE.Mesh(new THREE.RingGeometry(.95,1.12,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:st.col,transparent:true,opacity:.35,depthWrite:false}));rg.position.set(0,.04,1.05);rg.renderOrder=2;sg.add(rg);st.ring=rg;
+  // where the hero stands to use it, in world space
+  const ca=Math.cos(sg.rotation.y),sa=Math.sin(sg.rotation.y);st.px=st.x+sa*1.05;st.pz=st.z+ca*1.05}}
+function showHub(on){hubG.visible=on;if(on){room.visible=false;ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x07060c);skyU.mid.value.set(0x2a1a2a);skyU.low.value.set(0x0c080c);S.fog.color.set(0x140c12);S.fog.near=16;S.fog.far=40;hemi.color.set(0xb8a0c0);hemi.groundColor.set(0x140a10);hemi.intensity=.4;sun.color.set(0x9a8ab8);sun.intensity=.35;rim.color.set(0xff8a3a);rim.intensity=.6}}
 function setArena(i){room.visible=false;ARENAS.forEach((a,j)=>a.g.visible=i===j);const a=ARENAS[i];LAY=a.L;solids=a.solids;skyU.top.value.set(a.sky[0]);skyU.mid.value.set(a.sky[1]);skyU.low.value.set(a.sky[2]);S.fog.color.set(a.fog);S.fog.near=a.fn;S.fog.far=a.ff;hemi.color.set(a.hemi[0]);hemi.groundColor.set(a.hemi[1]);hemi.intensity=a.hemi[2];sun.color.set(a.sun[0]);sun.intensity=a.sun[1]*1.12;rim.color.set(a.rim||0xe0404e);rim.intensity=a.rimI||.9}
 
 // ---------- heroes
@@ -1698,6 +1757,7 @@ function resetActors(ti){
  BMod.m.scale.setScalar(T.sc);BMod.m.rotation.set(0,0,0);BMod.m.position.y=BMod.hover;
  B={pos:new THREE.Vector3(0,0,-5),y:0,face:0,hp:Math.round(T.hp*BD.hpM),max:Math.round(T.hp*BD.hpM),r:BD.r*T.sc,s:'rec',t:1.4,wt:0,atk:'',last:'',p2:false,flash:0,spd:T.spd,tele:T.tele,dir:new THREE.Vector3(),trav:0,hitP:false,n:0,tel:null,dead:false,poise:T.poise,maxPoise:T.poise,since:9,stunType:'',air:false,under:false,vis:1,pts:[],chained:false,burn:0,bt:0,ghost:false,fly:false,fl:null,avT:0,spin:0,breathA:null,av:null};
  BMod.eye.color.set(BMod.eyeC);B.frenzy=0;if(BMod.fade){BMod.cv=1;BMod.g.visible=true;BMod.fade.forEach(mm=>mm.opacity=mm.userData.o0)}
+ if(UI==='hub'){showHub(true);P.pos.set(hubPos.x,0,hubPos.z);P.face=hubPos.face}
 }
 const gone=()=>B.air||B.under||B.fly;const grounded=()=>!(B.air||B.under);
 function clearWorld(){
@@ -1711,6 +1771,7 @@ function clearWorld(){
  walls=[];orbs=[];rings=[];fxs=[];shots=[];parts=[];nums=[];pools=[];meteors=[];
 }
 function start(ti){
+ if(UI==='hub'){leaveHub();UI='menu'}
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
@@ -1725,7 +1786,41 @@ function start(ti){
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu()}
+function toMenu(){if(G)G.run=false;RUN=null;$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+// ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
+const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
+const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
+function drawHubUI(){$('hech').textContent=SAVE.echo+' echoes';$('hquick').innerHTML=HUBST.map(s=>`<button data-st="${s.id}" style="--c:${s.css}"><i></i>${s.n}</button>`).join('')+`<button data-st="cast" style="--c:#c8c0d0"><i></i>Cast lineup</button>`}
+function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI()}
+function leaveHub(){$('hubui').hidden=true;$('ctl').classList.remove('on','hubm','panel');showHub(false);hubPanel=null;hubNear=null;J.x=J.y=0;J.id=null;$('base').style.display='none';if(P)P.moving=false}
+// a station opens its panel; the menu sheet slides over the courtyard and its Back button returns here
+function useStation(id){if(UI!=='hub')return;sfx('echo');
+ if(id==='forge'){leaveHub();openAr();return}
+ if(id==='cast'){leaveHub();openCast();return}
+ hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;drawMenu();$('menu').hidden=false;goView(id==='gate'?'fight':'pil')}
+function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
+hubClose=closeHubPanel;
+$('hquick').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)useStation(b.dataset.st)});
+$('hprompt').addEventListener('click',()=>{if(hubNear)useStation(hubNear.id)});
+$('hset').addEventListener('click',()=>{$('sheet').hidden=false});
+addEventListener('keydown',e=>{if(UI!=='hub'||e.repeat)return;if(hubPanel){if(e.code==='Escape')closeHubPanel();return}if(hubNear&&['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();useStation(hubNear.id)}});
+function upHub(dt,tt){
+ if(UI!=='hub'||!P)return;const p=P;let mx=0,my=0;
+ if(!hubPanel){mx=J.x;my=J.y;if(K.KeyA||K.ArrowLeft)mx-=1;if(K.KeyD||K.ArrowRight)mx+=1;if(K.KeyW||K.ArrowUp)my-=1;if(K.KeyS||K.ArrowDown)my+=1}
+ let ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;ml=1}
+ const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
+ if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
+ for(const o of hubSolid){const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
+ {const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
+ hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
+ let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
+ if(near!==hubNear){hubNear=near;const b=$('hprompt');b.hidden=!near||!!hubPanel;if(near){$('hpn').textContent=near.n;$('hps').textContent=near.s;b.style.setProperty('--c',near.css)}}
+ // fire flicker, rising embers, the gate's portal breathing, the shrine orb bobbing
+ const L=hubFire.userData.L;L.intensity=2.4+Math.sin(tt*11)*.25+Math.sin(tt*23)*.15;hubFire.children.forEach((f,i)=>{const k=1+Math.sin(tt*(7+i*2)+f.userData.b)*.12;f.scale.set(k*(1.1-i*.12),k*(1.3-i*.12),1)});
+ for(const e of hubEmb){e.position.y+=dt*(.7+e.userData.p*.08);e.position.x+=Math.sin(tt*2+e.userData.p)*dt*.3;if(e.position.y>4.2){e.position.set((Math.random()-.5)*.6,.6,(Math.random()-.5)*.6)}}
+ for(const s of HUBST){if(s.portal)s.portal.material.opacity=.36+.1*Math.sin(tt*2.2);if(s.orb)s.orb.position.y=2.2+Math.sin(tt*1.6)*.12}}
+$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
+ if(G&&G.run)return;if(HUB.on&&UI==='menu')enterHub();else if(!HUB.on&&UI==='hub'){leaveHub();UI='menu';$('menu').hidden=false;goView('home');resetActors(0);drawMenu()}});
 let UI='menu',arTab='class',arYaw=0,arDrag=null,arIdle=9;
 const TABS=[['class','Class'],['wpn','Weapon'],['inf','Infusion'],['helm','Head'],['cape','Cape'],['pal','Colors'],['item','Item']];
 function drawAr(){
@@ -1742,7 +1837,7 @@ function drawAr(){
  <h3>Loadout</h3><div class="slots">${[['Head',HELMS,'helm'],['Cape',CAPES,'cape'],['Colors',PALS,'pal'],['Item',ITEMS,'item']].map(([l,a,k])=>`<div class="slot">${l}<b>${a.find(x=>x.id===lk[k]).n}</b></div>`).join('')}</div>`;
 }
 function openAr(){UI='armory';MODE.ui='armory';size();arYaw=0;arIdle=9;$('menu').hidden=true;$('ar').hidden=false;resetActors(0);showroom(true);drawAr()}
-function closeAr(){UI='menu';MODE.ui='menu';{const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu()}
+function closeAr(){UI='menu';MODE.ui='menu';{const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu();if(HUB.on)enterHub()}
 $('heroSum').addEventListener('click',openAr);$('hubAr').addEventListener('click',openAr);$('arBack').addEventListener('click',closeAr);$('arDone').addEventListener('click',closeAr);
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('#unl');if(!b)return;const id=b.dataset.id;if(SAVE.echo>=PRICE[id]){SAVE.echo-=PRICE[id];SAVE.own.push(id);saveS();sfx('echo');drawAr()}});
 $('arTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;arTab=b.dataset.tab;drawAr()});
@@ -2334,7 +2429,7 @@ function hzExec(z){
   if(!hit&&P.inv<=0&&!P.dead&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<z.R+.1){hit=true;hurt(z.kind==='chandelier'?26:z.kind==='erupt'?20:18,q,z.kind==='chandelier')}
  }
 }
-function upAmb(dt,tt){const ai=sel.b;if(ai===5&&room&&!room.visible){if(Math.random()<dt*.18){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*1.6}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
+function upAmb(dt,tt){const ai=sel.b;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*1.6}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
  if(a.kind==='rise'){s.position.y+=dt*(.8+a.p*.1);s.position.x=a.x+Math.sin(tt+a.p)*.4;if(s.position.y>6){s.position.y=0;a.x=(Math.random()-.5)*28}}
  else if(a.kind==='rain'){s.position.y-=dt*14;s.position.x=a.x;if(s.position.y<0){s.position.y=8;a.x=(Math.random()-.5)*44}}
  else if(a.kind==='ash'){s.position.y-=dt*(.5+a.p*.05);s.position.x=a.x+Math.sin(tt*.7+a.p)*.6;if(s.position.y<0){s.position.y=6;a.x=(Math.random()-.5)*44}}
@@ -2437,7 +2532,7 @@ function bossFrame(V,b,run,dt,tt){const id=V.id,F=b.fl,arch=V.b.arch[b.atk]||'ca
  return LF('idle',6)}
 let FORGED=false;const BHIT={k:0,x:0,z:1};
 function bossSprite(dt,tt,run){const bm=BMod,b=B;for(const k in BSPR)BSPR[k].sp.visible=false;if(!FORGED)return;
- const on=bossSprOn&&UI!=='armory'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
+ const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2));if(UI==='cast')return castBoss(V,dt,tt);
  if(bm.g.visible===false&&!(bm.fade))return;
  const sc=(G&&G.T?G.T.sc:1)*(V.b.wsc||1);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);
@@ -2490,11 +2585,12 @@ function castAnim(dt,tt){if(castMode==='bosses'){H.g.visible=false;V3.g.visible=
   let fi=loop?Math.floor(castT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castT-.35)/per));setFrame(V,row,fi,d%2===1);sprTrail(V,V.curRow,V.curFi,/^(s1|s2|s3|heavy)/.test(row),dt)});
  $('castLbl').textContent=nm+' · '+CAST_DIR[castD%4]}
 function openCast(){UI='cast';castMode='heroes';$('castMode').textContent='Bosses';$('castBoss').hidden=true;$('castTurn').hidden=true;MODE.ui='menu';$('menu').hidden=true;$('castui').hidden=false;castT=0;castI=0;castD=0;resetActors(0);setArena(0);BM.forEach(x=>x.g.visible=false)}
-function closeCast(){UI='menu';for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=SPR[k].trail.visible=false;SPR[k].back=false}$('castui').hidden=true;$('menu').hidden=false;resetActors(0);drawMenu()}
+function closeCast(){UI='menu';for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=SPR[k].trail.visible=false;SPR[k].back=false}$('castui').hidden=true;$('menu').hidden=false;resetActors(0);drawMenu();if(HUB.on)enterHub()}
 function animModels(dt,tt){
  const s=1-Math.exp(-14*dt),p=P,b=B,run=!!(G&&G.run),hm=H,h=HEROES[sel.h];
  hm.g.visible=true;if(!run)hm.g.position.y=0;
- if(run){hm.g.position.set(p.pos.x,p.fell?hm.g.position.y:0,p.pos.z);hm.g.rotation.y=p.face}else if(UI==='armory'){arIdle+=dt;if(arIdle>3&&!arDrag)arYaw+=dt*.25;hm.g.position.set(0,0,0);hm.g.rotation.y=arYaw}else{hm.g.position.set(2.6,0,5.2);hm.g.rotation.y=.75+Math.sin(tt*.6)*.2}
+ const hubm=UI==='hub';
+ if(run){hm.g.position.set(p.pos.x,p.fell?hm.g.position.y:0,p.pos.z);hm.g.rotation.y=p.face}else if(hubm){hm.g.position.set(p.pos.x,0,p.pos.z);hm.g.rotation.y=p.face}else if(UI==='armory'){arIdle+=dt;if(arIdle>3&&!arDrag)arYaw+=dt*.25;hm.g.position.set(0,0,0);hm.g.rotation.y=arYaw}else{hm.g.position.set(2.6,0,5.2);hm.g.rotation.y=.75+Math.sin(tt*.6)*.2}
  const m=hm.m;let sq=1;
  if(p.fell){p.fv=(p.fv||0)+dt*16;p.fy+=p.fv*dt;hm.g.position.y=-p.fy;m.rotation.x+=dt*3}
  else if(p.dead){ap(m.rotation,'z',PI/2,1-Math.exp(-6*dt));ap(m.position,'y',.35,s)}
@@ -2532,8 +2628,8 @@ function animModels(dt,tt){
  {const arm=UI==='armory';SPRU.rimCol.value.copy(rim.color);SPRU.rimMix.value=arm?0:.8;if(arm)SPRU.amb.value.setRGB(1,1,1);else{const c=hemi.color,m=Math.max(c.r,c.g,c.b,.01);SPRU.amb.value.setRGB(1,1,1).lerp(_ac.setRGB(c.r/m,c.g/m,c.b/m),.3).multiplyScalar(1.05)}}
  const useV3=h.id==='vael'&&VMODE==='3d',V=spriteOn&&!useV3?SPR[h.id]:null;
  if(V){hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
-  const fa=run?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
-  let [row,fi]=spriteFrame(V,p,h,run,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
+  const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
+  let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
   setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(s1|s2|s3|heavy)/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}
  V3.g.visible=false;
@@ -2581,7 +2677,7 @@ function animModels(dt,tt){
  if(bm.head){const ha=b.breathA!=null&&run?angDiff(b.face,b.breathA):0;bm.head.rotation.y+=(ha-bm.head.rotation.y)*Math.min(1,dt*10);if(bm.mouth)bm.mouth.material.opacity=b.breathA!=null&&run?1:.4+.2*Math.sin(tt*5)}
  if(b.spin>0){b.spin=Math.max(0,b.spin-dt*2.6);bmm.rotation.y=(1-b.spin)*PI*2}else bmm.rotation.y=0;
  if(b.av){const u=b.av.userData;u.mt.opacity=.55*u.k;u.armG.rotation.x+=(u.arm-u.armG.rotation.x)*Math.min(1,dt*14)}
- if(UI==='armory'||UI==='cast'){bm.g.visible=false;bShadow.visible=false;bContact.visible=false}
+ if(UI==='armory'||UI==='cast'||hubm){bm.g.visible=false;bShadow.visible=false;bContact.visible=false}
  bossSprite(dt,tt,run);
  const cp=1+Math.sin(tt*(b.p2?7:3))*.15;bm.core.scale.set(2.4*cp,2.4*cp,1);
 }
@@ -2632,6 +2728,8 @@ function updateCam(dt,tt){
  else if(G&&G.run){const cn=G.cine>0,w=cn?.5:CAMF.w;tmp.set(P.pos.x+(B.pos.x-P.pos.x)*w,0,P.pos.z+(B.pos.z-P.pos.z)*w);camT.lerp(tmp,1-Math.exp(-6*dt));
   const zt=cn?0:camFit(dt);G.cz=(G.cz||0)+(zt-(G.cz||0))*(1-Math.exp(-2.5*dt));G.cy=(G.cy||0)+((cn?0:G.cyT||0)-(G.cy||0))*(1-Math.exp(-3*dt));
   CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO)}
+ else if(UI==='hub'){// follow the hero from the fight camera's angle, a little closer; with a panel open, frame the bonfire
+  if(hubPanel)tmp.set(0,.9,-1.5);else tmp.set(P.pos.x,.9,P.pos.z-.4);camT.lerp(tmp,1-Math.exp(-5*dt));const por=innerWidth<innerHeight;cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(hubPanel?(por?.95:1.05):(por?.82:.88)))}
  else if(UI==='cast'){const bo=castMode==='bosses';camT.set(0,bo?3:.6,bo?.6:1.2);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar((innerWidth<innerHeight?.95:.7)*(bo?1.55:1)))}
  else if(UI==='armory'){const lp=innerWidth>innerHeight&&innerHeight<=600,por=!lp&&(innerWidth<innerHeight||innerWidth<=820);if(lp){const d=7.2,hw=d*Math.tan(cam.fov*PI/360)*cam.aspect,k=hw*.56;camT.set(k,1.25,0);cam.position.set(k,1.7,d)}else{camT.set(0,por?-.56:1.1,0);cam.position.set(0,1.5,por?11:5.6)}}
  else{const a=.75+Math.sin(tt*.12)*.45;camT.set(1.4,1.1,3.6);const r=innerWidth<innerHeight?12:9;cam.position.set(camT.x+Math.cos(a)*r,camT.y+3.2,camT.z+Math.sin(a)*r);
@@ -2663,14 +2761,14 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);hud(dt);
+ upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);hud(dt);
  if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
-resetActors(0);
+resetActors(0);if(HUB.on)enterHub();
 // forge every sprite sheet up front (one boss per tick so the bar can paint), then warm the shaders once
 (function forge(){const steps=['Heroes',...BOSSES.map(b=>b.n.replace('The ','')),'Tempering'];let i=0;
  const tick=()=>{if(i===0){for(const k in SPR)try{R.initTexture&&R.initTexture(SPR[k].tex)}catch(e){}}else if(i<=BOSSES.length){if(!artReady(BOSSES[i-1].id)){setTimeout(tick,80);return}getBSpr(i-1)}
-  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);let j=0;const bg=()=>{if(j>=BOSSES.length)return;if(UI!=='menu'||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
+  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);let j=0;const bg=()=>{if(j>=BOSSES.length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
   i++;$('fbi').style.width=(i/steps.length*100)+'%';$('fgl').textContent=steps[Math.min(i,steps.length-1)];setTimeout(tick,30)};
  setTimeout(tick,60)})();
 requestAnimationFrame(loop);
