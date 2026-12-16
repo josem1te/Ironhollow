@@ -2200,7 +2200,8 @@ Object.assign(ART_BOSS.wraith,{wsc:.75});
 Object.assign(ART_BOSS.colossus,{arch:{slam:'slam',swipe:'swipe',charge:'charge',geyser:'cast',leap:'leap',fireballs:'cast',ring:'cast'},fx:[1,.55,.15],wsc:.85});
 // mini-bosses (Cast lineup only until chapters exist): one sheet, no phase 2. Not in BOSSES, so the war table, gate and Pilgrimage ignore them.
 ART_BOSS.acolyte={p1:{rows:{idle:[0,6],move:[6,6],w_swipe:[12,3],a_swipe:[15,3],w_cast:[18,3],a_cast:[21,3],stagger:[24,2],death:[26,4],idleB:[30,6],moveB:[36,6]},R:6},FW:230,FH:196,C:8,ax:96,ay:188,file:'acolyte',mini:1,wsc:.74,arch:{swipe:'swipe',cast:'cast'},fx:[1,.55,.2]};
-const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0}];
+ART_BOSS.toll={p1:{rows:{idle:[0,6],move:[6,6],w_slam:[12,3],a_slam:[15,3],w_swipe:[18,3],a_swipe:[21,3],w_cast:[24,3],a_cast:[27,3],stagger:[30,2],death:[32,4],idleB:[36,6],moveB:[42,6]},R:6},FW:280,FH:262,C:8,ax:118,ay:252,file:'toll',mini:1,wsc:.82,arch:{slam:'slam',swipe:'swipe',cast:'cast'},fx:[1,.75,.3]};
+const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3}];
 const ARTIMG={};for(const id in ART_BOSS)for(const p of (ART_BOSS[id].mini?['']:['','2'])){const im=new Image();im.src=ART_BOSS[id].file+p+'.png';ARTIMG[id+p]=im}
 const artReady=id=>!ART_BOSS[id]||(ARTIMG[id].complete&&ARTIMG[id].naturalWidth>0&&(ART_BOSS[id].mini||ARTIMG[id+'2'].complete&&ARTIMG[id+'2'].naturalWidth>0));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
