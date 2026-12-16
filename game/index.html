@@ -49,6 +49,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #toast{position:fixed;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:min(440px,88vw);background:var(--panel);border:1px solid var(--hero);padding:10px 14px;border-radius:10px;font-size:14px;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;z-index:3}
 #toast.on{opacity:1}
 #nums{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#barrow{position:fixed;display:none;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:20px solid #ff5a4a;filter:drop-shadow(0 0 4px #000);pointer-events:none;z-index:2;animation:barP .8s ease-in-out infinite alternate}
+@keyframes barP{from{opacity:.55}to{opacity:1}}
 .num{position:absolute;transform:translate(-50%,-50%);font:16px Silkscreen,Inter,monospace;text-shadow:2px 2px 0 #000;white-space:nowrap}
 .num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.weak{color:#9ef0ff}
 #vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(255,64,88,0);transition:box-shadow .4s}
@@ -60,7 +62,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
   <button id="quit">Quit</button><div id="ech"></div>
 </div>
-<div id="nums"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div>
+<div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div>
 
 <style>
 #ctl{display:none}#ctl.on{display:block}
@@ -149,6 +151,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .card{transition:transform .15s,border-color .2s,box-shadow .25s}
 .carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .carousel::-webkit-scrollbar{display:none}
+/* scroll cues: fade the cut-off edge, page dots underneath */
+.carousel{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.carousel.atEnd{-webkit-mask-image:none;mask-image:none}
+.cdots{display:flex;justify-content:center;gap:6px;margin:-4px 0 8px}.cdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .2s,transform .2s}.cdots i.on{background:var(--hero);transform:scale(1.3)}
 .carousel .card{flex:0 0 min(76%,270px);scroll-snap-align:start;position:relative;overflow:hidden}
 .carousel .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
 .carousel .card.sel{transform:translateY(-3px)}
@@ -206,7 +212,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
    </section>
    <section class="view" data-view="fight">
     <div class="vhead"><button class="btn back" data-go="home">‹ Back</button><h3 class="lab">Choose your foe</h3></div>
-    <div class="carousel" id="bosses"></div>
+    <div class="carousel" id="bosses"></div><div class="cdots" id="bdots"></div>
     <h3 class="lab">Difficulty <small>tap one to enter the arena</small></h3>
     <div class="grid tiers" id="tiers"></div>
    </section>
@@ -1524,6 +1530,7 @@ $('castTurn').addEventListener('click',()=>{castTurn=!castTurn;castBT=0;$('castT
 $('castMode').addEventListener('click',()=>{castMode=castMode==='heroes'?'bosses':'heroes';$('castMode').textContent=castMode==='heroes'?'Bosses':'Heroes';$('castBoss').hidden=castMode!=='bosses';$('castP2').hidden=castMode!=='bosses';$('castTurn').hidden=castMode!=='bosses';castBT=0;castBI=0;setArena(castMode==='bosses'?castB:0)});
 $('castP2').addEventListener('click',()=>{castP2=!castP2;$('castP2').textContent=castP2?'Phase 1':'Phase 2';castBT=0});
 $('castBoss').addEventListener('click',()=>{castB=(castB+1)%BOSSES.length;castBT=0;castBI=0;setArena(castB)});
+{const c=$('bosses'),d=$('bdots');const up=()=>{const n=c.children.length;if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);const w=c.scrollWidth-c.clientWidth,k=w>0?Math.round(c.scrollLeft/w*(n-1)):0;[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));c.classList.toggle('atEnd',w<=4||c.scrollLeft>=w-4)};c.addEventListener('scroll',up,{passive:true});new MutationObserver(up).observe(c,{childList:true});addEventListener('resize',up);up()}
 $('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off');$('footbtn').addEventListener('click',()=>{FOOT.on=!FOOT.on;try{localStorage.setItem('ih21-foot',FOOT.on?'on':'off')}catch(e){}$('footbtn').textContent='Boss footwork: '+(FOOT.on?'on':'off')});
 function setFrame(V,row,i,flip){if(V.back&&V.rowI[row+'B']!=null)row+='B';V.curRow=row;V.curFi=i;V.curFlip=flip;const r=V.rowI[row],n=V.b.rows[row].length;i=Math.max(0,Math.min(n-1,i|0));const t=V.tex;t.repeat.x=(flip?-1:1)/V.C;t.offset.x=(i+(flip?1:0))/V.C;t.offset.y=1-(r+1)/V.R;V.sp.center.x=flip?1-40/V.b.FW:40/V.b.FW;V.curFi=Math.max(0,Math.min(n-1,i|0))}
 function spriteFrame(V,p,h,run,dt,tt){
@@ -2569,9 +2576,47 @@ function animModels(dt,tt){
 }
 
 const camT=new THREE.Vector3(),tmp=new THREE.Vector3();
+// fight framing (v0.21): aim between hero and boss, and pull back (eased, capped) until the boss's head clears the HUD
+// and both stay inside the screen. Beyond the cap, an edge arrow points at the boss. NDC limits: top leaves room for the boss bar.
+const CAMF={w:.3,top:.6,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5},_pv=new THREE.Vector3();
+function curBossSpr(){for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
+function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr();let t=G.czT||0;
+ const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];
+ let out=false,tight=false,hi=-9,lo=9;for(const q of pts){const v=_pv.set(q[0],q[1],q[2]).project(cam);if(v.z>1){out=true;continue}hi=Math.max(hi,v.y);lo=Math.min(lo,v.y);
+  if(v.y>CAMF.top||v.y<CAMF.bot||Math.abs(v.x)>CAMF.side)out=true;if(v.y>CAMF.top-.15||v.y<CAMF.bot+.1||Math.abs(v.x)>CAMF.side-.12)tight=true}
+ // tilt first: if only the top is crowded and there's room at the bottom, aim higher (scene slides down) instead of zooming out
+ const room=lo-CAMF.bot;let c=G.cyT||0;if(hi>CAMF.top&&room>.08)c+=CAMF.tilt*dt;else if(room<.03)c-=CAMF.tilt*dt;else if(hi<CAMF.top-.2)c-=CAMF.tilt*.3*dt;G.cyT=Math.max(0,Math.min(CAMF.tiltMax,c));
+ if(out&&(room<=.08||G.cyT>=CAMF.tiltMax-.01))t+=CAMF.grow*dt;else if(!tight)t-=CAMF.shrink*dt;G.czT=Math.max(0,Math.min(mx,t));return G.czT}
+// off-screen pointer: when the boss is fully out of view, an arrow at the screen edge points toward it
+function bossArrow(){const el=$('barrow');if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under)){el.style.display='none';return}
+ const bs=curBossSpr(),by=bs?bs.sp.position.y:0,bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,v=_pv.set(B.pos.x,by+bh*.5,B.pos.z).project(cam);let x=v.x,y=v.y;if(v.z>1){x=-x;y=-y}
+ if(Math.abs(x)<1.02&&Math.abs(y)<1.02&&v.z<=1){el.style.display='none';return}
+ const k=Math.max(Math.abs(x)/.86,Math.abs(y)/.8),px=(x/k*.5+.5)*innerWidth,py=(-y/k*.5+.5)*innerHeight;
+ el.style.display='block';el.style.left=px+'px';el.style.top=py+'px';el.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(-y,x)}rad)`}
+// hero findability (v0.21): a ground ring in the hero's color (drawn over the floor, under telegraphs), and an accent
+// silhouette drawn on top when the hero stands behind the boss sprite. renderOrder stays below the telegraphs' 19–20.
+const heroRing=new THREE.Group();{const mk=(a,b,o)=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=2;heroRing.add(m);return m};heroRing.userData.o=mk(.62,.74,.55);heroRing.userData.i=mk(.55,.58,.3);heroRing.position.y=.045;heroRing.visible=false;S.add(heroRing)}
+const _hc=new THREE.Color(),_hw=new THREE.Color(1,1,1);
+function silFor(V){if(V.sil)return V.sil;const col={value:new THREE.Color()},m=new THREE.SpriteMaterial({map:V.tex,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false,opacity:0});
+ m.onBeforeCompile=sh=>{sh.uniforms.silCol=col;sh.fragmentShader='uniform vec3 silCol;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=silCol;')};
+ const s=new THREE.Sprite(m);s.renderOrder=18;s.visible=false;S.add(s);V.sil={s,m,col,a:0};return V.sil}
+function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR[h.id];
+ const show=run&&V&&V.sp.visible&&!P.fell&&!P.dead;heroRing.visible=!!show;
+ for(const k in SPR)if(SPR[k].sil&&SPR[k]!==V)SPR[k].sil.s.visible=false;if(!V)return;
+ _hc.set(h.col);if(show){heroRing.position.x=P.pos.x;heroRing.position.z=P.pos.z;heroRing.userData.o.material.color.copy(_hc);const pu=.5+.12*Math.sin(performance.now()/260);heroRing.userData.o.material.opacity=pu}
+ // behind = hero's on-screen center falls inside the boss sprite's box and the boss is nearer the camera
+ let behind=false;const bs=show?curBossSpr():null;
+ if(bs&&bs.mat.opacity>.3){const sx=bs.sp.scale.x,sy=bs.sp.scale.y,cx=bs.sp.center.x,cy=bs.sp.center.y,bp=bs.sp.position;_cr.setFromMatrixColumn(cam.matrixWorld,0);
+  const a=_pv.copy(bp).addScaledVector(_cr,-sx*cx*.7).project(cam),ax=a.x,ay=a.y,b2=_pv.copy(bp).addScaledVector(_cr,sx*(1-cx)*.7);b2.y+=sy*(1-cy)*.85;b2.project(cam);const bx=b2.x,byT=b2.y;
+  const hp=_pv.set(P.pos.x,.9,P.pos.z).project(cam),x0=Math.min(ax,bx),x1=Math.max(ax,bx);
+  behind=hp.x>x0&&hp.x<x1&&hp.y>ay-.02&&hp.y<byT&&cam.position.distanceTo(bp)<cam.position.distanceTo(P.pos)}
+ const S1=silFor(V);S1.a+=((behind?.6:0)-S1.a)*(1-Math.exp(-12*dt));S1.s.visible=S1.a>.02;
+ if(S1.s.visible){S1.s.position.copy(V.sp.position);S1.s.scale.copy(V.sp.scale);S1.s.center.copy(V.sp.center);S1.m.rotation=V.mat.rotation;S1.col.value.copy(_hc).lerp(_hw,.25);S1.m.opacity=S1.a}}
 function updateCam(dt,tt){
  if(G&&G.run&&G.intro>0){const k=1-G.intro/3.2,a=B.face+.9-k*1.5,zs=Math.max(1,B.r/1.6),r=(9-k*2.5)*zs;camT.set(B.pos.x,(1.6+k*.8)*zs,B.pos.z);cam.position.set(B.pos.x+Math.sin(a)*r,(2+k*2.2)*zs,B.pos.z+Math.cos(a)*r)}
- else if(G&&G.run){const cn=G.cine>0;tmp.set(cn?(P.pos.x+B.pos.x)/2:P.pos.x*.82+B.pos.x*.18,0,cn?(P.pos.z+B.pos.z)/2:P.pos.z*.82+B.pos.z*.18);camT.lerp(tmp,1-Math.exp(-6*dt));CO.lerp(tmp.copy(CO0).multiplyScalar(cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO)}
+ else if(G&&G.run){const cn=G.cine>0,w=cn?.5:CAMF.w;tmp.set(P.pos.x+(B.pos.x-P.pos.x)*w,0,P.pos.z+(B.pos.z-P.pos.z)*w);camT.lerp(tmp,1-Math.exp(-6*dt));
+  const zt=cn?0:camFit(dt);G.cz=(G.cz||0)+(zt-(G.cz||0))*(1-Math.exp(-2.5*dt));G.cy=(G.cy||0)+((cn?0:G.cyT||0)-(G.cy||0))*(1-Math.exp(-3*dt));
+  CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO)}
  else if(UI==='cast'){const bo=castMode==='bosses';camT.set(0,bo?3:.6,bo?.6:1.2);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar((innerWidth<innerHeight?.95:.7)*(bo?1.55:1)))}
  else if(UI==='armory'){const lp=innerWidth>innerHeight&&innerHeight<=600,por=!lp&&(innerWidth<innerHeight||innerWidth<=820);if(lp){const d=7.2,hw=d*Math.tan(cam.fov*PI/360)*cam.aspect,k=hw*.56;camT.set(k,1.25,0);cam.position.set(k,1.7,d)}else{camT.set(0,por?-.56:1.1,0);cam.position.set(0,1.5,por?11:5.6)}}
  else{const a=.75+Math.sin(tt*.12)*.45;camT.set(1.4,1.1,3.6);const r=innerWidth<innerHeight?12:9;cam.position.set(camT.x+Math.cos(a)*r,camT.y+3.2,camT.z+Math.sin(a)*r);
@@ -2579,7 +2624,7 @@ function updateCam(dt,tt){
   if(innerWidth>innerHeight*1.3&&innerHeight<=600){const k=r*.42,rx=Math.sin(a),rz=-Math.cos(a);camT.x-=rx*k;camT.z-=rz*k;cam.position.x-=rx*k;cam.position.z-=rz*k}}
  rim.position.set(-(cam.position.x-camT.x),4.5,-(cam.position.z-camT.z));
  if(G&&G.shake>0){G.shake=Math.max(0,G.shake-dt*2.5);const k=G.shake*.5;cam.position.x+=(Math.random()-.5)*k;cam.position.y+=(Math.random()-.5)*k;cam.position.z+=(Math.random()-.5)*k}
- cam.lookAt(camT.x,camT.y+(G&&G.run&&!(G.intro>0)?1:0),camT.z);
+ cam.lookAt(camT.x,camT.y+(G&&G.run&&!(G.intro>0)?1+(G.cy||0):0),camT.z);cam.updateMatrixWorld();bossArrow();
  if(room.visible)room.children.forEach(c=>{if(c.isSprite&&c.userData.p!=null){c.position.y+=dt*.5;if(c.position.y>3.5)c.position.y=.2}});
 }
 
@@ -2603,7 +2648,7 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- upFx(gd);upAmb(dt,tt);animModels(gd,tt);updateCam(dt,tt);hud(dt);
+ upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);hud(dt);
  if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
 resetActors(0);

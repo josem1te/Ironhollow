@@ -16,7 +16,7 @@ The recording has no audio at all, while YouTube clips recorded the same way do.
 - When the toggle is turned off, undo both: set the audio session back to `'auto'` and stop the silent loop.
 - Check: Claude Code cannot test this. It needs Alonzo's iPhone. Leave a note in the commit message listing what he should check: with the ringer off and the toggle on, sounds play after the first tap; with the toggle off, silent mode mutes as before.
 
-## 2. Camera keeps the boss on screen
+## 2. ~~Camera keeps the boss on screen~~ Done in v0.21 (`camFit`, `bossArrow`; see CLAUDE.md). Still check on Alonzo's phone.
 In portrait the boss spends much of the fight half off-screen. In landscape (844×390) the boss's head sits under the boss HP bar. Right now the camera targets roughly 82% player and 18% boss (`camT` in `updateCam`, the `else if(G&&G.run)` branch).
 - Frame both actors: aim at a weighted midpoint, and pull the camera back as the hero–boss distance grows, more so in portrait (narrow horizontal view).
 - Leave room at the top of the screen for the HUD, so the boss is never drawn under the HP bar.
@@ -24,7 +24,7 @@ In portrait the boss spends much of the fight half off-screen. In landscape (844
 - Cap the zoom-out so the hero never gets tiny. If the boss is very far away, an off-screen pointer arrow at the screen edge is better than zooming out forever.
 - Check: in both 390×844 portrait and 844×390 landscape, the boss stays at least mostly visible and clear of the HUD through a full Seraph fight, including her flights.
 
-## 3. Hero is always findable
+## 3. ~~Hero is always findable~~ Done in v0.21 (`heroFind`; see CLAUDE.md). Still check on Alonzo's phone.
 Ashka and Vael are small and dark against the floors, and vanish under the Wyrm or inside red telegraphs.
 - When the hero sprite is behind a boss sprite, draw a soft silhouette or outline of the hero on top, in the hero's accent color.
   - "Behind" means: the two sprites' screen-space boxes overlap and the boss is closer to the camera. Keep it that simple; no per-pixel tests.

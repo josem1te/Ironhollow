@@ -13,6 +13,8 @@ The signature hook we're building toward (see docs/ROADMAP.md):
 
 ## Architecture (game/index.html, one file, about 2,600 lines)
 - three.js r149 from CDN (`vendor/three.min.js` for offline). The whole game script is wrapped in a block `{ ... }`, so nothing is global. To poke state from tests, inject a hook such as `window.__H={G:()=>G}` just before `resetActors(0);` near the forge code.
+- **Fight camera (v0.21):** `updateCam` aims 30% of the way from hero to boss; `camFit` projects the boss's head and feet and the hero to the screen each frame and eases a zoom-out (`G.cz`) until the boss's head clears the HUD and everything is inside the frame. The pull-back is capped (`CAMF.maxP` portrait, `CAMF.maxL` landscape) so the hero never gets tiny; past the cap, `bossArrow` shows an edge arrow (`#barrow`). Tuning lives in `CAMF`.
+- **Hero findability (v0.21):** `heroFind` draws a pulsing ground ring in the hero's color (`heroRing`, renderOrder 2) and, when the hero stands behind the boss sprite, an accent silhouette (`V.sil`, renderOrder 18, `depthTest:false`). Both stay below the telegraphs.
 - **Rendering:** the scene renders to a low-resolution target, then a posterize post pass gives the pixel look ("Pixel look" setting). Telegraph materials use `depthTest:false` with `renderOrder` 19–20, so they always draw above sprites. Keep it that way.
 - **Heroes:** Vael, Wren, Isolde and Ashka are code-drawn sprites built at load by `pxKit` (`SPRITE_BUILDERS.kit`).
   - Frames are 96×80. Back-view rows carry a `B` suffix. `setFrame(V,row,i,flip)` draws a frame, `sprFace` handles facing, and `sprTrail` draws weapon trails.
