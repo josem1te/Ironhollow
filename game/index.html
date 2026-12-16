@@ -249,7 +249,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
     <div class="card pil"><p>Face all six bosses back to back. Rest between fights and take one blessing each time. Die and the pilgrimage ends.</p><div class="row" id="pil" style="justify-content:flex-start"></div></div>
    </section>
   </div>
-  <p class="proto">Prototype v0.23 · best times save on this device</p>
+  <p class="proto">Prototype v0.24 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
 <div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
@@ -276,6 +276,11 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .sts{display:grid;grid-template-columns:6.5em 1fr 2.5em;gap:6px 8px;font-size:13px;color:var(--dim);align-items:center}
 .sts div{height:6px;background:rgba(255,255,255,.12)}.sts div i{display:block;height:100%;background:var(--hero)}.sts b{color:var(--ink);font-weight:700;text-align:right}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.upg{margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(255,138,58,.45);border-radius:12px;background:rgba(255,138,58,.07)}
+.upg h3{margin:0 0 6px}.upg h3 b{color:#ffb070}.upg h3 small{color:var(--dim);font-weight:500}
+.upg .pips{display:flex;gap:5px;margin-bottom:6px}.upg .pips i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.upg .pips i.on{background:#ff8a3a;box-shadow:0 0 6px #ff8a3a}
+.upg p{margin:4px 0;font-size:13px}.upg .btn{margin-top:6px;width:100%}.upg .btn:disabled{opacity:.45}
+.li .wl{color:#ffb070;font-size:.85em}
 .slot{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);padding:8px 6px;font-size:11px;color:var(--dim);text-align:center;min-height:58px}
 .slot b{display:block;color:var(--ink);font-size:12px;margin-top:3px}
 @media (orientation:portrait),(max-width:820px) and (min-height:601px){.arBody{grid-template-columns:minmax(0,1fr);grid-template-rows:40vh auto minmax(0,1fr);overflow:hidden}
@@ -321,10 +326,17 @@ const BOSSES=[
  {id:'dragon',n:'The Storm Wyrm',arena:'Stormcrown Ruins',col:'#ff4a5a',r:2.4,hpM:1.6,weak:'frost',resist:'storm',d:'An ancient storm dragon. Sweeping breath, red lightning, tail sweeps and strafing flights.',moves:['bite','tail','breath','storm','buffet','flyrun','warp'],tip:'Raise an earth wall and hide behind it: walls block his breath. Never stand behind him.'}];
 const BOONS=[{id:'dmg',n:'Whetstone',d:'+15% damage.'},{id:'hp',n:'Heart of iron',d:'+20 max health.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight.'},{id:'st',n:'Second wind',d:'Stamina recovers 25% faster.'},{id:'cd',n:'Quickened rite',d:'Skill cooldown 25% shorter.'},{id:'rally',n:'Bloodlust',d:'Rally regains 50% more health.'},{id:'parry',n:'Steady hand',d:'Parry window 40% wider.'},{id:'item',n:'Deep pockets',d:'+2 quick items each fight.'}];
 const PRICE={axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
-let SAVE={echo:500,lost:null,own:[]},RUN=null;const MODE={ui:'menu'};
+let SAVE={echo:500,lost:null,own:[],up:{},felled:{}},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id);
+// weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
+// so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
+const UPG={max:5,dmg:.08,cost:[300,600,1000,1500,2200]};
+const BIDS=['warden','colossus','wraith','beast','seraph','dragon'];
+const wLvl=id=>(SAVE.up&&SAVE.up[id])||0;
+// bosses felled: recorded on each win, plus any clear already in the best-times table from before upgrades existed
+function felledN(){const f=Object.assign({},SAVE.felled||{});try{for(const k in best)for(const b of BIDS)if(k.includes(b))f[b]=1}catch(e){}return BIDS.filter(b=>f[b]).length}
 const HELMS=[{id:'class',n:'Class headgear',d:'The headgear this hero was found in.'},{id:'crown',n:'Thorn crown',d:'A circlet of iron thorns. Kingship without a kingdom.'},{id:'tricorn',n:'Hunter tricorn',d:'Wide-brimmed hunter hat and a cloth mask against the stench of the streets.'},{id:'beak',n:'Plague mask',d:'A plague doctor mask. The herbs in the beak stopped working long ago.'},{id:'horned',n:'Horned helm',d:'Forged for a warlord of the north. The horns are real.'},{id:'hood',n:'Pilgrim hood',d:'Rough-spun cowl. Anonymity is its own armor.'}];
 const CAPES=[{id:'class',n:'Class cloak',d:'The cloak this hero was found in.'},{id:'tatter',n:'Tattered cloak',d:'Shredded by a hundred battles, never replaced.'},{id:'coat',n:'Hunter coat',d:'Long coat with split tails, cut for running down beasts.'},{id:'royal',n:'Royal mantle',d:'Heavy mantle trimmed in white fur, from a court long fallen.'},{id:'none',n:'No cape',d:'Nothing to catch on, nothing to slow you.'}];
 const ITEMS=[{id:'bomb',n:'Firebomb',c:4,col:'#ff8a3a',d:'Lobbed at the boss. Bursts into flame, sets him burning and scatters minions.'},{id:'knives',n:'Throwing knives',c:12,col:'#c8c8d0',d:'Quick to throw. Little damage, but they chip his poise and stagger minions.'},{id:'ward',n:'Ward incense',c:2,col:'#c8a0ff',d:'Halves all damage you take for 10 seconds.'}];
@@ -1775,6 +1787,7 @@ function start(ti){
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
+ {const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  if(SAVE.lost&&SAVE.lost.b===sel.b)mkStain(SAVE.lost.x,SAVE.lost.z);
  $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
@@ -1827,19 +1840,28 @@ function drawAr(){
  const H=HEROES[sel.h],lk=LOOK[H.id];document.documentElement.style.setProperty('--hero',H.col);
  $('arTabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${arTab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
  const src={class:HEROES.map((h,i)=>({id:i,n:h.n,s:h.role,on:i===sel.h})),wpn:WPNS.filter(w=>w.for.includes(H.id)),inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab];
- $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} echoes</small>`:''}</button>`}).join('');
+ $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} echoes</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`:arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} echoes.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} echoes</button>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} echoes.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} echoes</button>`)}`}
  if(spriteOn&&SPR[H.id]&&['helm','cape','pal'].includes(arTab))top+=`<p><b>Pixel art:</b> ${H.n} is drawn as a sprite. Helm, cape and color choices will return as sprite layers in a later pass. For now ${H.id==='vael'||H.id==='wren'?'':''}the class look is shown. Switch Heroes to 3D on the main menu to see these choices.</p>`;
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
  <h3>Loadout</h3><div class="slots">${[['Head',HELMS,'helm'],['Cape',CAPES,'cape'],['Colors',PALS,'pal'],['Item',ITEMS,'item']].map(([l,a,k])=>`<div class="slot">${l}<b>${a.find(x=>x.id===lk[k]).n}</b></div>`).join('')}</div>`;
 }
+// the Forge's reforge block, shown under an owned weapon in the Weapon tab
+function upgHTML(o){const L=wLvl(o.id),F=felledN(),pc=n=>Math.round(n*UPG.dmg*100);
+ let h=`<div class="upg"><h3>Forge level <b>+${L}</b> <small>of +${UPG.max}</small></h3><div class="pips">${[...Array(UPG.max)].map((_,i)=>`<i class="${i<L?'on':''}"></i>`).join('')}</div><p>${L?`+${pc(L)}% damage with this weapon.`:'Not reforged yet.'}</p>`;
+ if(L>=UPG.max)h+='<p>Fully reforged.</p>';
+ else{const c=UPG.cost[L],need=L+1,ok=F>=need,afford=SAVE.echo>=c;
+  h+=`<p>Next: +${need}, for +${pc(need)}% damage. Costs ${c} echoes${ok?'':`, and needs ${need} different ${need>1?'bosses':'boss'} felled (you have ${F})`}. You have ${SAVE.echo} echoes.</p><button class="btn pri" id="upg" data-id="${o.id}" ${ok&&afford?'':'disabled'}>Reforge to +${need} · ${c} echoes</button>`}
+ return h+'</div>'}
 function openAr(){UI='armory';MODE.ui='armory';size();arYaw=0;arIdle=9;$('menu').hidden=true;$('ar').hidden=false;resetActors(0);showroom(true);drawAr()}
 function closeAr(){UI='menu';MODE.ui='menu';{const lk=LOOK[HEROES[sel.h].id];let ch=0;for(const k of ['helm','cape','pal'])if(!owned(lk[k])){lk[k]='class';ch=1}if(!owned(lk.wpn)){lk.wpn=WDEF[HEROES[sel.h].id];ch=1}if(!owned(lk.inf)){lk.inf='none';ch=1}if(ch){saveLook();rebuildHero(sel.h)}}size();$('ar').hidden=true;$('menu').hidden=false;showroom(false);resetActors(0);drawMenu();if(HUB.on)enterHub()}
 $('heroSum').addEventListener('click',openAr);$('hubAr').addEventListener('click',openAr);$('arBack').addEventListener('click',closeAr);$('arDone').addEventListener('click',closeAr);
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('#unl');if(!b)return;const id=b.dataset.id;if(SAVE.echo>=PRICE[id]){SAVE.echo-=PRICE[id];SAVE.own.push(id);saveS();sfx('echo');drawAr()}});
+$('arInfo').addEventListener('click',e=>{const b=e.target.closest('#upg');if(!b||b.disabled)return;const id=b.dataset.id,L=wLvl(id);if(L>=UPG.max)return;const c=UPG.cost[L];if(SAVE.echo<c||felledN()<L+1)return;
+ SAVE.echo-=c;SAVE.up=SAVE.up||{};SAVE.up[id]=L+1;saveS();sfx('echo');setTimeout(()=>sfx('hit'),120);burst(0,1.2,0,0xff8a3a,18,3,.45);burst(0,1.2,0,0xffe0a0,8,2,.3);toast(WPNS.find(w=>w.id===id).n+' reforged to +'+(L+1),2200);drawAr()});
 $('arTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;arTab=b.dataset.tab;drawAr()});
 $('arList').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
  if(arTab==='class'){sel.h=+v;save()}else{LOOK[HEROES[sel.h].id][arTab]=v;saveLook();if(arTab!=='item')rebuildHero(sel.h)}
@@ -2453,7 +2475,7 @@ function upFx(dt){
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];SAVE.echo+=G.earn;saveS();stampOn(BD.n.replace('The ','')+' felled',false);
+ sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;saveS();stampOn(BD.n.replace('The ','')+' felled',false);
  const k=HEROES[sel.h].id+BD.id+G.ti;if(!best[k]||G.t<best[k]){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
  setTimeout(()=>showEnd(true),1300);
 }
