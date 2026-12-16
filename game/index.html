@@ -66,7 +66,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
   <button id="quit">Quit</button><div id="ech"></div><div id="runt"></div>
 </div>
-<div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div>
+<div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="tut"></div>
 
 <style>
 #ctl{display:none}#ctl.on{display:block}#ctl{transition:opacity .35s}#ctl.intro{opacity:0;pointer-events:none}#ctl.intro *{pointer-events:none}
@@ -102,7 +102,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 <div id="desc" hidden><div class="dwrap"><div class="shh"><button class="btn" id="dBack">‹ Back</button><b>The Descent</b><span class="ech" id="dech"></span></div><div id="dBody"></div></div></div><div id="shr" hidden><div class="shh"><button class="btn" id="shBack">‹ Back</button><b>Shrine</b><span class="ech" id="shech"></span></div><div id="shBody"></div></div>
 <style>
 #shr{position:fixed;z-index:6;right:0;top:0;bottom:0;width:min(440px,52vw);overflow-y:auto;background:rgba(16,10,20,.95);border-left:1px solid rgba(122,180,255,.35);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) 14px;color:var(--ink)}
-#shr[hidden]{display:none}#desc{position:fixed;z-index:6;inset:0;overflow-y:auto;background:rgba(10,6,12,.95);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));color:var(--ink)}#desc[hidden]{display:none}.dwrap{max-width:620px;margin:0 auto}.dwrap .shh b{font:900 20px Cinzel,serif;flex:1;min-width:0}#desc .shh .ech{margin-left:auto;font-size:13px}.dtier{display:flex;gap:6px;margin:4px 0 10px}.dtier .btn{flex:1;padding:8px 4px}.dtier .on{border-color:var(--gold);color:var(--gold)}.drest{border:1px solid rgba(232,194,90,.45);border-radius:12px;padding:10px 12px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(255,140,60,.2),transparent 70%)}.drest h3{font:900 18px Cinzel,serif;margin:0}.drest p{margin:4px 0 0;color:var(--dim);font-size:13px}.souls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.souls span{font:11px Silkscreen,monospace;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:2px 8px}.dline{width:2px;height:14px;margin:0 auto;background:rgba(232,194,90,.35)}.dch{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03)}.dch.lockd{opacity:.5}.dch h3{font:900 16px Cinzel,serif;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dch h3 small{font:11px Silkscreen,monospace;color:var(--dim)}.dnote{margin:0;color:var(--dim);font-size:13px}.dn{display:flex;gap:6px}.dn button{flex:1;min-width:0;text-align:left;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--ink);padding:7px 8px;font:600 13px Inter,sans-serif;line-height:1.2}.dn button small{display:block;font:9px Silkscreen,monospace;color:var(--dim);margin-bottom:3px}.dn button em{display:block;font-style:normal;font-size:11px;color:var(--dim)}.dn .done{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(0,0,0,.4))}.dn .cur,.dn .open{border-color:var(--c)}.dn .cur{animation:dpulse 1.4s ease-in-out infinite}.dn .lock,.dn .soon{opacity:.45}@keyframes dpulse{50%{box-shadow:0 0 14px var(--c)}}#dPur{margin-top:10px;width:100%}
+#shr[hidden]{display:none}#tut{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));z-index:4;width:max-content;max-width:min(90vw,460px);background:rgba(10,6,12,.85);border:1px solid rgba(232,194,90,.6);border-radius:12px;padding:7px 14px;font:600 14px Inter,sans-serif;color:var(--ink);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}#tut.on{opacity:1}#tut small{display:block;font:10px Silkscreen,monospace;color:var(--gold);margin-bottom:2px}@media (orientation:portrait){#tut{top:calc(204px + env(safe-area-inset-top))}}#desc{position:fixed;z-index:6;inset:0;overflow-y:auto;background:rgba(10,6,12,.95);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));color:var(--ink)}#desc[hidden]{display:none}.dwrap{max-width:620px;margin:0 auto}.dwrap .shh b{font:900 20px Cinzel,serif;flex:1;min-width:0}#desc .shh .ech{margin-left:auto;font-size:13px}.dtier{display:flex;gap:6px;margin:4px 0 10px}.dtier .btn{flex:1;padding:8px 4px}.dtier .on{border-color:var(--gold);color:var(--gold)}.drest{border:1px solid rgba(232,194,90,.45);border-radius:12px;padding:10px 12px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(255,140,60,.2),transparent 70%)}.drest h3{font:900 18px Cinzel,serif;margin:0}.drest p{margin:4px 0 0;color:var(--dim);font-size:13px}.souls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.souls span{font:11px Silkscreen,monospace;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:2px 8px}.dline{width:2px;height:14px;margin:0 auto;background:rgba(232,194,90,.35)}.dch{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03)}.dch.lockd{opacity:.5}.dch h3{font:900 16px Cinzel,serif;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dch h3 small{font:11px Silkscreen,monospace;color:var(--dim)}.dnote{margin:0;color:var(--dim);font-size:13px}.dn{display:flex;gap:6px}.dn button{flex:1;min-width:0;text-align:left;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--ink);padding:7px 8px;font:600 13px Inter,sans-serif;line-height:1.2}.dn button small{display:block;font:9px Silkscreen,monospace;color:var(--dim);margin-bottom:3px}.dn button em{display:block;font-style:normal;font-size:11px;color:var(--dim)}.dn .done{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(0,0,0,.4))}.dn .cur,.dn .open{border-color:var(--c)}.dn .cur{animation:dpulse 1.4s ease-in-out infinite}.dn .lock,.dn .soon{opacity:.45}@keyframes dpulse{50%{box-shadow:0 0 14px var(--c)}}#dPur{margin-top:10px;width:100%}
 @media (orientation:portrait){#shr{left:0;top:auto;width:auto;height:64vh;border-left:0;border-top:1px solid rgba(122,180,255,.35);border-radius:16px 16px 0 0;padding-left:calc(14px + env(safe-area-inset-left))}}
 #shr .shh{display:flex;align-items:center;gap:12px;margin-bottom:8px}#shr .shh b{font:900 20px Cinzel,serif;flex:1}
 #shr h2{font:900 22px Cinzel,serif;margin:4px 0}#shr h2 small{font:500 13px Inter,sans-serif;color:var(--dim)}#shr h3{margin:14px 0 6px;font:700 14px Cinzel,serif;color:#9cc4ff}
@@ -412,10 +412,13 @@ const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.72,move
  {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.9,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
  {id:'choir',n:'Choir of Two',soon:1},{id:'kite',n:'The Kite Knight',soon:1}].map((s,i)=>Object.assign({arena:BOSSES[i].arena,col:BOSSES[i].col,weak:'',resist:'',d:''},s));
 const CH=BOSSES.map((boss,i)=>({i,boss,gk:GKS[i],side:SIDES[i]}));
+// v0.45 prologue: Vael's former squire, hollowed. Slow sword combos; the tutorial fight before the Descent.
+const SQUIRE={id:'squire',n:'The Squire',arena:BOSSES[0].arena,col:'#b8c4d8',r:.75,hpM:.5,spd:.8,weak:'',resist:'',moves:['swipe','dash'],kit:KPAL(['#141c2a','#1e2a3e','#2c3c58','#3e5274'],IRON),ksc:1.05,d:'',tip:''};
 let FOE=null,GKV=null;// FOE {ch,k:'gk'|'side'|'boss',bd}: the Descent fight in progress
-function descS(){if(!SAVE.desc)SAVE.desc={gk:{},side:{},boss:{},ti:1};return SAVE.desc}
-const chOpen=i=>i===0||!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSES.every(b=>descS().boss[b.id]);
-function descNode(ch,k){const D=descS(),c=CH[ch];if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
+function descS(){if(!SAVE.desc)SAVE.desc={gk:{},side:{},boss:{},ti:1};const D=SAVE.desc;if(!D.squire)D.squire={};if(!D.frags)D.frags={};return D}
+const sqSeen=()=>{const s=descS().squire;return!!(s.squire||s.seen)};
+const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSES.every(b=>descS().boss[b.id]);
+function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
 const HELMS=[{id:'class',n:'Class headgear',d:'The headgear this hero was found in.'},{id:'crown',n:'Thorn crown',d:'A circlet of iron thorns. Kingship without a kingdom.'},{id:'tricorn',n:'Hunter tricorn',d:'Wide-brimmed hunter hat and a cloth mask against the stench of the streets.'},{id:'beak',n:'Plague mask',d:'A plague doctor mask. The herbs in the beak stopped working long ago.'},{id:'horned',n:'Horned helm',d:'Forged for a warlord of the north. The horns are real.'},{id:'hood',n:'Pilgrim hood',d:'Rough-spun cowl. Anonymity is its own armor.'}];
@@ -2618,6 +2621,7 @@ function start(ti){
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
  if(FOE&&FOE.k!=='boss'){const c=FOE.ch;B.hp=B.max=Math.round(B.max*(1+DTUNE.hp*c));G.fdm=1+DTUNE.dmg*c;if(BD.spd)B.spd*=BD.spd}
+ TUT=FOE&&FOE.k==='squire'?{i:0,hits:0,mv:0,par:false,fl:false,hp:B.hp,x:P.pos.x,z:P.pos.z,txt:''}:null;if(TUT){B.tele*=1.35;G.pwm*=1.6}
  G.pur=PUR.on&&!RUN&&!(FOE&&!descDone());
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
@@ -2629,7 +2633,7 @@ function start(ti){
  if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
  G.trial=!!TRIAL&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
- $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
@@ -2637,9 +2641,9 @@ function start(ti){
  G.tip=BD.tip;
 }
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
-function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');toast(G.tip,5200,true);G.tipAt=performance.now()}
+function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(G.tip)toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;FOE=null;if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
@@ -2994,6 +2998,7 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
  dmg=Math.round(dmg*mul*(stun?1.6:1)*(B.fb>0?1.2:1)*(.9+Math.random()*.2));BHIT.k=Math.max(BHIT.k,heavy?1:.45);BHIT.x=B.pos.x-P.pos.x;BHIT.z=B.pos.z-P.pos.z;
  if(el!=='')dmg=Math.round(dmg*(G.dm||1));B.hp-=dmg;B.flash=.12;B.since=0;sfx(heavy?'hitBig':'hit');if(P.rally>0&&!P.dead){const hv=Math.min(P.rally,Math.max(1,Math.round(dmg*.5*(G.rlm||1))),P.max-P.hp);if(hv>0){P.rally-=hv;P.hp+=hv;num(P.pos.x,2.7,P.pos.z,'+'+hv,'heal')}}G.stop=Math.max(G.stop,heavy?.09:.045);G.shake=Math.max(G.shake,heavy?.32:.16);
  flash(x,1.6,z,stun?0xffe066:c,heavy?3.4:2);if(heavy)slow(.1);burst(x,1.6,z,stun?0xffe066:c,heavy?14:7,5,.55);num(x,2.8,z,dmg,stun?'crit':mul>1?'weak':'');
+ if(B.hp<=0&&tutHold())B.hp=1;
  if(B.hp<=0){B.hp=0;win();return}
  if(!stun&&poise){B.poise-=poise*(B.fly?2.2:1);if(B.poise<=0&&B.fly){B.poise=B.maxPoise;killTele();B.fly=false;B.fl=null;B.y=0;B.s='stun';B.stunType='stagger';B.t=2.6;sfx('boom');shock(B.pos.x,B.pos.z,3,BMod.fx);num(B.pos.x,4,B.pos.z,'Grounded','crit big')}
   else if(B.poise<=0&&!gone()){B.poise=B.maxPoise;killTele();B.s='stun';B.stunType='stagger';B.t=2.1;B.vis=1;G.stop=.12;num(B.pos.x,5,B.pos.z,'Staggered','crit big')}}
@@ -3046,6 +3051,7 @@ function footwork(b,dt,dx,dz,d,spd,mul){if(!FOOT.on||BD.id==='dragon'||b.fly||b.
  const nx=dx/(d||1),nz=dz/(d||1);let vx=-nz*b.sd,vz=nx*b.sd,s=FOOT.circle;if(d<b.r+FOOT.crowd){vx-=nx*1.4;vz-=nz*1.4;s=FOOT.back}
  const l=Math.hypot(vx,vz)||1,k=2.5*spd*s*mul*dt;b.pos.x+=vx/l*k;b.pos.z+=vz/l*k}
 function pick(d,tele){
+ if(TUT&&TUT.i===3&&d<B.r+5){startMove('swipe',tele);B.t*=1.8;B.wt=B.t;B.glint=1;return}
  const T=G.T,b=B,opts=[];b.chained=false;
  const bh=Math.abs(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)))>1.7;if(b.avT>0)b.avT--;
  for(const k of BD.moves){const mv=MV[k];if(mv.t>T.tier||(mv.p2&&!b.p2)||!mv.c(d,b.r,bh))continue;let w=mv.w;if(b.last===k)w*=.3;for(let i=0;i<w*10;i++)opts.push(k)}
@@ -3363,7 +3369,7 @@ function upFx(dt){
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE)descS()[FOE.k][BD.id]=1;
+ sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE)descS()[FOE.k][BD.id]=1;if(FOE&&FOE.k==='squire')descS().frags.f1=1;
    G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
    if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
     if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}stampOn(BD.n.replace('The ','')+' felled',false);
@@ -3374,9 +3380,9 @@ function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('
  $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} embers. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
 function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red on':'on';setTimeout(()=>s.className=red?'red':'',1700)}
-function lose(){if(G.over)return;G.over=true;P.dead=true;killTele();sfx('die');
- if(G.trial){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
- stampOn(P.fell?'You fell':'You died',true);setTimeout(()=>showEnd(false),1800)}
+function lose(){if(G.over)return;G.over=true;if(FOE&&FOE.k==='squire'){descS().squire.seen=1;saveS()}P.dead=true;killTele();sfx('die');
+ if(G.trial||(FOE&&FOE.k==='squire')){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
+ stampOn(FOE&&FOE.k==='squire'?'Not yet':P.fell?'You fell':'You died',true);setTimeout(()=>showEnd(false),1800)}
 function showEnd(won){
  if(!G||!G.run)return;
  const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
@@ -3453,14 +3459,29 @@ function bossFrame(V,b,run,dt,tt){const id=V.id,F=b.fl,arch=V.b.arch[b.atk]||'ca
 let FORGED=false;const BHIT={k:0,x:0,z:1};
 const MOUTH_PX={x:228,y:160};// the Wyrm's mouth in its 300x284 frames, read from the breath rows of wyrm.png
 // ---------- the Descent (v0.43): map, travel, end-of-fight paths, knight gatekeeper sprite
-function descFight(ch,k){const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:null;
+// ---------- the Squire prologue (v0.45): guided first fight. Steps advance on what the player actually does.
+let TUT=null;const tutHold=()=>!!(FOE&&FOE.k==='squire'&&TUT&&!TUT.par);
+const TUTS=['Drag on the left of the screen to move.','Tap Attack to strike. Land three hits.','Tap Dodge to roll through his swing. You can’t be hurt mid-roll.','Watch his blade. When it glints white, tap Parry.','He’s breaking. Finish it.'];
+function tutSay(m,step){if(TUT.txt===m)return;TUT.txt=m;const e=$('tut');e.innerHTML=(step!=null?`<small>${step+1} of ${TUTS.length}</small>`:'<small>Flask</small>')+m;e.classList.add('on')}
+function tutTick(dt){const T=TUT;if(G.intro>0||G.over){if(G.over)$('tut').classList.remove('on');return}
+ if(B.hp<T.hp){T.hits++;T.hp=B.hp}else T.hp=B.hp;
+ if(T.i===0){if(P.moving)T.mv+=Math.hypot(P.pos.x-T.x,P.pos.z-T.z);if(T.mv>4)T.i=1}
+ else if(T.i===1&&T.hits>=3)T.i=2;else if(T.i===2&&P.dodge)T.i=3;else if(T.i===3&&G.par>=1){T.par=true;T.i=4}
+ T.x=P.pos.x;T.z=P.pos.z;
+ // the glint: a white flash on the blade just before a parry-lesson swing lands
+ if(B.glint&&B.s==='wind'&&!B.gl2&&B.t<.5){B.gl2=1;const x=B.pos.x+Math.sin(B.face)*.9,z=B.pos.z+Math.cos(B.face)*.9;flash(x,2.3,z,0xffffff,6,.3);burst(x,2.3,z,0xffffff,12,3,.35);sfx('parry')}
+ if(B.s!=='wind'&&B.s!=='act'){B.glint=0;B.gl2=0}
+ if(!T.fl&&P.drink)T.fl=true;
+ if(!T.fl&&P.flasks>0&&P.hp<P.max*.7)tutSay('You’re hurt. Tap Flask to drink and heal.');else tutSay(TUTS[T.i],T.i)}
+function descFight(ch,k){const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:null;
  if(bd&&bd.kit){if(!GKV){GKV=mkSpr('vael');GKV.trail.visible=false}if(GKV.pid!==bd.id){sprPaint(GKV,bd.kit);GKV.pid=bd.id}}
- if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=ch;save();$('desc').hidden=true;hubPanel=null;start(descS().ti??1)}
+ if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=ch;save();if(k==='squire'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
 function drawDesc(){const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]);$('dech').textContent=SAVE.echo+' embers';
  const node=(ch,k)=>{const c=CH[ch],f=k==='gk'?c.gk:k==='side'?c.side:c.boss,st=descNode(ch,k),g=st==='done'?bestGr(f.id,ti,false):null;
   return `<button class="${st}" style="--c:${c.boss.col}" ${st==='lock'||st==='soon'?'disabled':''} data-ch="${ch}" data-k="${k}"><small>${k==='gk'?'Gatekeeper':k==='side'?'Side path · optional':'Beyond the fog'}</small>${st==='lock'?'???':f.n.replace('The ','')}${st==='soon'?'<em>art to come</em>':''}${g!=null?` <b class="gl g${grL(g)}">${grL(g)}</b>`:''}</button>`};
  let h=`<div class="dtier">${TIERS.map((t,i)=>`<button class="btn ${i===ti?'on':''}" data-ti="${i}">${t.n}</button>`).join('')}</div>`;
- h+=`<div class="drest"><h3>Hollow Rest</h3><p>${sv.length?'Seated at the fire:':'No souls rest at the fire yet.'}</p>${sv.length?`<div class="souls">${sv.map(b=>`<span style="--c:${b.col}">${b.n.replace('The ','')}</span>`).join('')}</div>`:''}</div>`;
+ h+=`<div class="dch"><h3>Cathedral approach<small>Prologue</small></h3><div class="dn"><button class="${descNode(0,'squire')}" style="--c:${SQUIRE.col}" data-ch="0" data-k="squire"><small>The first fight</small>Squire</button></div></div><div class="dline"></div>`;
+ h+=`<div class="drest"><h3>Hollow Rest</h3><p>${sv.length?'Seated at the fire:':'No souls rest at the fire yet.'}</p><p class="dnote">Memory fragments: ${Object.keys(D.frags||{}).length} of 7</p>${sv.length?`<div class="souls">${sv.map(b=>`<span style="--c:${b.col}">${b.n.replace('The ','')}</span>`).join('')}</div>`:''}</div>`;
  CH.forEach((c,i)=>{const op=chOpen(i);h+=`<div class="dline"></div><div class="dch ${op?'':'lockd'}"><h3>${op?c.boss.arena:'???'}<small>Chapter ${i+1}${D.boss[c.boss.id]?' · redeemed':''}</small></h3><div class="dn">${node(i,'gk')}${node(i,'side')}${node(i,'boss')}</div></div>`});
  h+=`<div class="dline"></div><div class="dch lockd"><h3>${descDone()?'Eclipse Cathedral':'???'}<small>Finale · ${sv.length}/6 souls</small></h3><p class="dnote">A sealed gate. It opens for all six souls and the seventh fragment. Not built yet.</p></div>`;
  if(descDone())h+=`<button class="btn" id="dPur">Purist: ${PUR.on?'on':'off'}</button>`;
@@ -3470,7 +3491,8 @@ $('dBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.id==='dPur'){PUR.on=!PUR.on;try{localStorage.setItem('ih26-pur',PUR.on?'on':'off')}catch(e){}drawDesc();return}
  if(t.dataset.k)descFight(+t.dataset.ch,t.dataset.k)});
 $('dBack').addEventListener('click',()=>closeHubPanel());
-function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',''),D=descS(),b=[],B_=(a,t,p)=>`<button class="btn ${p?'pri':''}" data-a="${a}">${t}</button>`;
+function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',''),D=descS(),b=[],B_=(a,t,p)=>`<button class="btn ${p?'pri':''}" data-a="${a}">${t}</button>`;$('tut').classList.remove('on');
+ if(f.k==='squire'){if(won){$('eh').textContent='The Squire falls';$('es').textContent='"Ser Vael... did we win?" A memory fragment drops from his hand: the first of seven.'}else{$('eh').textContent='Not yet';$('es').textContent="At the edge of death, the Ashkeeper's voice pulls you back to the Hollow Rest."}$('erow').innerHTML=B_('rest',won?'Rise in the Hollow Rest':'Wake in the Hollow Rest',1);return}
  if(won){
   if(f.k==='gk'){$('es').textContent=`${nm} has fallen. The fog gate to ${c.boss.n} stands open.`;b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
   else if(f.k==='side'){$('es').textContent=`${nm} has fallen.`;b.push(B_('fog','Enter the fog',1))}
@@ -3729,7 +3751,7 @@ function loop(now){
  const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
- else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
+ else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
  upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);hud(dt);
  if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
@@ -3737,7 +3759,7 @@ resetActors(0);if(HUB.on)enterHub();
 // forge every sprite sheet up front (one boss per tick so the bar can paint), then warm the shaders once
 (function forge(){const steps=['Heroes',...BOSSES.map(b=>b.n.replace('The ','')),'Tempering'];let i=0;
  const tick=()=>{if(i===0){for(const k in SPR)try{R.initTexture&&R.initTexture(SPR[k].tex)}catch(e){}}else if(i<=BOSSES.length){if(!artReady(BOSSES[i-1].id)){setTimeout(tick,80);return}getBSpr(i-1)}
-  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);let j=0;const bg=()=>{if(j>=castList().length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
+  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);if(HUB.on&&DESC.on&&!sqSeen())setTimeout(()=>{if(UI==='hub'&&!(G&&G.run&&!G.over))descFight(0,'squire')},700);let j=0;const bg=()=>{if(j>=castList().length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
   i++;$('fbi').style.width=(i/steps.length*100)+'%';$('fgl').textContent=steps[Math.min(i,steps.length-1)];setTimeout(tick,30)};
  setTimeout(tick,60)})();
 requestAnimationFrame(loop);
