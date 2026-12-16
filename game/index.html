@@ -344,7 +344,7 @@ const BOSSES=[
  {id:'seraph',n:'The Crimson Seraph',arena:'Sanctum of Embers',col:'#e8c25a',r:1.15,hpM:.95,weak:'storm',resist:'fire',d:'A winged saint in crimson. Golden blade combos, rains of light-swords, and dives from the sky.',moves:['swipe','dash','nova','swords','fly','avatar','ring'],tip:'Ranged hits knock her out of the sky. Swords fall in rows: find the gap. Parry her dive for a huge opening.'},
  {id:'dragon',n:'The Storm Wyrm',arena:'Stormcrown Ruins',col:'#ff4a5a',r:2.4,hpM:1.6,weak:'frost',resist:'storm',d:'An ancient storm dragon. Sweeping breath, red lightning, tail sweeps and strafing flights.',moves:['bite','tail','breath','storm','buffet','flyrun','warp'],tip:'Raise an earth wall and hide behind it: walls block his breath. Never stand behind him.'}];
 const BOONS=[{id:'dmg',n:'Whetstone',d:'+15% damage.'},{id:'hp',n:'Heart of iron',d:'+20 max health.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight.'},{id:'st',n:'Second wind',d:'Stamina recovers 25% faster.'},{id:'cd',n:'Quickened rite',d:'Skill cooldown 25% shorter.'},{id:'rally',n:'Bloodlust',d:'Rally regains 50% more health.'},{id:'parry',n:'Steady hand',d:'Parry window 40% wider.'},{id:'item',n:'Deep pockets',d:'+2 quick items each fight.'}];
-const PRICE={rend:800,axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
+const PRICE={rend:800,fangs:800,axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
 let SAVE={echo:500,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
@@ -383,6 +383,7 @@ const WPNS=[
  {id:'axe',n:'Headsman axe',for:['vael'],t:'melee',d:'Heavy enough to end an argument. Slow, short, and it breaks guards.',m:{dmg:1.35,spd:1.25,poise:1.6,reach:-.1,arc:1.15,lunge:.8},s:'+35% damage, +60% poise damage, 25% slower swings.'},
  {id:'spear',n:'Pilgrim spear',for:['vael'],t:'melee',d:'Carried to the cathedral by a hundred dead pilgrims. Long and narrow.',m:{dmg:.9,spd:.85,poise:.8,reach:1.3,arc:.55,lunge:1.6},s:'Much longer reach and lunge, faster thrusts, narrow arc.'},
  {id:'xbow',n:'Siege crossbow',for:['vael','wren'],t:'ranged',d:'A wall-breaker cut down to carry. Slow bolts that hit like a hammer.',s:'Slow, heavy bolts. Hold for a piercing bolt.'},
+ {id:'fangs',n:'Twin fangs',for:['wren'],t:'melee',d:'Two short, hooked blades. Close, fast and cruel.',m:{dmg:.55,spd:.6,poise:.45,reach:-.4,arc:.85,lunge:1.4},bleed:1.3,s:'Melee instead of arrows: very fast, short reach, little poise damage. Builds bleed faster than anything else. The skill is still the arrow volley.',look:{pal:{14:'#12050a',15:'#2e0812',16:'#7a1424',17:'#e0484e'},trail:[.85,.08,.14],mist:0x5a0410}},
  {id:'bow',n:'Storm longbow',for:['wren'],t:'ranged',d:'Strung with a gut that hums before lightning.',s:'Fast arrows. Hold for a piercing shot.'},
  {id:'frostaff',n:'Rime staff',for:['isolde'],t:'staff',d:'A staff that has never once been warm.',s:'Homing frost bolts.'},
  {id:'embstaff',n:'Ember staff',for:['ashka'],t:'staff',d:'The coal at its tip has burned since before she was born.',s:'Burning fireballs.'}];
@@ -399,7 +400,8 @@ const curW=()=>WPNS.find(w=>w.id===LOOK[HEROES[sel.h].id].wpn)||WPNS[0],curI=()=
 // v0.28: a weapon with built-in bleed (W.bleed) builds the bleed meter on its own; with the Bleed infusion it builds faster; another infusion replaces it
 const effI=()=>{const I=curI();return curW().bleed&&I.id==='none'?INFS.find(x=>x.id==='bleed'):I},effRate=()=>{const W=curW(),I=curI();return W.bleed?(I.id==='none'?W.bleed:I.id==='bleed'?1+W.bleed:1):1};
 const heroEl=()=>curI().el||HEROES[sel.h].el;
-const wtype=kind=>{const h=HEROES[sel.h];return kind!=='skill'&&LOOK[h.id].wpn==='xbow'?'bow':h.w};
+const wtype=kind=>{const h=HEROES[sel.h],w=LOOK[h.id].wpn;return kind!=='skill'&&w==='xbow'?'bow':kind!=='skill'&&w==='fangs'?'sword':h.w};
+const DAGROW={idle:'kidle',run:'krun',s1:'k1',s2:'k2',s3:'k3',heavy:'kh'};
 const saveLook=()=>{try{localStorage.setItem('ih5-look',JSON.stringify(LOOK))}catch(e){}};
 const save=()=>{try{localStorage.setItem('ih3-sel',JSON.stringify(sel));localStorage.setItem('ih3-px',pixel?'1':'0')}catch(e){}};
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -1155,12 +1157,16 @@ function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI
    blob(g,h[0],h[1],1.6,1.6,LR,false);
    if(q.arrow){const tip=[h[0]+nx*5,h[1]+ny*5];seg(g,nk[0],nk[1],tip[0],tip[1],1,[16,16],false);put(g,tip[0],tip[1],13);put(g,tip[0]+nx,tip[1]+ny,12);put(g,nk[0],nk[1],12)}
    q.nock=nk;setTip(g,h,[h[0]+nx*4,h[1]+ny*4])};
-  const front=()=>{const [e,hn]=limb(sh,q.aF??.3,q.eF??.2,8,8,4,AR);blob(g,hn[0],hn[1],1.9,1.9,TR,false);q.hand=hn;bow()};
+  // v0.28 twin daggers: a short hooked blade in each hand (q.dag); the front blade's tip feeds the swing trail
+  const dagger=(h,a,len,fr)=>{const dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx;seg(g,h[0]-dx*2.5,h[1]-dy*2.5,h[0]+dx*1.5,h[1]+dy*1.5,2,LR,false);
+   seg(g,h[0]+dx*1.5-px*2.5,h[1]+dy*1.5-py*2.5,h[0]+dx*1.5+px*2.5,h[1]+dy*1.5+py*2.5,1.4,SR,false);seg(g,h[0]+dx*2,h[1]+dy*2,h[0]+dx*(len-3),h[1]+dy*(len-3),2.6,SR,false);
+   seg(g,h[0]+dx*(len-3),h[1]+dy*(len-3),h[0]+dx*len+px*1.5,h[1]+dy*len+py*1.5,1.4,SR,false);put(g,h[0]+dx*len*.5,h[1]+dy*len*.5,13);if(fr)setTip(g,[h[0]+dx*2,h[1]+dy*2],[h[0]+dx*len,h[1]+dy*len])};
+  const front=()=>{const [e,hn]=limb(sh,q.aF??.3,q.eF??.2,8,8,4,AR);blob(g,hn[0],hn[1],1.9,1.9,TR,false);q.hand=hn;if(q.dag)dagger(hn,q.sw??1.2,12,true);else bow()};
   if(!back){cloak(false);quiver()}
   leg(q.lB??-.15,q.kB??.1,-2,AD);
   // back arm: drawing arm reaches the nock when the string is pulled
   if(q.drw>0&&q.nock0){const n=q.nock0;const el=[(shB[0]+n[0])/2-1,Math.min(shB[1],n[1])-2];seg(g,shB[0],shB[1],el[0],el[1],4,AD);seg(g,el[0],el[1],n[0],n[1],3,AD);blob(g,n[0],n[1],1.7,1.7,TR,false)}
-  else{const [, hb]=limb(shB,q.aB??-.1,q.eB??.3,8,8,4,AD);blob(g,hb[0],hb[1],1.7,1.7,TR,false)}
+  else{const [, hb]=limb(shB,q.aB??-.1,q.eB??.3,8,8,4,AD);blob(g,hb[0],hb[1],1.7,1.7,TR,false);if(q.dag)dagger(hb,q.sw2??1.4,10,false)}
   poly(g,[P(-6,-18),P(7,-18),P(5,-3),P(-4,-3)],AR);
   if(!back){seg(g,...P(-2,-17),...P(4,-5),1,[5,5],false);seg(g,...P(5,-16),...P(-3,-6),2,LR,false)}
   seg(g,...P(-5,-3),...P(6,-3),2,LR,false);put(g,...P(3,-3),12);
@@ -1185,8 +1191,15 @@ function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI
  rows.s3=[shot({lean:.2,cr:6,aF:A-.2,eF:0,ba:-PI/2+.5,drw:.9,arrow:1,lF:.8,kF:1,lB:-.5,kB:.9,cape:.3,flut:0}),shot({lean:.25,cr:6,aF:A-.2,eF:0,ba:-PI/2+.5,drw:0,lF:.8,kF:1,lB:-.5,kB:.9,cape:.5,flut:2,aB:-.9,eB:-.2}),shot({lean:.3,cr:5,aF:A-.35,eF:.1,ba:-PI/2+.6,drw:0,lF:.8,kF:.9,lB:-.5,kB:.8,cape:.6,flut:3,aB:-.6,eB:.3})];
  rows.heavy=[shot({lean:-.25,cr:3,aF:A+.1,eF:0,ba:-PI/2-.1,drw:1.15,arrow:1,lF:.45,kF:.4,lB:-.6,kB:.3,cape:.2,flut:0}),shot({lean:-.32,cr:2,ox:-1,aF:A+.15,eF:0,ba:-PI/2-.15,drw:0,lF:.45,kF:.3,lB:-.6,cape:.55,flut:2,aB:-1.1,eB:-.3}),shot({lean:-.2,ox:-2,aF:A-.1,eF:.15,ba:-PI/2+.2,drw:0,lF:.3,lB:-.5,cape:.6,flut:3,aB:-.7,eB:.3})];
  commonRows(o=>draw(Object.assign({ba:o.down?.1:-PI/2+.6},o)),base,rows);
+ // dagger rows (twin daggers equipped): idle/run with the blades held low, a three-hit chain and a leaping cross-slash
+ {const dg=o=>draw(Object.assign({},base,{dag:1},o)),tmp={};
+  idleRun(o=>draw(Object.assign({dag:1},o)),base,tmp,{idle:i=>({aF:.35,eF:.5,sw:1.25,aB:.1,eB:.4,sw2:1.75}),run:s=>({aF:.2+s*.3,eF:.6,sw:1.9,aB:.3-s*.3,eB:.5,sw2:2.1})});rows.kidle=tmp.idle;rows.krun=tmp.run;
+  rows.k1=[dg({lean:-.1,aF:-.3,eF:.6,sw:2.6,aB:.5,eB:.4,sw2:1.3,lF:.2,lB:-.3,cape:.2}),dg({lean:.25,cr:2,aF:1.5,eF:.05,sw:-.15,aB:.4,eB:.5,sw2:1.1,lF:.55,kF:.2,lB:-.45,cape:.45,flut:1}),dg({lean:.3,cr:2,aF:1.1,eF:.15,sw:.6,aB:.4,sw2:1.1,lF:.5,kF:.2,lB:-.45,cape:.5,flut:2})];
+  rows.k2=[dg({lean:.1,aF:.5,eF:.3,sw:1.3,aB:-.6,eB:.7,sw2:2.5,lF:.3,lB:-.3,cape:.3}),dg({lean:.28,cr:2,aF:.4,eF:.3,sw:1.4,aB:1.55,eB:.05,sw2:-.1,lF:.5,kF:.2,lB:-.45,cape:.45,flut:2}),dg({lean:.3,cr:2,aF:.5,eF:.3,sw:1.3,aB:1.2,eB:.1,sw2:.55,lF:.5,kF:.2,lB:-.45,cape:.5,flut:3})];
+  rows.k3=[dg({lean:-.15,cr:1,aF:.8,eF:1.1,sw:.35,aB:.7,eB:1.1,sw2:.45,lF:.2,lB:-.35,cape:.2}),dg({lean:.38,cr:4,aF:1.6,eF:0,sw:-.02,aB:1.5,eB:0,sw2:.08,lF:.7,kF:.25,lB:-.55,cape:.6,flut:2}),dg({lean:.32,cr:3,aF:1.35,eF:.1,sw:.3,aB:1.25,eB:.1,sw2:.35,lF:.65,kF:.3,lB:-.5,cape:.6,flut:3})];
+  rows.kh=[dg({lean:-.28,cr:2,aF:2.8,eF:.1,sw:-2.2,aB:2.6,eB:.1,sw2:-2,lF:.3,lB:-.4,cape:.25}),dg({lean:.42,cr:4,aF:1.6,eF:0,sw:.1,aB:1.5,eB:0,sw2:.2,lF:.75,kF:.3,lB:-.6,cape:.7,flut:2}),dg({lean:.52,cr:7,aF:.8,eF:.15,sw:1.3,aB:.7,eB:.1,sw2:1.4,lF:.85,kF:.6,lB:-.7,kB:.3,cape:.9,flut:4})]}
  const post=R=>{for(const s of ['','B']){const st=(k,a,len,w)=>{const g=R[k+s][1];if(!g.tip)return;streak(g,g.tip[2]+2,g.tip[3],a,len,w)};st('s1',-.02,34,3);st('s2',-.36,32,3);st('s3',.18,32,3);st('heavy',-.12,44,5)}};
- return {PAL,order:ORDER,rows,post,trail:null,acc:0x8ad0ff};
+ return {PAL,order:ORDER.concat(['kidle','krun','k1','k2','k3','kh']),rows,post,trail:null,acc:0x8ad0ff};
 }
 
 // ================= ISOLDE · frost mage · ice =================
@@ -2358,7 +2371,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
 }
 function clearOrbsNear(pos,r){for(let i=orbs.length-1;i>=0;i--)if(dist(orbs[i].m.position,pos)<r){S.remove(orbs[i].m);orbs.splice(i,1)}}
 function meleeHit(reach,arc,dmg,poise){
- {const WM=curW().m;if(WM&&HEROES[sel.h].w==='sword'){reach+=WM.reach;arc=Math.min(PI,arc*WM.arc);dmg=Math.round(dmg*WM.dmg);poise=Math.round(poise*WM.poise)}}
+ {const W=curW(),WM=W.m;if(WM&&W.t==='melee'){reach+=WM.reach;arc=Math.min(PI,arc*WM.arc);dmg=Math.round(dmg*WM.dmg);poise=Math.round(poise*WM.poise)}}
  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-P.pos.x,mz=q.pos.z-P.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=reach&&(Math.abs(angDiff(P.face,Math.atan2(mx,mz)))<=arc||md<q.r+.5))hitMin(q,dmg,mx/md*(poise>=20?16:9),mz/md*(poise>=20?16:9))}
  if(B.dead||gone())return;
  const dx=B.pos.x-P.pos.x,dz=B.pos.z-P.pos.z,d=Math.hypot(dx,dz)||.01;
@@ -2963,7 +2976,8 @@ function animModels(dt,tt){
  if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
-  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(s1|s2|s3|heavy)/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
+  if(h.id==='wren'&&LOOK.wren.wpn==='fangs'&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw')))row=DAGROW[row];
+  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(s1|s2|s3|heavy|k[123h])/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}
  V3.g.visible=false;
  if(!V){const cs=SPR.vael.sh;cs.visible=!p.fell&&!(run&&p.dead&&false);cs.position.set(hm.g.position.x,.035,hm.g.position.z);const air=Math.max(0,(useV3?V3.m.position.y:hm.m.position.y)-.98);const k=Math.max(.5,1-air*.6)*(UI==='armory'?.85:1);cs.scale.set(1.25*k,1,.75*k*1.1)}
