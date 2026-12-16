@@ -64,7 +64,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div class="boss"><b id="bname">The Hollow Warden</b><div class="bar" style="height:12px"><i class="lag" id="blag"></i><i id="bhp"></i></div><div class="bar poise"><i id="bpo"></i></div><div class="bar poise" id="bstw" style="height:3px"><i id="bst"></i></div></div>
   <div class="me"><div class="bar"><i class="lag" id="plag"></i><i id="php"></i><i id="prl" style="background:#ff9a3a;opacity:.85;width:0"></i></div><div class="bar"><i id="pst"></i></div></div>
   <div><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
-  <button id="quit">Quit</button><div id="ech"></div>
+  <button id="quit">Quit</button><div id="ech"></div><div id="runt"></div>
 </div>
 <div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div>
 
@@ -153,6 +153,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .st div{height:6px;background:rgba(255,255,255,.12);overflow:hidden}.st div i{display:block;height:100%;background:var(--c)}
 .pips{display:flex;gap:4px}.pips i{width:18px;height:6px;background:rgba(255,255,255,.15)}.pips i.on{background:var(--blood)}
 .best{font-size:12px;color:var(--gold);margin-top:8px}
+.gl{font-family:Silkscreen,monospace;font-weight:700}.gS{color:#ffd65a;text-shadow:0 0 10px rgba(255,200,60,.6)}.gA{color:#9dffb6}.gB{color:#8ac8ff}.gC{color:#b8aab0}
+.stats .grd b.gl{font-size:1.6em;line-height:1}.stats b.gS{color:#ffd65a;text-shadow:0 0 14px rgba(255,200,60,.7)}.stats b.gA{color:#9dffb6}.stats b.gB{color:#8ac8ff}.stats b.gC{color:#b8aab0}
+.grs{display:flex;gap:10px;font-size:12px;color:var(--dim);margin-top:6px}.grs .gl{font-size:13px;margin-left:3px}
 .keys{font-size:13px;color:var(--dim);margin:16px 0 0}
 .proto{font-size:12px;color:var(--dim);opacity:.8;margin:6px 0 0}
 .ttl{display:flex;align-items:flex-end;gap:10px}.art{display:block;width:118px;height:128px;background:url(vael.png) 0 0/944px 128px;image-rendering:pixelated;animation:spr 1.28s steps(8) infinite;filter:drop-shadow(0 0 18px rgba(255,40,40,.35))}@keyframes spr{to{background-position:-944px 0}}
@@ -162,6 +165,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .hsum{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-color:var(--hero)}.hsum p{margin:4px 0 0}.hsum .go{font:700 14px Cinzel,serif;color:var(--gold);white-space:nowrap}
 .pil p{margin:0 0 10px}.ech{font:16px Silkscreen,monospace;color:var(--gold);align-self:center;text-shadow:0 0 12px rgba(232,194,90,.5)}
 #ech{font:14px Silkscreen,monospace;color:var(--gold);margin-top:6px;text-shadow:0 1px 2px #000}
+#runt{font:13px Silkscreen,monospace;color:#e8dcc8;margin-top:2px;text-shadow:0 1px 2px #000}#runt:empty{display:none}
+.pilh{flex-basis:100%;font-size:13px;color:var(--dim);margin:10px 0 2px}#pil .btn small{font-size:11px;opacity:.85}#pil .btn[disabled]{opacity:.4}
 #intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16vh;pointer-events:auto;background:linear-gradient(transparent 55%,rgba(0,0,0,.65))}
 #intro[hidden]{display:none}
 #intro h2{font-size:clamp(34px,7vw,64px);color:var(--ink);text-shadow:0 0 30px rgba(0,0,0,.9);opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s}
@@ -274,7 +279,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -357,11 +362,22 @@ const FREE_LOOK=true;
 // v0.31 comfort settings (ih31-opts): shake 0..1, hitstop, damage numbers, reduced flashing, high-contrast danger zones
 const OPTS=Object.assign({shake:1,hs:true,nums:true,rf:false,tel:false},(()=>{try{return JSON.parse(localStorage.getItem('ih31-opts')||'{}')||{}}catch(e){return {}}})());
 const saveOpts=()=>{try{localStorage.setItem('ih31-opts',JSON.stringify(OPTS))}catch(e){}};
+// haptics: Android browsers only. iPhones have no web vibration, so the setting is hidden there and buzz() does nothing.
+const CAN_BUZZ=typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';if(OPTS.hap==null)OPTS.hap=true;
+const buzz=p=>{if(!CAN_BUZZ||!OPTS.hap)return;try{navigator.vibrate(p)}catch(e){}};
 const isLook=id=>[HELMS,CAPES,PALS].some(L=>L.some(o=>o.id===id));
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
 // weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
 // so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
 const UPG={max:5,dmg:.06,cost:[300,600,1000,1500,2200]};
+// v0.31 kill grades: up to 45 points for time against a par (from the boss's health), up to 45 for damage taken against
+// max health, and parries as a bonus (5 each, up to 15). A clean dodge-only fight scores 90, so an S needs no parries.
+// Best scores per boss and tier (any hero) live in SAVE.gr; Purist keeps its own with a 'p' suffix. First-guess numbers: tune here.
+const GRADE={time:45,hits:45,parry:5,parryMax:15,cut:[85,70,50],par:hp=>30+hp/12,slow:1.5,hitFree:.1,hitZero:2};
+const grL=s=>s==null?'':s>=GRADE.cut[0]?'S':s>=GRADE.cut[1]?'A':s>=GRADE.cut[2]?'B':'C';
+function gradeOf(t,taken,max,par,hpMax){const pt=GRADE.par(hpMax),tk=t<=pt?1:Math.max(0,1-(t-pt)/(GRADE.slow*pt)),r=taken/Math.max(1,max),
+ hk=r<=GRADE.hitFree?1:Math.max(0,1-(r-GRADE.hitFree)/(GRADE.hitZero-GRADE.hitFree));return Math.round(Math.min(100,GRADE.time*tk+GRADE.hits*hk+Math.min(GRADE.parryMax,GRADE.parry*par)))}
+const bestGr=(id,ti,pur)=>((SAVE.gr||{})[id+ti+(pur?'p':'')]);
 const BIDS=['warden','colossus','wraith','beast','seraph','dragon'];
 const wLvl=id=>(SAVE.up&&SAVE.up[id])||0;
 // bosses felled: recorded on each win, plus any clear already in the best-times table from before upgrades existed
@@ -419,11 +435,14 @@ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function drawMenu(){
  const H=HEROES[sel.h];document.documentElement.style.setProperty('--hero',H.col);
  {const lk=LOOK[H.id];$('heroSum').innerHTML=`<div><h2>${H.n}<span>${H.role}</span></h2><p>${[WPNS.find(x=>x.id===lk.wpn).n+(lk.inf!=='none'?' ('+INFS.find(x=>x.id===lk.inf).n.toLowerCase()+')':''),HELMS.find(x=>x.id===lk.helm).n,CAPES.find(x=>x.id===lk.cape).n,PALS.find(x=>x.id===lk.pal).n,ITEMS.find(x=>x.id===lk.item).n].join(' · ')}</p></div><span class="go">Armory ›</span>`;$('heroSum').style.setProperty('--c',H.col)}
- $('bosses').innerHTML=BOSSES.map((b,i)=>`<button class="card ${i===sel.b?'sel':''}" data-b="${i}" style="--c:${b.col}"><h2>${b.n.replace('The ','')}<span>${b.arena}</span></h2><p>${b.d}</p><p class="el">Weak to <em>${ELN[b.weak]}</em>${b.resist?` · resists <s>${ELN[b.resist]}</s>`:''}</p></button>`).join('');
+ $('bosses').innerHTML=BOSSES.map((b,i)=>`<button class="card ${i===sel.b?'sel':''}" data-b="${i}" style="--c:${b.col}"><h2>${b.n.replace('The ','')}<span>${b.arena}</span></h2><p>${b.d}</p><p class="el">Weak to <em>${ELN[b.weak]}</em>${b.resist?` · resists <s>${ELN[b.resist]}</s>`:''}</p>${TIERS.some((t,j)=>bestGr(b.id,j,PUR.on)!=null)?`<p class="grs">${TIERS.map((t,j)=>{const s=bestGr(b.id,j,PUR.on);return `<span>${t.n}<b class="gl g${grL(s)||'C'}">${s!=null?grL(s):'·'}</b></span>`}).join('')}</p>`:''}</button>`).join('');
  $('purbtn').textContent='Purist: '+(PUR.on?'on':'off');$('purbtn').classList.toggle('on',PUR.on);
- $('tiers').innerHTML=TIERS.map((t,i)=>{const k=H.id+BOSSES[sel.b].id+i+(PUR.on?'p':'');return `<button class="card" data-t="${i}"><h2>${t.n}<span>Tier ${i+1}</span></h2><p>${t.d}</p><div class="pips">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="best">${best[k]?'Best with '+H.n+': '+fmt(best[k]):'Not cleared with '+H.n+' yet'}</div></button>`}).join('');
+ $('tiers').innerHTML=TIERS.map((t,i)=>{const k=H.id+BOSSES[sel.b].id+i+(PUR.on?'p':'');return `<button class="card" data-t="${i}"><h2>${t.n}<span>Tier ${i+1}</span></h2><p>${t.d}</p><div class="pips">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="best">${best[k]?'Best with '+H.n+': '+fmt(best[k]):'Not cleared with '+H.n+' yet'}${(()=>{const s=bestGr(BOSSES[sel.b].id,i,PUR.on);return s!=null?` · best grade <b class="gl g${grL(s)}">${grL(s)}</b>`:''})()}</div></button>`}).join('');
  $('pxbtn').textContent='Pixel look: '+(pixel?'on':'off');$('mech').textContent=SAVE.echo+' echoes';
- $('pil').innerHTML=TIERS.map((t,i)=>`<button class="btn ${i===1?'pri':''}" data-run="${i}">${t.n}</button>`).join('');
+ {const pg=SAVE.pg||{},hardOk=felledN()>=6,bt=(i,h)=>{const o=pg[i+(h?'h':'')];return o?`<small> <b class="gl g${grL(o.s)}">${grL(o.s)}</b> ${fmt(o.t)}</small>`:''};
+  $('pil').innerHTML=TIERS.map((t,i)=>`<button class="btn ${i===1?'pri':''}" data-run="${i}">${t.n}${bt(i,0)}</button>`).join('')+
+   `<p class="pilh">Hard pilgrimage: your wounds carry over and only one flask comes back between fights.${hardOk?'':' Fell all six bosses to unlock it.'}</p>`+
+   TIERS.map((t,i)=>`<button class="btn" data-run="${i}" data-hard="1" ${hardOk?'':'disabled'}>Hard · ${t.n}${bt(i,1)}</button>`).join('')}
 }
 $('purbtn').addEventListener('click',()=>{PUR.on=!PUR.on;try{localStorage.setItem('ih26-pur',PUR.on?'on':'off')}catch(e){}drawMenu()});
 drawMenu();
@@ -514,9 +533,9 @@ function unlockAudio(){const c=au();if(c&&c.state==='suspended')c.resume();if(c&
 addEventListener('pointerdown',unlockAudio);addEventListener('keydown',unlockAudio);
 $('sndbtn').addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('ih7-snd',SND.on?'1':'0')}catch(e){}au();if(SND.mst)SND.mst.gain.value=SND.on?.9:0;$('sndbtn').textContent='Sound: '+(SND.on?'on':'off')});
 $('sndbtn').textContent='Sound: '+(SND.on?'on':'off');
-const optUI=()=>{$('optShake').value=Math.round(OPTS.shake*100);$('optShakeV').textContent=Math.round(OPTS.shake*100)+'%';$('optHs').textContent='Hitstop: '+(OPTS.hs?'on':'off');$('optNum').textContent='Damage numbers: '+(OPTS.nums?'on':'off');$('optFl').textContent='Reduce flashing: '+(OPTS.rf?'on':'off');$('optTel').textContent='Danger zones: '+(OPTS.tel?'high contrast':'red')};
+const optUI=()=>{$('optShake').value=Math.round(OPTS.shake*100);$('optShakeV').textContent=Math.round(OPTS.shake*100)+'%';$('optHs').textContent='Hitstop: '+(OPTS.hs?'on':'off');$('optNum').textContent='Damage numbers: '+(OPTS.nums?'on':'off');$('optFl').textContent='Reduce flashing: '+(OPTS.rf?'on':'off');$('optTel').textContent='Danger zones: '+(OPTS.tel?'high contrast':'red');$('optHap').hidden=!CAN_BUZZ;$('optHap').textContent='Vibration: '+(OPTS.hap?'on':'off')};
 $('optShake').addEventListener('input',e=>{OPTS.shake=(+e.target.value)/100;saveOpts();optUI()});
-for(const [id,k] of [['optHs','hs'],['optNum','nums'],['optFl','rf'],['optTel','tel']])$(id).addEventListener('click',()=>{OPTS[k]=!OPTS[k];saveOpts();optUI()});
+for(const [id,k] of [['optHs','hs'],['optNum','nums'],['optFl','rf'],['optTel','tel'],['optHap','hap']])$(id).addEventListener('click',()=>{OPTS[k]=!OPTS[k];saveOpts();optUI()});
 optUI();
 // ---------- helpers
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,flatShading:true},o||{}));
@@ -906,7 +925,10 @@ HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:2.1,n:'War table'};
   const tex=new THREE.CanvasTexture(cv);tex.magFilter=THREE.NearestFilter;const map=nos(mesh(new THREE.CircleGeometry(1.55,24).rotateX(-PI/2),new THREE.MeshStandardMaterial({map:tex,roughness:1,transparent:true}),0,1.115,0,t));map.receiveShadow=true;
   for(let i=0;i<6;i++){const a=i/6*PI*2-PI/2,r=i%2?.82:1.03,x=Math.cos(a)*r,z=Math.sin(a)*r;
    const pm=new THREE.MeshStandardMaterial({color:0x3a3438,roughness:.6});nos(mesh(new THREE.ConeGeometry(.11,.44,6),pm,x,1.34,z,t));nos(mesh(new THREE.SphereGeometry(.12,8,6),pm,x,1.6,z,t));
-   const gl=glow(0xffffff,.95,0);gl.position.set(x,1.62,z);t.add(gl);hallFx.pins.push({m:pm,g:gl,i})}
+   const gl=glow(0xffffff,.95,0);gl.position.set(x,1.62,z);t.add(gl);
+   // v0.31: the best grade at the highest tier cleared floats over the pin (drawn in hubSigils)
+   const lc=document.createElement('canvas');lc.width=lc.height=32;const lt=new THREE.CanvasTexture(lc);lt.magFilter=THREE.NearestFilter;const ls=new THREE.Sprite(new THREE.SpriteMaterial({map:lt,transparent:true,depthWrite:false}));ls.scale.set(.75,.75,1);ls.position.set(x,2.2,z);ls.renderOrder=5;ls.visible=false;t.add(ls);
+   hallFx.pins.push({m:pm,g:gl,i,lc,lt,ls})}
   const wax=M(0xd8ccb0,{roughness:.8});for(let i=0;i<4;i++){const a=i*PI/2+PI/4,x=Math.cos(a)*1.66,z=Math.sin(a)*1.66;nos(mesh(new THREE.CylinderGeometry(.05,.06,.3,6),wax,x,1.26,z,t));const f=glow(0xffc070,.28,.95);f.position.set(x,1.48,z);f.userData.b=Math.random()*9;t.add(f);hallFx.torches.push(f)}
   const cl=new THREE.PointLight(0xffb060,.9,6,2);cl.position.set(0,2.4,0);t.add(cl)}
  // ---- v0.29 dressing: cracks, broken tiles, vines, candelabras, chains, an empty suit of armour, shields, cobwebs
@@ -966,7 +988,9 @@ HUBST.find(s=>s.id==='gate').hallAt={x:0,z:-1.4,ry:0,reach:2.1,n:'War table'};
 function hallSolids(){const f=HUBST.find(s=>s.id==='forge').hallAt,sh=HUBST.find(s=>s.id==='shrine').hallAt,t=HUBST.find(s=>s.id==='gate').hallAt;
  return [{x:f.x,z:f.z,r:1.25},{x:sh.x,z:sh.z,r:1.05},{x:t.x,z:t.z,r:1.85},{x:HALL.fire.x,z:HALL.fire.z,r:1.5},{x:-2.3,z:HALL.wallN+.2,r:.6},{x:2.3,z:HALL.wallN+.2,r:.6}].concat(HALL.extra||[])}
 function hubSigils(){const f=felledSet();for(const s of hubFx.sigils.concat(hallFx.sigils)){const b=BOSSES[s.i],on=!!f[b.id];s.on=on;s.m.color.set(on?b.col:0x4a4248);s.g.material.color.set(b.col);s.g.material.opacity=on?.85:0}
- for(const p of hallFx.pins){const b=BOSSES[p.i],on=!!f[b.id];p.on=on;p.m.color.set(on?b.col:0x3a3438);p.m.emissive.set(on?b.col:0);p.m.emissiveIntensity=on?.6:0;p.g.material.color.set(b.col);p.g.material.opacity=on?.7:0}}
+ for(const p of hallFx.pins){const b=BOSSES[p.i],on=!!f[b.id];p.on=on;p.m.color.set(on?b.col:0x3a3438);p.m.emissive.set(on?b.col:0);p.m.emissiveIntensity=on?.6:0;p.g.material.color.set(b.col);p.g.material.opacity=on?.7:0;
+  if(p.ls){let s=null;for(let j=TIERS.length-1;j>=0&&s==null;j--){const a=bestGr(b.id,j,false),c=bestGr(b.id,j,true);if(a!=null||c!=null)s=Math.max(a??-1,c??-1)}
+   p.ls.visible=s!=null;if(s!=null&&p.lg!==grL(s)){p.lg=grL(s);const x=p.lc.getContext('2d');x.clearRect(0,0,32,32);x.font='bold 26px Silkscreen,monospace';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#120a0c';x.strokeText(p.lg,16,17);x.fillStyle={S:'#ffd65a',A:'#9dffb6',B:'#8ac8ff',C:'#b8aab0'}[p.lg];x.fillText(p.lg,16,17);p.lt.needsUpdate=true}}}}
 function applyHubArt(redraw){const m=HUBART.mode,hall=m==='hall';HUBART.on=m!=='old';hubArtG.visible=m==='court';hubCourt.visible=!hall;hallG.visible=hall;
  for(const st of HUBST){const L=hall?st.hallAt:st.courtAt,rc=L.reach||1.05;st.x=L.x;st.z=L.z;st.n=L.n||st.courtAt.n;st.g.position.set(L.x,0,L.z);st.g.rotation.y=L.ry;
   st.old.visible=m==='old';st.art.visible=m==='court'||(hall&&st.id!=='gate');if(st.hall)st.hall.visible=hall;if(st.portal)st.portal.visible=!hall;st.ring.position.z=rc;
@@ -2164,7 +2188,7 @@ function clearWorld(){
 function start(ti){
  if(UI==='hub'){leaveHub();UI='menu'}
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
- G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
+ G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
  G.pur=PUR.on&&!RUN;
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
@@ -2173,6 +2197,8 @@ function start(ti){
   if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
   P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}}
  if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
+ // v0.31 Hard pilgrimage: wounds carry over between fights and only one flask comes back
+ if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
  G.trial=!!TRIAL&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
  $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
@@ -2282,12 +2308,13 @@ $('arList').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if
  resetActors(0);showroom(true);drawAr()});
 {const st=$('arStage');st.addEventListener('pointerdown',e=>{arDrag={x:e.clientX,y:arYaw};try{st.setPointerCapture(e.pointerId)}catch(_){}});st.addEventListener('pointermove',e=>{if(!arDrag)return;arYaw=arDrag.y+(e.clientX-arDrag.x)*.012;arIdle=0});const up=()=>{arDrag=null};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)}
 $('bosses').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const nb=+b.dataset.b;if(nb===sel.b)return;sel.b=nb;save();$('fadeX').classList.add('on');setTimeout(()=>{resetActors(0);drawMenu();const c=document.querySelector('#bosses .sel');if(c)c.scrollIntoView({block:'nearest',inline:'center'});$('fadeX').classList.remove('on')},170)});
-$('pil').addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b)return;RUN={tier:+b.dataset.run,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(RUN.tier)});
+const newRun=(t,hard)=>({tier:t,hard:!!hard,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0,sc:[],tt:0});
+$('pil').addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b||b.disabled)return;RUN=newRun(+b.dataset.run,b.dataset.hard==='1');sel.b=0;start(RUN.tier)});
 $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');if(!b||!RUN)return;RUN.boons[b.dataset.boon]++;RUN.i++;sel.b=RUN.order[RUN.i];sfx('echo');start(RUN.tier)});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
 $('quit').addEventListener('click',toMenu);
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
-$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN={tier:t,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
+$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
@@ -2385,7 +2412,7 @@ function dmgWall(w,n){w.hp-=n;if(w.hp<=0)breakWall(w);else{w.mat.color.multiplyS
 function parryWin(){return(G.ti===0?.3:G.ti===1?.24:.19)*(G.pwm||1)}
 function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.parry.t;if(t<.03||t>.03+parryWin())return false;
  const sx=src.x-p.pos.x,sz=src.z-p.pos.z;if(Math.abs(angDiff(p.face,Math.atan2(sx,sz)))>1.6)return false;
- p.parry=null;p.inv=Math.max(p.inv,.4);sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
+ p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
  if(q){q.s='stag';q.t=2;q.parried=1;num(q.pos.x,2,q.pos.z,'Parried','crit')}
  else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,'Parried','crit big')}
  return true}
@@ -2449,7 +2476,7 @@ function startAtk(kind,ml,wx,wz){
 }
 function resolve(a){
 const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,el=heroEl(),xb=w==='bow'&&LOOK[h.id].wpn==='xbow',fx=Math.sin(p.face),fz=Math.cos(p.face);
- if(a.kind==='visceral'){const tg=a.tg,tp=tg===B?B.pos:tg.pos;sfx('visceral');G.shake=.8;slow(.35);flash(tp.x,1.6,tp.z,0xff2a2a,7,.3);burst(tp.x,1.6,tp.z,0x9a0a14,34,7,.6,true,.9,14);burst(tp.x,1.6,tp.z,0xff3a3a,16,5,.5);decal(tp.x+fx*.8,tp.z+fz*.8,2.2,0x4a0408,8,.8);decal(tp.x+fx*2,tp.z+fz*2,1.4,0x4a0408,8,.7,p.face-PI/2);
+ if(a.kind==='visceral'){const tg=a.tg,tp=tg===B?B.pos:tg.pos;sfx('visceral');buzz([30,40,30]);G.shake=.8;slow(.35);flash(tp.x,1.6,tp.z,0xff2a2a,7,.3);burst(tp.x,1.6,tp.z,0x9a0a14,34,7,.6,true,.9,14);burst(tp.x,1.6,tp.z,0xff3a3a,16,5,.5);decal(tp.x+fx*.8,tp.z+fz*.8,2.2,0x4a0408,8,.8);decal(tp.x+fx*2,tp.z+fz*2,1.4,0x4a0408,8,.7,p.face-PI/2);
   if(tg===B){const d=Math.round((70+B.max*.06)*G.dm);B.s='stun';B.t=.9;B.stunType='';hitBoss(d,0,tp.x,tp.z,0xff3a3a,true,'');num(tp.x,5.4,tp.z,'Visceral','crit big')}else{hitMin(tg,999,fx*12,fz*12);num(tg.pos.x,2.4,tg.pos.z,'Visceral','crit big')}
   return}
  if(a.kind==='throw'){const tp=new THREE.Vector3(p.pos.x+fx*.5,1.3,p.pos.z+fz*.5);
@@ -2543,12 +2570,12 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
 }
 function hurt(n,from,big){
  const p=P;if(p.dead)return;const dmg=Math.round(n*G.T.dmg*(B.p2?1.1:1)*(p.ward>0?.5:1));
- sfx('hurt');p.hk=1;p.hp-=dmg;p.rally=Math.min(p.max,(p.rally||0)+dmg);p.rt=0;p.hurt=.3;p.inv=Math.max(p.inv,.5);G.stop=.07;G.shake=Math.max(G.shake,big?.6:.4);
+ sfx('hurt');buzz(big?45:25);p.hk=1;p.hp-=dmg;G.dtk+=dmg;p.rally=Math.min(p.max,(p.rally||0)+dmg);p.rt=0;p.hurt=.3;p.inv=Math.max(p.inv,.5);G.stop=.07;G.shake=Math.max(G.shake,big?.6:.4);
  const dx=p.pos.x-from.x,dz=p.pos.z-from.z,l=Math.hypot(dx,dz)||1,k=big?14:8;p.kb.set(dx/l*k,0,dz/l*k);p.atk=null;p.drink=null;p.hold=false;
  burst(p.pos.x,1.2,p.pos.z,0xff4058,10,4,.6);flash(p.pos.x,1.2,p.pos.z,0xff4058,2.6);slow(big?.12:.06);num(p.pos.x,2.4,p.pos.z,'-'+dmg,'hurt');flashV();
  if(p.hp<=0){p.hp=0;lose()}
 }
-function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*G.T.dmg));p.hp-=dmg;p.hurt=.15;num(p.pos.x,2.2,p.pos.z,'-'+dmg,'burn');if(p.hp<=0){p.hp=0;lose()}}
+function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*G.T.dmg));p.hp-=dmg;G.dtk+=dmg;p.hurt=.15;num(p.pos.x,2.2,p.pos.z,'-'+dmg,'burn');if(p.hp<=0){p.hp=0;lose()}}
 
 // ---------- boss AI
 const MV={
@@ -2759,7 +2786,7 @@ function actUpdate(dt,spd,tele){
 function mkOrb(x,z,a,spd,c,home,life,dmg){const g=new THREE.Group();g.add(new THREE.Mesh(orbCore,M(c,{emissive:c,emissiveIntensity:1})));g.add(glow(c,1.4,.9));g.position.set(x,1.6,z);S.add(g);orbs.push({m:g,a,spd,home,l:life,dmg})}
 function fan(n,fire){const b=B,base=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);b.face=base;const cnt=n===1?4:3;
  for(let i=0;i<cnt;i++){const a=base+(i-(cnt-1)/2)*.32;mkOrb(b.pos.x+Math.sin(a)*b.r,b.pos.z+Math.cos(a)*b.r,a,9*b.spd,fire?0xff7a2a:BMod.fx,0,3,14);if(b.fly)orbs[orbs.length-1].m.position.y=1.6}}
-function phase2(){sfx('roar');const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,0xff3a3a,.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);toast(BD.n.replace('The ','The ')+' rages. Phase two.',2500)}
+function phase2(){sfx('roar');buzz(350);const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,0xff3a3a,.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);toast(BD.n.replace('The ','The ')+' rages. Phase two.',2500)}
 function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.position;
  if(o.home){const want=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);o.a+=Math.max(-o.home*dt,Math.min(o.home*dt,angDiff(o.a,want)))}
  p.x+=Math.sin(o.a)*o.spd*dt;p.z+=Math.cos(o.a)*o.spd*dt;o.l-=dt;o.m.children[0].rotation.x+=dt*6;
@@ -2904,12 +2931,15 @@ function upFx(dt){
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;saveS()}stampOn(BD.n.replace('The ','')+' felled',false);
+ sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;
+   G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
+   if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
+    if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}stampOn(BD.n.replace('The ','')+' felled',false);
  const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!G.trial&&(!best[k]||G.t<best[k])){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
  setTimeout(()=>showEnd(true),1300);
 }
 function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('on');$('ctl').classList.remove('on');const nb=BOSSES[RUN.order[RUN.i+1]];
- $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} echoes. Next: ${nb.n}, ${nb.arena}. Your health and flasks are restored. Take one blessing.`;
+ $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} echoes. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
 function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red on':'on';setTimeout(()=>s.className=red?'red':'',1700)}
 function lose(){if(G.over)return;G.over=true;P.dead=true;killTele();sfx('die');
@@ -2920,10 +2950,11 @@ function showEnd(won){
  const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'You died';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
- $('est').innerHTML=(won?`<div><b>+${G.earn}</b>Echoes</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
+ $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Echoes</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} echoes where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the echoes with it.':'');
  if(RUN&&won&&RUN.i<5){e.hidden=true;showRest();return}
- if(RUN){$('eh').textContent=won?'Pilgrimage complete':$('eh').textContent;$('es').textContent=(won?'All six bosses felled. ':`The pilgrimage ended at boss ${RUN.i+1} of 6. `)+$('es').textContent;$('erow').innerHTML='<button class="btn pri" data-a="run">New pilgrimage</button><button class="btn" data-a="menu">Menu</button>';return}
+ if(RUN){$('eh').textContent=won?(RUN.hard?'Hard pilgrimage complete':'Pilgrimage complete'):$('eh').textContent;
+  if(won&&RUN.gs!=null)$('est').innerHTML=`<div class="grd"><b class="gl g${grL(RUN.gs)}">${grL(RUN.gs)}</b>${RUN.gNew?'New best run':'Run grade'}</div><div><b>${fmt(RUN.tt)}</b>Total time</div><div><b>+${G.earn}</b>Echoes</div><div><b>${RUN.sc.map(grL).join(' ')}</b>Fight grades</div>`;$('es').textContent=(won?'All six bosses felled. ':`The pilgrimage ended at boss ${RUN.i+1} of 6. `)+$('es').textContent;$('erow').innerHTML='<button class="btn pri" data-a="run">New pilgrimage</button><button class="btn" data-a="menu">Menu</button>';return}
  if(G.trial){$('est').innerHTML=$('est').innerHTML.replace(/<div><b>\+0<\/b>Echoes<\/div>/,'');$('es').textContent=(won?BD.n+' felled in a trial fight.':`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`)+' Trial fights earn and cost nothing.';
   $('erow').innerHTML='<button class="btn pri" data-a="retry">Try again</button><button class="btn" data-a="ar">Back to Armory</button><button class="btn" data-a="menu">Leave</button>';return}
  const b=[];if(won&&G.ti<2)b.push('<button class="btn pri" data-a="next">Next tier</button>');
@@ -3203,7 +3234,7 @@ function updateCam(dt,tt){
 let lagB=1,lagP=1;
 const el={ic:$('ic'),it:$('itm'),prl:$('prl'),bhp:$('bhp'),blag:$('blag'),bpo:$('bpo'),php:$('php'),plag:$('plag'),pst:$('pst'),wc:$('wc'),bB:$('bB'),bS:$('bS'),sc:$('sc'),fl:$('flask'),fc:$('fc')};
 function hud(dt){
- if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' echoes';
+ if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' echoes';$('runt').textContent=RUN?`Run ${RUN.i+1}/6 · ${fmt(RUN.tt+(G.over?0:G.t))}`:'';
  const bh=B.hp/B.max,ph=P.hp/P.max;
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}

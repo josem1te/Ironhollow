@@ -36,12 +36,14 @@ On a hit, the boss shader's flash uniform is set to `.65` (`BSU.flash.value=run&
 - Replace it with a short (about 60–80 ms) brighten, or a warm/white tint biased toward the sprite's edges. Stay well below a full white mix.
 - Keep the stagger and freeze tints as they are.
 
-## 5. Tone down full-screen flashes
+## 5. ~~Tone down full-screen flashes~~ Done in v0.31
+`flash()` is capped, the Wyrm's lightning brightens the scene about half as much, and Settings has "Reduce flashing". Check on the phone.
 A lightning flash washed the whole screen white during the Wyrm fight. Big point-light flashes (`flash(..., 8–12, ...)`) blow out through the posterize pass.
 - Cap the intensity of these flashes, or clamp scene brightness during them.
 - Add a "Reduce flashing" setting that softens all flashes further. Full-screen flashes are a photosensitivity risk.
 
-## 6. Bug: unrounded heal numbers
+## 6. ~~Bug: unrounded heal numbers~~ Done in v0.31
+The heal is already `Math.round`ed, and `num()` now rounds any decimal it is given.
 "+2.533333333399999956" appeared over the hero. That's the rally heal in `hitBoss` (`const hv=Math.min(P.rally, ...)`). Rally and HP can be fractional.
 - Work in whole numbers (`Math.floor` on `hv`) and round anything passed to `num()`.
 - A leftover rally pool under 1 that never drains is fine. Don't restructure rally to fix it.
