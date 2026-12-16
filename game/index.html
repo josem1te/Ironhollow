@@ -953,6 +953,43 @@ function buildSanctumGothic(g,ai,L){
  clouds(g,0x6a3a2a,0x3a1408);
  addAmb(g,ai,40,i=>glow(i%2?0xffb050:0xffe0a0,.28,1),'rise',46);addAmb(g,ai,16,()=>glow(0x9a6a5a,6,.14,true),'fog',50);
  K.done()}
+// Stormcrown Ruins (Wyrm): a storm-wrecked cathedral on a peak, open to the sky. Wet granite flagstones and a dark carved storm-crown
+// sigil; the fighting floor is kept clear (task 8: the classic look's fallen drums read as obstacles but aren't solid), so the wreckage
+// lies only along the rim and below it. A half-fallen arcade (some piers broken, arches only between standing pairs), shattered
+// spires, and the Stormcrown itself: a round tower whose top is a ring of broken pinnacles.
+function buildStormGothic(g,ai,L){
+ platform(g,{side:0x3a3a40,under:0x24242a,f:[0x2a2a30,0x2a2a30,0x2a2a30],plain:1,notiles:1},L);
+ const stone=M(0x7a7a7e,{roughness:1}),K=gothKit(g,L,6151,{stone,stoneD:M(0x4a4a50,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x4a4a50:k<.25?0x626268:0x58585e).multiplyScalar(.95+rnd()*.08)},3.75);
+ K.cracks(new THREE.MeshBasicMaterial({color:0x26262c}),44);
+ // the storm-crown sigil: a dark carved ring with seven crown points and a jagged bolt across it (all grooves, no red: the
+ // Wyrm's lightning telegraphs are red)
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x46464c,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const groove=new THREE.MeshBasicMaterial({color:0x1c1c22}),ring=(r0,r1)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),groove);o.position.y=-.019;g.add(o)};
+ ring(3.3,3.42);ring(1.85,1.95);
+ const gl=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),groove,30);
+ for(let i=0;i<7;i++){const a=i/7*PI*2,x=Math.cos(a)*2.45,z=Math.sin(a)*2.45;for(const s of [-1,1])K.put(gl,x+Math.cos(a+s*1.2)*.25,-.018,z+Math.sin(a+s*1.2)*.25,.75,1,.08,-(a+s*.45))}
+ {const pts=[[-1.6,-.9],[-.2,-.15],[-.5,.25],[1.6,.9]];for(let i=0;i<3;i++){const [x1,z1]=pts[i],[x2,z2]=pts[i+1];K.put(gl,(x1+x2)/2,-.0175,(z1+z2)/2,Math.hypot(x2-x1,z2-z1)+.08,1,.14,-Math.atan2(z2-z1,x2-x1))}}
+ // the half-fallen arcade: far piers stand at full height except every third, which is broken; arches only between standing pairs
+ const far=[],arch=K.inst(gothArchG(),stone,14,true);
+ edgeRing(g,20,(x,z,a,isFar,i)=>{if(isFar){const br=i%3===2;K.pier(x,z,a,br?3+rnd()*2.5:12,br);if(!br)far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
+ for(let k=0;k+1<far.length;k++){const [x1,z1,i1]=far[k],[x2,z2,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
+  K.put(arch,mx,6.4,mz,dd/2,2.65,1,ry);K.put(K.blk,mx,12.05,mz,dd+.9,.32,1.05,ry)}
+ K.sideStumps();
+ // fallen drums and blocks only beyond the edge, below the rim: none on the fighting floor
+ for(let i=0,n=0;i<160&&n<26;i++){const a=rnd()*PI*2,out=true,r=R0+1.5+rnd()*8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,1.5))continue;n++;
+  const y=out?-1-rnd()*5:.3;if(n%2)K.put(K.shaft,x,y,z,.5,2.2+rnd()*1.6,.5,-a,PI/2,0);else K.put(K.blk,x,out?y:.15,z,out?1.5+rnd()*2:.8,out?.4+rnd()*.3:.3,out?1.5+rnd()*2:.6,rnd()*3,(rnd()-.5)*.4,(rnd()-.5)*.4)}
+ // the Stormcrown: a round tower beyond the far rim, crowned with a ring of broken pinnacles; buttress fragments around it
+ const dark=M(0x1a1a20,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*40,tz=Math.sin(fa)*40;
+ mesh(new THREE.CylinderGeometry(6,7,46,14),dark,tx,4,tz,g);mesh(new THREE.CylinderGeometry(6.8,6.8,1.2,14),dark,tx,27,tz,g);
+ for(let i=0;i<9;i++){const a=i/9*PI*2,h=3+rnd()*7,p=mesh(new THREE.ConeGeometry(.8,h,4),dark,tx+Math.cos(a)*6,27.6+h/2,tz+Math.sin(a)*6,g);p.rotation.z=(rnd()-.5)*.3}
+ {const win=new THREE.MeshBasicMaterial({color:0x2a3a5a}),tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
+  for(const [y,w,h] of [[18,1.4,5],[8,1.6,6],[-2,1.6,6]]){nos(mesh(new THREE.PlaneGeometry(w,h),win,0,y,6.55,tw));const t=nos(mesh(new THREE.PlaneGeometry(w*.71,w*.71),win,0,y+h/2,6.55,tw));t.rotation.z=PI/4}}
+ for(let i=0;i<14;i++){const a=fa+(i-6.5)*.2+(rnd()-.5)*.08;if(Math.abs(i-6.5)<1.6)continue;const r=36+rnd()*12,h=8+rnd()*22;
+  mesh(new THREE.CylinderGeometry(.9,1.1,h,8),dark,Math.cos(a)*r,h/2-12,Math.sin(a)*r,g);if(rnd()<.5)mesh(new THREE.ConeGeometry(1.1,3+rnd()*3,4),dark,Math.cos(a)*r,h-12+1.5,Math.sin(a)*r,g)}
+ clouds(g,0x4a4a52,0x14141a);
+ addAmb(g,ai,60,()=>glow(0x9ab0c8,.18,.6,true),'rain',46);addAmb(g,ai,16,()=>glow(0x6a6a7a,7,.16,true),'fog',50);
+ K.done()}
 function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
 function buildMolten(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x2a2222,0x322828,0x3a2e2c],inlay:0xc8501a,inlayE:0x8a2a00,pit:0xff5a0a},L);
@@ -1041,7 +1078,7 @@ const ARENAS=[
   L:{c:[[0,0,14],[-29,-2,7],[2,-29,7],[19,17,4.5]],b:[[-13,-1,-23,-2,5],[1,-13,2,-23,5],[10,10,16,14.5,3]],h:[[8,-7,2.2],[-9,2,1.6]]}},
  {sky:[0x2a0e08,0xd85a2a,0x2a120c],fog:0x5a2a1a,fn:30,ff:92,hemi:[0xffc8a0,0x2a1008,.6],sun:[0xffb070,.85],rock:0x6a4a40,rim:0xe8c25a,build:buildSanctum,build2:buildSanctumGothic,
   L:{c:[[0,0,16],[-26,-6,7],[4,-27,7]],b:[[-15,-3,-19.5,-5,3.4],[1.5,-15.5,3,-20.5,3.4]],h:[[8,6,1.8],[-8,-7,1.6]]}},
- {sky:[0x14161c,0x5a5c66,0x101216],fog:0x3a3c44,fn:30,ff:92,hemi:[0xc8d0e0,0x18181c,.6],sun:[0xd8e0ff,.7],rock:0x7a7a7c,rim:0x8ab4ff,build:buildStorm,
+ {sky:[0x14161c,0x5a5c66,0x101216],fog:0x3a3c44,fn:30,ff:92,hemi:[0xc8d0e0,0x18181c,.6],sun:[0xd8e0ff,.7],rock:0x7a7a7c,rim:0x8ab4ff,build:buildStorm,build2:buildStormGothic,
   L:{c:[[0,0,18],[-29,-4,6]],b:[[-17,-2,-23.5,-3.5,3]],h:[[11,-9,2],[-10,10,1.8]]}}];
 ARENAS.forEach((a,i)=>{a.g=new THREE.Group();a.solids=[];if(a.build2){a.gC=new THREE.Group();a.gG=new THREE.Group();a.g.add(a.gC,a.gG);a.build(a.gC,i,a.L,a);a.pmC=a.L.pm;a.build2(a.gG,i,a.L,a);a.pmG=a.L.pm}else a.build(a.g,i,a.L,a);a.g.visible=false;S.add(a.g)});applyArenaArt();
 const room=new THREE.Group();room.visible=false;S.add(room);

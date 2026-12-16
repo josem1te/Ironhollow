@@ -51,7 +51,7 @@ The heal is already `Math.round`ed, and `num()` now rounds any decimal it is giv
 ## 7. ~~Remove the debug button from the fight HUD~~ Done in v0.21
 3D was dropped, so `#vtog`, the T key and the 2D/3D settings were removed outright. Skip this task.
 
-## 8. Stormcrown floor clutter
+## 8. ~~Stormcrown floor clutter~~ Done in v0.39: the gothic Stormcrown keeps all wreckage off the fighting floor (the classic look, behind the Arena look toggle, still has it).
 In the Stormcrown arena, 14 untextured fallen columns are scattered across the floor (the loop that places `CylinderGeometry(.5,.55,2.5,10)` rotated flat). They read as obstacles but aren't solid, and they clash with the pixel art.
 - Remove them from the fighting area for now. Phase 3 dresses this arena properly.
 
