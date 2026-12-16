@@ -56,6 +56,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.weak{color:#9ef0ff}
 #vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(255,64,88,0);transition:box-shadow .4s}
 #vig.on{box-shadow:inset 0 0 120px 40px rgba(255,40,60,.55);transition:none}
+#vig.on.soft{box-shadow:inset 0 0 120px 40px rgba(255,40,60,.22);transition:box-shadow .15s}
+.slide{display:flex;align-items:center;gap:10px;background:rgba(32,22,36,.92);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;min-height:40px}
+.slide input{accent-color:#e8c060;width:110px}.slide b{min-width:36px;text-align:right}
 </style>
 <div id="hud">
   <div class="boss"><b id="bname">The Hollow Warden</b><div class="bar" style="height:12px"><i class="lag" id="blag"></i><i id="bhp"></i></div><div class="bar poise"><i id="bpo"></i></div><div class="bar poise" id="bstw" style="height:3px"><i id="bst"></i></div></div>
@@ -271,7 +274,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -351,6 +354,9 @@ const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch
 // v0.29 FREE_LOOK: while true, every helm, cape and colour is free to wear (Alonzo is still choosing styles);
 // set it to false to bring the echo prices back. Weapons and infusions keep their prices either way.
 const FREE_LOOK=true;
+// v0.31 comfort settings (ih31-opts): shake 0..1, hitstop, damage numbers, reduced flashing, high-contrast danger zones
+const OPTS=Object.assign({shake:1,hs:true,nums:true,rf:false,tel:false},(()=>{try{return JSON.parse(localStorage.getItem('ih31-opts')||'{}')||{}}catch(e){return {}}})());
+const saveOpts=()=>{try{localStorage.setItem('ih31-opts',JSON.stringify(OPTS))}catch(e){}};
 const isLook=id=>[HELMS,CAPES,PALS].some(L=>L.some(o=>o.id===id));
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
 // weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs echoes and needs that many different bosses felled,
@@ -508,6 +514,10 @@ function unlockAudio(){const c=au();if(c&&c.state==='suspended')c.resume();if(c&
 addEventListener('pointerdown',unlockAudio);addEventListener('keydown',unlockAudio);
 $('sndbtn').addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('ih7-snd',SND.on?'1':'0')}catch(e){}au();if(SND.mst)SND.mst.gain.value=SND.on?.9:0;$('sndbtn').textContent='Sound: '+(SND.on?'on':'off')});
 $('sndbtn').textContent='Sound: '+(SND.on?'on':'off');
+const optUI=()=>{$('optShake').value=Math.round(OPTS.shake*100);$('optShakeV').textContent=Math.round(OPTS.shake*100)+'%';$('optHs').textContent='Hitstop: '+(OPTS.hs?'on':'off');$('optNum').textContent='Damage numbers: '+(OPTS.nums?'on':'off');$('optFl').textContent='Reduce flashing: '+(OPTS.rf?'on':'off');$('optTel').textContent='Danger zones: '+(OPTS.tel?'high contrast':'red')};
+$('optShake').addEventListener('input',e=>{OPTS.shake=(+e.target.value)/100;saveOpts();optUI()});
+for(const [id,k] of [['optHs','hs'],['optNum','nums'],['optFl','rf'],['optTel','tel']])$(id).addEventListener('click',()=>{OPTS[k]=!OPTS[k];saveOpts();optUI()});
+optUI();
 // ---------- helpers
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,flatShading:true},o||{}));
 function mesh(geo,mat,x,y,z,par){const o=new THREE.Mesh(geo,mat);o.position.set(x||0,y||0,z||0);o.castShadow=true;if(par)par.add(o);return o}
@@ -2280,7 +2290,7 @@ $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTria
 $('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN={tier:t,i:0,order:[0,1,2,3,4,5],boons:{dmg:0,hp:0,flask:0,st:0,cd:0,rally:0,parry:0,item:0},earned:0};sel.b=0;start(t);return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
-function flashV(){const v=$('vig');v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
+function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
 
 // ---------- input
 const live=()=>G&&G.run&&!G.over;
@@ -2315,13 +2325,14 @@ function useSt(n){P.st=Math.max(0,P.st-n);P.sd=.6}
 // ---------- fx
 function burst(x,y,z,c,n,sp,sz,normal,life,grav){for(let i=0;i<n;i++){const m=glow(c,(sz||.5)*(.6+Math.random()*.6),1,normal);m.position.set(x,y,z);S.add(m);const a=Math.random()*PI*2,u=.4+Math.random(),L=(life||.55)*(.7+Math.random()*.6);parts.push({m,vx:Math.cos(a)*sp*u,vy:(grav!=null&&grav<=0?.2:1.5)+Math.random()*sp*(grav!=null&&grav<=0?.3:1),vz:Math.sin(a)*sp*u,l:L,L,g:grav==null?14:grav,s0:m.scale.x})}}
 function smoke(x,y,z,n,c,sz){burst(x,y,z,c||0x2a2228,n,1.1,sz||1.3,true,1.1,-1.5)}
-function flash(x,y,z,c,sz,d){const m=glow(c,sz*.4,1);m.position.set(x,y,z);S.add(m);fxs.push({m,t:0,d:d||.16,k:'flash',S:sz,own:1})}
+// flashes are capped so big ones (lightning, novas) can't wash out the screen; "Reduce flashing" softens them further
+function flash(x,y,z,c,sz,d){sz=Math.min(sz,OPTS.rf?3.5:6.5);const m=glow(c,sz*.4,OPTS.rf?.45:1);m.position.set(x,y,z);S.add(m);fxs.push({m,t:0,d:d||.16,k:'flash',S:sz,own:1})}
 function decal(x,z,r,c,life,op,ang){const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op||.6,depthWrite:false}));m.scale.set(r,1,ang!=null?r*.22:r);if(ang!=null)m.rotation.y=ang;m.position.set(x,.025+Math.random()*.008,z);S.add(m);fxs.push({m,t:0,d:life||3,k:'decal',op:op||.6,own:1})}
 function slow(t){if(G)G.slow=Math.max(G.slow||0,t)}
 function iceBurst(x,z,n,r,big){for(let k=0;k<n;k++){const a=k/n*PI*2+Math.random()*.3,mm=new THREE.Mesh(spikeG,iceM);mm.position.set(x+Math.cos(a)*r,0,z+Math.sin(a)*r);mm.rotation.z=-Math.cos(a)*.45;mm.rotation.x=Math.sin(a)*.45;const sc=(big||.6)*(.7+Math.random()*.5);mm.scale.set(sc,.01,sc);S.add(mm);fxs.push({m:mm,t:0,d:1.2,k:'spike',sy:sc})}}
 function lingerFire(x,z,r,life){const g=new THREE.Group();for(let k=0;k<7;k++){const f=glow(k%2?0xff5a1a:0xffb040,.9+Math.random()*.6,.9);f.position.set((Math.random()-.5)*r*2,.4+Math.random()*.4,(Math.random()-.5)*r*2);g.add(f)}g.position.set(x,0,z);S.add(g);fxs.push({m:g,t:0,d:life,k:'linger'})}
 function slash2(x,z,f,r0,r1,len,c,y){slash(x,z,f,r0,r1,len,c,y);slash(x,z,f,r1-.35,r1-.05,len*.92,0xffffff,(y||1)+.02)}
-function num(x,y,z,t,cls){const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);nums.push({d,p:new THREE.Vector3(x,y,z),l:.85})}
+function num(x,y,z,t,cls){t=String(t).replace(/\d+\.\d+/g,m=>String(Math.round(+m)));if(!OPTS.nums&&/^[+-]?\d+$/.test(t))return;const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);nums.push({d,p:new THREE.Vector3(x,y,z),l:.85})}
 function shock(x,z,R,c,d){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:c||0xffd0a0,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,.35,z);S.add(m);fxs.push({m,t:0,d:d||.32,R,k:'shock',own:1})}
 function slash(x,z,face,r0,r1,len,c,y){const g=new THREE.RingGeometry(r0,r1,20,1,-PI/2-len/2,len).rotateX(-PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,y||1,z);m.rotation.y=face;S.add(m);fxs.push({m,t:0,d:.24,k:'fade',own:1,geo:g})}
 function spikeAt(x,z){const m=new THREE.Mesh(BD.id==='wraith'?handG:spikeG,BMod.spike);m.position.set(x,0,z);m.scale.set(BD.id==='colossus'?1.3:1,.01,BD.id==='colossus'?1.3:1);m.rotation.y=Math.random()*3;m.rotation.z=(Math.random()-.5)*.3;m.castShadow=true;S.add(m);fxs.push({m,t:0,d:.9,k:'spike'})}
@@ -2333,9 +2344,12 @@ function pool(x,z,r,life,fire){const g=new THREE.Group();const m=new THREE.Mesh(
 function jet(fx,fy,fz,tx,ty,tz,c,sz,life){const m=glow(c,sz*(.7+Math.random()*.6),1);m.position.set(fx,fy,fz);S.add(m);const L=life*(.8+Math.random()*.4),sp=(.85+Math.random()*.3)/L;parts.push({m,vx:(tx-fx)*sp,vy:(ty-fy)*sp,vz:(tz-fz)*sp,l:L,L,g:0,s0:m.scale.x})}
 
 // telegraphs
+let _stripe=null;function stripeTex(){if(_stripe)return _stripe;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,0,32,32);x.strokeStyle='#fff';x.lineWidth=7;for(let i=-32;i<=64;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+32,32);x.stroke()}
+ _stripe=new THREE.CanvasTexture(c);_stripe.wrapS=_stripe.wrapT=THREE.RepeatWrapping;_stripe.repeat.set(5,5);_stripe.magFilter=THREE.NearestFilter;return _stripe}
 function mkTele(kind,a,b,pts,col){
  const g=new THREE.Group(),fills=[],outs=[];g.position.y=.05;
- const add=(of,ff,x,z)=>{const o=new THREE.Mesh(of,tMat(.85,col)),f=new THREE.Mesh(ff,tMat(.32,col));o.position.set(x||0,0,z||0);f.position.copy(o.position);g.add(o,f);fills.push(f);outs.push(o)};
+ // high-contrast danger zones: one colour for every attack (amber) with a white edge and diagonal stripes, so they read on red arenas
+ const hc=OPTS.tel,add=(of,ff,x,z)=>{const o=new THREE.Mesh(of,tMat(hc?.95:.85,hc?0xffffff:col)),f=new THREE.Mesh(ff,tMat(hc?.5:.32,hc?0xffc21a:col));if(hc){f.material.map=stripeTex();f.material.needsUpdate=true}o.position.set(x||0,0,z||0);f.position.copy(o.position);g.add(o,f);fills.push(f);outs.push(o)};
  if(kind==='circle')add(new THREE.RingGeometry(a-.16,a,48).rotateX(-PI/2),new THREE.CircleGeometry(a,48).rotateX(-PI/2));
  else if(kind==='cone')add(new THREE.RingGeometry(a-.16,a,28,1,-PI/2-b/2,b).rotateX(-PI/2),new THREE.CircleGeometry(a,28,-PI/2-b/2,b).rotateX(-PI/2));
  else if(kind==='line'){const pg=()=>new THREE.PlaneGeometry(a,b).rotateX(-PI/2).translate(0,0,b/2);add(pg(),pg());outs[0].material.opacity=.2}
@@ -2866,7 +2880,7 @@ function hzExec(z){
   if(!hit&&P.inv<=0&&!P.dead&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<z.R+.1){hit=true;hurt(z.kind==='chandelier'?26:z.kind==='erupt'?20:18,q,z.kind==='chandelier')}
  }
 }
-function upAmb(dt,tt){const ai=sel.b;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*1.6}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
+function upAmb(dt,tt){const ai=sel.b;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*(OPTS.rf?.3:.85)}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
  if(a.kind==='rise'){s.position.y+=dt*(.8+a.p*.1);s.position.x=a.x+Math.sin(tt+a.p)*.4;if(s.position.y>6){s.position.y=0;a.x=(Math.random()-.5)*28}}
  else if(a.kind==='rain'){s.position.y-=dt*14;s.position.x=a.x;if(s.position.y<0){s.position.y=8;a.x=(Math.random()-.5)*44}}
  else if(a.kind==='ash'){s.position.y-=dt*(.5+a.p*.05);s.position.x=a.x+Math.sin(tt*.7+a.p)*.6;if(s.position.y<0){s.position.y=6;a.x=(Math.random()-.5)*44}}
@@ -3181,7 +3195,7 @@ function updateCam(dt,tt){
   // landscape phones: the menu panel covers the left half, so slide the scene into the right half
   if(innerWidth>innerHeight*1.3&&innerHeight<=600){const k=r*.42,rx=Math.sin(a),rz=-Math.cos(a);camT.x-=rx*k;camT.z-=rz*k;cam.position.x-=rx*k;cam.position.z-=rz*k}}
  rim.position.set(-(cam.position.x-camT.x),4.5,-(cam.position.z-camT.z));
- if(G&&G.shake>0){G.shake=Math.max(0,G.shake-dt*2.5);const k=G.shake*.5;cam.position.x+=(Math.random()-.5)*k;cam.position.y+=(Math.random()-.5)*k;cam.position.z+=(Math.random()-.5)*k}
+ if(G&&G.shake>0){G.shake=Math.max(0,G.shake-dt*2.5);const k=G.shake*.5*OPTS.shake;cam.position.x+=(Math.random()-.5)*k;cam.position.y+=(Math.random()-.5)*k;cam.position.z+=(Math.random()-.5)*k}
  cam.lookAt(camT.x,camT.y+(G&&G.run&&!(G.intro>0)?1+(G.cy||0):0),camT.z);cam.updateMatrixWorld();bossArrow();
  if(room.visible)room.children.forEach(c=>{if(c.isSprite&&c.userData.p!=null){c.position.y+=dt*.5;if(c.position.y>3.5)c.position.y=.2}});
 }
@@ -3205,7 +3219,7 @@ function loop(now){
  const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
- else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
+ else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
  upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);hud(dt);
  if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
