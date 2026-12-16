@@ -61,7 +61,10 @@ def golem(kind, p2):
             if kind == 'warden': C.ell((104, 186), 8, 6, 0, dict(GLASS, col=(140, 30, 30) if q['n'] else (255, 60, 50)))
             else: C.ell((104, 190), 40, 7, 0, dict(LAVA, col=(200, 70, 20) if q['n'] else (255, 120, 30)))
             return C
+        # view: 0 front three-quarter, 1 side profile (facing right), 2 back three-quarter
+        VW = q.get('view', 2 if q.get('back') else 0); SV = VW == 1
         sh = P(30, -60); shB = P(-28, -64)
+        if SV: sh = P(6, -60); shB = P(-6, -64)
         def leg(a, b, dx, M, back):
             hip = P(dx, 0); k, f = limb(hip, a, -b, 26, 26)
             C.slab(hip, k, 26, 22, M); C.ell(k, 11, 10, 0, M); C.slab(k, f, 20, 24, M)
@@ -79,10 +82,34 @@ def golem(kind, p2):
             else:
                 for i in range(3): C.ell((e[0]-4+i*3, e[1]+16+i*5), 2.6, 3.6, 0, dict(DARK, crack=0))
             return e
-        leg(q.get('lB', -.2), q.get('kB', .4), -12, DARK, 1)
+        leg(q.get('lB', -.2), q.get('kB', .4), -4 if SV else -12, DARK, 1)
         arm(shB, q.get('aB', -.1), q.get('eB', .25), DARK, 1)
-        BK = q.get('back', 0)
-        if kind == 'warden' and BK:
+        BK = VW == 2
+        if SV and kind == 'warden':
+            # side: a narrow chapel flank, one lancet slit of eclipse glass, a buttress behind, pinnacles fore and aft
+            C.poly([P(-24, -18), P(-38, -22), P(-36, -62), P(-24, -84)], DARK, bevel=4)
+            C.poly([P(-26, -14), P(-30, -62), P(-20, -90), P(-4, -98), P(12, -96), P(24, -84), P(30, -62), P(26, -14), P(14, 6), P(-16, 6)], BRICK, bevel=7)
+            C.slab(P(-28, -16), P(28, -16), 10, 10, DARK, 3)
+            g = .6+.5*gl
+            C.poly([P(14, -30), P(26, -30), P(26, -62), P(20, -74), P(14, -62)], DARK, bevel=2)
+            C.poly([P(16, -33), P(24, -33), P(24, -61), P(20, -70), P(16, -61)], dict(GLASS, col=(min(255, 90+150*g), 18+22*g, 30+14*g)), bevel=1)
+            for y in (-44, -54):
+                for x in range(16, 25): C.px(*P(x, y), (20, 10, 16))
+            for dx_, h in ((22, 22), (-18, 18)):
+                b0 = P(dx_, -86); C.poly([(b0[0]-6, b0[1]), (b0[0]+6, b0[1]), (b0[0], b0[1]-h)], STONE, bevel=3)
+            c0 = P(-4, -98); C.cap((c0[0], c0[1]), (c0[0], c0[1]-9), 3, 3, WAX)
+            fl = q.get('fl', 0); C.px(c0[0], c0[1]-13, (255, 200, 80)); C.px(c0[0], c0[1]-14-(fl % 2), (255, 240, 170))
+        elif SV:
+            # side: the rock mass seen edge-on, the core's glow wrapping round the chest, seams along the flank
+            C.poly([P(-32, -18), P(-36, -58), P(-24, -90), P(-4, -102), P(18, -98), P(32, -80), P(36, -50), P(30, -14), P(14, 8), P(-18, 8)], STONE, bevel=8)
+            k2 = .7+.5*gl
+            C.ell(P(28, -52), 6*k2, 12*k2, 0, dict(LAVA, col=(255, 110+60*min(1, gl), 30)))
+            C.ell(P(31, -52), 2.5*k2, 6*k2, 0, dict(LAVA, col=(255, 230, 140)))
+            for sg in ([(26, -64), (12, -60), (0, -66), (-14, -60), (-28, -64)], [(26, -40), (10, -34), (-6, -38), (-22, -30)]):
+                for a, b in zip(sg, sg[1:]):
+                    C.cap(P(*a), P(*b), 1.2+.4*gl, .9+.3*gl, dict(LAVA, col=(255, 100+50*min(1, gl), 30)))
+            C.ell(P(-6, -88), 7, 5, 0, dict(LAVA, col=(255, 120, 30)))
+        elif kind == 'warden' and BK:
             # back: bare cracked masonry, moss in the seams, the eclipse light leaking through one deep fissure
             C.poly([P(-42, -14), P(-48, -64), P(-32, -88), P(-12, -98), P(14, -98), P(34, -88), P(48, -64), P(42, -14), P(24, 6), P(-24, 6)], BRICK, bevel=7)
             C.slab(P(-44, -16), P(44, -16), 10, 10, DARK, 3)
@@ -133,11 +160,30 @@ def golem(kind, p2):
             for sx in (-1, 1):
                 v = P(sx*34, -84)
                 C.ell(v, 7, 5, 0, dict(LAVA, col=(255, 120, 30)))
-        leg(q.get('lF', .25), q.get('kF', .45), 10, STONE, 0)
-        C.ell(sh, 20, 16, -.2, STONE)
+        leg(q.get('lF', .25), q.get('kF', .45), 6 if SV else 10, STONE, 0)
+        C.ell(sh, 17 if SV else 20, 16, -.2, STONE)
         # head
         hd = P(14, -108) if kind == 'warden' else P(30, -96)
-        if kind == 'warden' and BK:
+        if SV and kind == 'warden':
+            # hooded head in profile, the stone mask jutting forward, one eye
+            hd = P(16, -108)
+            C.poly([(hd[0]-20, hd[1]+14), (hd[0]-20, hd[1]-14), (hd[0]-6, hd[1]-30), (hd[0]+10, hd[1]-24), (hd[0]+16, hd[1]+2), (hd[0]+8, hd[1]+18)], DARK, bevel=5)
+            C.poly([(hd[0]+2, hd[1]-14), (hd[0]+20, hd[1]-12), (hd[0]+22, hd[1]+4), (hd[0]+12, hd[1]+16), (hd[0]+2, hd[1]+6)], FACE, bevel=4)
+            e2 = (255, 70, 60) if gl < .9 else (255, 210, 190)
+            for x in range(5):
+                for y in range(3): C.px(hd[0]+12+x, hd[1]-6+y, (20, 10, 14))
+            for x in range(1, 4): C.px(hd[0]+12+x, hd[1]-5, e2)
+            for y in range(4): C.px(hd[0]+19, hd[1]+3+y, (40, 30, 38))
+        elif SV:
+            # horned head in profile, thrust forward; the near horn sweeps back over the shoulder
+            hd = P(34, -94)
+            C.cap((hd[0]-6, hd[1]-6), (hd[0]-20, hd[1]-16), 4, 3, HORN)
+            C.ell((hd[0]+2, hd[1]), 13, 11, 0, FACE)
+            b0 = (hd[0]-2, hd[1]-8); m1 = (b0[0]-10, b0[1]-10); m2 = (m1[0]-12, m1[1]+2)
+            C.cap(b0, m1, 5, 3.5, HORN); C.cap(m1, m2, 3.5, 1, HORN)
+            for x in range(4): C.px(hd[0]+7+x, hd[1]-2, (255, 200, 60))
+            for x in range(7): C.px(hd[0]+6+x, hd[1]+6, (255, 110, 30))
+        elif kind == 'warden' and BK:
             hd = (hd[0]-6, hd[1])
             C.poly([(hd[0]-22, hd[1]+14), (hd[0]-20, hd[1]-16), (hd[0]-4, hd[1]-30), (hd[0]+16, hd[1]-22), (hd[0]+24, hd[1]+2), (hd[0]+16, hd[1]+18)], DARK, bevel=5)
             for y in range(-24, 14, 6):
@@ -197,6 +243,9 @@ def golem(kind, p2):
     sh_.add('a_leap', [frame(dict(lean=-.1, oy=-8, aF=2.8, eF=.2, aB=2.7, eB=.2, lF=.9, kF=1.4, lB=-.4, kB=1.2, glow=1))] + sh_.frames[sh_.rows['a_slam'][0]:sh_.rows['a_slam'][0]+2])
     sh_.add('stagger', [frame(dict(lean=-.3, ox=-4, cr=4, aF=-.3, eF=.9, aB=-.6, eB=.8, lF=.3, lB=-.4, glow=.2)), frame(dict(lean=-.22, ox=-3, cr=6, aF=.2, eF=.9, aB=-.2, eB=.8, lF=.35, kF=.5, lB=-.35, kB=.5, glow=.35))])
     sh_.add('death', [frame(dict(lean=-.3, ox=-4, cr=6, aF=-.4, eF=.9, aB=-.7, glow=.4)), frame(dict(lean=.35, cr=26, aF=.4, eF=.4, aB=.2, lF=1.4, kF=2.2, lB=.5, kB=2.4, glow=.2)), frame(dict(rubble=1, n=0)), frame(dict(rubble=1, n=1))])
+    # side-profile rows (v0.22) go last so every older frame keeps its index
+    sh_.add('idleS', [frame(dict(oy=round(-sp(i)*2), lean=.03*sp(i), aF=.1+.1*sp(i), eF=.25+.1*sp(i), aB=-.05-.08*sp(i), eB=.25+.1*sp(i), lF=.12, lB=-.12, fl=i, glow=.35+.15*sp(i), view=1)) for i in range(6)])
+    sh_.add('moveS', [frame(dict(lean=.1+.05*math.cos(i/6*PI*2), oy=-round(abs(sp(i))*4), lF=sp(i)*.6, kF=max(0, -sp(i))*.7+.1, lB=-sp(i)*.6, kB=max(0, sp(i))*.7+.1, aF=.1-sp(i)*.6, eF=.3+max(0, sp(i))*.4, aB=-.1+sp(i)*.6, eB=.3+max(0, -sp(i))*.4, fl=i, glow=.4, view=1)) for i in range(6)])
     return sh_
 
 for kind in sys.argv[1:] or ['warden', 'colossus']:
