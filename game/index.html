@@ -415,6 +415,7 @@ const WPNS=[
  {id:'embstaff',n:'Ember staff',for:['ashka'],t:'staff',d:'The coal at its tip has burned since before she was born.',s:'Burning fireballs.'}];
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
 const VAEL_WK=['rend','axe','spear'];// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
+const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const INFS=[{id:'none',n:'Uninfused',col:'#9a9aa8',hex:0xffffff,d:'Your weapon as it was forged. Uses your class element.'},
  {id:'fire',n:'Fire',col:'#ff8a3a',hex:0xff7a2a,el:'fire',d:'Hits build up heat. When it peaks, the boss burns for 5 seconds.'},
  {id:'bleed',n:'Bleed',col:'#d0283a',hex:0xd0283a,el:'phys',d:'Hits open wounds. When it peaks, it bursts for 30 plus 7% of max health.'},
@@ -1209,8 +1210,8 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
    seg(g,h[0]+dx*6,h[1]+dy*6,h[0]+dx*(len-9),h[1]+dy*(len-9),1,[11,12,12,13],false);
    for(let i=8;i<len-10;i+=7)put(g,h[0]+dx*i,h[1]+dy*i,13);setTip(g,[h[0]+dx*4,h[1]+dy*4],[h[0]+dx*len,h[1]+dy*len])};
   // v0.30 weapon shapes (q.wk): each Vael weapon gets its own silhouette; poses are shared with the greatsword
-  const weapon=()=>{if(q.sw==null)return;const wk=q.wk;if(!wk)return sword();const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand,
-    at=(u,v)=>[h[0]+dx*u+px*v,h[1]+dy*u+py*v],S=(u0,v0,u1,v1,w,r,e)=>{const p0=at(u0,v0),p1=at(u1,v1);seg(g,p0[0],p0[1],p1[0],p1[1],w,r,e)},Pt=(u,v,c)=>{const p=at(u,v);put(g,p[0],p[1],c)},Pl=(pts,r)=>poly(g,pts.map(([u,v])=>at(u,v)),r);
+  const weapon=()=>{if(q.sw==null)return;const wk=q.wk;if(!wk)return sword();const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand,sl=q.sl||0,
+    at=(u,v)=>[h[0]+dx*(u-sl)+px*v,h[1]+dy*(u-sl)+py*v],S=(u0,v0,u1,v1,w,r,e)=>{const p0=at(u0,v0),p1=at(u1,v1);seg(g,p0[0],p0[1],p1[0],p1[1],w,r,e)},Pt=(u,v,c)=>{const p=at(u,v);put(g,p[0],p[1],c)},Pl=(pts,r)=>poly(g,pts.map(([u,v])=>at(u,v)),r);
    if(wk==='rend'){// Bloodletter: a jagged, serrated blade crusted with blood, wrapped grip, hooked pommel
     const len=(q.slen||34)+1;
     S(-5,0,2,0,3,LR);for(let i=-4;i<2;i+=2)Pt(i,.8,15);S(-5,0,-7,2.2,2,SR,false);Pt(-7.4,2.6,17);
@@ -1268,8 +1269,18 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
  commonRows(o=>draw(Object.assign({sw:o.curl?null:o.down?1.45:o.hurt?.3:1.2,slen:o.down?30:34},o)),base,rows);
  return rows};
  const rows=make(draw),order=ORDER.slice();
- for(const wk of VAEL_WK){const r=make(q=>draw(Object.assign({},q,{wk})));for(const k of ORDER){rows[wk+'_'+k]=r[k];order.push(wk+'_'+k)}}
- const post=R=>{const {smear}=K_,sm=(g,a0,a1,r0,r1,dy)=>smear(g,44,37+(dy||0),r0,r1,a0,a1);for(const p of ['',...VAEL_WK.map(w=>w+'_')])for(const s of ['','B']){const k=p==='spear_'?6:p==='axe_'?-2:0;sm(R[p+'s1'+s][1],-1.5,.35,27+k,33+k,4);sm(R[p+'s2'+s][1],1.1,-1.15,26+k,32+k);sm(R[p+'s3'+s][1],-2.3,.5,26+k,35+k);sm(R[p+'heavy'+s][1],-2.2,.35,27+k,36+k,2)}};
+ // v0.32 spear thrusts: the spear stabs instead of slashing. Frame 0 draws the hand back, 1 drives the arm straight out, 2 holds the lunge.
+ const spearRows=(dr,r)=>{const T=(a,b,c)=>[dr(pose(a)),dr(pose(b)),dr(pose(c))];
+  r.s1=T({lean:-.12,aF:-.25,eF:1.95,sw:.02,sl:24,aB:.5,eB:1.2,lF:.2,lB:-.3,cape:.2},{lean:.25,cr:2,aF:1.5,eF:.05,sw:-.02,sl:13,aB:1.1,eB:.6,lF:.6,kF:.2,lB:-.5,cape:.5,flut:1,tab:-2},{lean:.18,cr:1,aF:1.2,eF:.4,sw:.05,sl:10,aB:.9,eB:.8,lF:.5,kF:.15,lB:-.45,cape:.45,flut:2});
+  r.s2=T({lean:-.05,cr:3,aF:-.1,eF:1.7,sw:.25,sl:22,aB:.4,lF:.35,kF:.35,lB:-.35,cape:.25},{lean:.12,aF:1.85,eF:0,sw:-.35,sl:12,aB:1.2,eB:.5,lF:.45,lB:-.4,cape:.4,flut:2},{lean:.05,aF:1.7,eF:.2,sw:-.3,sl:10,aB:1,lF:.4,lB:-.35,cape:.35,flut:3});
+  r.s3=T({lean:-.25,cr:3,aF:-.45,eF:1.8,sw:.15,sl:24,aB:.3,lF:.3,lB:-.4,cape:.25},{lean:.45,cr:5,aF:1.35,eF:0,sw:.18,sl:14,aB:1.2,eB:.4,lF:.95,kF:.45,lB:-.75,kB:.2,cape:.75,flut:3,tab:-3},{lean:.4,cr:5,aF:1.25,eF:.15,sw:.22,sl:13,aB:1.1,lF:.9,kF:.45,lB:-.7,kB:.2,cape:.7,flut:3,tab:-3});
+  r.heavy=T({lean:-.32,cr:3,aF:-.7,eF:1.6,sw:-.05,sl:28,aB:.2,lF:.25,lB:-.45,cape:.2},{lean:.5,cr:5,aF:1.5,eF:0,sw:0,sl:16,aB:1.3,eB:.3,lF:1.0,kF:.5,lB:-.8,kB:.3,cape:.9,flut:4,tab:-4},{lean:.48,cr:6,aF:1.45,eF:.05,sw:.03,sl:15,aB:1.2,lF:.95,kF:.55,lB:-.8,kB:.3,cape:.95,flut:4,tab:-4})};
+ for(const wk of VAEL_WK){const dw=q=>draw(Object.assign({},q,{wk})),r=make(dw);if(wk==='spear'&&SPEAR_THRUST)spearRows(dw,r);for(const k of ORDER){rows[wk+'_'+k]=r[k];order.push(wk+'_'+k)}}
+ const post=R=>{const {smear}=K_,sm=(g,a0,a1,r0,r1,dy)=>smear(g,44,37+(dy||0),r0,r1,a0,a1);for(const p of ['',...VAEL_WK.map(w=>w+'_')])for(const s of ['','B']){
+  // thrusts get two straight speed lines along the shaft (either side of it) instead of an arc
+  if(p==='spear_'&&SPEAR_THRUST){const {streak}=K_;for(const r of ['s1','s2','s3','heavy']){const g=R[p+r+s][1],t=g.tip;if(!t)continue;const a=Math.atan2(t[1]-t[3],t[0]-t[2]),px=-Math.sin(a),py=Math.cos(a),L=r==='heavy'?26:20;
+    for(const o of [-3.5,3.5])streak(g,t[2]+Math.cos(a)*7+px*o,t[3]+Math.sin(a)*7+py*o,a,L,r==='heavy'?2.4:1.8)}continue}
+  const k=p==='spear_'?6:p==='axe_'?-2:0;sm(R[p+'s1'+s][1],-1.5,.35,27+k,33+k,4);sm(R[p+'s2'+s][1],1.1,-1.15,26+k,32+k);sm(R[p+'s3'+s][1],-2.3,.5,26+k,35+k);sm(R[p+'heavy'+s][1],-2.2,.35,27+k,36+k,2)}};
  return {PAL,order,rows,post,trail:[.88,.25,.3],acc:0xe0404e};
 }
 
