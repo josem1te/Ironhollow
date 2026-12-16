@@ -46,8 +46,8 @@ A lightning flash washed the whole screen white during the Wyrm fight. Big point
 - Work in whole numbers (`Math.floor` on `hv`) and round anything passed to `num()`.
 - A leftover rally pool under 1 that never drains is fine. Don't restructure rally to fix it.
 
-## 7. Remove the debug button from the fight HUD
-The "Vael: Sprite (T)" button (`#vtog`) shows during fights. Move it into the Settings sheet. The T key can stay.
+## 7. ~~Remove the debug button from the fight HUD~~ Done in v0.21
+3D was dropped, so `#vtog`, the T key and the 2D/3D settings were removed outright. Skip this task.
 
 ## 8. Stormcrown floor clutter
 In the Stormcrown arena, 14 untextured fallen columns are scattered across the floor (the loop that places `CylinderGeometry(.5,.55,2.5,10)` rotated flat). They read as obstacles but aren't solid, and they clash with the pixel art.

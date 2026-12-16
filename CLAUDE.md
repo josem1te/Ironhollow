@@ -16,13 +16,14 @@ The signature hook we're building toward (see docs/ROADMAP.md):
 - **Rendering:** the scene renders to a low-resolution target, then a posterize post pass gives the pixel look ("Pixel look" setting). Telegraph materials use `depthTest:false` with `renderOrder` 19–20, so they always draw above sprites. Keep it that way.
 - **Heroes:** Vael, Wren, Isolde and Ashka are code-drawn sprites built at load by `pxKit` (`SPRITE_BUILDERS.kit`).
   - Frames are 96×80. Back-view rows carry a `B` suffix. `setFrame(V,row,i,flip)` draws a frame, `sprFace` handles facing, and `sprTrail` draws weapon trails.
-  - A 3D Vael (`V3`) still exists behind the T toggle.
+  - **3D is retired (v0.21).** Alonzo chose the 2D / HD-2D look. The 3D Vael (`V3`), the T key, `#vtog` and the "Heroes/Bosses: 2D/3D" settings are gone; `VMODE`, `spriteOn` and `bossSprOn` are fixed constants. The hidden 3D rigs (`hm.g`, `BMod.g`) still carry positions that the sprites copy, so don't delete them without moving that logic. Remove the dead 3D code when splitting into modules.
 - **Bosses:** the six bosses are Warden, Colossus, Wraith, beast (displayed as "The Demon King"), Seraph and Dragon (displayed as "Storm Wyrm"). Internal ids are unchanged on purpose, because game logic checks `BD.id`.
   - Painted bosses use PNG grid sheets (8 columns) described by `ART_BOSS` meta: rows `{name:[start,count]}`, `R`, `FW`, `FH`, `ax`/`ay` anchor, `arch` (maps attack keys to row archetypes), `fx`, and `wsc` (world scale).
   - Each boss has a phase-2 sheet (`<file>2.png`). `getBSpr(i,p2)` builds a sprite and `bSetFrame` draws a frame, using `<row>B` back rows when `V.back` is set.
   - `bFace` eases facing and plays a squash turn when the boss switches left/right or front/back. `bossFrame` picks rows from boss state; `bossIntro` plays entrances.
   - `BOSS_SPRITES` (fully code-drawn bosses) is still embedded but unused for the art bosses.
-  - The "Bosses: 2D/3D" setting toggles the old 3D models; keep both working.
+  - **Footwork (v0.21, a gameplay change Alonzo asked for):** `footwork()` in `upBoss` makes bosses in range circle the hero (switching direction now and then) and step back when crowded, instead of standing still. It runs while chasing and in the last 40% of recovery at half speed; the first 60% of recovery stays a still punish window. Not for the Dragon, or while flying or burrowed. Tuning lives in `FOOT`; the "Boss footwork" setting turns it off.
+  - The walk cycle's frame rate follows real ground speed (`V.mph`), bosses lean into travel, and the Warden, Colossus and Demon King kick up dust on footfalls.
 - **Loading:** sprite sheets preload behind a "Forging…" overlay (`artReady`). Never build a sheet mid-fight.
 - **Menu:** hub views `[data-view=home|fight|pil]` switched by `goView`, a Settings sheet `#sheet`, and boss cards in `#bosses [data-b]`. Tier cards `#tiers [data-t]` start a fight. Landscape phones get a left-panel menu.
 - **Armory:** `#ar` / `openAr`. On landscape phones it splits: preview on the left, options on the right.

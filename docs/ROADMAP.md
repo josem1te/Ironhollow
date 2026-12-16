@@ -36,7 +36,7 @@ Also agreed:
 |---|---|
 | §1–3, §6, §9–10 phases 1–2 (sprites, heroes, bosses) | Done. Bosses since rebuilt from reference art. |
 | §5 flight | Done (Wyrm and Seraph). |
-| §7–8 3D Vael route | Tried and parked behind the T toggle. |
+| §7–8 3D Vael route | **Dropped (v0.21).** Alonzo prefers the 2D / HD-2D look. Toggles removed; dead code goes when the file is split. |
 | §11 telegraphs, preload, Wyrm/Seraph | Done. |
 | §13 Demon King, back views, Wraith 75%, landscape menus | Done (v0.20). |
 | §14 parry + riposte | Mostly exists already (parry, visceral). Review, don't rebuild. |
