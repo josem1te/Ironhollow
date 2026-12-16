@@ -95,6 +95,23 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div class="hquick" id="hquick"></div>
   <button id="hprompt" hidden><b id="hpn"></b><small id="hps"></small></button>
 </div>
+<!-- shrine (v0.25): levels and ability slots -->
+<div id="shr" hidden><div class="shh"><button class="btn" id="shBack">‹ Back</button><b>Shrine</b><span class="ech" id="shech"></span></div><div id="shBody"></div></div>
+<style>
+#shr{position:fixed;z-index:6;right:0;top:0;bottom:0;width:min(440px,52vw);overflow-y:auto;background:rgba(16,10,20,.95);border-left:1px solid rgba(122,180,255,.35);padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) 14px;color:var(--ink)}
+#shr[hidden]{display:none}
+@media (orientation:portrait){#shr{left:0;top:auto;width:auto;height:64vh;border-left:0;border-top:1px solid rgba(122,180,255,.35);border-radius:16px 16px 0 0;padding-left:calc(14px + env(safe-area-inset-left))}}
+#shr .shh{display:flex;align-items:center;gap:12px;margin-bottom:8px}#shr .shh b{font:900 20px Cinzel,serif;flex:1}
+#shr h2{font:900 22px Cinzel,serif;margin:4px 0}#shr h2 small{font:500 13px Inter,sans-serif;color:var(--dim)}#shr h3{margin:14px 0 6px;font:700 14px Cinzel,serif;color:#9cc4ff}
+#shr p{margin:4px 0;font-size:13px;color:var(--dim)}#shr p b{color:var(--ink)}
+#shr .lvb{padding:10px 12px;border:1px solid rgba(122,180,255,.45);border-radius:12px;background:rgba(122,180,255,.07)}#shr .lvb .btn{width:100%;margin-top:8px}#shr .btn:disabled{opacity:.45}
+#shr .sslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#shr .sslot{min-height:54px;padding:6px;border:1px dashed rgba(255,255,255,.25);border-radius:10px;font-size:12px;color:var(--dim);text-align:center;display:flex;align-items:center;justify-content:center;background:none}
+#shr .sslot.on{border:1px solid #7ab4ff;color:var(--ink);font-weight:700;background:rgba(122,180,255,.12)}#shr .sslot.lk{opacity:.5}
+#shr .abl{display:grid;gap:6px}#shr .ab{text-align:left;padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink)}
+#shr .ab b{display:block;font-size:14px}#shr .ab small{font-size:12px;color:var(--dim)}#shr .ab.on{border-color:#7ab4ff;background:rgba(122,180,255,.14)}#shr .ab.on b::after{content:' · equipped';color:#9cc4ff;font-weight:500;font-size:12px}
+#shr .pil{width:100%;margin-top:14px}
+</style>
 <style>
 #hubui{position:fixed;inset:0;z-index:4;pointer-events:none}#hubui[hidden]{display:none}
 #hubui .htop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,6,12,.75),rgba(10,6,12,0))}
@@ -249,7 +266,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
     <div class="card pil"><p>Face all six bosses back to back. Rest between fights and take one blessing each time. Die and the pilgrimage ends.</p><div class="row" id="pil" style="justify-content:flex-start"></div></div>
    </section>
   </div>
-  <p class="proto">Prototype v0.24 · best times save on this device</p>
+  <p class="proto">Prototype v0.25 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
 <div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
@@ -326,7 +343,7 @@ const BOSSES=[
  {id:'dragon',n:'The Storm Wyrm',arena:'Stormcrown Ruins',col:'#ff4a5a',r:2.4,hpM:1.6,weak:'frost',resist:'storm',d:'An ancient storm dragon. Sweeping breath, red lightning, tail sweeps and strafing flights.',moves:['bite','tail','breath','storm','buffet','flyrun','warp'],tip:'Raise an earth wall and hide behind it: walls block his breath. Never stand behind him.'}];
 const BOONS=[{id:'dmg',n:'Whetstone',d:'+15% damage.'},{id:'hp',n:'Heart of iron',d:'+20 max health.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight.'},{id:'st',n:'Second wind',d:'Stamina recovers 25% faster.'},{id:'cd',n:'Quickened rite',d:'Skill cooldown 25% shorter.'},{id:'rally',n:'Bloodlust',d:'Rally regains 50% more health.'},{id:'parry',n:'Steady hand',d:'Parry window 40% wider.'},{id:'item',n:'Deep pockets',d:'+2 quick items each fight.'}];
 const PRICE={axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
-let SAVE={echo:500,lost:null,own:[],up:{},felled:{}},RUN=null;const MODE={ui:'menu'};
+let SAVE={echo:500,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
 const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id);
@@ -336,6 +353,13 @@ const UPG={max:5,dmg:.08,cost:[300,600,1000,1500,2200]};
 const BIDS=['warden','colossus','wraith','beast','seraph','dragon'];
 const wLvl=id=>(SAVE.up&&SAVE.up[id])||0;
 // bosses felled: recorded on each win, plus any clear already in the best-times table from before upgrades existed
+// Shrine levels (v0.25): echoes buy levels (+3 max health each) and levels open up to three ability slots. The level cap starts at 2
+// and rises 2 per boss felled. Abilities are small perks or trade-offs, so levelling widens choices more than it adds raw power.
+const LVL={max:10,hp:3,slots:[1,4,7],cost:L=>300+200*L};
+const ABIL=[{id:'parry',n:'Wide parry',d:'Parry window 25% wider.'},{id:'rally',n:'Deep rally',d:'Rally regains 30% more health.'},{id:'breath',n:'Quick breath',d:'Stamina recovers 20% faster.'},{id:'rite',n:'Short rite',d:'Skill cooldown 15% shorter.'},{id:'pouch',n:'Extra pouch',d:'+1 quick item each fight.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight, but 10 less max health.'},{id:'glass',n:'Glass edge',d:'+15% damage, but 20 less max health.'},{id:'iron',n:'Iron skin',d:'+25 max health, but 8% less damage.'}];
+const lvlCap=()=>Math.min(LVL.max,2+2*felledN());
+const slotsN=()=>LVL.slots.filter(l=>(SAVE.lvl||0)>=l).length;
+const abOn=()=>(SAVE.ab||[]).slice(0,slotsN());
 function felledN(){const f=Object.assign({},SAVE.felled||{});try{for(const k in best)for(const b of BIDS)if(k.includes(b))f[b]=1}catch(e){}return BIDS.filter(b=>f[b]).length}
 const HELMS=[{id:'class',n:'Class headgear',d:'The headgear this hero was found in.'},{id:'crown',n:'Thorn crown',d:'A circlet of iron thorns. Kingship without a kingdom.'},{id:'tricorn',n:'Hunter tricorn',d:'Wide-brimmed hunter hat and a cloth mask against the stench of the streets.'},{id:'beak',n:'Plague mask',d:'A plague doctor mask. The herbs in the beak stopped working long ago.'},{id:'horned',n:'Horned helm',d:'Forged for a warlord of the north. The horns are real.'},{id:'hood',n:'Pilgrim hood',d:'Rough-spun cowl. Anonymity is its own armor.'}];
 const CAPES=[{id:'class',n:'Class cloak',d:'The cloak this hero was found in.'},{id:'tatter',n:'Tattered cloak',d:'Shredded by a hundred battles, never replaced.'},{id:'coat',n:'Hunter coat',d:'Long coat with split tails, cut for running down beasts.'},{id:'royal',n:'Royal mantle',d:'Heavy mantle trimmed in white fur, from a court long fallen.'},{id:'none',n:'No cape',d:'Nothing to catch on, nothing to slow you.'}];
@@ -651,7 +675,7 @@ const hubG=new THREE.Group();hubG.visible=false;S.add(hubG);
 const HUBR=9;
 const HUBST=[{id:'forge',n:'Forge',s:'Armory: weapons, infusions and gear',x:-5.4,z:-1.2,col:0xff7a2a,css:'#ff7a2a'},
  {id:'gate',n:'Boss gate',s:'Choose a foe and a difficulty',x:0,z:-6.8,col:0xff3a4a,css:'#ff4a5a'},
- {id:'shrine',n:'Shrine',s:'Pilgrimage: all six bosses, back to back',x:5.4,z:-1.2,col:0x6aa8ff,css:'#7ab4ff'}];
+ {id:'shrine',n:'Shrine',s:'Levels, abilities and the Pilgrimage',x:5.4,z:-1.2,col:0x6aa8ff,css:'#7ab4ff'}];
 const hubSolid=[{x:0,z:0,r:1.3}];let hubFire=null;const hubEmb=[];
 {const g=hubG,stone=M(0x4a4246,{roughness:1}),dark=M(0x262024,{roughness:1}),moss=M(0x3a4a30,{roughness:1}),wood=M(0x4a3020,{roughness:1}),iron=M(0x2a2a30,{roughness:.5,metalness:.5});
  const fl=new THREE.Mesh(new THREE.CircleGeometry(HUBR+1.6,56).rotateX(-PI/2),M(0x2e282c,{roughness:1,flatShading:false}));fl.receiveShadow=true;g.add(fl);
@@ -1788,6 +1812,10 @@ function start(ti){
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
  {const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
+ {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
+  if(h('parry'))G.pwm*=1.25;if(h('rally'))G.rlm*=1.3;if(h('breath'))G.stm*=1.2;if(h('rite'))G.cdm*=.85;if(h('pouch'))P.ic+=1;
+  if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=25;G.dm*=.92}
+  P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}
  if(SAVE.lost&&SAVE.lost.b===sel.b)mkStain(SAVE.lost.x,SAVE.lost.z);
  $('iname').textContent=BD.n;$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BD.id);setTimeout(()=>sfx('roar'),400);
@@ -1810,9 +1838,28 @@ function leaveHub(){$('hubui').hidden=true;$('ctl').classList.remove('on','hubm'
 function useStation(id){if(UI!=='hub')return;sfx('echo');
  if(id==='forge'){leaveHub();openAr();return}
  if(id==='cast'){leaveHub();openCast();return}
- hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;drawMenu();$('menu').hidden=false;goView(id==='gate'?'fight':'pil')}
-function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
+ hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;
+ if(id==='shrine'){drawShrine();$('shr').hidden=false;return}
+ drawMenu();$('menu').hidden=false;goView('fight')}
+function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('shr').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
 hubClose=closeHubPanel;
+// ---------- Shrine panel (v0.25)
+function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('shech').textContent=SAVE.echo+' echoes';
+ let h=`<h2>Level ${L} <small>of ${LVL.max} · cap ${cap}</small></h2><p>${L?`<b>+${LVL.hp*L} max health</b> from levels. `:''}${sn} of ${LVL.slots.length} ability slots open.</p><div class="lvb">`;
+ if(L>=LVL.max)h+='<p><b>Highest level reached.</b></p>';
+ else if(L>=cap)h+=`<p><b>Level cap reached.</b> Fell another boss to raise the level cap (each one raises it by 2).</p>`;
+ else{const c=LVL.cost(L),ns=LVL.slots.indexOf(L+1);h+=`<p>Next: <b>level ${L+1}</b>, +${LVL.hp} max health${ns>=0?`, and <b>opens ability slot ${ns+1}</b>`:''}.</p><button class="btn pri" id="lvUp" ${SAVE.echo>=c?'':'disabled'}>Level up · ${c} echoes</button>`}
+ h+=`</div><h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?ABIL.find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
+ h+=`<h3>Abilities</h3><p>${sn?'Tap to equip or remove. Changes apply from the next fight.':'Reach level 1 to open your first slot.'}</p><div class="abl">${ABIL.map(a=>`<button class="ab ${on.includes(a.id)?'on':''}" data-ab="${a.id}" ${sn?'':'disabled'}><b>${a.n}</b><small>${a.d}</small></button>`).join('')}</div>`;
+ h+=`<button class="btn pil" id="shPil">Pilgrimage: all six bosses, back to back ›</button>`;
+ $('shBody').innerHTML=h}
+$('shBack').addEventListener('click',()=>closeHubPanel());
+$('shBody').addEventListener('click',e=>{
+ if(e.target.closest('#lvUp')){const L=SAVE.lvl||0,c=LVL.cost(L);if(L>=lvlCap()||SAVE.echo<c)return;SAVE.echo-=c;SAVE.lvl=L+1;saveS();sfx('echo');burst(5.4,1.4,-1.2,0x7ab4ff,20,3,.5);toast('Level '+(L+1)+(LVL.slots.includes(L+1)?' · a new ability slot opens':''),2200);drawShrine();return}
+ if(e.target.closest('#shPil')){$('shr').hidden=true;drawMenu();$('menu').hidden=false;goView('pil');return}
+ const b=e.target.closest('[data-ab]');if(!b||b.disabled)return;const id=b.dataset.ab;let a=abOn();
+ if(a.includes(id))a=a.filter(x=>x!==id);else if(a.length<slotsN())a.push(id);else{toast('All slots are full. Tap an equipped ability to remove it.',2000);return}
+ SAVE.ab=a;saveS();sfx('echo',.6);drawShrine()});
 $('hquick').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)useStation(b.dataset.st)});
 $('hprompt').addEventListener('click',()=>{if(hubNear)useStation(hubNear.id)});
 $('hset').addEventListener('click',()=>{$('sheet').hidden=false});
