@@ -397,7 +397,8 @@ function felledN(){const f=felledSet();return BIDS.filter(b=>f[b]).length}
 // gatekeeper (required) -> optional side mini-boss -> fog gate -> main boss. Progress lives in SAVE.desc
 // {gk,side,boss:{id:1},ti}. Gatekeepers are fallen knights drawn from Vael's sheet with their own palette
 // (`kit`) until painted art exists. `DESC.on` (ih43-desc) brings back the free boss pick at the war table.
-const DESC={on:true};try{DESC.on=localStorage.getItem('ih43-desc')!=='off'}catch(e){}
+const DESC={on:true},DTUNE={hp:.1,dmg:.07,feint:.3};// v0.44: per-chapter health/damage step for gatekeepers and side bosses; feint chance
+try{DESC.on=localStorage.getItem('ih43-desc')!=='off'}catch(e){}
 const KPAL=(cl,tr)=>({2:'#121418',3:'#262a30',4:'#40464e',5:'#727a84',6:cl[0],7:cl[1],8:cl[2],9:cl[3],10:tr[0],11:tr[1],12:tr[2],13:tr[3],18:'#8a94a4'});
 const BRASS=['#2e2412','#5a4620','#8a7038','#b89a5a'],IRON=['#1c1e22','#34383e','#5a6068','#8a929c'];
 const GKS=[['aldric','Aldric',['swipe','dash','slam'],['#1a0608','#360c12','#561420','#762030'],BRASS],
@@ -405,10 +406,10 @@ const GKS=[['aldric','Aldric',['swipe','dash','slam'],['#1a0608','#360c12','#561
  ['caspian','Caspian',['swipe','dash','hands','blink'],['#061212','#0c2222','#163838','#245050'],IRON],
  ['dain','Dain',['swipe','dash','leap','slam'],['#120808','#261010','#3c1a14','#56261c'],BRASS],
  ['elian','Elian',['swipe','dash','nova','swords'],['#2a2620','#4a443a','#7a7262','#a8a090'],['#3a2a10','#7a5a20','#c09a40','#ecd080']],
- ['fenwick','Fenwick',['swipe','dash','storm','leap'],['#0a0e18','#141c2c','#202c44','#2e3e5e'],IRON]].map(([id,n,moves,cl,tr],i)=>({id,n,arena:BOSSES[i].arena,col:BOSSES[i].col,r:.8,hpM:.45,weak:'',resist:'',moves,kit:KPAL(cl,tr),ksc:1.25,d:'',tip:'A fallen knight bars the way down. Watch the glint, parry the sword, roll the lunge.'}));
-const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.55,moves:['swipe','hands','orbs'],tip:'Stay close: the candle flares before every cast.'},
+ ['fenwick','Fenwick',['swipe','dash','storm','leap'],['#0a0e18','#141c2c','#202c44','#2e3e5e'],IRON]].map(([id,n,moves,cl,tr],i)=>({id,n,arena:BOSSES[i].arena,col:BOSSES[i].col,r:.8,hpM:.68,spd:1.15,weak:'',resist:'',moves,kit:KPAL(cl,tr),ksc:1.25,d:'',tip:'A fallen knight bars the way down. Watch the glint, parry the sword, roll the lunge.'}));
+const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.72,moves:['swipe','hands','orbs'],tip:'Stay close: the candle flares before every cast.'},
  {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',soon:1},
- {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.7,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
+ {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.9,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
  {id:'choir',n:'Choir of Two',soon:1},{id:'kite',n:'The Kite Knight',soon:1}].map((s,i)=>Object.assign({arena:BOSSES[i].arena,col:BOSSES[i].col,weak:'',resist:'',d:''},s));
 const CH=BOSSES.map((boss,i)=>({i,boss,gk:GKS[i],side:SIDES[i]}));
 let FOE=null,GKV=null;// FOE {ch,k:'gk'|'side'|'boss',bd}: the Descent fight in progress
@@ -2616,6 +2617,7 @@ function start(ti){
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
+ if(FOE&&FOE.k!=='boss'){const c=FOE.ch;B.hp=B.max=Math.round(B.max*(1+DTUNE.hp*c));G.fdm=1+DTUNE.dmg*c;if(BD.spd)B.spd*=BD.spd}
  G.pur=PUR.on&&!RUN&&!(FOE&&!descDone());
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
@@ -2998,7 +3000,7 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(G.T.p2&&!B.p2&&B.hp<=B.max/2&&!gone())phase2();
 }
 function hurt(n,from,big){
- const p=P;if(p.dead)return;const dmg=Math.round(n*G.T.dmg*(B.p2?1.1:1)*(p.ward>0?.5:1));
+ const p=P;if(p.dead)return;const dmg=Math.round(n*G.T.dmg*(G.fdm||1)*(B.p2?1.1:1)*(p.ward>0?.5:1));
  sfx('hurt');buzz(big?45:25);p.hk=1;p.hp-=dmg;G.dtk+=dmg;p.rally=Math.min(p.max,(p.rally||0)+dmg);p.rt=0;p.hurt=.3;p.inv=Math.max(p.inv,.5);G.stop=.07;G.shake=Math.max(G.shake,big?.6:.4);
  const dx=p.pos.x-from.x,dz=p.pos.z-from.z,l=Math.hypot(dx,dz)||1,k=big?14:8;p.kb.set(dx/l*k,0,dz/l*k);p.atk=null;p.drink=null;p.hold=false;
  burst(p.pos.x,1.2,p.pos.z,0xff4058,10,4,.6);flash(p.pos.x,1.2,p.pos.z,0xff4058,2.6);slow(big?.12:.06);num(p.pos.x,2.4,p.pos.z,'-'+dmg,'hurt');flashV();
@@ -3054,7 +3056,7 @@ function startMove(k,tele,quick){
  const b=B;b.last=b.atk=k;b.s='wind';const q=quick?.6:1,wr=BD.id==='wraith';
  const t0=(kind,a,c)=>{const t=mkTele(kind,a,c);t.position.x=b.pos.x;t.position.z=b.pos.z;t.rotation.y=b.face;return t};
  if(k==='slam'){b.t=1*tele*q;b.tel=t0('circle',b.r+2.6)}
- else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph'||!!BD.kit;b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:BD.kit?2.6:bs?3:3.4),wr?2.7:bs?2:2.2)}
+ else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph'||!!BD.kit;b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:BD.kit?2.6:bs?3:3.4),wr?2.7:bs?2:2.2);if(BD.kit&&!quick&&Math.random()<DTUNE.feint)b.t+=.4*tele}
  else if(k==='charge'){b.t=1*tele;b.tel=t0('line',b.r*1.4,18)}
  else if(k==='dash'){b.t=.75*tele;b.tel=t0('line',b.r*1.6,16)}
  else if(k==='spikes'||k==='geyser'||k==='hands'){b.t=(k==='hands'?.85:1)*tele;const n=G.T.spikes+(b.p2?2:0)-(k==='geyser'?1:0),R=k==='geyser'?1.45:1.15;b.pts=[{x:P.pos.x,z:P.pos.z}];
@@ -3088,6 +3090,7 @@ function exec(tele){
   if(dist(P.pos,b.pos)<R2+.4&&P.inv<=0)hurt(26,b.pos,true);
   walls.slice().forEach(w=>{if(Math.hypot(w.x-b.pos.x,w.z-b.pos.z)<R2+1.2)dmgWall(w,2)});
   if(BD.id==='colossus')pool(b.pos.x+Math.sin(b.face)*1.6,b.pos.z+Math.cos(b.face)*1.6,2.4,4.5);
+ if(BD.id==='toll'){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.renderOrder=19;m.position.set(b.pos.x,.35,b.pos.z);S.add(m);rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false,max:14})}
   b.s='rec';b.t=1.15*T.rec;
  }else if(k==='swipe'){
   const wr=BD.id==='wraith',R2=b.r+(wr?3.9:BD.kit?2.6:3.4),arc=wr?1.35:BD.kit?1:1.15;sfx('heavy');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.4);
@@ -3095,7 +3098,7 @@ function exec(tele){
   if(Math.hypot(dx,dz)<R2+.4&&Math.abs(angDiff(b.face,Math.atan2(dx,dz)))<arc&&P.inv<=0){if(tryParry(b.pos))return;hurt(wr?17:20,b.pos,false)}
   if(!wr)walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z;if(Math.hypot(wx,wz)<R2+1.2&&Math.abs(angDiff(b.face,Math.atan2(wx,wz)))<arc)dmgWall(w,1)});
   if(BD.id==='colossus')for(let i=0;i<3;i++){const a=b.face+(i-1)*.7;pool(b.pos.x+Math.sin(a)*(b.r+2),b.pos.z+Math.cos(a)*(b.r+2),1.1,3)}
-  if(BD.id==='beast'||BD.id==='seraph'||BD.kit){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if((b.cn||0)<1+T.tier&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
+  if(BD.id==='beast'||BD.id==='seraph'||BD.kit){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if((b.cn||0)<1+T.tier+(BD.kit?1:0)&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
   else if(!b.chained&&(wr?Math.random()<.6:(T.combo&&Math.random()<.5))){b.chained=true;startMove(wr?'swipe':'slam',tele,true);b.chained=true}else{b.s='rec';b.t=.75*T.rec}
  }else if(k==='spikes'||k==='geyser'||k==='hands'){
   sfx('crack');let hit=false;for(const q of b.pts){spikeAt(q.x,q.z);if(k==='geyser')pool(q.x,q.z,1.2,2.5);if(!hit&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<b.ptR+.1){hit=true;hurt(k==='geyser'?20:18,q,false)}
@@ -3225,7 +3228,7 @@ function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.posi
  if(dead){S.remove(o.m);orbs.splice(i,1)}}}
 function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.5*B.spd*dt;r.m.scale.set(r.r,1.2,r.r);
  if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;hurt(20,{x:r.x,z:r.z},false)}
- if(r.r>32){S.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}}
+ if(r.r>(r.max||32)){S.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}}
 function upPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.l-=dt;const k=Math.min(1,q.l/.5);q.m.children[0].material.opacity=(q.o0||.9)*k;q.m.children[1].material.opacity=((q.o1||.45)+.15*Math.sin(q.l*9))*k;
  if(q.fl)for(const f of q.fl){const u=f.userData,c=((q.L-q.l)*u.v+u.p)%1;f.position.y=.2+c*1.5;f.material.opacity=k*Math.min(1,(1-c)*1.6);const s=u.s*(1-c*.55)*(1+.18*Math.sin(q.l*17+u.p));f.scale.set(s*.75,s*1.5,1)}
  if(Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<q.r+.2&&!P.dodge){q.tick-=dt;if(q.tick<=0){q.tick=.5;scorch(5)}}
