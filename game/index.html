@@ -662,8 +662,11 @@ function vOrgan(s,t,ms,dur,g){const c=SND.ctx,e=mEnv(t,.09,g,Math.max(0,dur-.09)
  mNz(s,t,.09,'bandpass',Math.min(6000,mf(ms[ms.length-1])*4),g*.5,0)}
 function vFlute(s,t,m,dur,g){const c=SND.ctx,e=mEnv(t,.07,g,dur*.6,dur*.5+.3);mOut(s,e,1);for(const [k,a] of [[1,1],[2,.25]]){const x=c.createOscillator();x.frequency.value=mf(m)*k;const og=c.createGain();og.gain.value=a;x.connect(og);og.connect(e);x.start(t);x.stop(t+dur*1.2+.4)}}// the organ's flute stop
 // anvil: inharmonic metal partials tuned to note m, a hard click; a full strike adds the hammer's thud
-function vAnvil(s,t,m,g,heavy){const c=SND.ctx;[[1,1,heavy?1.4:.5],[2.32,.55,heavy?.9:.35],[4.25,.3,.45],[6.63,.15,.25]].forEach(([k,a,d])=>{const e=mEnv(t,.001,g*a,0,d);mOut(s,e,1);const x=c.createOscillator();x.type=k===1?'triangle':'sine';x.frequency.value=mf(m)*k;x.connect(e);x.start(t);x.stop(t+d+.05)});
- mNz(s,t,.03,'highpass',4000,g*.9,0);if(heavy){const x=c.createOscillator();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(48,t+.15);const e=mEnv(t,.002,g*.9,0,.22);x.connect(e);mOut(s,e,0);x.start(t);x.stop(t+.3)}}
+function vAnvil(s,t,m,g,heavy,dp){const c=SND.ctx;[[1,1,heavy?1.4:.5],[2.32,.55,heavy?.9:.35],[4.25,.3,.45],[6.63,.15,.25]].forEach(([k,a,d])=>{const e=mEnv(t,.001,g*a,0,d);mOut(s,e,1);const x=c.createOscillator();x.type=k===1?'triangle':'sine';x.frequency.value=mf(m)*k;x.connect(e);x.start(t);x.stop(t+d+.05)});
+ mNz(s,t,.03,'highpass',dp?2600:4000,g*(dp?.5:.9),0);if(heavy&&!dp){const x=c.createOscillator();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(48,t+.15);const e=mEnv(t,.002,g*.9,0,.22);x.connect(e);mOut(s,e,0);x.start(t);x.stop(t+.3)}
+ if(dp){// v0.70 a heavy sledge: a body "chunk" a phone speaker can play (150-400 Hz), and a sub thud for headphones
+  const th=(f0,f1,dur,gg)=>{const x=c.createOscillator();x.frequency.setValueAtTime(f0,t);x.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);const e=mEnv(t,.002,gg,0,dur);x.connect(e);mOut(s,e,1);x.start(t);x.stop(t+dur+.05)};
+  if(heavy){th(260,120,.32,g*1.1);th(95,36,.6,g*1.7);mNz(s,t,.22,'lowpass',420,g*1.3,1)}else{th(220,130,.14,g*.8);mNz(s,t,.08,'lowpass',500,g*.7,1)}}}
 // the Hollow motif: [16th-note step over two bars, semitones above the tonic, length in 16ths]; MOT2 answers it, MOTM is it in major
 const MOT=[[0,7,4],[4,12,4],[8,10,6],[14,7,2],[16,3,8],[24,5,4],[28,7,4]],MOT2=[[0,7,4],[4,12,4],[8,14,4],[12,15,4],[16,12,8],[24,10,4],[28,7,4]],MOTM=[[0,7,4],[4,12,4],[8,11,6],[14,7,2],[16,4,8],[24,5,4],[28,7,4]];
 const HUBP={ch:[[0,3,7],[8,12,15],[5,8,12],[7,11,14],[0,3,7],[3,7,10],[5,8,12],[7,11,14]],bs:[0,-4,5,-5,0,3,5,-5]},// i VI iv V i III iv V
@@ -704,11 +707,15 @@ function shrStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=
 // every two bars, the work is quenched every eight. Once Branna's gatekeeper is beaten a second hammer answers on the off-beats.
 // Each strike is queued in MUS.hits so forgeTick throws the anvil sparks on the beat.
 const FHIT={0:2,3:1,4:1,8:2,11:1,12:1},FHIT4={0:2,4:1,6:1};
-function forgeStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=s.sd*16,ch=HUBP.ch[b8].map(x=>r+12+x),sw=(p&1)?s.sd*.22:0,tt=t+sw;
+// v0.70 (Alonzo: "the blacksmith sounds aren't deep enough but they are also a bit fast paced"): 60 bpm instead of 76, a
+// heavy sledge pitched an octave lower with a body thud, and one light tap per bar instead of two rebound taps per strike
+// (about 1 hit a second, was 2.2 in his recording). FRG_DEEP=false brings back v0.66.
+const FRG_DEEP=true,FHITD={0:2,6:1,8:2},FHITD4={0:2,8:1};
+function forgeStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=s.sd*16,ch=HUBP.ch[b8].map(x=>r+12+x),D=FRG_DEEP,sw=(p&1)?s.sd*(D?.12:.22):0,tt=t+sw;
  if(p===0){vPad(s,t,ch.map(x=>x-12),BAR+.2,.016,520,1.2);vPad(s,t,[r-12+HUBP.bs[b8]],BAR+.2,.032,340,.5)}
- if(bar>=1){const h=((bar&3)===3?FHIT4:FHIT)[p];if(h){vAnvil(s,tt,h===2?r+34:r+41,h===2?.07:.032,h===2);MUS.hits.push({t:tt,h:h===2});if(MUS.hits.length>64)MUS.hits.shift()}
-  if((bar&3)===3&&p===10)mNz(s,t,.5,'bandpass',2600,.03,0,.12);
-  if(s.br&&(p===6||p===14)&&(bar&3)!==3){vAnvil(s,tt,r+38,.03,false);MUS.hits.push({t:tt,h:false})}}
+ if(bar>=1){const h=((bar&3)===3?(D?FHITD4:FHIT4):(D?FHITD:FHIT))[p];if(h){vAnvil(s,tt,h===2?r+(D?22:34):r+(D?29:41),h===2?(D?.08:.07):(D?.028:.032),h===2,D);MUS.hits.push({t:tt,h:h===2});if(MUS.hits.length>64)MUS.hits.shift()}
+  if((bar&3)===3&&p===10)mNz(s,t,.5,'bandpass',D?1600:2600,.03,0,.12);
+  if(s.br&&(D?p===12:(p===6||p===14))&&(bar&3)!==3){vAnvil(s,tt,r+(D?26:38),.03,false,D);MUS.hits.push({t:tt,h:false})}}
  if(p===0&&!(bar&1))mNz(s,t,.9,'lowpass',700,.05,1,.7);// bellows
  if(b8===7&&p===12)mNz(s,t,1.4,'highpass',3200,.035,0,.05);// quench
  const ph=b8<2?MOT:b8>=4&&b8<6?MOT2:null;if(ph&&lc>0){for(const [st,m] of ph)if(st===p+(b8&1)*16)vPluck(s,tt,r+m,.06,1.6)}}
@@ -721,7 +728,7 @@ function musWant(){if(!MUS.on)return null;
   const m=BMUS[BD.id]||BMUS[ci]||BMUS.warden;return {key:'b'+BD.id,fn:fightStep,bpm:m.bpm,P:m,lvl:1}}
  let lv=1;if(UI==='hub'){const rk=roomsOn()?ROOMS.cur:'hall',pm=hubPanel?.75:1;
   if(rk==='shrine'&&SHR_MUS)return {key:'shrine',fn:shrStep,bpm:52,P:{r:45},lvl:Math.round((.75+.45*RBED.an)*20)/20*pm,cath:1};// swells near the Watcher
-  if(rk==='forge'&&FRG_MUS)return {key:'forge',fn:forgeStep,bpm:76,P:{r:50},lvl:pm,br:!!(descS().gk||{}).branna};
+  if(rk==='forge'&&FRG_MUS)return {key:'forge',fn:forgeStep,bpm:FRG_DEEP?60:76,P:{r:50},lvl:pm,br:!!(descS().gk||{}).branna};
   lv=HUBLV[rk]??1;lv*=pm}
  return {key:'hub',fn:hubStep,bpm:64,P:{r:50},lvl:lv}}
 function cathVerb(){if(SND.cv)return SND.cv;const c=SND.ctx,L=c.sampleRate*5,ir=c.createBuffer(2,L,c.sampleRate);// v0.66 a long dark cathedral echo for the Shrine's organ

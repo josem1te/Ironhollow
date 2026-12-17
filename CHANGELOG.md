@@ -2,6 +2,20 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — A heavier, slower Forge song (v0.70)
+**Changed**
+- From Alonzo's Forge recording (2:20 in the Forge, portrait): measured about 2.2 metal hits a second, most of them rebound taps 0.3 s apart, and almost no low end in the hammer itself (the depth was the furnace roar).
+- The Forge's work song is now 60 bpm (was 76) with less swing. Each bar is two heavy strikes and one light tap (one on turning bars), about one hit a second instead of two rebound taps after every strike.
+- The strike is pitched an octave lower, and each one now has a body "chunk" in the 150–400 Hz range a phone speaker can play, plus a deep thud for headphones. Measured offline: the low body against the high ring went from about 2:1 to about 4.4:1, with overall loudness about the same.
+- Branna's ghost hammer (after her gatekeeper) is one lower tap per bar. Sparks still land on the hits.
+- `FRG_DEEP=false` brings back the v0.66 song. Merged to `main`; the artifact is updated to v0.70.
+
+**Decided**
+- "I almost feel like the blacksmith sounds aren't deep enough but they are also a bit fast paced" (Alonzo).
+
+**Still a guess**
+- Not heard on the phone yet. How deep it can sound on a phone speaker is limited; the change aims at the range a phone can actually play.
+
 ## 2026-12-17 — Exit (v0.67 to v0.69 session)
 **Changed**
 - This session: v0.67 (Armory living layers), v0.68 (living Eclipse Cathedral) and v0.69 (all six arenas alive). All merged to `main` and in the artifact. START_UP.md rewritten.
