@@ -291,7 +291,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -553,7 +553,7 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'creak':tn(t,.7,{f:150,f2:118,type:'sawtooth',lp:700,g:.07*v,vib:9,vd:6});nz(t,.65,{f:520,f2:380,q:9,g:.12*v});break;
  case 'crackle':for(let i=0;i<3;i++)if(Math.random()<.7)nz(t+Math.random()*.12,.025+Math.random()*.03,{type:'highpass',f:1800+Math.random()*2500,g:.22*v});break;
  case 'stir':nz(t,.6,{type:'lowpass',f:300,f2:1600,g:.25*v});for(let i=0;i<6;i++)nz(t+.1+Math.random()*.4,.03,{type:'highpass',f:2600,g:.2*v});break;
- case 'choir':[220,277.2,329.6,440].forEach((f,i)=>tn(t+i*.12,3.4,{f,g:.026*v,a:.7,vib:4,vd:2.5}));tn(t+.4,2.6,{f:880,g:.012*v,a:.9,vib:5,vd:3});break;
+ case 'choir':[220,277.2,329.6,440].forEach((f,i)=>tn(t+i*.12,3.4,{f,g:.04*v,a:.7,vib:4,vd:2.5}));tn(t+.4,2.6,{f:880,g:.018*v,a:.9,vib:5,vd:3});break;
   case 'chime':[1568,2093,2637].forEach((f,i)=>tn(t+i*.07,1.7,{f,g:.05*v}));break;
   case 'bellows':nz(t,1,{type:'lowpass',f:220,f2:900,g:.2*v,a:.32,brown:1});break;
   case 'hiss':nz(t,1.5,{type:'highpass',f:3800,f2:2200,g:.16*v,a:.06});break;
@@ -563,7 +563,8 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'heavy':nz(t,.35,{f:900,f2:180,q:1.2,g:.35});tn(t,.3,{f:110,f2:45,g:.25});break;
  case 'hit':nz(t,.13,{type:'lowpass',f:2400,f2:500,g:.45*v});tn(t,.14,{f:170,f2:60,g:.4*v});break;
  case 'hitBig':nz(t,.25,{type:'lowpass',f:1800,f2:250,g:.6});tn(t,.35,{f:120,f2:32,g:.6});break;
- case 'clang':[1240,1873,2490,3310].forEach((f,i)=>tn(t,.9-i*.15,{f,type:i?'sine':'triangle',g:.2-i*.035}));nz(t,.06,{type:'highpass',f:3000,g:.5});break;
+ case 'clang':[1240,1873,2490,3310].forEach((f,i)=>tn(t,.9-i*.15,{f,type:i?'sine':'triangle',g:(.2-i*.035)*v}));nz(t,.06,{type:'highpass',f:3000,g:.5*v});break;
+ case 'door':tn(t,.28,{f:95,f2:52,g:.3*v});nz(t,.35,{type:'lowpass',f:520,f2:140,g:.32*v,brown:1});nz(t+.02,.04,{type:'highpass',f:2200,g:.1*v});nz(t+.18,.05,{type:'bandpass',f:900,q:3,g:.08*v});break;
  case 'visceral':nz(t,.55,{type:'lowpass',f:900,f2:150,g:.75});tn(t,.6,{f:90,f2:28,g:.7});nz(t+.08,.35,{f:380,q:3,g:.45});break;
  case 'dodge':nz(t,.28,{f:520,f2:220,q:1,g:.18});break;
  case 'hurt':tn(t,.22,{f:220,f2:90,type:'sawtooth',lp:900,g:.18});nz(t,.16,{type:'lowpass',f:1400,g:.4});break;
@@ -600,6 +601,31 @@ function ambient(kind){const c=SND.ctx;if(!c)return;if(AMB){const a=AMB;a.g.gain
  const w=c.createBufferSource();w.buffer=kind==='colossus'?SND.bb:SND.nb;w.loop=true;const wf=c.createBiquadFilter();wf.type='lowpass';wf.frequency.value=kind==='colossus'?160:420;const wg=c.createGain();wg.gain.value=kind==='colossus'?.45:.05;w.connect(wf);wf.connect(wg);wg.connect(g);w.start();nodes.push(w);
  const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.11;lg.gain.value=kind==='colossus'?.15:.03;lf.connect(lg);lg.connect(wg.gain);lf.start();nodes.push(lf);
  g.gain.setTargetAtTime(kind==='menu'?.5:.8,c.currentTime,1.2);AMB={g,nodes,kind};}
+// v0.64 room ambience: each painted hub room has its own sound bed in place of the old menu drone, which ducks out
+// while one plays. Settings "Hub sound: rooms/old" (ih64-bed) brings the drone back. Driven each frame by bedTick.
+const RBED={on:true,k:null,b:null,near:0,hb:0,an:0};try{RBED.on=localStorage.getItem('ih64-bed')!=='off'}catch(e){}
+function bedNz(c,buf,type,f,q,g,dst,n){const s=c.createBufferSource();s.buffer=buf;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=c.createGain();gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(dst);s.start(0,Math.random()*1.5);n.push(s);return gn}
+function bedLfo(c,hz,depth,param,n){const o=c.createOscillator(),g=c.createGain();o.frequency.value=hz;g.gain.value=depth;o.connect(g);g.connect(param);o.start();n.push(o)}
+function bedMake(k){const c=SND.ctx,g=c.createGain();g.gain.value=0;g.connect(SND.mst);const n=[],b={k,g,nodes:n};
+ if(k==='hall'){// the fire breathing (louder near it), a low stone-room tone, wind high in the vaults
+  b.fire=bedNz(c,SND.bb,'lowpass',380,.7,.1,g,n);bedLfo(c,.23,.035,b.fire.gain,n);
+  bedNz(c,SND.nb,'bandpass',240,.6,.012,g,n);const w=bedNz(c,SND.nb,'bandpass',620,4,.012,g,n);bedLfo(c,.07,.009,w.gain,n)}
+ else if(k==='forge'){// the furnace roar beats with the heartbeat light and the bellows; flame hiss on top
+  b.roar=bedNz(c,SND.bb,'lowpass',190,.8,.12,g,n);bedNz(c,SND.nb,'bandpass',900,.9,.014,g,n);bedNz(c,SND.bb,'bandpass',420,1.2,.05,g,n)}
+ else if(k==='shrine'){// a soft choir pad (A major, slowly breathing) that swells as the hero nears the Watcher, and high cold air
+  const pd=c.createGain();pd.gain.value=.5;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;pd.connect(lp);lp.connect(g);lp.connect(SND.rv);b.pad=pd;
+  [110,164.8,220,277.2,329.6,440].forEach((f,i)=>{for(const dt of [-.7,.7]){const o=c.createOscillator();o.type=i<2?'triangle':'sine';o.frequency.value=f+dt;const og=c.createGain();og.gain.value=i<2?.011:.007;o.connect(og);og.connect(pd);o.start();n.push(o);bedLfo(c,.04+i*.013,og.gain.value*.8,og.gain,n)}});
+  bedNz(c,SND.nb,'highpass',4200,.7,.006,g,n);bedNz(c,SND.bb,'lowpass',150,.7,.05,g,n)}
+ else {// armory and any other room: quiet stone tone and a draught
+  bedNz(c,SND.bb,'lowpass',220,.7,.07,g,n);const w=bedNz(c,SND.nb,'bandpass',520,3,.012,g,n);bedLfo(c,.06,.01,w.gain,n)}
+ g.gain.setTargetAtTime(1,c.currentTime,.6);return b}
+function bedTick(k){const c=SND.ctx;if(!c||c.state!=='running')return;if(!RBED.on)k=null;const t=c.currentTime;
+ if(AMB&&AMB.kind==='menu'&&AMB.duck!==!!k){AMB.duck=!!k;AMB.g.gain.setTargetAtTime(k?0:.5,t,.6)}
+ if(k!==RBED.k){const o=RBED.b;if(o){o.g.gain.setTargetAtTime(0,t,.35);setTimeout(()=>{try{o.nodes.forEach(x=>x.stop());o.g.disconnect()}catch(e){}},2500)}RBED.k=k;RBED.b=k?bedMake(k):null}
+ const b=RBED.b;if(!b)return;
+ if(b.fire)b.fire.gain.setTargetAtTime(.05+.17*RBED.near,t,.25);
+ if(b.roar)b.roar.gain.setTargetAtTime(.09+.15*Math.min(1.4,RBED.hb),t,.05);
+ if(b.pad)b.pad.gain.setTargetAtTime(.45+1.1*RBED.an,t,.4)}
 function unlockAudio(){const c=au();if(c&&c.state==='suspended')c.resume();if(c&&!AMB)ambient(G&&G.run?BD.id:'menu')}
 addEventListener('pointerdown',unlockAudio);addEventListener('keydown',unlockAudio);
 $('sndbtn').addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('ih7-snd',SND.on?'1':'0')}catch(e){}au();if(SND.mst)SND.mst.gain.value=SND.on?.9:0;$('sndbtn').textContent='Sound: '+(SND.on?'on':'off')});
@@ -1549,6 +1575,7 @@ for(const d of HDOORS){const R=RDEF[d.to];const dg=makeDoor(hallDoors,d.x,d.z,d.
 // <img>_fg.webp and drawn as sprites standing at their foot point, so the depth buffer sorts them against the hero.
 // Walk area (walk) is a polygon in image pixels, colliders (sol) are circles. Forge and Shrine stay 3D rooms until there
 // are paintings without the knight in them. "Hub art: painted/built" in Settings (ih59-paint) switches it.
+const PFILL={on:true,cap:56};// v0.64 portrait fill; false brings back the v0.63 framing
 const PAINT={on:true,view:false,cur:null,snap:1,cx:0,cy:0,fire:{x:0,z:0}};try{if(localStorage.getItem('ih59-paint')==='off')PAINT.on=false}catch(e){}
 const paintOn=()=>PAINT.on&&roomsOn(),paintCurR=()=>UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null;
 const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
@@ -1557,7 +1584,7 @@ const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
 for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp']){const im=new Image();im.src=f}
 const PROOM={
- hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1730,amb:[1.05,.86,.74],rim:0xffa050,
+ hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1550,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
   sol:[[653,968,1.35],[962,1155,2.4],[505,918,.55],[581,898,.55],[752,910,.55],[541,1045,.55],[751,1040,.55],[597,1006,.35],[702,1004,.35],[515,965,.5],[530,1005,.5],[543,905,.4],[666,904,.4],[752,955,.5],[752,995,.5],[844,1250,.35],[1095,1250,.35],[1150,1162,.35],[455,988,.38],[1140,965,.4],[1292,1048,.36],[265,1064,.38],[140,1268,.44],[500,782,.36],[345,885,.4]],
   // v0.62: every prop is its own cut-out (id = its alpha in hub_hall_fg.webp, from art/pipeline/hubpaint.py), sorted by its own foot point
@@ -1580,7 +1607,7 @@ const PROOM={
    sp:{def:[1050,1440,-PI/2]},
    fx:[[355,872,.45,0xffd080],[822,795,.45,0xffd080],[1120,1298,.6,0xff9a40],[905,908,.5,0xff9a40]]},
   // v0.63: Alonzo's Forge painting with the knight removed; the room is small and close, so its camera sits nearer (ppu)
-  forge:{n:'Forge',img:'hub_forge',W:1376,H:1856,k:150,C:[760,1250],ox:120,oz:130,top:140,bot:1720,amb:[1.05,.84,.7],rim:0xff8a40,ppu:[50,48],
+  forge:{n:'Forge',img:'hub_forge',W:1376,H:1856,k:150,C:[760,1250],ox:120,oz:130,top:140,bot:1720,amb:[1.05,.84,.7],rim:0xff8a40,ppu:[50,48],pcap:62,
    walk:[[330,1200],[380,1130],[490,1078],[495,985],[560,915],[700,905],[830,915],[980,985],[1030,1015],[1130,1165],[1340,1210],[1340,1330],[1000,1500],[760,1610],[660,1540],[590,1490],[450,1440],[330,1380]],
    sol:[[606,1175,.6],[1028,1182,.62],[910,925,.35],[441,1040,.25]],
    occ:[{n:'bucket',r:[398,978,484,1078],f:[441,1072],id:16},{n:'bench',r:[1018,818,1376,1166],f:[1190,1150],id:32},{n:'anvil',r:[498,1008,714,1256],f:[606,1240],id:48},{n:'barrel',r:[934,1022,1124,1268],f:[1030,1252],id:64},{n:'grind',r:[98,1228,306,1412],f:[205,1398],id:80},{n:'crate',r:[298,1398,447,1534],f:[372,1524],id:96},{n:'barrel3',r:[503,1448,580,1532],f:[541,1530],id:112},{n:'barrel2',r:[406,1462,502,1578],f:[455,1572],id:128},{n:'ingots',r:[518,1512,648,1618],f:[582,1608],id:144}],
@@ -1588,7 +1615,7 @@ const PROOM={
    doors:[{to:'hall',p:[880,1556]}],
    sp:{def:[860,1470,-PI/2]},
    fx:[[1342,915,.45,0xffd080],[765,345,.45,0xffd080]]},
-  armory:{n:'Armory',img:'hub_armory',W:1376,H:1856,k:90,C:[690,1245],ox:60,oz:130,top:220,bot:1700,amb:[.95,.88,.86],rim:0xffb070,
+  armory:{n:'Armory',img:'hub_armory',W:1376,H:1856,k:90,C:[690,1245],ox:60,oz:130,top:220,bot:1570,amb:[.95,.88,.86],rim:0xffb070,
   walk:[[300,1140],[430,1030],[570,955],[700,935],[850,950],[980,1020],[1010,1180],[870,1232],[818,1345],[700,1468],[560,1452],[400,1392],[250,1312],[160,1242]],
   sol:[[705,1105,.57]],
   occ:[{r:[625,795,790,1150],f:[705,1105]},{r:[865,1150,1025,1412],f:[940,1395]},{r:[790,1335,865,1432],f:[828,1420]}],
@@ -1760,6 +1787,7 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
  LV.humT-=dt;if(LV.humT<=0&&hp){LV.humT=9+Math.random()*7;if(Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z)<4)sfx('hum',.9)}}
  // fire crackle by distance
  let nd=99,nf=null;if(hp)for(const f of L.fw){const d=Math.hypot(hp.x-f.w.x,hp.z-f.w.z);if(d<nd){nd=d;nf=f}}
+ RBED.near=Math.max(0,Math.min(1,1-(nd-1.2)/7));
  if(L.fw.length&&Math.random()<dt*(L.crk||7))sfx('crackle',Math.max(.12,.7-nd/14));
  // v0.62: the bonfire leaps when the hero comes close (light swells, a rush of embers); the war table's candles flare as he nears it
  if(R===PROOM.hall){const lp0=hp&&nf&&nf.li===0?Math.max(0,Math.min(1,1-(nd-1.8)/2.2)):0;LV.leap=(LV.leap||0)+(lp0-(LV.leap||0))*Math.min(1,dt*3);U.lp.value[0].w=L.lb[0]*(1+.6*LV.leap);L.eacc[0]+=dt*L.emit[0].rate*1.5*LV.leap;
@@ -1825,7 +1853,7 @@ function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.
  const rel=hp?_pV.set(hp.x-A.ft.x,0,hp.z-A.ft.z):null,dist=rel?Math.hypot(rel.x,rel.z):99,sx=rel?rel.dot(pr_):0;
  A.near+=((dist<3.6?1-Math.max(0,dist-1.2)/2.4:0)-A.near)*Math.min(1,dt*2.2);U.near.value=A.near;
  if(hubPanel==='shrine'&&A.was!=='shrine'){A.fl=1;sfx('chime',.8);sfx('choir',1)}A.was=hubPanel;A.fl=Math.max(0,A.fl-dt*.7);U.fl.value=A.fl;
- if(A.near>.6&&tt-A.singT>14){A.singT=tt;sfx('choir',.9)}
+ RBED.an=A.near||0;if(A.near>.6&&tt-A.singT>14){A.singT=tt;sfx('choir',.9)}
  A.dx+=(Math.max(-.45,Math.min(.45,sx*.12))*(dist<7?1:0)-A.dx)*Math.min(1,dt*1.2);A.up+=(A.near*.28-A.up)*Math.min(1,dt*2);
  const y=A.hover+.14*Math.sin(tt*1.05)+.05*Math.sin(tt*2.7)+A.up;A.m.position.set(A.ft.x,0,A.ft.z).addScaledVector(pr_,A.dx).addScaledVector(pu_,y+A.H/2);
  A.halo.position.copy(A.m.position).addScaledVector(pd_,.05);A.halo.material.opacity=.14+.1*A.near+.25*A.fl+.04*Math.sin(tt*1.3);A.halo2.position.copy(A.m.position).addScaledVector(pu_,-A.H*.02).addScaledVector(pd_,.04);A.halo2.material.opacity=.16+.12*Math.sin(tt*2.1)+.15*A.near;
@@ -1849,9 +1877,9 @@ function shardTick(R,L,dt,tt,hp){if(!L.shW)L.shW=L.shards.map(([li,u,v])=>({li,w
 // ---------- v0.63 the Forge's life: heartbeat furnace, pumping bellows, steam, and the anvil that rings by itself
 function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Math.sin(tt*2.4)),8)+.6*Math.pow(Math.max(0,Math.sin(tt*2.4-.5)),8);
  const bs=L.sway[F.bel],bph=Math.sin(tt*bs[5]+bs[6]);if(F.bp!=null&&F.bp<0&&bph>=0){F.blow=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('bellows',Math.max(.2,1-d/8));L.eacc[0]+=6}F.bp=bph;F.blow=Math.max(0,(F.blow||0)-dt*.9);
- U.lp.value[F.fur].w=L.lb[F.fur]*(1+.55*hb+.8*F.blow);
+ U.lp.value[F.fur].w=L.lb[F.fur]*(1+.55*hb+.8*F.blow);RBED.hb=hb+F.blow;
  const br=!!(descS().gk||{}).branna;F.ht=(F.ht==null?4:F.ht)-dt;
- if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.15,.75-d/10));const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);
+ if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.1,.5-d/12));const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);
   for(let j=0;j<(br?18:12);j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=q.m=.35+Math.random()*.5;q.x=b.x;q.y=b.y;q.z=b.z;const a=Math.random()*PI*2,s=1.5+Math.random()*2.5;q.vx=Math.cos(a)*s;q.vz=Math.sin(a)*s;q.vy=1+Math.random()*2.5;q.gv=7;q.c=br&&j%2?[.75,.85,1]:[1,.75,.35];q.s=Math.random()*9}}
  F.flash=Math.max(0,(F.flash||0)-dt*3);U.lp.value[F.li].w=L.lb[F.li]*(1+3*F.flash+(br?.25:0));
  F.st=(F.st==null?6:F.st)-dt;const sm=L.sm.filter(o=>o.S===L.smoke[F.steam]);if(F.st<=0){F.st=9+Math.random()*7;F.puff=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('hiss',Math.max(.15,.7-d/10))}F.puff=Math.max(0,(F.puff||0)-dt*.6);L.smoke[F.steam].puff=F.puff;
@@ -1861,6 +1889,7 @@ function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM
 function paintTick(dt,tt){
  const R=UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null,v=!!R;
  if(v!==PAINT.view){PAINT.view=PVIEW=v;size();if(!v&&UI==='hub')showHub(true);PAINT.snap=1}
+ bedTick(v?ROOMS.cur:null);
  skyM.visible=!v;paintG.visible=v;if(UI==='hub')hubG.visible=!v;
  if(!v){liveOff();return}
  for(const k in PROOM){paintBuild(k);PROOM[k].g.visible=PROOM[k]===R}
@@ -1868,10 +1897,12 @@ function paintTick(dt,tt){
  S.fog.near=1e3;S.fog.far=2e3;SPRU.amb.value.setRGB(R.amb[0],R.amb[1],R.amb[2]);SPRU.rimCol.value.set(R.rim);SPRU.rimMix.value=.35;
  // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
  if(P&&Math.hypot(P.pos.x-R.ox,P.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);P.pos.set(w.x,0,w.z);P.face=s[2];hubPos.x=w.x;hubPos.z=w.z;hubPos.face=s[2];PAINT.snap=1}
- const por=innerWidth<innerHeight,ppu=R.ppu?R.ppu[por?1:0]:por?(R===PROOM.hall?40:31):28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
+ // v0.64: on a tall screen, zoom in until the painting fills the height (no black band under it), capped so the hero never gets huge
+ const por=innerWidth<innerHeight,ppu=Math.max(R.ppu?R.ppu[por?1:0]:por?(R===PROOM.hall?40:31):28,por&&PFILL.on?Math.min(R.pcap||PFILL.cap,innerHeight*R.k/(R.bot-R.top)):0),hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
  let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2;const An=R.live&&R.live.angel;if(An&&An.near)ty+=An.near*(por?1.6:2.8)}
  const x0=-R.C[0]/R.k,x1=(R.W-R.C[0])/R.k,y0=-(R.bot-R.C[1])/R.k,y1=(R.C[1]-R.top)/R.k;
- tx=x1-x0<=2*hw?(x0+x1)/2:Math.max(x0+hw,Math.min(x1-hw,tx));ty=y1-y0<=2*hh?(y0+y1)/2:Math.max(y0+hh,Math.min(y1-hh,ty));
+ // a painting shorter than a tall screen sits on the screen's bottom edge: the spare space goes up under the title bar, not under the floor
+ tx=x1-x0<=2*hw?(x0+x1)/2:Math.max(x0+hw,Math.min(x1-hw,tx));ty=y1-y0<=2*hh?(por&&PFILL.on?y0+hh:(y0+y1)/2):Math.max(y0+hh,Math.min(y1-hh,ty));
  const e=PAINT.snap?1:1-Math.exp(-5*dt);PAINT.snap=0;PAINT.cx+=(tx-PAINT.cx)*e;PAINT.cy+=(ty-PAINT.cy)*e;
  pcam.left=-hw;pcam.right=hw;pcam.top=hh;pcam.bottom=-hh;pcam.updateProjectionMatrix();
  _pT.set(R.ox,0,R.oz).addScaledVector(pr_,PAINT.cx).addScaledVector(pu_,PAINT.cy);pcam.position.copy(_pT).addScaledVector(pd_,-80);pcam.up.set(0,1,0);pcam.lookAt(_pT);pcam.updateMatrixWorld();
@@ -1880,7 +1911,7 @@ function paintTick(dt,tt){
  liveTick(R,dt,tt);for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o,rd=P?Math.hypot(o.ring.position.x-P.pos.x,o.ring.position.z-P.pos.z):99,fade=Math.max(0,Math.min(1,(6-rd)/2.5));o.ring.material.opacity=fade*(o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2))}}
 function roomShow(){const on=roomsOn();for(const k in RDEF)RDEF[k].g.visible=on&&ROOMS.cur===k;hallDoors.visible=on;$('hquick').hidden=on;
  const R=inRoom()?RDEF[ROOMS.cur]:null;RL.intensity=R?1.25:0;RL2.intensity=R?.65:0;if(R){RL.color.set(R.lc);RL.position.set(R.ox+.6,4.3,R.oz-.8);RL2.color.set(R.lc);RL2.position.set(R.ox+R.b[0]+1.2,2.6,R.oz+R.b[3]-.4)}}
-function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;ROOMS.hold=1;ROOMS.walk={a:P.face,t:.3};talkEnd();hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx('echo',.5);
+function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;ROOMS.hold=1;ROOMS.walk={a:P.face,t:.3};talkEnd();hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx(RBED.on?'door':'echo',.5);
  setTimeout(()=>{const from=ROOMS.cur;ROOMS.cur=to;let sx,sz,sf=0;const ps=paintSpawn(to,from);PAINT.snap=1;if(ps){sx=ps.x;sz=ps.z;sf=ps.f}else if(to==='hall'){const d=HDOORS.find(o=>o.to===from);sx=d.sx;sz=d.sz;sf=d.sf}else{const R=RDEF[to];sx=R.ox+R.door;sz=R.oz+R.b[2]+1.2}
   P.pos.set(sx,0,sz);P.face=sf;ROOMS.walk={a:sf,t:.6};hubPos.x=sx;hubPos.z=sz;hubPos.face=sf;roomShow();camT.set(sx,.9,sz-.4);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(innerWidth<innerHeight?.82:.88));
   setTimeout(()=>{$('rfade').classList.remove('on');ROOMS.busy=0},90)},290)}
@@ -3292,14 +3323,14 @@ function upHub(dt,tt){
   if(ROOMS.walk){const w=ROOMS.walk,sp=HEROES[sel.h].spd*.7;w.t-=dt;p.pos.x+=Math.sin(w.a)*sp*dt;p.pos.z+=Math.cos(w.a)*sp*dt;p.face=w.a;p.moving=true;if(w.t<=0)ROOMS.walk=null}
  for(const o of (paintCurR()?paintCurR().solW||[]:inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
  if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
- if(SOULP)for(const s of SOULP){if(!s.on)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
+ if(SOULP)for(const s of SOULP){if(!s.on||s.sit)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
   if(paintCurR())paintClamp(p,paintCurR());
    else if(inRoom()){const R=RDEF[ROOMS.cur];p.pos.x=Math.max(R.ox+R.b[0],Math.min(R.ox+R.b[1],p.pos.x));p.pos.z=Math.max(R.oz+R.b[2],Math.min(R.oz+R.b[3],p.pos.z))}
   else if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
  let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
- if(roomsOn())for(const o of RTG){if(o.room!==ROOMS.cur)continue;const d=Math.hypot(p.pos.x-o.px,p.pos.z-o.pz);if(o.to){o.dd=d;if(d<.6&&p.moving&&!ROOMS.busy&&!ROOMS.hold&&!hubPanel&&!SPK)goRoom(o.to);continue}if(d<nd){nd=d;near=o}}
+ if(roomsOn())for(const o of RTG){if(o.room!==ROOMS.cur)continue;const d=Math.hypot(p.pos.x-o.px,p.pos.z-o.pz);if(o.to){o.dd=d;if(d<.6&&p.moving&&!ROOMS.busy&&!ROOMS.hold&&!hubPanel&&!SPK)goRoom(o.to);continue}if(o.id==='sit'&&soulInChair(o.ci))continue;if(d<nd){nd=d;near=o}}
  if(SOULP&&!SPK)for(const s of SOULP){if(!s.on||s.arr)continue;const d=Math.hypot(p.pos.x-s.x,p.pos.z-s.z);if(d<1.5&&d<nd){nd=d;near=s.tg}}
   if(SPK||ROOMS.busy)near=null;
   if(near!==hubNear){hubNear=near;const b=$('hprompt');b.hidden=!near||!!hubPanel;if(near){$('hpn').textContent=near.n;$('hps').textContent=near.s;b.style.setProperty('--c',near.css)}}
@@ -3312,6 +3343,7 @@ function upHub(dt,tt){
 {const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
  $('hubartbtn').addEventListener('click',()=>{ROOMS.cur='hall';HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
 {const lab=()=>$('roomsbtn').textContent='Hub rooms: '+(ROOMS.on?'on':'off');lab();$('roomsbtn').addEventListener('click',()=>{ROOMS.on=!ROOMS.on;try{localStorage.setItem('ih56-rooms',ROOMS.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';applyHubArt(UI==='hub');if(UI==='hub'){showHub(true);if(P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}}})}
+{const lab=()=>$('bedbtn').textContent='Hub sound: '+(RBED.on?'rooms':'old');lab();$('bedbtn').addEventListener('click',()=>{RBED.on=!RBED.on;try{localStorage.setItem('ih64-bed',RBED.on?'on':'off')}catch(e){}lab()})}
 {const lab=()=>$('paintbtn').textContent='Hub art: '+(PAINT.on?'painted':'built');lab();$('paintbtn').addEventListener('click',()=>{PAINT.on=!PAINT.on;try{localStorage.setItem('ih59-paint',PAINT.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';if(UI==='hub'&&P){const s=paintSpawn('hall','');if(s){P.pos.set(s.x,0,s.z)}else{P.pos.set(0,0,3.4)}hubPos.x=P.pos.x;hubPos.z=P.pos.z;roomShow()}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
  if(G&&G.run)return;if(HUB.on&&UI==='menu')enterHub();else if(!HUB.on&&UI==='hub'){leaveHub();UI='menu';$('menu').hidden=false;goView('home');resetActors(0);drawMenu()}});
@@ -4036,7 +4068,18 @@ const SOULS6=['aldric','branna','caspian','dain','elian','fenwick'];
 const SEATS={hall:[[-2.3,1.3],[-1.9,3.1],[2.1,3.1],[3.4,1.5],[4.9,3],[6.3,1.4]].map(([dx,dz])=>({x:HALL.fire.x+dx,z:HALL.fire.z+dz})),
  paint:null,court:[72,116,158,-158,-116,-72].map(a=>({x:Math.sin(a*PI/180)*2.8,z:Math.cos(a*PI/180)*2.8}))};
 let SOULP=null;
-function paintSeats(){if(!SEATS.paint){const R=PROOM.hall;SEATS.paint=[[468,940],[560,848],[775,858],[515,1090],[790,1078],[858,972]].map(([u,v])=>pW(R,u,v))}}
+// v0.64: in the painted hall the knights sit in the five chairs round the fire (Aldric, the bell-keeper, keeps his feet
+// by the hearth). SOUL_SIT=false brings back the v0.49 standing places.
+const SOUL_FB=[.44,.16];// fade: fully gone at 44% of the figure's height, solid 16% above that
+const SOUL_SIT=true,SOUL_CH={aldric:-1,branna:3,caspian:0,dain:4,elian:1,fenwick:2};
+function paintSeats(){if(!SEATS.paint){const R=PROOM.hall;
+ SEATS.paint=SOUL_SIT?SOULS6.map(k=>{const ci=SOUL_CH[k],c=ci>=0?R.chairs[ci]:null,w=c?pW(R,c[1],c[2]+(c[3]?-6:0)):pW(R,372,968);w.ch=ci;w.back=c?c[3]:0;return w})
+  :[[468,940],[560,848],[775,858],[515,1090],[790,1078],[858,972]].map(([u,v])=>pW(R,u,v))}}
+const soulInChair=ci=>!!(SOULP&&SEATS.paint&&paintCurR()===PROOM.hall&&SOULP.some(s=>s.on&&SEATS.paint[s.i].ch===ci));
+// a seated soul's legs fade into the seat: an alpha map with the same frame layout as the sheet (2 rows), opaque from the hips up
+function soulFade(A){const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),h=A.ay/A.FH,fb=1-h;
+ for(let y=0;y<128;y++){const v=1-(y%64+.5)/64,a=Math.max(0,Math.min(1,(v-(fb+SOUL_FB[0]*h))/(SOUL_FB[1]*h)));g.fillStyle=`rgb(${a*255|0},${a*255|0},${a*255|0})`;g.fillRect(0,y,1,1)}
+ const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t}
 function buildSouls(){SOULP=SOULS6.map((k,i)=>{const A=ART_BOSS['soul_'+k],tex=new THREE.Texture(ARTIMG['soul_'+k]);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/8,1/2);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5,depthWrite:true}));sp.scale.set(A.FW*.04*A.wsc,A.FH*.04*A.wsc,1);sp.visible=false;S.add(sp);
   const col=new THREE.Color(GKS[i].col).getHex(),gl=glow(0xbcd4ff,2.6,.22);gl.visible=false;S.add(gl);
@@ -4064,8 +4107,10 @@ function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!S
   if(!ss[s.k]){ss[s.k]=1;saveS();s.arr=1;s.a=0;sfx('holy',.5);toast('The Ashkeeper: “'+(STORY.ash[s.k]||'')+'”',6000)}
   if(s.arr){s.a=Math.min(1,s.a+dt/2.4);if(Math.random()<dt*40*(1-s.a))burst(q.x+(Math.random()-.5)*2.4,.2+Math.random()*2.6,q.z+(Math.random()-.5)*2.4,Math.random()<.5?0xe8f0ff:0x9ab8ff,1,.6,.3,false,1,-1);if(s.a>=1)s.arr=0}
   const fp=mode==='paint'?PAINT.fire:FIREP,flip=(fp.x-q.x)*_cr.x+(fp.z-q.z)*_cr.z<0,fi=Math.floor(tt*6+s.i*1.7)%8,tx=s.tex;
-  tx.repeat.x=(flip?-1:1)/8;tx.offset.x=(fi+(flip?1:0))/8;tx.offset.y=1-(s.talk?2:1)/2;s.sp.center.set(flip?1-s.A.ax/s.A.FW:s.A.ax/s.A.FW,1-s.A.ay/s.A.FH);
-  const k=s.a*s.a,ssc=mode==='paint'?.9:1;s.sp.scale.set(s.A.FW*.04*s.A.wsc*ssc,s.A.FH*.04*s.A.wsc*ssc,1);s.sp.position.set(q.x,(1-k)*.6,q.z);s.sp.material.opacity=.88*k;s.gl.position.set(q.x,1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
+  const sit=mode==='paint'&&q.ch>=0,mt=s.sp.material;if(sit!==!!s.sit){s.sit=sit;if(sit&&!s.fade)s.fade=soulFade(s.A);mt.alphaMap=sit?s.fade:null;mt.alphaTest=sit?.04:.5;mt.color.setScalar(sit&&q.back?.6:1);mt.needsUpdate=true}
+  const drop=sit?.27*s.A.ay:0;
+  tx.repeat.x=(flip?-1:1)/8;tx.offset.x=(fi+(flip?1:0))/8;tx.offset.y=1-(s.talk?2:1)/2;s.sp.center.set(flip?1-s.A.ax/s.A.FW:s.A.ax/s.A.FW,1-(s.A.ay-drop)/s.A.FH);
+  const k=s.a*s.a,ssc=mode==='paint'?.9:1;s.sp.scale.set(s.A.FW*.04*s.A.wsc*ssc,s.A.FH*.04*s.A.wsc*ssc,1);s.sp.position.set(q.x,(1-k)*.6,q.z);mt.opacity=(sit&&q.back?.75:.88)*k;s.gl.position.set(q.x,sit?.9:1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
   s.fl.scale.setScalar(.42+.08*Math.sin(tt*13+s.i*2)+.05*Math.random())}}
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];

@@ -2,6 +2,25 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Room sounds, portrait framing, souls in the chairs (v0.64)
+**Changed**
+- Each painted room has its own background sound in place of the old menu hum: the Hall's fire (louder as you get close), the Forge's furnace roaring in time with its heartbeat light, a soft choir in the Shrine that swells as you near the Watcher, a quiet draught in the Armory. Settings "Hub sound: old" brings the hum back.
+- Doors make a door sound instead of the ember chime. The anvil no longer rings at full volume (the sound ignored its volume setting). The Watcher's song is louder.
+- In portrait, the Shrine, Forge and Armory zoom in so the painting fills the screen; no black band under the floor.
+- Five knights' souls now sit in the chairs round the fire; Aldric stands by the hearth. Their legs fade into the seat (the soul art only has standing poses). A chair with a soul in it can't be sat in.
+- Merged to `main`; the artifact is updated to v0.64.
+
+**Decided (Alonzo's words)**
+- On the sound review and the plan to fix it, then seat the souls: "Let's do it all if possible, we can always edit it later"
+
+**Why**
+- Alonzo's phone recording with sound: the old drone was 30–45 dB louder than the Watcher's choir, so every room sounded the same; every door played the ember chime; the anvil clipped once. The same recording showed no stutter (about 50–57 new frames a second in the Hall, Forge and Shrine) and confirmed walking through the Armory, Forge and Shrine doors and back out of the Forge.
+
+**Still a guess**
+- None of the new sounds were heard; they were measured on the PC (levels in the same range as the old drone, but in frequencies a phone speaker can play).
+- The seated souls and the portrait framing were checked in a browser at 390×844 and 844×390, not on a phone. In portrait the hero is bigger in the Shrine, Forge and Armory than in the Hall (the cost of filling the screen).
+- Playwright isn't installed on this PC, so the fight smoke test was not run; the fight code wasn't changed apart from the clang volume.
+
 ## 2026-12-17 — Exit (end of session)
 **State at exit:** v0.63 on `main` (10 commits ahead of GitHub until Alonzo pushes); the Ironhollow artifact is updated to v0.63.
 
