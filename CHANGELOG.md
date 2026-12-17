@@ -2,6 +2,25 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — All six arenas come alive, arena pass 1 (v0.69)
+**Changed**
+- The Eclipse Cathedral's life code is now shared by every gothic arena. Each one moves, answers phase 2 and big slams, and settles when its boss falls:
+  - **Molten Deep:** the hanging crucible swings, the lava sea, lavafalls and furnace mouth pulse; phase 2 runs everything hotter and redder; the forge cools and darkens when the Colossus falls.
+  - **Vale of the Dead:** the arch lantern swings, the spirit lamps flicker; phase 2 turns the ghost flames bone-white and dims the moon. The floor lights barely change, so the Wraith's shadow stays easy to see, and nothing turns more teal (its attacks are teal).
+  - **Lantern Street:** the gas lamps flicker; phase 2 turns them and the rose window red, the moon reddens and the town's windows go dark. A big blow shakes sparks from the lamps instead of dust, since there are no arches.
+  - **Sanctum of Embers:** the candles flicker, banners now also hang from the tall piers and sway; phase 2 turns candles and the rose window crimson, away from the Seraph's gold telegraphs.
+  - **Stormcrown Ruins:** new storm-torn pennants whip on the tall piers; lightning comes much more often in phase 2 and lights the tower windows; when the Wyrm falls the wind drops, the rain thins, lightning stops and a pale break opens in the clouds. Nothing red (its telegraphs are red).
+- Dust from big slams now falls from the tall piers in every arcade arena.
+- A new fight in an arena starts settled, instead of fading back from how the last fight ended.
+- Rendering and sound only; floors and sigils never brighten. `LIVE_ARENA=false` turns all six off.
+- Merged to `main`; the artifact is updated to v0.69.
+
+**Decided**
+- "Do the other five arenas the same way" (Alonzo).
+
+**Still a guess**
+- Nothing has been seen on the phone. How much of the life shows in the fight camera, the lightning rate in the Wyrm's phase 2, and whether the darkened town windows read as intended need Alonzo's eyes.
+
 ## 2026-12-17 — The living Eclipse Cathedral, arena pass 1 (v0.68)
 **Changed**
 - The Warden's arena (gothic look) now moves: the braziers' flames and light flicker, each on its own clock. New candle clusters stand on the plinths of the tall piers and two long banners hang from the piers and sway. Motes drift in the window light, and the window light and rose window slowly breathe.

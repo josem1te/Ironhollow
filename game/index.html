@@ -839,7 +839,7 @@ function buildCathedral(g,ai,L){
 const ARENA_ART={mode:'gothic'};try{if(localStorage.getItem('ih34-arena')==='classic')ARENA_ART.mode='classic'}catch(e){}
 function buildCathedralGothic(g,ai,L){
  let sd=917;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2];
- const LVA={br:[],ban:[],cand:[],mote:[],dust:[],arch:[],p2:0,dd:0,jolt:0,fl:0};g.userData.live=LVA;
+ const LVA=liveKit(g,{dc:0x8a7c78,p2c:0xff1a2a,dawn:0xffe2b8,dh:6});
  platform(g,{side:0x262029,under:0x1a1520,f:[0x19161c,0x19161c,0x19161c],plain:1,notiles:1},L);
  const D=new THREE.Object3D(),C=new THREE.Color(),nos=o=>{o.castShadow=false;return o};
  const inst=(geo,mat,n,sh)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
@@ -890,9 +890,9 @@ function buildCathedralGothic(g,ai,L){
  far.forEach(([x,z],k)=>{LVA.arch.push([x*.96,z*.96]);if(!(k%2))return;const r=Math.hypot(x,z),ix=-x/r,iz=-z/r,b=new THREE.Mesh(banG,bannerM);b.position.set(x+ix*.5,8.6,z+iz*.5);b.rotation.order='YXZ';b.rotation.y=Math.atan2(ix,iz);b.scale.set(1.05,1.5,1);g.add(b);LVA.ban.push(b)});
  // side platforms: a few broken piers along their rims
  L.c.slice(1).forEach(([cx,cz,r])=>{for(let i=0;i<4;i++){const a=rnd()*PI*2;pier(cx+Math.cos(a)*(r-.7),cz+Math.sin(a)*(r-.7),a,1+rnd()*3.2,true)}});
- // braziers where the classic ones stand (v0.68: their flames and lights are kept in LVA.br so cathLive can make them breathe)
+ // braziers where the classic ones stand (v0.68: their flames and lights are kept in LVA.br so arenaLive can make them breathe)
  const brazier=(x,z,lit)=>{mesh(new THREE.CylinderGeometry(.12,.2,1.4,6),iron,x,.7,z,g);mesh(new THREE.CylinderGeometry(.55,.25,.4,8),iron,x,1.5,z,g);
-  const f=glow(0xff5a2a,2.2,.95);f.position.set(x,1.9,z);g.add(f);const f2=glow(0xffc06a,1,.9);f2.position.set(x,1.85,z);g.add(f2);let l=null;if(lit){l=new THREE.PointLight(0xff5a2a,1.4,12,2);l.position.set(x,2.6,z);g.add(l)}LVA.br.push({f,f2,l})};
+  const f=glow(0xff5a2a,2.2,.95);f.position.set(x,1.9,z);g.add(f);const f2=glow(0xffc06a,1,.9);f2.position.set(x,1.85,z);g.add(f2);let l=null;if(lit){l=new THREE.PointLight(0xff5a2a,1.4,12,2);l.position.set(x,2.6,z);g.add(l)}LVA.br.push({f,s:2.2,o:.95,c:0xff5a2a,l,li:1.4},{f:f2,s:1,o:.9,c:0xffc06a,core:1})};
  [[9,9,1],[-9,-9,1],[9,-9,0],[-9,9,1]].forEach(([x,z,l])=>brazier(x,z,l));brazier(-25,-7+4,1);brazier(3+4,-26,1);
  // the collapsed nave beyond the far rim: broken floor slabs and fallen drums hanging in the dark below the edge
  const clear=(x,z)=>L.c.slice(1).every(([cx,cz,r])=>Math.hypot(x-cx,z-cz)>r+2.2)&&L.b.every(b=>segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]}).d>b[4]/2+2);
@@ -910,7 +910,7 @@ function buildCathedralGothic(g,ai,L){
  {const rw=new THREE.Group();rw.position.set(0,9.5,1.32);ap.add(rw);nos(mesh(new THREE.CircleGeometry(4.6,40),glassF,0,0,0,rw));nos(mesh(new THREE.CircleGeometry(4,40),glassR,0,0,.02,rw));
   nos(mesh(new THREE.CircleGeometry(1.3,24),glassB,0,0,.04,rw));nos(mesh(new THREE.RingGeometry(1.3,1.55,28),glassF,0,0,.05,rw));
   for(let i=0;i<12;i++){const s=nos(mesh(new THREE.PlaneGeometry(.16,2.6),glassF,Math.cos(i/12*PI*2)*2.7,Math.sin(i/12*PI*2)*2.7,.05,rw));s.rotation.z=i/12*PI*2-PI/2}
-  const gl=glow(0xff3a1a,12,.35);gl.position.set(0,0,1.5);rw.add(gl);LVA.rose=gl}
+  const gl=glow(0xff3a1a,12,.35);gl.position.set(0,0,1.5);rw.add(gl);LVA.win.push({m:gl,o:.35,c:0xff3a1a})}
  // ruined outer walls behind the side platforms, each with a lit lancet
  for(let i=0;i<9;i++){const a=-3*PI/4+(i-4)*.26+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6){nos(mesh(new THREE.PlaneGeometry(1.6,5),i%3?glassR:glassB,0,h-5,1.12,wg))}
@@ -928,8 +928,6 @@ function buildCathedralGothic(g,ai,L){
   for(let j=0;j<3;j++){const h=.22+rnd()*.24,sx=x+ix*.62+iz*(j-1)*.2,sz=z+iz*.62-ix*(j-1)*.2,c=new THREE.Mesh(cg,cm);c.scale.set(.06,h,.06);c.position.set(sx,.56+h/2,sz);g.add(c);
    const fl=glow(0xffc060,.32,.95);fl.position.set(sx,.56+h+.1,sz);g.add(fl);LVA.cand.push({fl,g:0,s:rnd()*9})}
   const hl=glow(0xff7a2a,1.3,.3);hl.position.set(x+ix*.62,.95,z+iz*.62);g.add(hl);LVA.cand.push({fl:hl,g:0,s:rnd()*9,halo:1})})}
- // v0.68 dust that falls from the arches when the boss lands a big blow (a capped pool)
- for(let k=0;k<28;k++){const d=glow(0x8a7c78,.5,0,true);d.visible=false;g.add(d);LVA.dust.push({s:d,l:0})}
  // the saint's statue, the eclipse and the clouds below, as in the classic look
  const sgp=new THREE.Group();sgp.position.set(-50,-8,-16);sgp.rotation.y=1.2;g.add(sgp);
  mesh(new THREE.BoxGeometry(5,14,4),dark,0,7,0,sgp);mesh(sph(2),dark,0,16,0,sgp);mesh(new THREE.TorusGeometry(3,.25,4,16),dark,0,16.5,-.8,sgp);
@@ -975,7 +973,7 @@ function gothKit(g,L,seed,o){
   edgeRing(g,n,(x,z,a,isFar,i)=>{if(isFar){K.pier(x,z,a,h);far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
   for(let k=0;k+1<far.length;k++){const [x1,z1,i1]=far[k],[x2,z2,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
    put(arch,mx,h-5.6,mz,dd/2,2.65,1,ry);put(K.blk,mx,h+.05,mz,dd+.9,.32,1.05,ry);mids.push([mx,mz,ry])}
-  return mids};
+  mids.far=far;return mids};// v0.69: the standing piers too (the living arenas drop dust from them)
  K.sideStumps=()=>L.c.slice(1).forEach(([cx,cz,r])=>{for(let i=0;i<4;i++){const a=rnd()*PI*2;K.pier(cx+Math.cos(a)*(r-.7),cz+Math.sin(a)*(r-.7),a,1+rnd()*3.2,true)}});
  return K}
 // Molten Deep (Colossus): a drowned foundry-cathedral. Basalt flagstones with ember-lit seams, a bronze forge-wheel sigil, a basalt
@@ -983,7 +981,8 @@ function gothKit(g,L,seed,o){
 function buildMoltenGothic(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x140e0e,0x140e0e,0x140e0e],plain:1,notiles:1,pit:0xff5a0a},L);
  const stone=M(0x3a302e,{roughness:1}),K=gothKit(g,L,4243,{stone,stoneD:M(0x221a1a,{roughness:1}),ember:0x260803}),rnd=K.rnd,R0=K.R0,nos=K.nos;
- const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);
+ const LV=liveKit(g,{dc:0x5a4a48,p2c:0xff2a0a,dawn:0xa86a4a,dh:6,dy:3});// v0.69 living arena
+ const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);LV.lava=lava.material;
  const crust=K.inst(dod(1),M(0x2a1a16,{roughness:1}),60);for(let i=0;i<46;i++){const a=rnd()*PI*2,r=24+rnd()*40;K.put(crust,Math.cos(a)*r,-4,Math.sin(a)*r,1+rnd()*2.5,.28,1+rnd()*2.5,rnd()*3)}
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.08?0x2a2222:k<.2?0x3a2e2c:0x322827).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x8a2a10}),30);
@@ -995,9 +994,10 @@ function buildMoltenGothic(g,ai,L){
  for(let i=0;i<8;i++){const a=i/8*PI*2,s=K.nos(mesh(new THREE.BoxGeometry(.16,.02,1.9),brz,Math.cos(a)*2.2,-.019,Math.sin(a)*2.2,g));s.rotation.y=-a+PI/2;s.receiveShadow=true;
   const t=K.nos(mesh(new THREE.BoxGeometry(.5,.02,.5),brz,Math.cos(a)*3.0,-.018,Math.sin(a)*3.0,g));t.rotation.y=-a+PI/4}
  // the arcade, with iron chains hanging from three arches, each holding a glowing crucible
- const mids=K.arcade(16,9.5),iron=M(0x1c1616,{metalness:.6,roughness:.5}),chain=K.inst(new THREE.BoxGeometry(1,1,1),iron,40);
- mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,len=3+rnd()*1.5;K.put(chain,x,9.2-len/2,z,.08,len,.08);
-  mesh(new THREE.CylinderGeometry(.42,.3,.5,8),iron,x,9.2-len-.25,z,g);const gl=glow(0xff6a1a,1.6,.9);gl.position.set(x,9.2-len,z);g.add(gl)});
+ const mids=K.arcade(16,9.5),iron=M(0x1c1616,{metalness:.6,roughness:.5});// v0.69: each crucible hangs from a pivot so it can swing
+ mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,len=3+rnd()*1.5,p=new THREE.Group();p.position.set(x,9.2,z);g.add(p);LV.swing.push(p);mesh(new THREE.BoxGeometry(.08,len,.08),iron,0,-len/2,0,p);
+  mesh(new THREE.CylinderGeometry(.42,.3,.5,8),iron,0,-len-.25,0,p);const gl=glow(0xff6a1a,1.6,.9);gl.position.set(0,-len,0);p.add(gl);LV.br.push({f:gl,s:1.6,o:.9,c:0xff6a1a})});
+ mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
  K.sideStumps();
  // collapsed foundry floor half-sunk in the lava sea below the far rim
  for(let i=0,n=0;i<140&&n<24;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
@@ -1008,15 +1008,17 @@ function buildMoltenGothic(g,ai,L){
  mesh(new THREE.BoxGeometry(24,40,3),dark,0,0,0,fr);
  {const s=new THREE.Shape();s.moveTo(-12,0);s.lineTo(12,0);s.lineTo(0,8);s.lineTo(-12,0);mesh(new THREE.ExtrudeGeometry(s,{depth:3,bevelEnabled:false}).translate(0,0,-1.5),dark,0,20,0,fr)}
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,44,5),dark,sx*13.4,-2,0,fr);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*13.4,23,0,fr).rotation.y=PI/4;
-  nos(mesh(new THREE.PlaneGeometry(2.2,12),fall,sx*7.5,0,1.6,fr));const fg=glow(0xff7a2a,6,.5);fg.position.set(sx*7.5,-3,2.5);fr.add(fg);
+  nos(mesh(new THREE.PlaneGeometry(2.2,12),fall,sx*7.5,0,1.6,fr));const fg=glow(0xff7a2a,6,.5);fg.position.set(sx*7.5,-3,2.5);fr.add(fg);LV.win.push({m:fg,o:.5,c:0xff7a2a});
   nos(mesh(new THREE.BoxGeometry(3.2,.8,1.4),dark,sx*7.5,6.2,1.6,fr))}
  nos(mesh(new THREE.PlaneGeometry(8,12),hot,0,1,1.52,fr));const fm=mesh(gothArchG(),dark,0,-5,1.2,fr);fm.scale.set(5.2,7.2,1.2);
- const mg=glow(0xff8a2a,22,.55);mg.position.set(0,2,4);fr.add(mg);
+ const mg=glow(0xff8a2a,22,.55);mg.position.set(0,2,4);fr.add(mg);LV.win.push({m:mg,o:.55,c:0xff8a2a,pk:.8});LV.hot=hot;LV.fall=fall;
  for(let i=0;i<5;i++)nos(mesh(new THREE.BoxGeometry(.25,9,.3),M(0x0e0a0a,{roughness:1}),-3+i*1.5,0,1.7,fr));
  // ruined foundry walls further out, with glowing slit windows
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*18,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),hot,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
- for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l)}
+ for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l);LV.br.push({l,li:1.5,c:0xff5a1a})}
+ // the lava sea, lavafalls and furnace mouth pulse slowly, run hotter in phase 2 and cool when the Colossus falls
+ LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd);L.lava.color.setHex(0xff4a0a).multiplyScalar(k);L.fall.color.setHex(0xff4a0a).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
  addAmb(g,ai,48,i=>glow(i%3?0xff7a2a:0xffc04a,.32,1),'rise',48);addAmb(g,ai,12,()=>glow(0x5a2a1a,6,.14,true),'fog',50);addAmb(g,ai,14,()=>glow(0x6a5a5a,.2,.6,true),'ash',40);
  K.done()}
 // Vale of the Dead (Wraith): a moonlit cloister cemetery. Pale, even flagstones (no dark patches: the Wraith's shadow hunts the
@@ -1025,6 +1027,9 @@ function buildMoltenGothic(g,ai,L){
 function buildValeGothic(g,ai,L){
  platform(g,{side:0x1c2628,under:0x121a1c,f:[0x26302f,0x26302f,0x26302f],plain:1,notiles:1,pit:0x0a2a28},L);
  const stone=M(0x58625f,{roughness:1}),K=gothKit(g,L,7717,{stone,stoneD:M(0x323b3a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ // v0.69 living arena: phase 2 turns the ghost flames bone-white (never more teal: the Wraith's attacks are teal) and dims the moon;
+ // the floor lights barely change (p2l), since the Wraith's shadow must stay easy to see
+ const LV=liveKit(g,{dc:0x9aa8a6,p2c:0xe8fff6,dawn:0xffffff,dh:4.5,dy:2.5,p2l:.1});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x3c4442:k<.25?0x4c5553:0x454e4b).multiplyScalar(.95+rnd()*.08)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2a3230}),36);
  // ledger stones: long grave slabs set into the floor with a carved cross, away from pits and the middle
@@ -1047,15 +1052,16 @@ function buildValeGothic(g,ai,L){
   else{K.put(gb,x,.5*s,z,.85*s,1*s,.22,ry,0,tz);K.put(gc,x,1*s,z,.425*s,.22,.425*s,ry,0,tz)}};
  // the cloister arcade, a ghost-flame lantern hanging in three of its arches
  const mids=K.arcade(16,8.5),iron=M(0x141a1a,{metalness:.5,roughness:.5});
- mids.filter((m,i)=>i%2===1).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94;mesh(new THREE.BoxGeometry(.06,2.2,.06),iron,x,7.2,z,g);mesh(new THREE.BoxGeometry(.4,.55,.4),iron,x,5.9,z,g);
-  const gl=glow(0x6ff0e0,1.4,.9);gl.position.set(x,5.9,z);g.add(gl)});
+ mids.filter((m,i)=>i%2===1).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,p=new THREE.Group();p.position.set(x,8.3,z);g.add(p);LV.swing.push(p);mesh(new THREE.BoxGeometry(.06,2.2,.06),iron,0,-1.1,0,p);mesh(new THREE.BoxGeometry(.4,.55,.4),iron,0,-2.4,0,p);
+  const gl=glow(0x6ff0e0,1.4,.9);gl.position.set(0,-2.4,0);p.add(gl);LV.br.push({f:gl,s:1.4,o:.9,c:0x6ff0e0})});
+ mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
  edgeRing(g,22,(x,z,a,far,i)=>{if(i%3)grave(x*.985,z*.985,a)},L);
  L.c.slice(1).forEach(([cx,cz,r])=>{for(let i=0;i<6;i++){const a=rnd()*PI*2;grave(cx+Math.cos(a)*(r-.7),cz+Math.sin(a)*(r-.7),a)}});
  L.h.forEach(([x,z,r])=>grave(x,z-r-.5,PI/2));
  K.sideStumps();
  // the spirit lamps where the classic ones stand (they light the arena)
  for(let i=0;i<5;i++){const a=i/5*PI*2+.3,x=Math.cos(a)*12.6,z=Math.sin(a)*12.6;mesh(new THREE.CylinderGeometry(.06,.09,1.8,5),iron,x,.9,z,g);mesh(new THREE.BoxGeometry(.3,.4,.3),iron,x,1.95,z,g);
-  const f=glow(0x6ff0e0,1.8,.9);f.position.set(x,1.95,z);g.add(f);if(i%2===0){const l=new THREE.PointLight(0x4ff0d0,1.3,12,2);l.position.set(x,2.2,z);g.add(l)}}
+  const f=glow(0x6ff0e0,1.8,.9);f.position.set(x,1.95,z);g.add(f);LV.br.push({f,s:1.8,o:.9,c:0x6ff0e0});if(i%2===0){const l=new THREE.PointLight(0x4ff0d0,1.3,12,2);l.position.set(x,2.2,z);g.add(l);LV.br.push({l,li:1.3,c:0x4ff0d0})}}
  // dead trees on the side platforms and beyond the near rim
  const wood=M(0x2a2422,{roughness:1}),tree=(x,z,y,s)=>{const t=new THREE.Group();t.position.set(x,y||0,z);t.scale.setScalar(s||1);g.add(t);mesh(new THREE.CylinderGeometry(.15,.3,4,5),wood,0,2,0,t).rotation.z=.15;
   for(let j=0;j<5;j++){const b=mesh(new THREE.CylinderGeometry(.04,.1,1.7,4),wood,0,2.4+j*.4,0,t);b.rotation.z=(j%2?1:-1)*(1+rnd()*.5);b.rotation.y=j*1.3}};
@@ -1071,13 +1077,13 @@ function buildValeGothic(g,ai,L){
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,38,5),dark,sx*11.4,-2,0,ap);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*11.4,20,0,ap).rotation.y=PI/4;
   nos(mesh(new THREE.PlaneGeometry(2,8),glassT,sx*5.8,-1,1.32,ap));const t=nos(mesh(new THREE.PlaneGeometry(1.42,1.42),glassT,sx*5.8,3,1.32,ap));t.rotation.z=PI/4}
  nos(mesh(new THREE.RingGeometry(3.4,4.2,36),M(0x4a5452,{roughness:1}),0,9,1.32,ap));for(let i=0;i<8;i++){const s=nos(mesh(new THREE.PlaneGeometry(.2,3.4),M(0x4a5452,{roughness:1}),Math.cos(i/8*PI*2)*1.7,9+Math.sin(i/8*PI*2)*1.7,1.33,ap));s.rotation.z=i/8*PI*2-PI/2}
- nos(mesh(new THREE.CircleGeometry(3.4,32),new THREE.MeshBasicMaterial({color:0x9ad8cc}),0,9,1.3,ap));const mg=glow(0xb8fff0,12,.35);mg.position.set(0,9,2);ap.add(mg);
+ nos(mesh(new THREE.CircleGeometry(3.4,32),new THREE.MeshBasicMaterial({color:0x9ad8cc}),0,9,1.3,ap));const mg=glow(0xb8fff0,12,.35);mg.position.set(0,9,2);ap.add(mg);LV.win.push({m:mg,o:.35,c:0xb8fff0,pk:-.4});
  nos(mesh(new THREE.PlaneGeometry(3.2,6),glassF,0,-6,1.32,ap));
  // mausoleums rising from the mist further out
  for(let i=0;i<10;i++){const a=-3*PI/4+(i-4.5)*.25+(rnd()-.5)*.08;if(Math.abs(i-4.5)<1.6)continue;const r=40+rnd()*7,h=10+rnd()*8,w=4+rnd()*2,mg2=new THREE.Group();mg2.position.set(Math.cos(a)*r,-12+rnd()*3,Math.sin(a)*r);mg2.lookAt(0,mg2.position.y,0);g.add(mg2);
   mesh(new THREE.BoxGeometry(w,h,w),dark,0,h/2,0,mg2);mesh(new THREE.ConeGeometry(w*.78,3.5,4),dark,0,h+1.7,0,mg2).rotation.y=PI/4;
   nos(mesh(new THREE.PlaneGeometry(1.1,2.4),rnd()<.5?glassT:glassF,0,h-4,w/2+.02,mg2));if(rnd()<.5)tree(Math.cos(a)*(r-4),Math.sin(a)*(r-4),-12,1.8)}
- const moon=glow(0xb8fff0,30,.7);moon.position.set(-60,45,-70);g.add(moon);const mb=new THREE.Mesh(new THREE.CircleGeometry(6,24),new THREE.MeshBasicMaterial({color:0xdffff6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
+ const moon=glow(0xb8fff0,30,.7);moon.position.set(-60,45,-70);g.add(moon);LV.win.push({m:moon,o:.7,c:0xb8fff0,pk:-.4});const mb=new THREE.Mesh(new THREE.CircleGeometry(6,24),new THREE.MeshBasicMaterial({color:0xdffff6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
  clouds(g,0x2a4a48,0x0a2422);
  addAmb(g,ai,30,i=>glow(i%3?0x6ff0e0:0xb8ff9a,.42,.9),'wisp',44);addAmb(g,ai,22,()=>glow(0x8adad0,6,.12,true),'fog',50);
  K.done()}
@@ -1087,6 +1093,8 @@ function buildValeGothic(g,ai,L){
 function buildLanternGothic(g,ai,L){
  platform(g,{side:0x2a2628,under:0x1a1618,f:[0x1c1a1c,0x1c1a1c,0x1c1a1c],plain:1,notiles:1},L);
  const stone=M(0x4a4446,{roughness:1}),K=gothKit(g,L,3301,{stone,stoneD:M(0x2a2628,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ // v0.69 living arena: no arches here, so a big blow shakes sparks from the gas lamps; in phase 2 the town shutters its windows
+ const LV=liveKit(g,{dc:0xffa040,add:1,p2c:0xff4a2a,dawn:0xfff0d8,dh:3.3,dy:.3,sp:.35});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.12?0x302c30:k<.3?0x46404a:0x3c373e).multiplyScalar(.93+rnd()*.12)},1.7,1,1500);
  K.cracks(new THREE.MeshBasicMaterial({color:0x141214}),24);
  // the drain seal in the middle: a dark iron disc with a grate pattern (no glow)
@@ -1104,7 +1112,7 @@ function buildLanternGothic(g,ai,L){
  // gas lamps where the classic lamps stand
  const lampM=new THREE.MeshBasicMaterial({color:0xffd890});
  const lamp=(x,z,light)=>{mesh(new THREE.CylinderGeometry(.06,.1,3,6),iron,x,1.5,z,g);mesh(new THREE.BoxGeometry(.4,.1,.4),iron,x,3.02,z,g);mesh(new THREE.BoxGeometry(.3,.42,.3),lampM,x,3.3,z,g);
-  mesh(new THREE.ConeGeometry(.3,.35,4),iron,x,3.68,z,g).rotation.y=PI/4;const gl=glow(0xffc070,2.4,.8);gl.position.set(x,3.3,z);g.add(gl);if(light){const l=new THREE.PointLight(0xffb060,1.5,13,2);l.position.set(x,3.1,z);g.add(l)}};
+  mesh(new THREE.ConeGeometry(.3,.35,4),iron,x,3.68,z,g).rotation.y=PI/4;const gl=glow(0xffc070,2.4,.8);gl.position.set(x,3.3,z);g.add(gl);LV.br.push({f:gl,s:2.4,o:.8,c:0xffc070});LV.arch.push([x,z]);if(light){const l=new THREE.PointLight(0xffb060,1.5,13,2);l.position.set(x,3.1,z);g.add(l);LV.br.push({l,li:1.5,c:0xffb060})}};
  [[0,1],[2,0],[4,1],[6,0]].forEach(([k,li])=>{const a=k/8*PI*2+.4;if(mo.some(m=>Math.abs(adf(a,m))<.4))return;lamp(Math.cos(a)*(R0-1.2),Math.sin(a)*(R0-1.2),li)});
  // the side squares: a lamp each and a few barrels and crates by their rims
  const wood=M(0x2a1e18,{roughness:1}),bar=K.inst(new THREE.CylinderGeometry(1,1,1,8),wood,24,true),box=K.inst(new THREE.BoxGeometry(1,1,1),wood,24,true);
@@ -1115,7 +1123,7 @@ function buildLanternGothic(g,ai,L){
  for(const [x,z] of [[-.8,.75],[.8,.75],[-.8,-.75],[.8,-.75]])mesh(new THREE.TorusGeometry(.45,.06,4,10),wood,x,.5,z,car);
  // townhouses beyond the far rim: tall, narrow, steep gables, some lit windows; kept off the side squares and the bridges
  const dark=M(0x100e12,{roughness:1}),hb=K.inst(new THREE.BoxGeometry(1,1,1),dark,70),gab=K.inst((()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);return new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})(),dark,70),
-  win=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffc070}),160),winD=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x1e1a1c}),120);
+  win=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffc070}),160),winD=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x1e1a1c}),120);LV.winM=win.material;
  for(let i=0,n=0;i<220&&n<34;i++){const a=-3*PI/4+(rnd()-.5)*2.6,r=26+rnd()*20,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,4.5))continue;if(Math.abs(adf(a,-3*PI/4))<.22&&r>30)continue;n++;
   const w=2.6+rnd()*2,h=8+rnd()*12,y0=-6,ry=-Math.atan2(-z,-x)+PI/2,fx=Math.cos(Math.atan2(-z,-x)),fz=Math.sin(Math.atan2(-z,-x));
   K.put(hb,x,y0+h/2,z,w,h,2.6,ry);K.put(gab,x,y0+h,z,w*1.04,2.6+rnd()*1.6,2.6,ry);
@@ -1127,8 +1135,9 @@ function buildLanternGothic(g,ai,L){
  nos(mesh(new THREE.CircleGeometry(3,32),new THREE.MeshBasicMaterial({color:0xd8902a}),0,19,1.52,ap));nos(mesh(new THREE.RingGeometry(1,1.2,24),dark,0,19,1.55,ap));
  for(let i=0;i<8;i++){const s=nos(mesh(new THREE.PlaneGeometry(.18,2),dark,Math.cos(i/8*PI*2)*2.05,19+Math.sin(i/8*PI*2)*2.05,1.55,ap));s.rotation.z=i/8*PI*2-PI/2}
  for(const sx of [-1,1])nos(mesh(new THREE.PlaneGeometry(1.4,5),new THREE.MeshBasicMaterial({color:0xb8742a}),sx*4.2,11,1.52,ap));
- const rg=glow(0xffb060,9,.3);rg.position.set(0,19,3);ap.add(rg);
- const moon=glow(0xffe8d8,40,.75);moon.position.set(-66,40,-66);g.add(moon);const mb=new THREE.Mesh(new THREE.CircleGeometry(9,28),new THREE.MeshBasicMaterial({color:0xfff2e6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
+ const rg=glow(0xffb060,9,.3);rg.position.set(0,19,3);ap.add(rg);LV.win.push({m:rg,o:.3,c:0xffb060});
+ const moon=glow(0xffe8d8,40,.75);moon.position.set(-66,40,-66);g.add(moon);LV.win.push({m:moon,o:.75,c:0xffe8d8,pk:-.2});
+ LV.ext=(L,dt,tt)=>{L.winM.color.setHex(0xffc070).multiplyScalar((1-.7*L.p2)*(.92+.08*Math.sin(tt*.5)))};const mb=new THREE.Mesh(new THREE.CircleGeometry(9,28),new THREE.MeshBasicMaterial({color:0xfff2e6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
  clouds(g,0x2a2830,0x0e0c12);
  addAmb(g,ai,40,()=>glow(0x9a9090,.25,.8,true),'ash',44);addAmb(g,ai,22,()=>glow(0x7a7a8a,6,.15,true),'fog',50);
  K.done()}
@@ -1138,6 +1147,8 @@ function buildLanternGothic(g,ai,L){
 function buildSanctumGothic(g,ai,L){
  platform(g,{side:0x3a2420,under:0x2a1814,f:[0x241614,0x241614,0x241614],plain:1,notiles:1},L);
  const stone=M(0x6a4a40,{roughness:1}),K=gothKit(g,L,5519,{stone,stoneD:M(0x3a2420,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ // v0.69 living arena: phase 2 turns the candles and the rose window crimson, away from the Seraph's gold telegraphs
+ const LV=liveKit(g,{dc:0x9a7a6a,p2c:0xff3a2a,dawn:0xfff0d0,dh:6.5});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x34241f:k<.25?0x48332c:0x3e2b25).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2a1612}),30);
  // the sigil: a dark carved halo with two swept wings of feather grooves
@@ -1149,13 +1160,15 @@ function buildSanctumGothic(g,ai,L){
  // the arcade, crimson banners on three arches
  const mids=K.arcade(14,10),banM=M(0x6a0e14,{roughness:1,side:THREE.DoubleSide,emissive:0x1a0204});
  const banG=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-3.2);s.lineTo(0,-3.7);s.lineTo(-.5,-3.2);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})();
- mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz,ry])=>{const b=new THREE.Mesh(banG,banM);b.position.set(mx*.96,9,mz*.96);b.rotation.y=ry;b.scale.set(1.3,1.2,1);b.castShadow=true;g.add(b);
+ mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz,ry])=>{const b=new THREE.Mesh(banG,banM);b.position.set(mx*.96,9,mz*.96);b.rotation.order='YXZ';b.rotation.y=ry;b.scale.set(1.3,1.2,1);b.castShadow=true;g.add(b);LV.ban.push(b);
   const e=nos(mesh(new THREE.BoxGeometry(1.42,.1,.06),M(0x8a6a2a,{metalness:.5,roughness:.5}),mx*.96,9,mz*.96,g));e.rotation.y=ry});
+ // v0.69 a long crimson banner hangs from the inner face of every other tall pier
+ mids.far.forEach(([x,z],k)=>{LV.arch.push([x*.96,z*.96]);if(!(k%2))return;const r=Math.hypot(x,z),ix=-x/r,iz=-z/r,b=new THREE.Mesh(banG,banM);b.position.set(x+ix*.5,9.2,z+iz*.5);b.rotation.order='YXZ';b.rotation.y=Math.atan2(ix,iz);b.scale.set(1.05,1.5,1);g.add(b);LV.ban.push(b)});
  K.sideStumps();
  // candle clusters where the classic ones stand (they light the arena)
  const wax=K.inst(new THREE.CylinderGeometry(1,1,1,5),M(0xe8dcc8),60);
- for(let i=0;i<5;i++){const a=i/5*PI*2+.6,x=Math.cos(a)*11.5,z=Math.sin(a)*11.5;for(let k=0;k<6;k++){const h=.3+rnd()*.5,cx=x+(rnd()-.5)*.8,cz=z+(rnd()-.5)*.8;K.put(wax,cx,h/2,cz,.06,h,.06);if(k<3){const f=glow(0xffb050,.5,1);f.position.set(cx,h+.1,cz);g.add(f)}}
-  if(i%2===0){const l=new THREE.PointLight(0xff9a40,1.3,11,2);l.position.set(x,1.5,z);g.add(l)}}
+ for(let i=0;i<5;i++){const a=i/5*PI*2+.6,x=Math.cos(a)*11.5,z=Math.sin(a)*11.5;for(let k=0;k<6;k++){const h=.3+rnd()*.5,cx=x+(rnd()-.5)*.8,cz=z+(rnd()-.5)*.8;K.put(wax,cx,h/2,cz,.06,h,.06);if(k<3){const f=glow(0xffb050,.5,1);f.position.set(cx,h+.1,cz);g.add(f);LV.br.push({f,s:.5,o:1,c:0xffb050})}}
+  if(i%2===0){const l=new THREE.PointLight(0xff9a40,1.3,11,2);l.position.set(x,1.5,z);g.add(l);LV.br.push({l,li:1.3,c:0xff9a40})}}
  // fallen choir stones below the far rim
  for(let i=0,n=0;i<140&&n<20;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
   if(n%4===0)K.put(K.shaft,x,-2-rnd()*4,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.6);else K.put(K.blk,x,-1.5-rnd()*5,z,1.5+rnd()*2.5,.35+rnd()*.3,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.5,(rnd()-.5)*.5)}
@@ -1168,7 +1181,7 @@ function buildSanctumGothic(g,ai,L){
  for(const [px,m] of [[-7.5,gold],[-3.8,red],[3.8,red],[7.5,gold]]){nos(mesh(new THREE.PlaneGeometry(1.8,11),m,px,5,1.32,ap));const t=nos(mesh(new THREE.PlaneGeometry(1.27,1.27),m,px,10.5,1.32,ap));t.rotation.z=PI/4}
  {const rw=new THREE.Group();rw.position.set(0,14,1.32);ap.add(rw);nos(mesh(new THREE.CircleGeometry(3.6,36),gold,0,0,0,rw));nos(mesh(new THREE.RingGeometry(1,1.25,24),dark,0,0,.02,rw));
   for(let i=0;i<10;i++){const s=nos(mesh(new THREE.PlaneGeometry(.16,2.4),dark,Math.cos(i/10*PI*2)*2.35,Math.sin(i/10*PI*2)*2.35,.02,rw));s.rotation.z=i/10*PI*2-PI/2}
-  const gl=glow(0xffb050,12,.35);gl.position.set(0,0,1.5);rw.add(gl)}
+  const gl=glow(0xffb050,12,.35);gl.position.set(0,0,1.5);rw.add(gl);LV.win.push({m:gl,o:.35,c:0xffb050})}
  // the kneeling angel, wings raised, between the screen and the arena
  const an=new THREE.Group();an.position.set(Math.cos(fa)*30,-8,Math.sin(fa)*30);an.lookAt(0,-8,0);g.add(an);
  mesh(new THREE.BoxGeometry(4,16,3),dark,0,8,0,an);mesh(sph(1.8),dark,0,17.5,0,an);
@@ -1176,7 +1189,7 @@ function buildSanctumGothic(g,ai,L){
  // broken spires further out with lit slits
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*7,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(5+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),rnd()<.5?gold:red,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.4,6,4),dark,0,h+3,0,wg).rotation.y=PI/4}
- const sunG=glow(0xffc070,60,.65);sunG.position.set(-80,22,-80);g.add(sunG);
+ const sunG=glow(0xffc070,60,.65);sunG.position.set(-80,22,-80);g.add(sunG);LV.win.push({m:sunG,o:.65,c:0xffc070,pk:0});
  clouds(g,0x6a3a2a,0x3a1408);
  addAmb(g,ai,40,i=>glow(i%2?0xffb050:0xffe0a0,.28,1),'rise',46);addAmb(g,ai,16,()=>glow(0x9a6a5a,6,.14,true),'fog',50);
  K.done()}
@@ -1187,6 +1200,9 @@ function buildSanctumGothic(g,ai,L){
 function buildStormGothic(g,ai,L){
  platform(g,{side:0x3a3a40,under:0x24242a,f:[0x2a2a30,0x2a2a30,0x2a2a30],plain:1,notiles:1},L);
  const stone=M(0x7a7a7e,{roughness:1}),K=gothKit(g,L,6151,{stone,stoneD:M(0x4a4a50,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ // v0.69 living arena: storm-torn pennants whip in the wind, lightning comes more often in phase 2 and lights the tower windows;
+ // when the Wyrm falls the wind drops, the rain thins and a break opens in the clouds. Nothing red: its telegraphs are red.
+ const LV=liveKit(g,{dc:0x8a8a90,p2c:0x8ab4ff,dawn:0xfff0d8,dh:8,dy:3,wind:2.4});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x4a4a50:k<.25?0x626268:0x58585e).multiplyScalar(.95+rnd()*.08)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x26262c}),44);
  // the storm-crown sigil: a dark carved ring with seven crown points and a jagged bolt across it (all grooves, no red: the
@@ -1202,6 +1218,8 @@ function buildStormGothic(g,ai,L){
  edgeRing(g,20,(x,z,a,isFar,i)=>{if(isFar){const br=i%3===2;K.pier(x,z,a,br?3+rnd()*2.5:12,br);if(!br)far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
  for(let k=0;k+1<far.length;k++){const [x1,z1,i1]=far[k],[x2,z2,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
   K.put(arch,mx,6.4,mz,dd/2,2.65,1,ry);K.put(K.blk,mx,12.05,mz,dd+.9,.32,1.05,ry)}
+ {const pg=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-2.6);s.lineTo(.15,-2.1);s.lineTo(0,-3);s.lineTo(-.2,-2.3);s.lineTo(-.5,-2.8);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})(),pm=M(0x2a3444,{roughness:1,side:THREE.DoubleSide,emissive:0x05080c});
+  far.forEach(([x,z],k)=>{LV.arch.push([x*.96,z*.96]);if(k%2)return;const r=Math.hypot(x,z),ix=-x/r,iz=-z/r,b=new THREE.Mesh(pg,pm);b.position.set(x+ix*.5,11.4,z+iz*.5);b.rotation.order='YXZ';b.rotation.y=Math.atan2(ix,iz);b.scale.set(1.1,1.4,1);g.add(b);LV.ban.push(b)})}
  K.sideStumps();
  // fallen drums and blocks only beyond the edge, below the rim: none on the fighting floor
  for(let i=0,n=0;i<160&&n<26;i++){const a=rnd()*PI*2,out=true,r=R0+1.5+rnd()*8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,1.5))continue;n++;
@@ -1210,11 +1228,13 @@ function buildStormGothic(g,ai,L){
  const dark=M(0x1a1a20,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*40,tz=Math.sin(fa)*40;
  mesh(new THREE.CylinderGeometry(6,7,46,14),dark,tx,4,tz,g);mesh(new THREE.CylinderGeometry(6.8,6.8,1.2,14),dark,tx,27,tz,g);
  for(let i=0;i<9;i++){const a=i/9*PI*2,h=3+rnd()*7,p=mesh(new THREE.ConeGeometry(.8,h,4),dark,tx+Math.cos(a)*6,27.6+h/2,tz+Math.sin(a)*6,g);p.rotation.z=(rnd()-.5)*.3}
- {const win=new THREE.MeshBasicMaterial({color:0x2a3a5a}),tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
+ {const win=new THREE.MeshBasicMaterial({color:0x2a3a5a}),tw=new THREE.Group();LV.twin=win;tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
   for(const [y,w,h] of [[18,1.4,5],[8,1.6,6],[-2,1.6,6]]){nos(mesh(new THREE.PlaneGeometry(w,h),win,0,y,6.55,tw));const t=nos(mesh(new THREE.PlaneGeometry(w*.71,w*.71),win,0,y+h/2,6.55,tw));t.rotation.z=PI/4}}
  for(let i=0;i<14;i++){const a=fa+(i-6.5)*.2+(rnd()-.5)*.08;if(Math.abs(i-6.5)<1.6)continue;const r=36+rnd()*12,h=8+rnd()*22;
   mesh(new THREE.CylinderGeometry(.9,1.1,h,8),dark,Math.cos(a)*r,h/2-12,Math.sin(a)*r,g);if(rnd()<.5)mesh(new THREE.ConeGeometry(1.1,3+rnd()*3,4),dark,Math.cos(a)*r,h-12+1.5,Math.sin(a)*r,g)}
+ const sb=glow(0xfff0d0,55,0);sb.position.set(-70,35,-40);g.add(sb);LV.sb=sb;
  clouds(g,0x4a4a52,0x14141a);
+ LV.ext=(L,dt,tt)=>{L.wind=2.4*(1-.6*L.dd);L.twin.color.setHex(0x2a3a5a).multiplyScalar(1+4*LF);L.sb.material.opacity=.4*L.dd;const ro=.6*(1-.85*L.dd);for(const a of amb)if(a.arena===5&&a.kind==='rain')a.s.material.opacity=ro};
  addAmb(g,ai,60,()=>glow(0x9ab0c8,.18,.6,true),'rain',46);addAmb(g,ai,16,()=>glow(0x6a6a7a,7,.16,true),'fog',50);
  K.done()}
 function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
@@ -4184,29 +4204,43 @@ function hzExec(z){
   if(!hit&&P.inv<=0&&!P.dead&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<z.R+.1){hit=true;hurt(z.kind==='chandelier'?26:z.kind==='erupt'?20:18,q,z.kind==='chandelier')}
  }
 }
-// v0.68 the living Eclipse Cathedral (gothic look; rendering and sound only). Braziers and candles flicker on their own clocks,
-// banners sway, motes drift in the window light, the corona and rose window breathe. The room answers the fight: in phase 2 the
-// fires, window and light turn crimson (the floor corona does not, so it never reads as a telegraph); a big slam (shock R>=4.5) shakes dust from the arches, gutters the candles and
-// whips the banners; when the boss falls the fires sink to embers and the window light turns to a soft dawn. LIVE_ARENA=false: still.
+// v0.68/v0.69 living arenas (gothic look; rendering and sound only). Each gothic build keeps its moving parts in g.userData.live
+// (liveKit): flames `br` {f sprite, s scale, o opacity, c colour, l light, li intensity; core: keeps its colour}, big breathing glows
+// `win` {m, o, c, pk: phase-2 strength, 0 = no change, below 0 = dims}, banners `ban` (sway about their top), hung lamps `swing`
+// (pivot groups), candles `cand`, window motes `mote`, a capped dust pool `dust` dropped from the `arch` points at height dh..dh+dy,
+// and `ext(L,dt,tt,calm)` for the arena's own touches. The room answers the fight: L.p2 eases to 1 in phase 2 (flames and glows
+// turn `p2c`; lights grow by p2l), a big slam (shock R>=4.5) calls arenaJolt (dust, guttering candles, flaring fires, whipping
+// banners), L.dd eases to 1 once the boss is dead (fires sink, glows turn `dawn`). Floors and sigils never brighten: a bright ring
+// on a floor reads as a telegraph. LIVE_ARENA=false leaves every arena still.
 const LIVE_ARENA=true,_cA=new THREE.Color(),_cB=new THREE.Color();
-function cathLive(dt,tt){const a=ARENAS[0];if(!LIVE_ARENA||!a.g.visible||ARENA_ART.mode!=='gothic')return;const L=a.gG.userData.live;if(!L)return;
- const fight=G&&G.run&&sel.b===0;L.p2+=((fight&&B&&B.p2&&!B.dead?1:0)-L.p2)*Math.min(1,dt*.8);L.dd+=((fight&&B&&B.dead?1:0)-L.dd)*Math.min(1,dt*.35);
- L.jolt=Math.max(0,L.jolt-dt*1.4);L.fl=Math.max(0,L.fl-dt*2.5);const calm=1-.8*L.dd,p2=L.p2;
- L.br.forEach((b,i)=>{const k=FLK(tt,i*.37+.11)/.78;b.f.scale.setScalar(2.2*(.85+.15*k)*(1+.3*p2+.4*L.fl)*(.35+.65*calm));b.f.material.opacity=.95*(.4+.6*calm);
-  b.f.material.color.setHex(0xff5a2a).lerp(_cA.setHex(0xff1a2a),p2);b.f2.scale.setScalar((.9+.2*k)*(.3+.7*calm));b.f2.material.opacity=.9*calm;if(b.l)b.l.intensity=1.4*k*(1+.5*p2+.6*L.fl)*(.25+.75*calm),b.l.color.copy(b.f.material.color)});
- L.cand.forEach((c,i)=>{c.g=Math.max(0,c.g-dt*.5);const k=FLK(tt,c.s)/.78,o=(c.halo?.3:.95)*(1-c.g*.9)*(.5+.5*calm);c.fl.material.opacity=o*(c.halo?(.8+.2*k):1);if(!c.halo)c.fl.scale.set(.26*k,.36*k*(1-c.g*.5),1)});
- L.ban.forEach((b,i)=>{b.rotation.x=(.05+.1*p2+.22*L.jolt)*Math.sin(tt*1.1+i*2.1)+.02*Math.sin(tt*2.7+i)});
- const dawn=L.dd;_cA.setHex(0xff6a4a).lerp(_cB.setHex(0xff2020),p2).lerp(_cB.setHex(0xffe2b8),dawn);L.shM.color.copy(_cA);L.poolM.color.copy(_cA);
- L.shM.opacity=.055*(.8+.2*Math.sin(tt*.21))*(1+.6*p2+1.6*dawn);L.poolM.opacity=.07*(.8+.2*Math.sin(tt*.21))*(1+.6*p2+1.4*dawn);
- L.cor.emissiveIntensity=(.7+.1*Math.sin(tt*.9))*(1-.8*dawn);// never brighter than the classic sigil: a bright ring on this floor reads as a telegraph
- if(L.rose){L.rose.material.opacity=(.35*(.85+.15*Math.sin(tt*.4))+.45*p2)*(1-.4*dawn);L.rose.material.color.setHex(0xff3a1a).lerp(_cB.setHex(0xff1020),p2).lerp(_cB.setHex(0xffb080),dawn)}
- L.mote.forEach((m,i)=>{const u=m.userData;m.position.set(u.x+Math.sin(tt*.13+u.p)*.5,u.y+Math.sin(tt*.21+u.p*2)*.3,u.z+Math.cos(tt*.11+u.p)*.5);m.material.opacity=.55*Math.max(0,Math.sin(tt*.6+u.p))*(1+dawn)*(1-.5*p2)});
- for(const d of L.dust){if(d.l<=0){d.s.visible=false;continue}d.l-=dt;d.vy-=dt*2.2;d.s.position.x+=d.vx*dt;d.s.position.y+=d.vy*dt;d.s.position.z+=d.vz*dt;const k=d.l/d.m;d.s.material.opacity=.42*Math.min(1,k*2)*Math.min(1,(d.m-d.l)*5);d.s.scale.setScalar(.35+(1-k)*1.1)}}
-function arenaJolt(x,z,R){const a=ARENAS[0];if(!LIVE_ARENA||!a.g.visible||ARENA_ART.mode!=='gothic'||sel.b!==0)return;const L=a.gG.userData.live;if(!L)return;const k=Math.min(1,R/7);
+function liveKit(g,o){const L=Object.assign({br:[],win:[],ban:[],swing:[],cand:[],mote:[],dust:[],arch:[],dh:6,dy:4,sp:1.2,p2l:.5,wind:1,p2:0,dd:0,jolt:0,fl:0,t:-9},o);
+ for(let k=0;k<28;k++){const d=glow(o.dc||0x8a7c78,o.add?.22:.5,0,!o.add);d.visible=false;g.add(d);L.dust.push({s:d,l:0})}g.userData.live=L;return L}
+function liveArena(){for(const a of ARENAS)if(a.gG&&a.g.visible&&a.gG.visible)return a.gG.userData.live||null;return null}
+function arenaLive(dt,tt){if(!LIVE_ARENA)return;const L=liveArena();if(!L)return;
+ const fight=G&&G.run,tp=fight&&B&&B.p2&&!B.dead?1:0,td=fight&&B&&B.dead?1:0;
+ if(tt-L.t>1){L.p2=tp;L.dd=td;L.jolt=L.fl=0}L.t=tt;// a fresh visit starts settled, not fading back from the last fight
+ L.p2+=(tp-L.p2)*Math.min(1,dt*.8);L.dd+=(td-L.dd)*Math.min(1,dt*.35);
+ L.jolt=Math.max(0,L.jolt-dt*1.4);L.fl=Math.max(0,L.fl-dt*2.5);const calm=1-.8*L.dd,p2=L.p2,dawn=L.dd;
+ L.br.forEach((b,i)=>{const k=FLK(tt,i*.37+.11)/.78;
+  if(b.f){const m=b.f.material;if(b.core){b.f.scale.setScalar(b.s*(.9+.2*k)*(.3+.7*calm));m.opacity=b.o*calm}
+   else{b.f.scale.setScalar(b.s*(.85+.15*k)*(1+.3*p2+.4*L.fl)*(.35+.65*calm));m.opacity=b.o*(.4+.6*calm);m.color.setHex(b.c).lerp(_cA.setHex(L.p2c),p2)}}
+  if(b.l){b.l.intensity=b.li*k*(1+L.p2l*p2+.6*L.fl)*(.25+.75*calm);b.l.color.setHex(b.c).lerp(_cA.setHex(L.p2c),p2*Math.min(1,L.p2l*2))}});
+ L.win.forEach((w,i)=>{const m=w.m.material,pk=w.pk==null?1.3:w.pk;m.opacity=Math.max(0,w.o*(.85+.15*Math.sin(tt*.4+i*1.7))*(1+pk*p2)*(1-.4*dawn));
+  m.color.setHex(w.c).lerp(_cA.setHex(L.p2c),pk?p2:0).lerp(_cB.setHex(L.dawn),dawn)});
+ L.cand.forEach(c=>{c.g=Math.max(0,c.g-dt*.5);const k=FLK(tt,c.s)/.78,o=(c.halo?.3:.95)*(1-c.g*.9)*(.5+.5*calm);c.fl.material.opacity=o*(c.halo?(.8+.2*k):1);if(!c.halo)c.fl.scale.set(.26*k,.36*k*(1-c.g*.5),1)});
+ L.ban.forEach((b,i)=>{b.rotation.x=L.wind*(.05+.1*p2+.22*L.jolt)*Math.sin(tt*1.1*L.wind+i*2.1)+.02*L.wind*Math.sin(tt*2.7*L.wind+i)});
+ L.swing.forEach((p,i)=>{const a=.035+.05*p2+.2*L.jolt;p.rotation.x=a*Math.sin(tt*.9+i*1.9);p.rotation.z=a*.7*Math.sin(tt*.7+i*2.6)});
+ if(L.shM){_cA.setHex(0xff6a4a).lerp(_cB.setHex(0xff2020),p2).lerp(_cB.setHex(0xffe2b8),dawn);L.shM.color.copy(_cA);L.poolM.color.copy(_cA);
+  L.shM.opacity=.055*(.8+.2*Math.sin(tt*.21))*(1+.6*p2+1.6*dawn);L.poolM.opacity=.07*(.8+.2*Math.sin(tt*.21))*(1+.6*p2+1.4*dawn);
+  L.cor.emissiveIntensity=(.7+.1*Math.sin(tt*.9))*(1-.8*dawn)}// never brighter than the classic sigil: a bright ring on this floor reads as a telegraph
+ L.mote.forEach(m=>{const u=m.userData;m.position.set(u.x+Math.sin(tt*.13+u.p)*.5,u.y+Math.sin(tt*.21+u.p*2)*.3,u.z+Math.cos(tt*.11+u.p)*.5);m.material.opacity=.55*Math.max(0,Math.sin(tt*.6+u.p))*(1+dawn)*(1-.5*p2)});
+ if(L.ext)L.ext(L,dt,tt,calm);
+ for(const d of L.dust){if(d.l<=0){d.s.visible=false;continue}d.l-=dt;d.vy-=dt*2.2;d.s.position.x+=d.vx*dt;d.s.position.y+=d.vy*dt;d.s.position.z+=d.vz*dt;const k=d.l/d.m;d.s.material.opacity=(L.add?.9:.42)*Math.min(1,k*2)*Math.min(1,(d.m-d.l)*5);d.s.scale.setScalar((L.add?.12:.35)+(1-k)*(L.add?.1:1.1))}}
+function arenaJolt(x,z,R){if(!LIVE_ARENA)return;const L=liveArena();if(!L)return;const k=Math.min(1,R/7);
  L.jolt=Math.max(L.jolt,k);L.fl=1;for(const c of L.cand)if(Math.random()<.7*k)c.g=Math.max(c.g,.5+Math.random()*.5);
- for(let n=0;n<Math.round(8+10*k);n++){const d=L.dust.find(q=>q.l<=0);if(!d)break;const [ax,az]=L.arch[Math.floor(Math.random()*L.arch.length)];d.s.visible=true;d.s.position.set(ax+(Math.random()-.5)*2.4,6+Math.random()*4,az+(Math.random()-.5)*1.2);d.vx=(Math.random()-.5)*.4;d.vz=(Math.random()-.5)*.4;d.vy=-.5-Math.random();d.l=d.m=1.6+Math.random()*1.2}
+ if(L.arch.length)for(let n=0;n<Math.round(8+10*k);n++){const d=L.dust.find(q=>q.l<=0);if(!d)break;const [ax,az]=L.arch[Math.floor(Math.random()*L.arch.length)];d.s.visible=true;d.s.position.set(ax+(Math.random()-.5)*2*L.sp,L.dh+Math.random()*L.dy,az+(Math.random()-.5)*L.sp);d.vx=(Math.random()-.5)*.4;d.vz=(Math.random()-.5)*.4;d.vy=L.add?.6+Math.random():-.5-Math.random();d.l=d.m=1.6+Math.random()*1.2}
  setTimeout(()=>sfx('crumble',.5+.4*k),220)}
-function upAmb(dt,tt){cathLive(dt,tt);const ai=sel.b;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*(OPTS.rf?.3:.85)}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
+function upAmb(dt,tt){arenaLive(dt,tt);const ai=sel.b,SL=ARENAS[5].gG&&ARENAS[5].gG.userData.live;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18*(1+2.5*(SL?SL.p2:0))*(1-.9*(SL?SL.dd:0))){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*(OPTS.rf?.3:.85)}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
  if(a.kind==='rise'){s.position.y+=dt*(.8+a.p*.1);s.position.x=a.x+Math.sin(tt+a.p)*.4;if(s.position.y>6){s.position.y=0;a.x=(Math.random()-.5)*28}}
  else if(a.kind==='rain'){s.position.y-=dt*14;s.position.x=a.x;if(s.position.y<0){s.position.y=8;a.x=(Math.random()-.5)*44}}
  else if(a.kind==='ash'){s.position.y-=dt*(.5+a.p*.05);s.position.x=a.x+Math.sin(tt*.7+a.p)*.6;if(s.position.y<0){s.position.y=6;a.x=(Math.random()-.5)*44}}
