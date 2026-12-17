@@ -2,6 +2,31 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Painted Shrine with the Watcher, painted Forge (v0.63)
+**Changed**
+- The Shrine and Forge are now Alonzo's paintings, with the knight painted out by an inpainting script (`art/pipeline/clean_rooms.py`). Pews, the anvil, barrels, crates and the workbench are solid cut-outs the hero walks behind.
+- The Shrine's mage is replaced by **The Watcher**, made from Alonzo's angel image: it floats over the rune circle, its twelve eyes blink on their own and follow the hero, it rises and sings when he comes near, and flares when he opens the Shrine. Crystals chime as he passes; candles, braziers, incense, banners and the window all move; a far bell tolls now and then.
+- The Forge breathes: heartbeat furnace, bellows pumping on their own, sparks, heat shimmer, steam, swaying chains, and an anvil that rings by itself (more often once Branna is beaten).
+- Merged to `main`; the artifact is updated to v0.63.
+
+**Decided (Alonzo's words)**
+- "instead of the mage in the shrine lets go for a biblically accurate angel" ... "I want the guardian floating but kinda interactive. Have fun with it but make it amazing."
+
+**Why**
+- The 3D Forge and Shrine clashed with the painted hall in Alonzo's recordings.
+
+**Still a guess**
+- Phone performance of the Shrine (the most effects of any room) is unmeasured.
+- The painted-out spots under the knights have small smudges (Shrine altar corner, Forge floor) visible up close.
+
+## 2026-12-17 — Standing decisions: merging, session length, Shrine angel
+**Decided (Alonzo's words)**
+- "U can merge it I'm not opposed, I'm just trying to make this more smooth for the both of us." The rules card's merge rule changes from "only when Alonzo says so" to: Claude may merge tested work and update the artifact, and says so in the report.
+- "Let's finish this session and once I reach my limit then after that we will hit the exit and restart"
+- Shrine and Forge: "I want you to have creative freedom with them but I want the gothic vibe also instead of the mage in the shrine lets go for a biblically accurate angel" ... "I want the guardian floating but kinda interactive."
+
+**Correction:** the earlier rules card listed an unquoted merge rule that wasn't Alonzo's; it is replaced by the quoted one above.
+
 ## 2026-12-17 — Project memory files; Great Hall made a real place (v0.61–v0.62)
 **Changed**
 - Created START_UP.md, CHANGELOG.md and RULES_CARD.md at Alonzo's request, with the Start Up / Exit routine.

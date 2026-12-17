@@ -11,7 +11,8 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Keep sessions short: Exit and start fresh after a big batch of work or about 3 hours. (2026-12-17)
 - Plain English. Lead with the answer, then the reasoning. (2026-12-17)
 - Work in phases and show each one; approval before the next pass. "Approval before next pass." (2026-12-17)
-- Merge to `main` and update the artifact only when Alonzo says so. The artifact is also open to invited guests outside his organization.
+- Claude may merge finished, tested work to `main` and update the artifact without asking: "U can merge it I'm not opposed, I'm just trying to make this more smooth for the both of us." (2026-12-17). Say what was merged and updated in the report. The artifact is also open to invited guests outside his organization.
+- Session length: "Let's finish this session and once I reach my limit then after that we will hit the exit and restart" (2026-12-17). Keep going in this session until Alonzo's limit, then Exit.
 - Be a co-developer: "if I miss something or you have an idea you'd like to add let's do it" (2026-12-17). Aim high, iterate: "perfection isn't the goal just yet, but I do want us to work at this with the highest level of development in mind" (2026-12-17).
 
 ## Game direction

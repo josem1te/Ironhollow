@@ -553,7 +553,11 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'creak':tn(t,.7,{f:150,f2:118,type:'sawtooth',lp:700,g:.07*v,vib:9,vd:6});nz(t,.65,{f:520,f2:380,q:9,g:.12*v});break;
  case 'crackle':for(let i=0;i<3;i++)if(Math.random()<.7)nz(t+Math.random()*.12,.025+Math.random()*.03,{type:'highpass',f:1800+Math.random()*2500,g:.22*v});break;
  case 'stir':nz(t,.6,{type:'lowpass',f:300,f2:1600,g:.25*v});for(let i=0;i<6;i++)nz(t+.1+Math.random()*.4,.03,{type:'highpass',f:2600,g:.2*v});break;
- case 'hum':tn(t,2.4,{f:147,g:.05*v,vib:3,vd:2});tn(t+.5,2,{f:196,g:.035*v,vib:3,vd:2});tn(t+1.2,1.4,{f:175,g:.03*v,vib:3,vd:2});break;
+ case 'choir':[220,277.2,329.6,440].forEach((f,i)=>tn(t+i*.12,3.4,{f,g:.026*v,a:.7,vib:4,vd:2.5}));tn(t+.4,2.6,{f:880,g:.012*v,a:.9,vib:5,vd:3});break;
+  case 'chime':[1568,2093,2637].forEach((f,i)=>tn(t+i*.07,1.7,{f,g:.05*v}));break;
+  case 'bellows':nz(t,1,{type:'lowpass',f:220,f2:900,g:.2*v,a:.32,brown:1});break;
+  case 'hiss':nz(t,1.5,{type:'highpass',f:3800,f2:2200,g:.16*v,a:.06});break;
+  case 'hum':tn(t,2.4,{f:147,g:.05*v,vib:3,vd:2});tn(t+.5,2,{f:196,g:.035*v,vib:3,vd:2});tn(t+1.2,1.4,{f:175,g:.03*v,vib:3,vd:2});break;
  case 'whisper':nz(t,.9,{f:1700,f2:1100,q:1.6,g:.05*v});nz(t+.25,.6,{f:2400,f2:1500,q:2,g:.035*v});break;
  case 'swing':nz(t,.2,{f:1400,f2:350,q:1.4,g:.22*v});break;
  case 'heavy':nz(t,.35,{f:900,f2:180,q:1.2,g:.35});tn(t,.3,{f:110,f2:45,g:.25});break;
@@ -1551,7 +1555,7 @@ const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
 const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
-for(const f of ['hub_hall.webp','hub_hall_fg.webp']){const im=new Image();im.src=f}
+for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp']){const im=new Image();im.src=f}
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1730,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
@@ -1566,7 +1570,25 @@ const PROOM={
   doors:[{to:'armory',p:[448,868]},{to:'shrine',p:[1188,1000]},{to:'forge',p:[262,1318]},{to:'cast',p:[1262,1262]}],
   sp:{def:[640,1185,PI/4],armory:[452,928,PI/4],shrine:[1150,1022,0],forge:[300,1292,PI],cast:[1222,1252,-PI/2]},
   fx:[[632,905,1.2,0xff9a40],[190,935,1.5,0xff7a30],[948,958,.5,0xffd080],[1068,765,.45,0xffd080],[800,612,.45,0xffd080],[104,872,.45,0xffd080],[1150,940,.4,0xffd080],[1284,905,.4,0xffd080],[618,1528,.4,0xffd080],[498,688,.4,0xffd080],[466,940,.35,0xffd080]]},
- armory:{n:'Armory',img:'hub_armory',W:1376,H:1856,k:90,C:[690,1245],ox:60,oz:130,top:220,bot:1700,amb:[.95,.88,.86],rim:0xffb070,
+ // v0.63: Alonzo's Shrine painting with the knight removed (art/pipeline/inpaint.py). The Watcher floats over the rune circle.
+  shrine:{n:'Shrine',img:'hub_shrine',W:1376,H:1856,k:110,C:[760,1300],ox:-60,oz:130,top:200,bot:1700,amb:[.8,.8,1],rim:0x9a8cff,ppu:[42,44],
+   walk:[[200,1218],[330,1158],[470,1108],[560,1072],[640,1032],[700,955],[790,975],[772,1050],[770,1160],[870,1262],[985,1322],[1062,1372],[1190,1420],[1205,1465],[1080,1515],[940,1515],[700,1595],[690,1530],[790,1440],[785,1338],[680,1258],[575,1190]],
+   sol:[[690,1005,.55],[1120,1345,.32],[762,1478,.3]],
+   occ:[{n:'pewR12',r:[934,950,1013,1102],f:[974,1080],id:11},{n:'pewR11',r:[856,983,934,1128],f:[895,1107],id:22},{n:'pewR10',r:[777,1017,856,1155],f:[816,1134],id:33},{n:'pewR22',r:[1042,1027,1125,1185],f:[1084,1160],id:44},{n:'pewR21',r:[960,1060,1042,1220],f:[1001,1194],id:55},{n:'pewR20',r:[877,1092,960,1255],f:[918,1230],id:66},{n:'pewR32',r:[1158,1100,1240,1258],f:[1199,1236],id:77},{n:'pewR31',r:[1075,1135,1158,1287],f:[1116,1264],id:88},{n:'pewR30',r:[993,1170,1075,1315],f:[1034,1293],id:99},{n:'pewL12',r:[478,1175,562,1336],f:[521,1312],id:110},{n:'pewL11',r:[395,1208,480,1367],f:[438,1344],id:121},{n:'brazier',r:[1086,1280,1156,1362],f:[1120,1352],id:132},{n:'pewL10',r:[313,1240,397,1398],f:[356,1374],id:143},{n:'pewL22',r:[587,1245,670,1407],f:[629,1382],id:154},{n:'pewL21',r:[503,1278,587,1443],f:[546,1417],id:165},{n:'pewL20',r:[420,1312,505,1478],f:[463,1452],id:176},{n:'pewL32',r:[692,1330,775,1489],f:[734,1462],id:187},{n:'pewL31',r:[611,1372,694,1525],f:[654,1499],id:198},{n:'ctable',r:[732,1428,795,1505],f:[762,1500],id:209},{n:'post',r:[1212,1385,1292,1520],f:[1252,1510],id:220},{n:'pewL30',r:[530,1413,613,1562],f:[572,1536],id:231},{n:'rail',r:[615,1488,990,1712],f:[820,1615],id:242}],
+   st:[{id:'shrine',n:'The Watcher',s:'Shrine: levels and abilities',p:[712,1088],css:'#9ab4ff'}],
+   doors:[{to:'hall',p:[1110,1488]}],
+   sp:{def:[1050,1440,-PI/2]},
+   fx:[[355,872,.45,0xffd080],[822,795,.45,0xffd080],[1120,1298,.6,0xff9a40],[905,908,.5,0xff9a40]]},
+  // v0.63: Alonzo's Forge painting with the knight removed; the room is small and close, so its camera sits nearer (ppu)
+  forge:{n:'Forge',img:'hub_forge',W:1376,H:1856,k:150,C:[760,1250],ox:120,oz:130,top:140,bot:1720,amb:[1.05,.84,.7],rim:0xff8a40,ppu:[50,48],
+   walk:[[330,1200],[380,1130],[490,1078],[495,985],[560,915],[700,905],[830,915],[980,985],[1030,1015],[1130,1165],[1340,1210],[1340,1330],[1000,1500],[760,1610],[660,1540],[590,1490],[450,1440],[330,1380]],
+   sol:[[606,1175,.6],[1028,1182,.62],[910,925,.35],[441,1040,.25]],
+   occ:[{n:'bucket',r:[398,978,484,1078],f:[441,1072],id:16},{n:'bench',r:[1018,818,1376,1166],f:[1190,1150],id:32},{n:'anvil',r:[498,1008,714,1256],f:[606,1240],id:48},{n:'barrel',r:[934,1022,1124,1268],f:[1030,1252],id:64},{n:'grind',r:[98,1228,306,1412],f:[205,1398],id:80},{n:'crate',r:[298,1398,447,1534],f:[372,1524],id:96},{n:'barrel3',r:[503,1448,580,1532],f:[541,1530],id:112},{n:'barrel2',r:[406,1462,502,1578],f:[455,1572],id:128},{n:'ingots',r:[518,1512,648,1618],f:[582,1608],id:144}],
+   st:[{id:'forge',n:'Forge',s:'Weapons, reforging and infusions',p:[655,1292],css:'#ff7a2a'}],
+   doors:[{to:'hall',p:[880,1556]}],
+   sp:{def:[860,1470,-PI/2]},
+   fx:[[1342,915,.45,0xffd080],[765,345,.45,0xffd080]]},
+  armory:{n:'Armory',img:'hub_armory',W:1376,H:1856,k:90,C:[690,1245],ox:60,oz:130,top:220,bot:1700,amb:[.95,.88,.86],rim:0xffb070,
   walk:[[300,1140],[430,1030],[570,955],[700,935],[850,950],[980,1020],[1010,1180],[870,1232],[818,1345],[700,1468],[560,1452],[400,1392],[250,1312],[160,1242]],
   sol:[[705,1105,.57]],
   occ:[{r:[625,795,790,1150],f:[705,1105]},{r:[865,1150,1025,1412],f:[940,1395]},{r:[790,1335,865,1432],f:[828,1420]}],
@@ -1618,28 +1640,64 @@ const LIVE={
    [271,795,62,.35,1,.66,.3,0,271,795],[613,1527,74,.4,1,.7,.35,1,616,1560],[1066,1058,130,.38,1,.72,.4,0,1066,1058],[905,1040,120,.3,1,.7,.38,0,905,1040]],
   doors:[{to:'armory',x0:380,x1:442,yT:652,yB:797,s:.5},{to:'shrine',x0:1190,x1:1262,yT:803,yB:963,s:.5}],
   emit:[{u:640,v:922,fv:960,sp:.55,rate:13},{u:192,v:948,fv:990,sp:.35,rate:7}],
-  smoke:{u:640,v:880,fv:960},
+  smoke:[{u:640,v:880,fv:960}],
   fires:[[640,960,0],[200,990,1]],
   shafts:[[575,470,40,705,870,120,0xc070ff,.1],[375,525,32,480,860,100,0x9080ff,.08],[1235,640,30,1150,905,95,0x8a78ff,.07]],
   ash:{fv:1068,u:265,light:2,fire:1,emit:1},
   table:{u:965,v:1072,rx:92,ry:34,fv:1147},
-  dust:40}};
+  dust:40},
+  // v0.63 Shrine: candles in rows, braziers, incense, banners and lanterns sway, the window's glass breathes, the memory
+  // shards float and chime when the hero comes near, a far bell tolls now and then, and the Watcher (angel*) hovers.
+  shrine:{
+   sway:[[120,650,205,905,6,.9,0,0],[738,368,832,690,7,1.05,2.1,0],[305,235,500,905,.22,.05,0,3],[628,250,680,432,3,1.3,1,0],[836,255,880,435,3,1.1,2.6,0],
+    [215,1285,305,1335,1.5,9,0,2],[335,1388,420,1430,1.5,9,1.3,2],[150,1092,245,1148,1.5,9,2.2,2],[325,852,390,905,1.5,9,3,2],
+    [878,893,945,940,3,8,.7,2],[1088,1288,1152,1330,3,8,1.9,2],[18,1108,76,1150,3,8,2.8,2],
+    [535,395,575,480,5,1.3,0,6],[250,680,290,750,5,1.1,1.5,6],[622,885,662,960,5,1.2,3,6],[945,1025,990,1100,5,1.4,4.2,6],[990,1120,1035,1195,5,1.25,5.1,6],[828,1425,875,1500,5,1.15,.7,6]],
+   lights:[[690,1010,160,.35,.7,.8,1,0,690,1010],[400,560,330,.22,.9,.35,.7,0,400,560],[905,920,130,.45,1,.55,.22,1,905,955],[1120,1310,150,.5,1,.55,.22,1,1120,1345],
+    [45,1130,130,.45,1,.55,.22,0,45,1160],[195,1125,110,.4,1,.7,.35,1,195,1175],[260,1315,100,.4,1,.7,.35,1,260,1345],[380,1415,100,.4,1,.7,.35,1,380,1445],
+    [355,878,110,.4,1,.7,.35,0,355,878],[822,800,120,.4,1,.7,.35,0,822,800],[952,1560,70,.35,1,.7,.35,0,952,1560],[1003,1620,70,.35,1,.7,.35,0,1003,1620],
+    [665,1645,70,.35,1,.7,.35,0,665,1645],[1265,1475,70,.35,1,.7,.35,0,1265,1475],[642,925,70,.35,.55,.85,1,1,642,990,2],[965,1062,70,.35,.55,.85,1,1,965,1110,2],
+    [1012,1157,70,.35,.55,.85,1,1,1012,1200,2],[852,1462,70,.35,.55,.85,1,1,850,1510,2],[762,1450,70,.35,1,.7,.35,1,762,1500]],
+   emit:[{u:905,v:905,fv:955,sp:.3,rate:4},{u:1120,v:1295,fv:1345,sp:.3,rate:4},{u:45,v:1118,fv:1160,sp:.3,rate:3}],
+   smoke:[{u:1040,v:965,fv:1060,c:0x4a5468,n:7,sp:9,h:3.2,o:.15},{u:1160,v:1045,fv:1110,c:0x4a5468,n:7,sp:9,h:3,o:.15},{u:545,v:792,fv:900,c:0x4a5468,n:6,sp:10,h:2.4,o:.13}],
+   fires:[[1120,1345,3],[905,955,2]],crk:2,
+   shafts:[[400,640,150,660,1240,300,0xd060a0,.09],[440,560,70,800,1180,170,0x7080ff,.08]],
+   dust:34,dustR:[200,1250,900,1550],dustC:[.7,.82,1],
+   angel:{f:[690,1005],w:430,hover:.7,light:0},shards:[[14,642,990],[15,965,1110],[16,1012,1200],[17,850,1510]]},
+  // v0.63 Forge: the furnace breathes like a heartbeat, the bellows pump on their own (and the furnace answers), sparks
+  // rise, chains and the lantern sway, heat shimmers over the mouth, the quench barrel steams and hisses, and now and
+  // then the anvil rings by itself with a burst of sparks (Branna's ghost at work: more often, and pale, once she rests).
+  forge:{
+   sway:[[500,160,550,485,3,.8,0,0],[585,160,630,485,3,.95,1.4,0],[745,185,795,385,3.5,1.1,2.3,0],[995,325,1045,625,3,.85,3.1,0],[1215,340,1275,615,3,1,4,0],[248,365,302,588,2.5,.9,5,0],
+    [405,610,625,800,5,7,0,2],[398,978,484,1022,2,8,1,2],[628,655,695,725,2.5,8,2,2],[1320,893,1366,950,1.5,9,3,2],
+    [128,848,378,1006,.17,1.6,0,4],[400,470,640,615,1.6,3,0,5],[488,880,642,962,1.1,3.5,1,5]],
+   lights:[[510,720,480,.6,1,.5,.18,0,510,880],[660,690,130,.45,1,.55,.22,0,660,720],[440,1010,120,.45,1,.5,.2,1,440,1065],[600,1150,170,.4,1,.5,.18,1,606,1240,2.6],
+    [765,350,100,.4,1,.7,.35,0,765,350],[1342,920,130,.45,1,.7,.35,0,1342,920],[560,925,110,.35,1,.55,.2,1,560,960],[750,860,100,.3,1,.5,.2,1,750,890],
+    [1240,935,70,.4,1,.6,.25,0,1240,935],[150,1410,90,.4,1,.5,.2,1,150,1440]],
+   emit:[{u:520,v:690,fv:880,sp:.6,rate:10},{u:600,v:540,fv:880,sp:.4,rate:3},{u:440,v:1000,fv:1065,sp:.2,rate:2}],
+   smoke:[{u:1030,v:965,fv:1150,c:0xd0ccc8,n:8,sp:5,h:3,o:.16}],
+   fires:[[510,880,0],[440,1065,2]],crk:9,
+   dust:36,dustR:[320,1300,900,1600],dustC:[1,.62,.32],
+   forge:{anvil:[575,1045,606,1240],li:3,fur:0,bel:10,steam:0}}};
 // world point that the camera sees at pixel (u,v) and stands above the floor point under (u,fv)
 function pAt(R,u,v,fv,out){const w=pW(R,u,fv);return (out||new THREE.Vector3()).set(w.x,(fv-v)/(R.k*PCS),w.z)}
-function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THREE.Vector4()),B=o.U||{t:{value:0},sz:{value:new THREE.Vector2(R.W,R.H)},sw:{value:V4(14)},swp:{value:V4(14)},lp:{value:V4(16)},lc:{value:V4(16)},la:{value:new Array(16).fill(0)},dr:{value:V4(2)},dg:{value:V4(2)}},m=!!o.mask;
+function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THREE.Vector4()),B=o.U||{t:{value:0},sz:{value:new THREE.Vector2(R.W,R.H)},sw:{value:V4(20)},swp:{value:V4(20)},lp:{value:V4(20)},lc:{value:V4(20)},la:{value:new Array(20).fill(0)},dr:{value:V4(2)},dg:{value:V4(2)}},m=!!o.mask;
  return new THREE.ShaderMaterial({depthWrite:m,depthTest:m,uniforms:{t:B.t,sz:B.sz,sw:B.sw,swp:B.swp,lp:B.lp,lc:B.lc,la:B.la,dr:B.dr,dg:B.dg,map:{value:tex},mask:{value:o.mask||null},um:{value:m?1:0},rc:{value:new THREE.Vector4(...(o.rc||[0,0,R.W,R.H]))},mid:{value:o.mid||0}},
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:`uniform sampler2D map;uniform sampler2D mask;uniform float um;uniform vec4 rc;uniform float mid;uniform float t;uniform vec2 sz;uniform vec4 sw[14];uniform vec4 swp[14];uniform vec4 lp[16];uniform vec4 lc[16];uniform float la[16];uniform vec4 dr[2];uniform vec4 dg[2];varying vec2 vU;
+  fragmentShader:`uniform sampler2D map;uniform sampler2D mask;uniform float um;uniform vec4 rc;uniform float mid;uniform float t;uniform vec2 sz;uniform vec4 sw[20];uniform vec4 swp[20];uniform vec4 lp[20];uniform vec4 lc[20];uniform float la[20];uniform vec4 dr[2];uniform vec4 dg[2];varying vec2 vU;
 float fl(float s){float t=t*(1.+fract(s*7.)*.35);return .78+.12*sin(t*7.3+s*13.)+.07*sin(t*13.7+s*5.)+.05*sin(t*23.1+s*2.);}
 void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5){float ma=texture2D(mask,vec2(p.x/sz.x,1.-p.y/sz.y)).a;if(mid>0.?abs(ma*255.-mid)>4.:ma<.5)discard;}
- for(int i=0;i<14;i++){vec4 r=sw[i],a=swp[i];if(a.x==0.)continue;if(p.x<r.x||p.x>r.z||p.y<r.y||p.y>r.w)continue;
+ for(int i=0;i<20;i++){vec4 r=sw[i],a=swp[i];if(a.x==0.)continue;if(p.x<r.x||p.x>r.z||p.y<r.y||p.y>r.w)continue;
   float nx=(p.x-r.x)/(r.z-r.x),ny=(p.y-r.y)/(r.w-r.y),ex=smoothstep(0.,.2,nx)*smoothstep(1.,.8,nx);
   if(a.w<.5){q.x-=a.x*ex*pow(ny,1.4)*smoothstep(1.,.86,ny)*(sin(t*a.y+a.z+ny*2.6)+.35*sin(t*a.y*2.3+a.z*1.7+ny*5.));}
   else if(a.w<1.5){float s=1.+a.x*sin(t*a.y+a.z),cx=(r.x+r.z)*.5;q.y=r.w+(p.y-r.w)/s;q.x=cx+(p.x-cx)/(1.+a.x*.4*sin(t*a.y+a.z));}
   else if(a.w<2.5){float e=ex*smoothstep(0.,.25,ny)*smoothstep(1.,.75,ny);q.x+=a.x*e*sin(p.y*.13-t*a.y+a.z)*(1.2-ny);q.y+=a.x*.7*e*sin(p.x*.17+t*a.y*1.3);br*=1.+.1*e*(fl(a.z)-.85)*4.;}
-  else{float e=ex*smoothstep(0.,.15,ny)*smoothstep(1.,.85,ny);br*=1.+a.x*e*(sin(t*a.y+a.z)+.3*sin(t*a.y*7.+a.z));}}
+  else if(a.w<3.5){float e=ex*smoothstep(0.,.15,ny)*smoothstep(1.,.85,ny);br*=1.+a.x*e*(sin(t*a.y+a.z)+.3*sin(t*a.y*7.+a.z));}
+   else if(a.w<4.5){float e=smoothstep(0.,.14,ny)*smoothstep(1.,.86,ny)*smoothstep(0.,.1,nx),s=a.x*(.5+.5*sin(t*a.y+a.z))*(1.-nx),cy=(r.y+r.w)*.5;q.y=cy+(p.y-cy)*(1.+s*e);}
+   else if(a.w<5.5){float e=ex*smoothstep(0.,.25,ny)*smoothstep(1.,.75,ny);q.x+=a.x*e*sin(p.y*.21-t*a.y+a.z);q.y+=a.x*.5*e*sin(p.x*.17+t*a.y*.7);}
+   else{float e=ex*smoothstep(0.,.2,ny)*smoothstep(1.,.8,ny);q.y-=a.x*e*sin(t*a.y+a.z);br*=1.+.35*e*(.5+.5*sin(t*a.y*1.7+a.z));}}
  vec3 c=texture2D(map,vec2(q.x/sz.x,1.-q.y/sz.y)).rgb;vec3 m=vec3(0.);
- for(int i=0;i<16;i++){vec4 l=lp[i];if(l.w==0.)continue;float d=length((p-l.xy)/vec2(1.,.62))/l.z;if(d>=1.)continue;float f=(1.-d)*(1.-d);m+=lc[i].rgb*l.w*f*(fl(lc[i].w)-.78)*(1.+3.*la[i]);}
+ for(int i=0;i<20;i++){vec4 l=lp[i];if(l.w==0.)continue;float d=length((p-l.xy)/vec2(1.,.62))/l.z;if(d>=1.)continue;float f=(1.-d)*(1.-d);m+=lc[i].rgb*l.w*f*(fl(lc[i].w)-.78)*(1.+3.*la[i]);}
  c*=br*(1.+m*3.);c+=max(m,vec3(0.))*.07;
  for(int i=0;i<2;i++){vec4 r=dr[i],g=dg[i];if(g.x<=0.)continue;float y=p.y-g.y*(p.x-r.x);if(p.x<r.x||p.x>r.y||y<r.z||y>r.w)continue;
   float nx=(p.x-r.x)/(r.y-r.x),ny=(y-r.z)/(r.w-r.z);if(ny<.3&&pow((nx-.5)/.5,2.)+pow((ny-.3)/.3,2.)>1.)continue;float gap=g.x*.7,fe=1.-nx;
@@ -1657,18 +1715,18 @@ function liveBuild(R,k){const L=LIVE[k];if(!L)return;R.live=L;const U=R.g.childr
  // embers: capped pool, rising from each fire, pushed aside by the hero
  L.em=pts(70,7);L.ep=Array.from({length:70},()=>({l:0,x:0,y:-9,z:0,vx:0,vy:0,vz:0,m:1}));L.eb=L.emit.map(e=>pAt(R,e.u,e.v,e.fv));L.eacc=L.emit.map(()=>0);
  // dust motes in the air
- L.du=pts(L.dust,4);L.dp=[];for(let i=0;i<L.dust;i++){let u,v,n=0;do{u=150+Math.random()*1180;v=740+Math.random()*640}while(!pInPoly(R.walk,u,v)&&++n<40);const w=pW(R,u,v);L.dp.push({x:w.x,y:.4+Math.random()*4.2,z:w.z,s:Math.random()*9,b:.25+Math.random()*.5})}
+ L.du=pts(L.dust,4);L.dp=[];for(let i=0;i<L.dust;i++){let u,v,n=0;const D=L.dustR||[150,1330,740,1380];do{u=D[0]+Math.random()*(D[1]-D[0]);v=D[2]+Math.random()*(D[3]-D[2])}while(!pInPoly(R.walk,u,v)&&++n<40);const w=pW(R,u,v);L.dp.push({x:w.x,y:.4+Math.random()*4.2,z:w.z,s:Math.random()*9,b:.25+Math.random()*.5})}
  // smoke above the fire pit
- L.sm=[];L.sb=pAt(R,L.smoke.u,L.smoke.v,L.smoke.fv);for(let i=0;i<9;i++){const s=glow(0x2a2420,1,0,true);s.renderOrder=2;g.add(s);L.sm.push({s,l:i/9})}
+ L.sm=[];(L.smoke||[]).forEach(S0=>{const b=pAt(R,S0.u,S0.v,S0.fv),n=S0.n||9;for(let i=0;i<n;i++){const s=glow(S0.c||0x2a2420,1,0,true);s.renderOrder=2;g.add(s);L.sm.push({s,l:i/n,b,S:S0})}});
  // footstep puffs
  L.pf=[];for(let i=0;i<8;i++){const s=glow(0x5a4c40,.5,0,true);s.renderOrder=2;g.add(s);L.pf.push({s,l:1})}
  // light shafts from the stained glass, in the painting's plane so the hero walks in front of them
  const st=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,64);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.55,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);const h=x.getImageData(0,0,64,64);for(let i=0;i<64;i++)for(let j=0;j<64;j++){const e=Math.sin(PI*j/63);h.data[(i*64+j)*4+3]*=e*e}x.putImageData(h,0,0);const tx=new THREE.CanvasTexture(c);return tx})();
- L.sh=L.shafts.map(([u0,v0,w0,u1,v1,w1,c,o],i)=>{const P4=[[u0-w0/2,v0],[u0+w0/2,v0],[u1-w1/2,v1],[u1+w1/2,v1]].map(([u,v])=>pScr(R,u,v,25,new THREE.Vector3()));const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P4.flatMap(v=>[v.x,v.y,v.z]),3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,0,0,1,0],2));geo.setIndex([0,2,1,1,2,3]);
+ L.sh=(L.shafts||[]).map(([u0,v0,w0,u1,v1,w1,c,o],i)=>{const P4=[[u0-w0/2,v0],[u0+w0/2,v0],[u1-w1/2,v1],[u1+w1/2,v1]].map(([u,v])=>pScr(R,u,v,25,new THREE.Vector3()));const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P4.flatMap(v=>[v.x,v.y,v.z]),3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,0,0,1,0],2));geo.setIndex([0,2,1,1,2,3]);
   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:st,color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.renderOrder=-4;m.frustumCulled=false;g.add(m);return {m,o,ph:i*2.1}});
  // war table: a light on the map for every redeemed chapter, the current one pulses
- const T=L.table;L.tm=CH.map((c,i)=>{const a=-PI*.92+i*(PI*1.84/5),u=T.u+T.rx*Math.cos(a),v=T.v+T.ry*Math.sin(a)*.9,s=glow(0xffc060,.42,0);s.position.copy(pAt(R,u,v,v+(T.fv-T.v)));s.renderOrder=4;g.add(s);return s});
- L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));L.ashW=pW(R,L.ash.u,L.ash.fv);
+ const T=L.table;L.tm=!T?[]:CH.map((c,i)=>{const a=-PI*.92+i*(PI*1.84/5),u=T.u+T.rx*Math.cos(a),v=T.v+T.ry*Math.sin(a)*.9,s=glow(0xffc060,.42,0);s.position.copy(pAt(R,u,v,v+(T.fv-T.v)));s.renderOrder=4;g.add(s);return s});
+ L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));if(L.ash)L.ashW=pW(R,L.ash.u,L.ash.fv);if(L.angel)angelBuild(R,L);if(L.forge)L.forge.w=pW(R,L.forge.anvil[2],L.forge.anvil[3]);
  if(!LV.bub)LV.bub=$('murm')}
 const MURM={aldric:['Quiet tonight. I keep listening for the bell.','Branna. Does the fire sound softer to you?'],
  branna:['This fire lets you go. The forge never did.','Forty days without the sun. I stopped counting the cold ones.'],
@@ -1693,31 +1751,32 @@ function liveOff(){const L=LV;if(L.sit)sitEnd();if(L.capeV){L.capeV.capeU.a.valu
 function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;const h=HEROES[sel.h],V=SPR[h.id],hp=P?P.pos:null;SPRU.ct.value=tt;
  if(V&&V.capeU){const a=LV.rest||LV.sit?0:P&&P.moving?3.6:2.4;V.capeU.a.value+=(a-V.capeU.a.value)*Math.min(1,dt*3);V.capeU.f.value=V.back?1:0;LV.capeV=V}
  // candles flicker harder when brushed past; doors open onto darkness as the hero nears them
- L.lights.forEach((l,i)=>{let a=0;if(L.lw[i]&&hp){const d=Math.hypot(hp.x-L.lw[i].x,hp.z-L.lw[i].z);a=Math.max(0,1-d/1.4)}U.la.value[i]+=(a-U.la.value[i])*Math.min(1,dt*4)});
+ L.lights.forEach((l,i)=>{let a=0;if(L.lw[i]&&hp){const d=Math.hypot(hp.x-L.lw[i].x,hp.z-L.lw[i].z);a=Math.max(0,1-d/(L.lights[i][10]||1.4))}U.la.value[i]+=(a-U.la.value[i])*Math.min(1,dt*4)});
  (L.doors||[]).forEach((d,i)=>{let o=0;if(!d.rt)d.rt=RTG.find(q=>q.paint&&q.room===ROOMS.cur&&q.to===d.to);if(d.rt&&hp){const dd=Math.hypot(hp.x-d.rt.px,hp.z-d.rt.pz);o=Math.max(0,Math.min(1,(2.6-dd)/2))}if(ROOMS.busy&&d.o>.3)o=1;const was=d.o;d.o+=(o-d.o)*Math.min(1,dt*5);if(was<.18&&d.o>=.18&&tt-(LV.creak[d.to]||-9)>1.6){LV.creak[d.to]=tt;sfx('creak',.9)}U.dg.value[i].x=d.o});
  // Ashkeeper: stirs the hearth now and then (spark burst, light swell), hums when the hero is near
- LV.stirT-=dt;const A=L.ash;if(LV.stirT<=0){LV.stirT=13+Math.random()*12;LV.stir=1;L.eacc[A.emit]+=22;const d=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):9;sfx('stir',Math.max(.25,1-d/14))}
+ if(L.angel)angelTick(R,L,dt,tt,hp);if(L.forge)forgeTick(R,L,dt,tt,hp);if(L.shards)shardTick(R,L,dt,tt,hp);
+  if(L.ash){LV.stirT-=dt;const A=L.ash;if(LV.stirT<=0){LV.stirT=13+Math.random()*12;LV.stir=1;L.eacc[A.emit]+=22;const d=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):9;sfx('stir',Math.max(.25,1-d/14))}
  if(LV.stir>0)LV.stir=Math.max(0,LV.stir-dt*.8);U.lp.value[A.fire].w=L.lb[A.fire]*(1+LV.stir*1.4);{const ad=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):99;LV.ashN=(LV.ashN||0)+(Math.max(0,1-(ad-1)/2.5)-(LV.ashN||0))*Math.min(1,dt*2)}U.lp.value[A.light].w=L.lb[A.light]*(1+LV.stir*1.8+.25*Math.sin(tt*1.7)+LV.ashN*1.3);
- LV.humT-=dt;if(LV.humT<=0&&hp){LV.humT=9+Math.random()*7;if(Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z)<4)sfx('hum',.9)}
+ LV.humT-=dt;if(LV.humT<=0&&hp){LV.humT=9+Math.random()*7;if(Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z)<4)sfx('hum',.9)}}
  // fire crackle by distance
  let nd=99,nf=null;if(hp)for(const f of L.fw){const d=Math.hypot(hp.x-f.w.x,hp.z-f.w.z);if(d<nd){nd=d;nf=f}}
- if(Math.random()<dt*7)sfx('crackle',Math.max(.12,.7-nd/14));
+ if(L.fw.length&&Math.random()<dt*(L.crk||7))sfx('crackle',Math.max(.12,.7-nd/14));
  // v0.62: the bonfire leaps when the hero comes close (light swells, a rush of embers); the war table's candles flare as he nears it
  if(R===PROOM.hall){const lp0=hp&&nf&&nf.li===0?Math.max(0,Math.min(1,1-(nd-1.8)/2.2)):0;LV.leap=(LV.leap||0)+(lp0-(LV.leap||0))*Math.min(1,dt*3);U.lp.value[0].w=L.lb[0]*(1+.6*LV.leap);L.eacc[0]+=dt*L.emit[0].rate*1.5*LV.leap;
   if(LV.leap>.55&&!LV.leapS){LV.leapS=1;sfx('stir',.45)}else if(LV.leap<.2)LV.leapS=0;
   if(!LV.tabW)LV.tabW=pW(R,962,1155);const td=hp?Math.hypot(hp.x-LV.tabW.x,hp.z-LV.tabW.z):99;LV.tabN=(LV.tabN||0)+(Math.max(0,1-(td-2.9)/2)-(LV.tabN||0))*Math.min(1,dt*3);for(const i of [3,14,15])if(U.lp.value[i])U.lp.value[i].w=L.lb[i]*(1+.8*LV.tabN)}
  // embers
  L.emit.forEach((e,i)=>{L.eacc[i]+=dt*e.rate;while(L.eacc[i]>=1){L.eacc[i]--;const q=L.ep.find(o=>o.l<=0);if(!q)break;const b=L.eb[i];q.l=1.2+Math.random()*1.6;q.m=q.l;q.x=b.x+(Math.random()-.5)*e.sp;q.y=b.y+Math.random()*.3;q.z=b.z+(Math.random()-.5)*e.sp;q.vx=(Math.random()-.5)*.4;q.vz=(Math.random()-.5)*.4;q.vy=.9+Math.random()*1.1;q.s=Math.random()*9}});
- {const pa=L.em.geometry.attributes.position.array,ca=L.em.geometry.attributes.color.array;L.ep.forEach((q,i)=>{if(q.l>0){q.l-=dt;q.vx+=Math.sin(tt*3+q.s)*dt*.6;if(hp){const dx=q.x-hp.x,dz=q.z-hp.z,d=Math.hypot(dx,dz);if(d<1.3&&P.moving){const f=(1.3-d)*6*dt/(d+.1);q.vx+=dx*f;q.vz+=dz*f;q.vy+=.4*dt}}q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-dt*.6;q.vz*=1-dt*.6}
-  const a=q.l>0?Math.min(1,q.l/q.m*1.4)*(.7+.3*Math.sin(tt*20+q.s)):0;pa[i*3]=q.x;pa[i*3+1]=q.y;pa[i*3+2]=q.z;ca[i*3]=a;ca[i*3+1]=a*.55;ca[i*3+2]=a*.18});L.em.geometry.attributes.position.needsUpdate=L.em.geometry.attributes.color.needsUpdate=true}
+ {const pa=L.em.geometry.attributes.position.array,ca=L.em.geometry.attributes.color.array;L.ep.forEach((q,i)=>{if(q.l>0){q.l-=dt;q.vx+=Math.sin(tt*3+q.s)*dt*.6;if(q.gv)q.vy-=q.gv*dt;if(hp){const dx=q.x-hp.x,dz=q.z-hp.z,d=Math.hypot(dx,dz);if(d<1.3&&P.moving){const f=(1.3-d)*6*dt/(d+.1);q.vx+=dx*f;q.vz+=dz*f;q.vy+=.4*dt}}q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vx*=1-dt*.6;q.vz*=1-dt*.6}
+  const a=q.l>0?Math.min(1,q.l/q.m*1.4)*(.7+.3*Math.sin(tt*20+q.s)):0,qc=q.c||EMC;pa[i*3]=q.x;pa[i*3+1]=q.y;pa[i*3+2]=q.z;ca[i*3]=a*qc[0];ca[i*3+1]=a*qc[1];ca[i*3+2]=a*qc[2]});L.em.geometry.attributes.position.needsUpdate=L.em.geometry.attributes.color.needsUpdate=true}
  // dust motes drift and twinkle
- {const pa=L.du.geometry.attributes.position.array,ca=L.du.geometry.attributes.color.array;L.dp.forEach((q,i)=>{pa[i*3]=q.x+Math.sin(tt*.13+q.s)*.8;pa[i*3+1]=q.y+Math.sin(tt*.21+q.s*2)*.35;pa[i*3+2]=q.z+Math.cos(tt*.11+q.s)*.8;const a=q.b*(.35+.65*Math.max(0,Math.sin(tt*.7+q.s)))*.5;ca[i*3]=a;ca[i*3+1]=a*.85;ca[i*3+2]=a*.7});L.du.geometry.attributes.position.needsUpdate=L.du.geometry.attributes.color.needsUpdate=true}
+ {const pa=L.du.geometry.attributes.position.array,ca=L.du.geometry.attributes.color.array;L.dp.forEach((q,i)=>{pa[i*3]=q.x+Math.sin(tt*.13+q.s)*.8;pa[i*3+1]=q.y+Math.sin(tt*.21+q.s*2)*.35;pa[i*3+2]=q.z+Math.cos(tt*.11+q.s)*.8;const a=q.b*(.35+.65*Math.max(0,Math.sin(tt*.7+q.s)))*.5,dc=L.dustC||[1,.85,.7];ca[i*3]=a*dc[0];ca[i*3+1]=a*dc[1];ca[i*3+2]=a*dc[2]});L.du.geometry.attributes.position.needsUpdate=L.du.geometry.attributes.color.needsUpdate=true}
  // smoke
- for(const o of L.sm){o.l+=dt/7;if(o.l>1)o.l-=1;const y=o.l,s=o.s;s.position.set(L.sb.x+Math.sin(tt*.4+o.l*9)*.5*y,L.sb.y+y*4.2,L.sb.z+Math.cos(tt*.3+o.l*7)*.4*y);s.scale.setScalar(.8+y*2.6);s.material.opacity=.22*Math.sin(PI*y)}
+ for(const o of L.sm){const S0=o.S;o.l+=dt/(S0.sp||7);if(o.l>1)o.l-=1;const y=o.l,s=o.s;s.position.set(o.b.x+Math.sin(tt*.4+o.l*9)*.5*y,o.b.y+y*(S0.h||4.2),o.b.z+Math.cos(tt*.3+o.l*7)*.4*y);s.scale.setScalar(.8+y*2.6);s.material.opacity=(S0.o||.22)*Math.sin(PI*y)*(1+(S0.puff||0)*2)}
  // shafts shift slowly
  for(const o of L.sh)o.m.material.opacity=o.o*(.75+.25*Math.sin(tt*.07+o.ph)+.08*Math.sin(tt*.9+o.ph));
  // war table lights
- {const D=descS();let cur=-1;for(let i=0;i<6;i++)if(chOpen(i)&&!D.boss[BOSSES[i].id]){cur=i;break}L.tm.forEach((s,i)=>{const done=!!D.boss[BOSSES[i].id];s.visible=done||i===cur;s.material.color.set(done?0xffc060:0xff3a3a);s.material.opacity=done?.65*FLK(tt,i*.7):.35+.35*Math.sin(tt*3);s.scale.setScalar(done?.42:.5+.08*Math.sin(tt*3))})}
+ if(L.tm.length){const D=descS();let cur=-1;for(let i=0;i<6;i++)if(chOpen(i)&&!D.boss[BOSSES[i].id]){cur=i;break}L.tm.forEach((s,i)=>{const done=!!D.boss[BOSSES[i].id];s.visible=done||i===cur;s.material.color.set(done?0xffc060:0xff3a3a);s.material.opacity=done?.65*FLK(tt,i*.7):.35+.35*Math.sin(tt*3);s.scale.setScalar(done?.42:.5+.08*Math.sin(tt*3))})}
  // hero: fire-lit, shadow cast away from the nearest fire, dust from footsteps, resting by the fire
  if(V&&hp&&nf){const fl=FLK(tt,L.lights[nf.li].length?nf.li*.37+.11:0),near=Math.max(0,1-nd/8);SPRU.amb.value.multiplyScalar(1+near*(fl-.78)*1.1);
   if(!LV.sh0||LV.shV!==V){if(LV.shV&&LV.sh0){LV.shV.sh.scale.copy(LV.sh0);LV.shV.sh.rotation.y=0}LV.sh0=V.sh.scale.clone();LV.shV=V}
@@ -1732,6 +1791,72 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
  // souls murmur to each other now and then
  if(LIVE_TALK&&!LV.ms){LV.murmT-=dt;if(LV.murmT<=0){LV.murmT=17+Math.random()*16;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr&&!s.talk);if(ss.length>=2&&!SPK){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM[s.k][Math.floor(Math.random()*MURM[s.k].length)])}}}
  if(LV.ms){const m=LV.ms;m.t-=dt;const v=_pV.set(m.s.x,3.3,m.s.z).project(pcam);LV.bub.style.left=((v.x+1)/2*innerWidth)+'px';LV.bub.style.top=((1-v.y)/2*innerHeight)+'px';if(m.t<.8)LV.bub.style.opacity=0;if(m.t<=0||SPK){LV.bub.hidden=true;LV.bub.style.opacity=0;LV.ms=null}}}
+const EMC=[1,.55,.18];
+// ---------- v0.63 the Watcher: Alonzo's angel concept (art/pipeline/angel.py -> angel.webp) hovering over the Shrine's
+// rune circle. Rendering and sound only. It bobs and drifts a little toward the hero; its wings breathe; light runs
+// round its halo; the red void inside pulses; every eye blinks on its own clock, and the open ones track the hero
+// (each eye from where it sits, so they converge on him). When he comes near it rises, its eyes glow and it sings
+// (a choir chord); when he opens the Shrine it flares. Feathers and embers fall from it.
+// Eyes: [u,v,half-width,half-height,wounded] in angel.webp UV (y down); wounded eyes stay shut and only twitch.
+const ANG={ar:760/630,eyes:[[.3016,.3171,.054,.0263,0],[.6889,.3171,.0508,.0263,0],[.2913,.4855,.0524,.0263,0],[.6968,.4868,.0524,.0263,0],[.323,.6908,.0508,.0263,0],[.6706,.7118,.0492,.0289,1],
+  [.2317,.3914,.0238,.0197,0],[.1468,.4375,.0222,.0178,0],[.7579,.3882,.0254,.0184,0],[.4968,.5921,.019,.0158,0],[.496,.3342,.0127,.0092,0],[.8476,.4309,.0175,.0132,1]],ring:[.496,.4737,.21,.161]};
+const AN_FS=`uniform sampler2D map;uniform float t,near,fl;uniform vec4 eye[12];uniform vec4 es[12];uniform vec4 ring;varying vec2 vU;
+void main(){vec2 uv=vec2(vU.x,1.-vU.y);float ax=(uv.x-.5)*2.,wb=sin(t*1.3)*.016+sin(t*.53)*.006;uv.y+=wb*pow(abs(ax),1.7)*(1.+near*.6);uv.x-=sign(ax)*abs(wb)*.3*ax*ax;
+ vec4 c=texture2D(map,vec2(uv.x,1.-uv.y));
+ for(int i=0;i<12;i++){vec4 e=eye[i],s=es[i];vec2 d=(uv-e.xy)/e.zw;float r=length(d);if(r>=1.)continue;
+  float w=smoothstep(1.,.45,r);vec2 su=uv-s.yz*e.zw*.36*w;c=texture2D(map,vec2(su.x,1.-su.y));
+  c.rgb+=vec3(1.,.62,.18)*s.w*w*.45*smoothstep(.15,.5,c.r-c.b);
+  float lid=-1.15+2.3*s.x;if(d.y<lid){c.rgb=texture2D(map,vec2(uv.x,1.-(e.y-e.w*1.3))).rgb*.78;c.a=1.;}else if(s.x>.03&&d.y<lid+.18)c.rgb*=.3;}
+ float g=smoothstep(.08,.3,c.r-c.b)*step(.35,c.r);vec2 rd=(uv-ring.xy)/ring.zw;float ra=atan(rd.y,rd.x),rr=length(rd);
+ c.rgb+=vec3(1.,.86,.5)*g*(pow(max(0.,cos(ra-t*.9)),30.)+pow(max(0.,cos(ra+t*.6+2.)),40.)*.6)*smoothstep(.6,.92,rr)*smoothstep(1.3,1.02,rr)*(.7+near*.9);
+ float vd=step(.06,c.r)*step(c.g*2.3,c.r)*step(c.r,.55)*step(c.b*2.,c.r);c.rgb*=1.+vd*(.4+.4*sin(t*2.1)+near*.6);
+ c.rgb*=1.+near*.12;c.rgb+=vec3(1.,.9,.6)*fl*.55*c.a;if(c.a<.35)discard;gl_FragColor=vec4(c.rgb,1.);}`;
+let PQ=null;const pq=()=>PQ||(PQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(pr_,pu_,new THREE.Vector3().copy(pd_).negate())));
+function angelBuild(R,L){const A=L.angel,tex=new THREE.TextureLoader().load('angel.webp');tex.magFilter=THREE.NearestFilter;
+ const U={map:{value:tex},t:{value:0},near:{value:0},fl:{value:0},eye:{value:ANG.eyes.map(e=>new THREE.Vector4(e[0],e[1],e[2],e[3]))},es:{value:ANG.eyes.map(()=>new THREE.Vector4())},ring:{value:new THREE.Vector4(...ANG.ring)}};
+ const w=A.w/R.k,h=w*ANG.ar,m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:AN_FS}));
+ m.quaternion.copy(pq());m.renderOrder=1;R.g.add(m);const halo=glow(0xffe2a8,w*1.05,.18);halo.renderOrder=0;R.g.add(halo);const halo2=glow(0xff5a3a,w*.45,.2);halo2.renderOrder=0;R.g.add(halo2);
+ Object.assign(A,{m,U,W:w,H:h,halo,halo2,ft:pW(R,A.f[0],A.f[1]),dx:0,up:0,near:0,fl:0,singT:0,was:null,ey:ANG.eyes.map(e=>({b:e[4]?.92:0,bt:1+Math.random()*4,bk:0,lx:0,ly:0,jx:0,jy:0,jt:Math.random()*2,w:e[4]}))});
+ // falling feathers (soft white flecks) and embers
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(16*3),3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(16*3),3));
+ A.fp=new THREE.Points(geo,new THREE.PointsMaterial({size:6*Math.min(devicePixelRatio,2),sizeAttenuation:false,vertexColors:true,map:glowTex,transparent:true,depthWrite:false,fog:false}));A.fp.frustumCulled=false;A.fp.renderOrder=3;R.g.add(A.fp);
+ A.fq=Array.from({length:16},()=>({l:0,x:0,y:-9,z:0,s:0}));A.ft2=1}
+function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.value=tt;
+ const rel=hp?_pV.set(hp.x-A.ft.x,0,hp.z-A.ft.z):null,dist=rel?Math.hypot(rel.x,rel.z):99,sx=rel?rel.dot(pr_):0;
+ A.near+=((dist<3.6?1-Math.max(0,dist-1.2)/2.4:0)-A.near)*Math.min(1,dt*2.2);U.near.value=A.near;
+ if(hubPanel==='shrine'&&A.was!=='shrine'){A.fl=1;sfx('chime',.8);sfx('choir',1)}A.was=hubPanel;A.fl=Math.max(0,A.fl-dt*.7);U.fl.value=A.fl;
+ if(A.near>.6&&tt-A.singT>14){A.singT=tt;sfx('choir',.9)}
+ A.dx+=(Math.max(-.45,Math.min(.45,sx*.12))*(dist<7?1:0)-A.dx)*Math.min(1,dt*1.2);A.up+=(A.near*.28-A.up)*Math.min(1,dt*2);
+ const y=A.hover+.14*Math.sin(tt*1.05)+.05*Math.sin(tt*2.7)+A.up;A.m.position.set(A.ft.x,0,A.ft.z).addScaledVector(pr_,A.dx).addScaledVector(pu_,y+A.H/2);
+ A.halo.position.copy(A.m.position).addScaledVector(pd_,.05);A.halo.material.opacity=.14+.1*A.near+.25*A.fl+.04*Math.sin(tt*1.3);A.halo2.position.copy(A.m.position).addScaledVector(pu_,-A.H*.02).addScaledVector(pd_,.04);A.halo2.material.opacity=.16+.12*Math.sin(tt*2.1)+.15*A.near;
+ // eyes: each tracks the hero from where it sits; idle eyes wander; blinks on their own clocks; wounded eyes twitch
+ const ES=U.es.value;ANG.eyes.forEach((e,i)=>{const o=A.ey[i];
+  o.bt-=dt;if(o.w){o.b=.9+.08*Math.sin(tt*9+i)*(Math.random()<.02?1:0);if(o.bt<=0){o.bt=4+Math.random()*6;o.bk=.5}if(o.bk>0){o.bk-=dt;o.b=.62}}
+  else{if(o.bt<=0){o.bt=(A.near>.3?2.5:1.2)+Math.random()*4;o.bk=.2}if(o.bk>0){o.bk-=dt;const k=1-Math.abs(o.bk/.2*2-1);o.b=k}else o.b=Math.max(0,(1-A.near)*.12*(dist>7?1:0))}
+  o.jt-=dt;if(o.jt<=0){o.jt=.4+Math.random()*1.6;o.jx=(Math.random()-.5)*.35;o.jy=(Math.random()-.5)*.3}
+  let tx,ty;if(hp&&dist<9){const ew=_pT.copy(A.m.position).addScaledVector(pr_,(e[0]-.5)*A.W).addScaledVector(pu_,(.5-e[1])*A.H),hx=_pV.set(hp.x,1.2,hp.z).sub(ew),qx=hx.dot(pr_),qy=-hx.dot(pu_),l=Math.hypot(qx,qy)+1.2;tx=qx/l+o.jx*.3;ty=qy/l+o.jy*.3}
+  else{tx=Math.sin(tt*.31+i*1.7)*.6+o.jx;ty=Math.cos(tt*.23+i*2.3)*.35+o.jy}
+  o.lx+=(tx-o.lx)*Math.min(1,dt*7);o.ly+=(ty-o.ly)*Math.min(1,dt*7);const ll=Math.hypot(o.lx,o.ly);const s=ll>1?1/ll:1;ES[i].set(o.b,o.lx*s,o.ly*s,o.w?0:A.near*.9+A.fl)});
+ if(L.lights[A.light])U&&(L.U.lp.value[A.light].w=L.lb[A.light]*(1+.5*Math.sin(tt*1.05)+1.6*A.near+3*A.fl));
+ // feathers and embers fall from the wings
+ A.ft2-=dt;if(A.ft2<=0){A.ft2=(A.near>.4?.5:1.4)+Math.random()*1.2;const q=A.fq.find(o=>o.l<=0);if(q){const sd=Math.random()<.5?-1:1;q.l=q.m=3.5+Math.random()*2;const p0=_pT.copy(A.m.position).addScaledVector(pr_,sd*A.W*(.15+Math.random()*.3)).addScaledVector(pu_,-A.H*(.05+Math.random()*.3));q.x=p0.x;q.y=p0.y;q.z=p0.z;q.s=Math.random()*9;q.e=Math.random()<.35}}
+ {const pa=A.fp.geometry.attributes.position.array,ca=A.fp.geometry.attributes.color.array;A.fq.forEach((q,i)=>{if(q.l>0){q.l-=dt;q.y-=dt*(q.e?.55:.32);q.x+=Math.sin(tt*1.7+q.s)*dt*.35;q.z+=Math.cos(tt*1.3+q.s)*dt*.25;if(q.y<.05)q.l=0}
+  const a=q.l>0?Math.min(1,q.l/q.m*2)*Math.min(1,(q.m-q.l)*3):0;pa[i*3]=q.x;pa[i*3+1]=q.l>0?q.y:-9;pa[i*3+2]=q.z;if(q.e){ca[i*3]=a;ca[i*3+1]=a*.25;ca[i*3+2]=a*.12}else{ca[i*3]=a*.92;ca[i*3+1]=a*.9;ca[i*3+2]=a*.86}});A.fp.geometry.attributes.position.needsUpdate=A.fp.geometry.attributes.color.needsUpdate=true}
+ // a far bell, now and then
+ LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;bellToll(.16)}}
+// the memory shards: they float (sway kind 6), and chime and flare when the hero comes close
+function shardTick(R,L,dt,tt,hp){if(!L.shW)L.shW=L.shards.map(([li,u,v])=>({li,w:pW(R,u,v),t:-9}));for(const s of L.shW){if(!hp)continue;const d=Math.hypot(hp.x-s.w.x,hp.z-s.w.z);if(d<1.5&&tt-s.t>5){s.t=tt;sfx('chime',.55)}const f=Math.max(0,1-(tt-s.t)/1.6);L.U.lp.value[s.li].w=L.lb[s.li]*(1+2.5*f)}}
+// ---------- v0.63 the Forge's life: heartbeat furnace, pumping bellows, steam, and the anvil that rings by itself
+function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Math.sin(tt*2.4)),8)+.6*Math.pow(Math.max(0,Math.sin(tt*2.4-.5)),8);
+ const bs=L.sway[F.bel],bph=Math.sin(tt*bs[5]+bs[6]);if(F.bp!=null&&F.bp<0&&bph>=0){F.blow=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('bellows',Math.max(.2,1-d/8));L.eacc[0]+=6}F.bp=bph;F.blow=Math.max(0,(F.blow||0)-dt*.9);
+ U.lp.value[F.fur].w=L.lb[F.fur]*(1+.55*hb+.8*F.blow);
+ const br=!!(descS().gk||{}).branna;F.ht=(F.ht==null?4:F.ht)-dt;
+ if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.15,.75-d/10));const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);
+  for(let j=0;j<(br?18:12);j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=q.m=.35+Math.random()*.5;q.x=b.x;q.y=b.y;q.z=b.z;const a=Math.random()*PI*2,s=1.5+Math.random()*2.5;q.vx=Math.cos(a)*s;q.vz=Math.sin(a)*s;q.vy=1+Math.random()*2.5;q.gv=7;q.c=br&&j%2?[.75,.85,1]:[1,.75,.35];q.s=Math.random()*9}}
+ F.flash=Math.max(0,(F.flash||0)-dt*3);U.lp.value[F.li].w=L.lb[F.li]*(1+3*F.flash+(br?.25:0));
+ F.st=(F.st==null?6:F.st)-dt;const sm=L.sm.filter(o=>o.S===L.smoke[F.steam]);if(F.st<=0){F.st=9+Math.random()*7;F.puff=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('hiss',Math.max(.15,.7-d/10))}F.puff=Math.max(0,(F.puff||0)-dt*.6);L.smoke[F.steam].puff=F.puff;
+ // embers that leave the pool for a burst go back to the furnace's colour when they land
+ for(const q of L.ep)if(q.l<=0){q.gv=0;q.c=null}}
 function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
 function paintTick(dt,tt){
  const R=UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null,v=!!R;
@@ -1743,8 +1868,8 @@ function paintTick(dt,tt){
  S.fog.near=1e3;S.fog.far=2e3;SPRU.amb.value.setRGB(R.amb[0],R.amb[1],R.amb[2]);SPRU.rimCol.value.set(R.rim);SPRU.rimMix.value=.35;
  // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
  if(P&&Math.hypot(P.pos.x-R.ox,P.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);P.pos.set(w.x,0,w.z);P.face=s[2];hubPos.x=w.x;hubPos.z=w.z;hubPos.face=s[2];PAINT.snap=1}
- const por=innerWidth<innerHeight,ppu=por?(R===PROOM.hall?40:31):28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
- let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2}
+ const por=innerWidth<innerHeight,ppu=R.ppu?R.ppu[por?1:0]:por?(R===PROOM.hall?40:31):28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
+ let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2;const An=R.live&&R.live.angel;if(An&&An.near)ty+=An.near*(por?1.6:2.8)}
  const x0=-R.C[0]/R.k,x1=(R.W-R.C[0])/R.k,y0=-(R.bot-R.C[1])/R.k,y1=(R.C[1]-R.top)/R.k;
  tx=x1-x0<=2*hw?(x0+x1)/2:Math.max(x0+hw,Math.min(x1-hw,tx));ty=y1-y0<=2*hh?(y0+y1)/2:Math.max(y0+hh,Math.min(y1-hh,ty));
  const e=PAINT.snap?1:1-Math.exp(-5*dt);PAINT.snap=0;PAINT.cx+=(tx-PAINT.cx)*e;PAINT.cy+=(ty-PAINT.cy)*e;
@@ -1752,7 +1877,7 @@ function paintTick(dt,tt){
  _pT.set(R.ox,0,R.oz).addScaledVector(pr_,PAINT.cx).addScaledVector(pu_,PAINT.cy);pcam.position.copy(_pT).addScaledVector(pd_,-80);pcam.up.set(0,1,0);pcam.lookAt(_pT);pcam.updateMatrixWorld();
  for(const f of R.fxs){const u=f.userData,k=1+Math.sin(tt*(7+u.b)+u.b)*.1+Math.sin(tt*17+u.b*3)*.05;f.scale.set(u.s*k,u.s*k,1);f.material.opacity=.42+.12*Math.sin(tt*5+u.b)}
  for(const m of R.emb){const u=m.userData;u.p+=dt*.9;const y=(u.p%3)/3;m.position.set(u.x+Math.sin(u.p*3+u.x)*.35*y,.6+y*2.6,u.z+Math.cos(u.p*2.3)*.3*y);m.material.opacity=.9*(1-y)}
- liveTick(R,dt,tt);for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o,rd=P?Math.hypot(o.ring.position.x-P.pos.x,o.ring.position.z-P.pos.z):99,fade=R===PROOM.hall?Math.max(0,Math.min(1,(6-rd)/2.5)):1;o.ring.material.opacity=fade*(o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2))}}
+ liveTick(R,dt,tt);for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o,rd=P?Math.hypot(o.ring.position.x-P.pos.x,o.ring.position.z-P.pos.z):99,fade=Math.max(0,Math.min(1,(6-rd)/2.5));o.ring.material.opacity=fade*(o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2))}}
 function roomShow(){const on=roomsOn();for(const k in RDEF)RDEF[k].g.visible=on&&ROOMS.cur===k;hallDoors.visible=on;$('hquick').hidden=on;
  const R=inRoom()?RDEF[ROOMS.cur]:null;RL.intensity=R?1.25:0;RL2.intensity=R?.65:0;if(R){RL.color.set(R.lc);RL.position.set(R.ox+.6,4.3,R.oz-.8);RL2.color.set(R.lc);RL2.position.set(R.ox+R.b[0]+1.2,2.6,R.oz+R.b[3]-.4)}}
 function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;ROOMS.hold=1;ROOMS.walk={a:P.face,t:.3};talkEnd();hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx('echo',.5);
@@ -3885,7 +4010,7 @@ function upFx(dt){
 // ---------- redemption (v0.47): the first time a Descent boss falls, its soul leaves the body before the end screen.
 // Letterbox, a column of the boss's light, the soul rising as the body fades, then the caption. Tap to skip after a second.
 let ENDG=null;// v0.55 ending scenes: panels of text, tap to advance; the Last Bell rings and the screen turns to dawn
-function bellToll(){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;const t=c.currentTime,g=c.createGain();g.connect(c.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7);for(const [f,a] of [[110,1],[220,.6],[264,.35],[330,.3],[440,.2],[587,.12]]){const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f;og.gain.value=a*.4;o.connect(og);og.connect(g);o.start(t);o.stop(t+7)}}
+function bellToll(v){v=v||1;const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;const t=c.currentTime,g=c.createGain();g.connect(c.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5*v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7);for(const [f,a] of [[110,1],[220,.6],[264,.35],[330,.3],[440,.2],[587,.12]]){const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f;og.gain.value=a*.4;o.connect(og);og.connect(g);o.start(t);o.stop(t+7)}}
 function endingScene(k){const D=descS(),first=!D.end[k];D.fin.oath=1;D.end[k]=1;saveS();ENDG={k,i:-1,first};const e=$('endg');e.hidden=false;e.classList.remove('dawn');$('egt').textContent=ENDS[k].t;['egp','egt','egh'].forEach(x=>$(x).classList.remove('on'));$('hud').classList.remove('on');$('ctl').classList.remove('on');setTimeout(()=>e.classList.add('on'),50);setTimeout(endNext,1600)}
 function endNext(){if(!ENDG)return;const E=ENDS[ENDG.k],p=$('egp');ENDG.i++;if(ENDG.i<E.p.length){p.classList.remove('on');$('egh').classList.remove('on');setTimeout(()=>{if(!ENDG)return;p.textContent=E.p[ENDG.i];p.classList.add('on');if(ENDG.k==='bell'){if(E.p[ENDG.i]==='Once is enough.'){bellToll();G.shake=.4}if(ENDG.i===4)$('endg').classList.add('dawn')}setTimeout(()=>ENDG&&$('egh').classList.add('on'),1200)},ENDG.i?700:0)}else if(ENDG.i===E.p.length){p.classList.remove('on');$('egh').classList.remove('on');setTimeout(()=>{if(!ENDG)return;p.textContent='';$('egt').classList.add('on');$('egh').textContent='Tap to return to the Hollow Rest';$('egh').classList.add('on')},900)}else{const e=$('endg');e.classList.remove('on');ENDG=null;setTimeout(()=>{e.hidden=true;$('egh').textContent='Tap to continue';toMenu()},1200)}}
 $('endg').addEventListener('click',()=>{if(ENDG&&$('egh').classList.contains('on'))endNext()});

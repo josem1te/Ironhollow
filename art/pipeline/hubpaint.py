@@ -20,7 +20,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REF = os.path.join(ROOT, 'art', 'reference')
 GAME = os.path.join(ROOT, 'game')
 
-IDS = {'hall'}
+IDS = {'hall', 'shrine', 'forge'}
+
+
+
+def pew(n, tl, tr, br, bl, k=3):
+    """a long diagonal pew cut into k pieces along its length, each with its own foot on the pew's front edge, so a hero
+    beside one end sorts against that end and not the far one (v0.63)"""
+    L = lambda a, b, s: (round(a[0] + (b[0] - a[0]) * s), round(a[1] + (b[1] - a[1]) * s))
+    out = {}
+    for i in range(k):
+        s0, s1 = i / k, (i + 1) / k
+        poly = [L(tl, tr, s0), L(tl, tr, s1), L(bl, br, s1), L(bl, br, s0)]
+        fx, fy = L(bl, br, (s0 + s1) / 2)
+        out['%s%d' % (n, i)] = (poly, (fx, fy - 8))
+    return out
 # chairs that face the camera are split at the seat: the part below seat y (seat front and arms) becomes its own
 # cut-out <name>f standing at the chair's front edge, so a seated hero is drawn between the chair's back and its arms
 SPLIT = {'hall': {'chair1': (884, (505, 946)), 'chair2': (862, (581, 926)), 'chair3': (878, (752, 938))}}
@@ -41,6 +55,30 @@ ROOMS = {
         'stool3': ([(1125,1118),(1150,1108),(1176,1118),(1176,1175),(1150,1183),(1125,1175)], (1150,1162)),
         'ashkeeper': ([(250,908),(275,905),(292,925),(300,960),(310,1010),(308,1066),(268,1072),(226,1066),(224,1010),(232,960),(240,925)], (265,1064)),
         'sidetable': ([(428,940),(458,935),(460,922),(474,922),(480,940),(482,975),(470,1000),(432,1000)], (455,988)),
+    }),
+    # v0.63: the Shrine and Forge paintings with their knight removed (art/pipeline/inpaint.py; masks in clean_rooms.py)
+    'shrine': ('shrine-room-clean.webp', dict(
+        **pew('pewL1', (313, 1273), (560, 1175), (562, 1305), (315, 1398)),
+        **pew('pewL2', (420, 1345), (670, 1245), (670, 1372), (422, 1478)),
+        **pew('pewL3', (530, 1455), (773, 1330), (775, 1452), (532, 1562)),
+        **pew('pewR1', (777, 1050), (1013, 950), (1013, 1075), (777, 1155)),
+        **pew('pewR2', (877, 1125), (1125, 1027), (1125, 1150), (877, 1255)),
+        **pew('pewR3', (993, 1205), (1240, 1100), (1240, 1230), (993, 1315)),
+        brazier=([(1086, 1290), (1120, 1280), (1156, 1292), (1156, 1352), (1120, 1362), (1086, 1352)], (1120, 1352)),
+        ctable=([(732, 1440), (760, 1428), (795, 1440), (795, 1498), (760, 1505), (732, 1498)], (762, 1500)),
+        rail=([(625, 1595), (930, 1488), (960, 1490), (990, 1532), (990, 1600), (660, 1712), (615, 1672)], (820, 1615)),
+        post=([(1212, 1395), (1260, 1385), (1292, 1405), (1292, 1510), (1240, 1520), (1212, 1500)], (1252, 1510)),
+    )),
+    'forge': ('forge-room-clean.webp', {
+        'anvil': ([(502,1090),(540,1040),(600,1008),(690,1018),(714,1080),(714,1228),(650,1256),(560,1252),(500,1226),(498,1150)], (606,1240)),
+        'barrel': ([(936,1075),(950,1035),(1000,1022),(1072,1028),(1116,1048),(1124,1100),(1124,1226),(1080,1264),(1000,1268),(944,1242),(934,1170)], (1030,1252)),
+        'grind': ([(98,1272),(140,1228),(242,1232),(302,1280),(306,1392),(252,1412),(108,1402)], (205,1398)),
+        'crate': ([(298,1430),(372,1398),(447,1430),(447,1502),(376,1534),(298,1506)], (372,1524)),
+        'barrel2': ([(406,1480),(455,1462),(502,1480),(502,1562),(455,1578),(408,1562)], (455,1572)),
+        'barrel3': ([(503,1460),(540,1448),(580,1462),(580,1522),(540,1532),(503,1522)], (541,1530)),
+        'ingots': ([(518,1540),(580,1512),(648,1545),(642,1602),(580,1618),(520,1592)], (582,1608)),
+        'bucket': ([(398,995),(440,978),(484,995),(484,1062),(440,1078),(398,1062)], (441,1072)),
+        'bench': ([(1018,880),(1060,818),(1376,846),(1376,1162),(1298,1166),(1036,1104)], (1190,1150)),
     }),
     'armory': ('armory-room-concept.webp', {
         'mirror': ([(625,860),(650,800),(700,795),(760,800),(790,860),(790,1130),(745,1150),(640,1130),(625,1060)], (705,1105)),
@@ -63,12 +101,14 @@ for room, (src, occ) in ROOMS.items():
     rects = []
     ids = room in IDS
     items = sorted(occ.items(), key=lambda kv: kv[1][1][1]) if ids else list(occ.items())
+    # ids are steps of 16, smaller when a room has more than 15 cut-outs so every id still fits in the 8-bit alpha
+    stp = min(16, 250 // (len(items) + len(SPLIT.get(room, {})))) if ids else 16
     for i, (name, (poly, foot)) in enumerate(items):
-        d.polygon(poly, fill=(i + 1) * 16 if ids else 255)
+        d.polygon(poly, fill=(i + 1) * stp if ids else 255)
         xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
         e = {'n': name, 'r': [min(xs), min(ys), max(xs), max(ys)], 'f': list(foot)}
         if ids:
-            e['id'] = (i + 1) * 16
+            e['id'] = (i + 1) * stp
         rects.append(e)
     nxt = len(items) + 1
     for name, (sy, foot) in SPLIT.get(room, {}).items() if ids else []:
@@ -76,8 +116,8 @@ for room, (src, occ) in ROOMS.items():
         px = mask.load()
         for y in range(sy, r[3] + 1):
             for x in range(r[0], r[2] + 1):
-                if px[x, y] == cid: px[x, y] = nxt * 16
-        rects.append({'n': name + 'f', 'r': [r[0], sy, r[2], r[3]], 'f': list(foot), 'id': nxt * 16}); nxt += 1
+                if px[x, y] == cid: px[x, y] = nxt * stp
+        rects.append({'n': name + 'f', 'r': [r[0], sy, r[2], r[3]], 'f': list(foot), 'id': nxt * stp}); nxt += 1
     fg = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     fg.paste(im, (0, 0), mask.point(lambda a: 255 if a else 0))
     if ids:
