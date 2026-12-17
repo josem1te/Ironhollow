@@ -176,7 +176,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #stamp{position:fixed;left:0;right:0;top:38%;text-align:center;z-index:4;pointer-events:none;font:900 clamp(38px,8vw,72px) Cinzel,serif;color:var(--gold);text-shadow:0 0 30px rgba(232,194,90,.6);opacity:0;transition:opacity .5s}
 /* v0.47 redemption scene: letterbox bars, then the caption */
 #red{position:fixed;inset:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(12vh + 14px);text-align:center;cursor:pointer}
-#red[hidden]{display:none}#endg{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#000;opacity:0;transition:opacity 2s,background 6s}#endg.on{opacity:1}#endg[hidden]{display:none}#endg.dawn{background:linear-gradient(#2a3a5a 0%,#c87a4a 62%,#f0c07a 100%)}#endg .eg{max-width:620px;padding:0 22px}#endg p{margin:0;font:italic 600 clamp(18px,3.2vw,26px)/1.45 Cinzel,serif;color:#e8e0d0;text-shadow:0 2px 12px #000;opacity:0;transition:opacity 1.2s}#endg p.on{opacity:1}#endg h2{display:none;margin:0;font:900 clamp(36px,8vw,68px) Cinzel,serif;color:var(--gold);text-shadow:0 0 30px rgba(232,194,90,.6)}#endg h2.on{display:block;animation:egf 2.4s}@keyframes egf{from{opacity:0}to{opacity:1}}#endg em{display:block;margin-top:18px;font:12px Inter,sans-serif;color:#a8a098;font-style:normal;opacity:0;transition:opacity 1s}#endg em.on{opacity:.8}
+#red[hidden]{display:none}#rfade{position:fixed;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity .36s}#rfade.on{opacity:1;pointer-events:auto}.hquick[hidden]{display:none}#endg{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#000;opacity:0;transition:opacity 2s,background 6s}#endg.on{opacity:1}#endg[hidden]{display:none}#endg.dawn{background:linear-gradient(#2a3a5a 0%,#c87a4a 62%,#f0c07a 100%)}#endg .eg{max-width:620px;padding:0 22px}#endg p{margin:0;font:italic 600 clamp(18px,3.2vw,26px)/1.45 Cinzel,serif;color:#e8e0d0;text-shadow:0 2px 12px #000;opacity:0;transition:opacity 1.2s}#endg p.on{opacity:1}#endg h2{display:none;margin:0;font:900 clamp(36px,8vw,68px) Cinzel,serif;color:var(--gold);text-shadow:0 0 30px rgba(232,194,90,.6)}#endg h2.on{display:block;animation:egf 2.4s}@keyframes egf{from{opacity:0}to{opacity:1}}#endg em{display:block;margin-top:18px;font:12px Inter,sans-serif;color:#a8a098;font-style:normal;opacity:0;transition:opacity 1s}#endg em.on{opacity:.8}
 #red::before,#red::after{content:'';position:absolute;left:0;right:0;height:0;background:#000;transition:height .9s ease}
 #red::before{top:0}#red::after{bottom:0}
 #red.on::before,#red.on::after{height:11vh}
@@ -291,7 +291,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -343,7 +343,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div class="arBody"><div class="arList" id="arList"></div><div class="arStage" id="arStage"><span>Drag to rotate</span></div><div class="arInfo" id="arInfo"></div></div>
 </div>
 <div class="ov" id="rest" hidden><div class="in" style="text-align:center;max-width:760px"><h1 style="color:var(--gold)">Rest</h1><p class="sub" id="rs" style="margin:8px auto 0"></p><div class="boons" id="boons"></div></div></div>
-<div id="intro" hidden><h2 id="iname"></h2><p id="ititle"></p><p id="iarena"></p><p id="ilore" style="max-width:520px;margin:6px auto 0;font-style:italic;opacity:.8;font-size:14px;padding:0 16px"></p><small>Tap to skip</small></div><div id="red" hidden><div class="rt"><small id="rdn"></small><h2>Redeemed</h2><p id="rds"></p><em>Tap to continue</em></div></div><div id="endg" hidden><div class="eg"><p id="egp"></p><h2 id="egt"></h2><em id="egh">Tap to continue</em></div></div><div id="stamp"></div><div id="cue">Riposte · attack now</div><div id="dyl"></div>
+<div id="intro" hidden><h2 id="iname"></h2><p id="ititle"></p><p id="iarena"></p><p id="ilore" style="max-width:520px;margin:6px auto 0;font-style:italic;opacity:.8;font-size:14px;padding:0 16px"></p><small>Tap to skip</small></div><div id="red" hidden><div class="rt"><small id="rdn"></small><h2>Redeemed</h2><p id="rds"></p><em>Tap to continue</em></div></div><div id="endg" hidden><div class="eg"><p id="egp"></p><h2 id="egt"></h2><em id="egh">Tap to continue</em></div></div><div id="rfade"></div><div id="stamp"></div><div id="cue">Riposte · attack now</div><div id="dyl"></div>
 <div class="ov" id="end" hidden><div class="in"><h1 id="eh">You died</h1><p class="sub" id="es" style="margin:8px auto 0"></p><p id="eline" style="margin:8px auto 0;max-width:520px;font:italic 15px Cinzel,serif;color:#d8d0c0;opacity:.85"></p><div class="stats" id="est"></div><div class="row" id="erow"></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
@@ -1425,13 +1425,126 @@ function hubSigils(){const f=felledSet();for(const s of hubFx.sigils.concat(hall
  for(const p of hallFx.pins){const b=BOSSES[p.i],on=!!f[b.id];p.on=on;p.m.color.set(on?b.col:0x3a3438);p.m.emissive.set(on?b.col:0);p.m.emissiveIntensity=on?.6:0;p.g.material.color.set(b.col);p.g.material.opacity=on?.7:0;
   if(p.ls){let s=null;for(let j=TIERS.length-1;j>=0&&s==null;j--){const a=bestGr(b.id,j,false),c=bestGr(b.id,j,true);if(a!=null||c!=null)s=Math.max(a??-1,c??-1)}
    p.ls.visible=s!=null;if(s!=null&&p.lg!==grL(s)){p.lg=grL(s);const x=p.lc.getContext('2d');x.clearRect(0,0,32,32);x.font='bold 26px Silkscreen,monospace';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#120a0c';x.strokeText(p.lg,16,17);x.fillStyle={S:'#ffd65a',A:'#9dffb6',B:'#8ac8ff',C:'#b8aab0'}[p.lg];x.fillText(p.lg,16,17);p.lt.needsUpdate=true}}}}
+// v0.56 hub rooms (§27a, shells only): five rooms off the Great Hall. Each room is built once, far from the hall (RDEF ox/oz),
+// and shown one at a time; a door fades the hero across. The hall's Forge, Shrine and War table stations move into their rooms
+// (st.roomAt); the Armory and the Cast lineup get new stations (RTG). Two shared lights (RL, RL2) move to the current room, so the
+// light count never changes and no shader recompiles on a door. "Hub rooms" in Settings (ROOMS.on, ih56-rooms) turns it all off.
+const ROOMS={on:true,cur:'hall',busy:0};try{if(localStorage.getItem('ih56-rooms')==='off')ROOMS.on=false}catch(e){}
+const roomsOn=()=>ROOMS.on&&HUBART.mode==='hall',inRoom=()=>roomsOn()&&ROOMS.cur!=='hall';
+const RDEF={
+ armory:{n:'Armory',css:'#d8b878',ox:-60,oz:0,b:[-5.6,5.6,-4.4,3.6],door:-3,lc:0xffc890,pal:[0x3a3438,0x2c262a,0x5e565c,0x3a3230,0x302a28],seed:3},
+ forge:{n:'Forge',css:'#ff7a2a',ox:60,oz:0,b:[-5.6,5.6,-4.4,3.6],door:-3,lc:0xff7a3a,pal:[0x3e3430,0x241c1a,0x52463e,0x2e2622,0x26201c],seed:5},
+ war:{n:'War table',css:'#ff4a5a',ox:0,oz:-60,b:[-5.6,5.6,-4.4,3.6],door:-3,lc:0xffb070,pal:[0x46403e,0x2a2426,0x5a524c,0x382e2c,0x2e2624],seed:9},
+ shrine:{n:'Shrine',css:'#7ab4ff',ox:0,oz:60,b:[-5.6,5.6,-4.4,3.6],door:-3,lc:0x8ab0ff,pal:[0x3c4048,0x22262e,0x50566a,0x2c3038,0x262a30],seed:13},
+ cast:{n:'Cast lineup',css:'#c8c0d0',ox:60,oz:60,b:[-8.6,8.6,-2,2.2],door:-6,lc:0xe0d0f0,pal:[0x44403e,0x2a2624,0x5c5650,0x36302e,0x2c2826],seed:17,torch:[-3.4,8]}};
+// doors in the hall: x,z,ry place the frame (its front faces the camera); px,pz is where the prompt shows; sx,sz,sf the spawn on return
+const HDOORS=[{to:'war',sign:1,x:0,z:HALL.wallN+.78,ry:0,px:0,pz:-7.35,sx:0,sz:-6.4,sf:0},
+ {to:'armory',x:HALL.wallW+.03,z:1,ry:PI/2,px:-8.7,pz:1,sx:-7.7,sz:1,sf:PI/2},
+ {to:'cast',x:6.1,z:HALL.wallN+.03,ry:0,px:6.1,pz:-7.35,sx:6.1,sz:-6.4,sf:0},
+ {to:'forge',x:9.95,z:1.2,ry:PI/2,px:8.75,pz:1.2,sx:7.8,sz:1.2,sf:-PI/2,stub:1},
+ {to:'shrine',x:1,z:7.05,ry:0,px:1,pz:5.95,sx:1,sz:5,sf:PI,stub:1}];
+const RTG=[],hallDoors=new THREE.Group();hallG.add(hallDoors);
+const RL=new THREE.PointLight(0xffc890,0,16,1.4),RL2=new THREE.PointLight(0xffc890,0,12,1.6);hubG.add(RL,RL2);
+function signTex(label,css){const c=document.createElement('canvas');c.width=512;c.height=144;const x=c.getContext('2d'),tx=new THREE.CanvasTexture(c);
+ const draw=()=>{x.clearRect(0,0,512,144);x.fillStyle='#2a1a10';x.fillRect(6,6,500,132);x.strokeStyle='#8a6a2a';x.lineWidth=6;x.strokeRect(10,10,492,124);
+  x.fillStyle=css;x.beginPath();x.arc(60,72,17,0,PI*2);x.fill();let fs=56;x.font=`700 ${fs}px Cinzel, serif`;const L=label.toUpperCase();while(x.measureText(L).width>392&&fs>26){fs-=2;x.font=`700 ${fs}px Cinzel, serif`}
+  x.fillStyle='#ecdcb4';x.textAlign='center';x.textBaseline='middle';x.fillText(L,290,77);tx.needsUpdate=true};
+ draw();if(document.fonts&&document.fonts.load)document.fonts.load('700 56px Cinzel').then(draw).catch(()=>{});return tx}
+const DM={st:M(0x5e565c,{roughness:.95}),dk:M(0x2c262a,{roughness:1}),wd:M(0x3a2414,{roughness:1}),wdD:M(0x24170e,{roughness:1}),ir:M(0x2e2e34,{roughness:.45,metalness:.6})};
+function makeDoor(par,x,z,ry,label,css,o){o=o||{};const d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=ry;par.add(d);const H=2.6;
+ if(!o.sign){for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(.42,H,.5),DM.st,sx*1.12,H/2,.12,d);mesh(new THREE.BoxGeometry(.58,.24,.62),DM.dk,sx*1.12,.12,.12,d);
+   const a=mesh(new THREE.BoxGeometry(.36,1.45,.48),DM.st,sx*.6,H+.4,.12,d);a.rotation.z=sx*.84;if(o.stub)mesh(new THREE.BoxGeometry(1.1,1.5+(sx>0?.4:0),.5),DM.dk,sx*1.95,(1.5+(sx>0?.4:0))/2,.1,d)}
+  mesh(new THREE.BoxGeometry(.34,.34,.5),DM.dk,0,H+.86,.12,d);mesh(new THREE.BoxGeometry(1.84,H,.08),DM.wd,0,H/2,.03,d);
+  for(const px of [-.46,0,.46])mesh(new THREE.BoxGeometry(.035,H-.1,.1),DM.wdD,px,H/2,.06,d);for(const py of [.6,H-.75])mesh(new THREE.BoxGeometry(1.72,.09,.1),DM.ir,0,py,.08,d);
+  mesh(new THREE.TorusGeometry(.1,.025,5,10),DM.ir,.55,1.15,.11,d);const gl=glow(0xffb060,1.7,.3);gl.position.set(0,.12,.45);d.add(gl)}
+ const sy=o.sign?4.3:H-.36,sz=o.sign?.1:.13;if(o.sign)for(const sx of [-.55,.55])mesh(new THREE.BoxGeometry(.04,.7,.04),DM.ir,sx,sy+.55,sz,d);
+ mesh(new THREE.BoxGeometry(1.5,.46,.05),DM.wd,0,sy,sz-.03,d);const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.42,.4),new THREE.MeshBasicMaterial({map:signTex(label,css)}));sg.position.set(0,sy,sz);d.add(sg);return d}
+function roomRing(g,x,z,css){const r=new THREE.Mesh(new THREE.RingGeometry(.7,.82,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(css),transparent:true,opacity:.3,depthWrite:false}));r.position.set(x,.05,z);g.add(r);return r}
+function roomShell(k){const R=RDEF[k],g=new THREE.Group();g.position.set(R.ox,0,R.oz);g.visible=false;hubG.add(g);R.g=g;R.sol=[];R.fx=[];
+ const [x0,x1,z0,z1]=R.b,wn=z0-.85,ww=x0-.85,XA=ww-.2,XB=x1+1.4,ZA=wn-.2,ZB=z1+1.4,WH=5.8,c=R.pal;
+ const wallM=M(c[0],{roughness:1}),wallD=M(c[1],{roughness:1}),trim=M(c[2],{roughness:.95}),fA=M(c[3],{roughness:1}),fB=M(c[4],{roughness:1});
+ const ub=new THREE.BoxGeometry(1,1,1),mx=new THREE.Object3D(),inst=(geo,mat,n)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m},
+  put=(m,x,y,z,sx,sy,sz,ry)=>{mx.position.set(x,y,z);mx.rotation.set(0,ry||0,0);mx.scale.set(sx,sy,sz);mx.updateMatrix();m.setMatrixAt(m.count++,mx.matrix)};
+ const base=mesh(new THREE.PlaneGeometry(70,70).rotateX(-PI/2),M(0x100c0e,{roughness:1}),0,-.01,0,g);base.castShadow=false;base.receiveShadow=true;
+ let sd=R.seed;const rnd=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+ const tA=inst(ub,fA,160),tB=inst(ub,fB,160);for(let x=XA+.8;x<XB;x+=1.5)for(let z=ZA+.8;z<ZB;z+=1.5){const tt=((Math.round(x/1.5)+Math.round(z/1.5))&1)?tA:tB;if(tt.count<160)put(tt,x+(rnd()-.5)*.04,.015,z,1.43,.03,1.43,(rnd()-.5)*.03)}
+ const walls=inst(ub,wallM,2),bands=inst(ub,wallD,6),cs=inst(ub,trim,14);
+ put(walls,(XA+XB)/2,WH/2,wn-.5,XB-XA,WH,1);put(walls,ww-.5,WH/2,(ZA+ZB)/2,1,WH,ZB-ZA);
+ put(bands,(XA+XB)/2,WH-.2,wn+.05,XB-XA,.4,.3);put(bands,ww+.05,WH-.2,(ZA+ZB)/2,.3,.4,ZB-ZA);put(bands,(XA+XB)/2,.25,wn+.05,XB-XA,.5,.3);put(bands,ww+.05,.25,(ZA+ZB)/2,.3,.5,ZB-ZA);
+ put(bands,(XA+XB)/2,.3,ZB,XB-XA,.6,.8);put(bands,XB,.3,(ZA+ZB)/2,.8,.6,ZB-ZA);
+ for(let x=XA+1;x<XB-.6;x+=3.6){if(Math.abs(x-R.door)<1.9)continue;put(cs,x,WH/2,wn+.12,.7,WH,.7)}for(let z=ZA+1;z<ZB-.6;z+=3.6)put(cs,ww+.12,WH/2,z,.7,WH,.7);
+ for(const tx of R.torch||[R.door+2.5,x1-1.2]){const f=glow(0xff8a3a,.7,.9);f.position.set(tx,3.1,wn+.52);g.add(f);f.userData.b=rnd()*9;R.fx.push(f);mesh(new THREE.BoxGeometry(.1,.45,.1),DM.ir,tx,2.75,wn+.38,g).rotation.x=.5}
+ makeDoor(g,R.door,wn+.03,0,'Great Hall','#e8c25a');
+ RTG.push({to:'hall',room:k,n:'Great Hall',s:'Return',css:'#e8c25a',px:R.ox+R.door,pz:R.oz+z0+.15});
+ return {g,ub,inst,put,rnd,wn,ww,WH,trim,wallD}}
+const W_=(R,x,z,r)=>R.sol.push({x:x,z:z,r:r});
+// ARMORY: racks of weapons on the west wall, two armour stands, a round platform in the middle (the station)
+{const R=RDEF.armory,S_=roomShell('armory'),g=S_.g,steel=M(0x9aa0aa,{roughness:.35,metalness:.7}),wood=M(0x3e2818,{roughness:1}),gold=M(0x8a6a2a,{roughness:.6,metalness:.4}),cloth=M(0x5a1418,{roughness:1,side:THREE.DoubleSide});
+ const pf=mesh(new THREE.CylinderGeometry(1.2,1.3,.2,28),S_.trim,1.4,.1,-.6,g);pf.castShadow=false;pf.receiveShadow=true;const pr=new THREE.Mesh(new THREE.RingGeometry(1.0,1.1,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xc8a050,transparent:true,opacity:.7}));pr.position.set(1.4,.21,-.6);g.add(pr);
+ const gl=glow(0xffd090,2.6,.07);gl.position.set(1.4,.3,-.6);g.add(gl);
+ RTG.push({id:'armory',room:'armory',n:'Armory',s:'Class, gear and colours',css:R.css,px:R.ox+1.4,pz:R.oz-.6,ring:pr,rOp:1});
+ for(const z of [-3.2,-.4,2.2]){const x=S_.ww+.4;for(const dz of [-1,1])mesh(new THREE.BoxGeometry(.12,2.2,.12),wood,x,1.1,z+dz*1.05,g);for(const y of [.5,1.9])mesh(new THREE.BoxGeometry(.14,.1,2.3),wood,x+.05,y,z,g);
+  for(let i=0;i<5;i++){const wz=z-.8+i*.4,kind=(i+Math.round(z))%3;if(kind===1){mesh(new THREE.BoxGeometry(.05,2.4,.05),wood,x+.14,1.25,wz,g);mesh(new THREE.ConeGeometry(.07,.32,4),steel,x+.14,2.58,wz,g)}
+   else if(kind===2){mesh(new THREE.BoxGeometry(.06,1.5,.06),wood,x+.14,.9,wz,g);mesh(new THREE.BoxGeometry(.05,.38,.3),steel,x+.14,1.55,wz+.12,g)}
+   else{mesh(new THREE.BoxGeometry(.05,1.45,.12),steel,x+.14,1.15,wz,g);mesh(new THREE.BoxGeometry(.07,.06,.34),gold,x+.14,.45,wz,g);mesh(new THREE.BoxGeometry(.06,.3,.06),wood,x+.14,.28,wz,g)}}}
+ for(const sx of [3.2,4.8]){const z=S_.wn+.75;mesh(new THREE.BoxGeometry(.6,.1,.6),wood,sx,.05,z,g);mesh(new THREE.BoxGeometry(.08,1.2,.08),wood,sx,.6,z,g);mesh(new THREE.BoxGeometry(.66,.78,.38),steel,sx,1.5,z,g);
+  for(const s of [-1,1])mesh(new THREE.SphereGeometry(.2,8,6),steel,sx+s*.38,1.82,z,g);mesh(new THREE.CylinderGeometry(.19,.21,.36,10),steel,sx,2.15,z,g);mesh(new THREE.BoxGeometry(.26,.05,.05),DM.ir,sx,2.15,z+.2,g);W_(R,R.ox+sx,R.oz+z,.45)}
+ const b=mesh(new THREE.PlaneGeometry(1.1,2.6),cloth,1.4,3.6,S_.wn+.1,g);b.castShadow=false}
+// FORGE: the Forge station's hearth, anvil and smith move in; bellows, a coal heap and ember light around them
+HUBST.find(s=>s.id==='forge').roomAt={x:RDEF.forge.ox+.8,z:RDEF.forge.oz-3.05,ry:0};
+{const R=RDEF.forge,S_=roomShell('forge'),g=S_.g,leather=M(0x4a2a18,{roughness:1}),coal=M(0x1a1412,{roughness:1,emissive:0x5a1a06,emissiveIntensity:.5});
+ W_(R,R.ox+.8,R.oz-3.05,1.25);
+ const bw=mesh(new THREE.BoxGeometry(.95,.34,.62),leather,-1.7,.5,-4.15,g);bw.rotation.z=.12;mesh(new THREE.ConeGeometry(.1,.5,6).rotateZ(-PI/2),DM.ir,-1.05,.48,-4.15,g);mesh(new THREE.BoxGeometry(.12,.7,.12),DM.wd,-1.95,.35,-4.15,g);W_(R,R.ox-1.7,R.oz-4.15,.55);
+ for(let i=0;i<14;i++){const s=.15+S_.rnd()*.18;mesh(new THREE.DodecahedronGeometry(s,0),coal,3.6+(S_.rnd()-.5)*1.1,s*.6,-4+(S_.rnd()-.5)*.8,g)}W_(R,R.ox+3.6,R.oz-4,.7);
+ const fg=glow(0xff5a1a,7,.22);fg.position.set(.8,.25,-2.2);g.add(fg);
+ for(let i=0;i<10;i++){const m=glow(0xff8a3a,.08,.8);m.userData={p:S_.rnd()*9,x:.8+(S_.rnd()-.5)*1.6,z:-3.6+S_.rnd()*.8};g.add(m);R.fx.push(m);m.userData.mote=1}}
+// WAR TABLE: the round table moves in; maps on the walls, candle stands, banners
+HUBST.find(s=>s.id==='gate').roomAt={x:RDEF.war.ox+.8,z:RDEF.war.oz-.9,ry:0,reach:2.1,n:'War table'};
+{const R=RDEF.war,S_=roomShell('war'),g=S_.g,parch=M(0x8a7a58,{roughness:1}),ink=new THREE.MeshBasicMaterial({color:0x3a2a1a}),cloth=M(0x5a1418,{roughness:1,side:THREE.DoubleSide});
+ W_(R,R.ox+.8,R.oz-.9,1.85);
+ const map=(x,y,z,ry,w,h)=>{const m=new THREE.Group();m.position.set(x,y,z);m.rotation.y=ry;g.add(m);mesh(new THREE.BoxGeometry(w+.16,h+.16,.06),DM.wd,0,0,0,m);mesh(new THREE.BoxGeometry(w,h,.02),parch,0,0,.04,m);
+  for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(w*(.3+S_.rnd()*.5),.025),ink);l.position.set((S_.rnd()-.5)*w*.4,(S_.rnd()-.5)*h*.8,.06);l.rotation.z=(S_.rnd()-.5)*1.4;m.add(l)}};
+ map(.9,3.1,S_.wn+.05,0,2.2,1.4);map(3.9,2.8,S_.wn+.05,0,1.2,1);map(S_.ww+.05,2.9,-.6,PI/2,1.8,1.2);
+ for(const [x,z] of [[-4.9,-3.7],[4.9,-3.7]]){mesh(new THREE.CylinderGeometry(.05,.07,1.7,6),DM.ir,x,.85,z,g);mesh(new THREE.CylinderGeometry(.3,.3,.04,8),DM.ir,x,1.7,z,g);
+  for(let i=0;i<3;i++){const a=i*2.1,f=glow(0xffb060,.4,.9);f.position.set(x+Math.cos(a)*.18,1.9,z+Math.sin(a)*.18);g.add(f);f.userData.b=i;R.fx.push(f)}W_(R,R.ox+x,R.oz+z,.35)}
+ for(const z of [-3,1.6]){const b=mesh(new THREE.PlaneGeometry(1,2.4),cloth,0,0,0,g);b.position.set(S_.ww+.1,3.4,z);b.rotation.y=PI/2;b.castShadow=false}}
+// SHRINE: the Shrine statue moves in under an eclipse window; pews either side of the aisle
+HUBST.find(s=>s.id==='shrine').roomAt={x:RDEF.shrine.ox+.8,z:RDEF.shrine.oz-3,ry:0};
+{const R=RDEF.shrine,S_=roomShell('shrine'),g=S_.g,wood=M(0x3a2618,{roughness:1});
+ W_(R,R.ox+.8,R.oz-3,1.05);
+ const w=new THREE.Group();w.position.set(.8,4.05,S_.wn+.07);g.add(w);
+ for(let i=0;i<12;i++){const m=new THREE.Mesh(new THREE.RingGeometry(1.3,1.95,3,1,i*PI/6+.02,PI/6-.04),new THREE.MeshBasicMaterial({color:i%2?0x26407a:0x8a1e1a}));w.add(m)}
+ const cr=new THREE.Mesh(new THREE.RingGeometry(.98,1.22,48),new THREE.MeshBasicMaterial({color:0xffc860}));cr.position.z=.01;w.add(cr);const dk=new THREE.Mesh(new THREE.CircleGeometry(.98,40),new THREE.MeshBasicMaterial({color:0x05040a}));dk.position.z=.012;w.add(dk);
+ const fr=new THREE.Mesh(new THREE.RingGeometry(1.95,2.12,48),DM.st);fr.position.z=.005;w.add(fr);const wg=glow(0xffc860,4.2,.28);wg.position.z=.3;w.add(wg);R.fx.push(Object.assign(wg,{userData:{pulse:1}}));
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,6.5),new THREE.MeshBasicMaterial({color:0xffd890,transparent:true,opacity:.06,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));sh.position.set(.8,2.2,S_.wn+1.9);sh.rotation.x=-.62;g.add(sh);
+ const pew=(cx,z)=>{mesh(new THREE.BoxGeometry(2.2,.12,.55),wood,cx,.45,z,g);mesh(new THREE.BoxGeometry(2.2,.62,.08),wood,cx,.8,z+.27,g);for(const s of [-1,1])mesh(new THREE.BoxGeometry(.1,.45,.5),wood,cx+s*1,.22,z,g);for(const s of [-.6,.6])W_(R,R.ox+cx+s,R.oz+z,.48)};
+ for(const z of [-.3,1.5]){pew(-1.8,z);pew(3.4,z)}
+ for(let i=0;i<7;i++){const f=glow(0xffd8a0,.32,.85);f.position.set(-.6+i*.47,.95+(i%2)*.12,S_.wn+.45);g.add(f);f.userData.b=i*1.3;R.fx.push(f)}}
+// CAST LINEUP: a long gallery with a statue per boss and a reading stand in the middle (the station)
+{const R=RDEF.cast,S_=roomShell('cast'),g=S_.g,stone=M(0x8a8480,{roughness:.95}),wood=M(0x3a2618,{roughness:1}),page=M(0xd8ccb0,{roughness:1});
+ BOSSES.forEach((b,i)=>{const x=-3.2+i*2.2,z=S_.wn+.8;mesh(new THREE.BoxGeometry(.85,.7,.85),S_.trim,x,.35,z,g);mesh(new THREE.CylinderGeometry(.2,.36,1.3,8),stone,x,1.35,z,g);mesh(new THREE.BoxGeometry(.8,.22,.34),stone,x,1.9,z,g);mesh(new THREE.SphereGeometry(.2,8,6),stone,x,2.17,z,g);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(.45,.16),new THREE.MeshBasicMaterial({color:new THREE.Color(b.col)}));pl.position.set(x,.42,z+.43);g.add(pl);
+  mesh(new THREE.BoxGeometry(1.05,.8,.05),DM.wd,x,3.7,S_.wn+.04,g);const pt=new THREE.Mesh(new THREE.PlaneGeometry(.88,.63),new THREE.MeshBasicMaterial({color:new THREE.Color(b.col).multiplyScalar(.45)}));pt.position.set(x,3.7,S_.wn+.07);g.add(pt);W_(R,R.ox+x,R.oz+z,.45)});
+ mesh(new THREE.BoxGeometry(.12,1,.12),wood,1,.5,.5,g);const top=mesh(new THREE.BoxGeometry(.7,.06,.5),wood,1,1.05,.55,g);top.rotation.x=-.35;for(const s of [-1,1]){const pg=mesh(new THREE.BoxGeometry(.3,.02,.38),page,1+s*.16,1.1,.56,g);pg.rotation.x=-.35;pg.rotation.z=s*.06}
+ const cg=glow(0xffd8a0,.5,.9);cg.position.set(1.4,1.25,.4);g.add(cg);cg.userData.b=2;R.fx.push(cg);W_(R,R.ox+1,R.oz+.5,.45);
+ RTG.push({id:'cast',room:'cast',n:'Cast lineup',s:'Heroes and bosses',css:R.css,px:R.ox+1,pz:R.oz+1.35,ring:roomRing(g,1,1.35,R.css)})}
+for(const d of HDOORS){const R=RDEF[d.to];makeDoor(hallDoors,d.x,d.z,d.ry,R.n,R.css,{sign:d.sign,stub:d.stub});RTG.push({to:d.to,room:'hall',n:R.n,s:'Enter',css:R.css,px:d.px,pz:d.pz})}
+function roomShow(){const on=roomsOn();for(const k in RDEF)RDEF[k].g.visible=on&&ROOMS.cur===k;hallDoors.visible=on;$('hquick').hidden=on;
+ const R=inRoom()?RDEF[ROOMS.cur]:null;RL.intensity=R?1.25:0;RL2.intensity=R?.65:0;if(R){RL.color.set(R.lc);RL.position.set(R.ox+.6,4.3,R.oz-.8);RL2.color.set(R.lc);RL2.position.set(R.ox+R.b[0]+1.2,2.6,R.oz+R.b[3]-.4)}}
+function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;talkEnd();P.moving=false;J.x=J.y=0;hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx('echo',.5);
+ setTimeout(()=>{const from=ROOMS.cur;ROOMS.cur=to;let sx,sz,sf=0;if(to==='hall'){const d=HDOORS.find(o=>o.to===from);sx=d.sx;sz=d.sz;sf=d.sf}else{const R=RDEF[to];sx=R.ox+R.door;sz=R.oz+R.b[2]+1.2}
+  P.pos.set(sx,0,sz);P.face=sf;hubPos.x=sx;hubPos.z=sz;hubPos.face=sf;roomShow();camT.set(sx,.9,sz-.4);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(innerWidth<innerHeight?.82:.88));
+  setTimeout(()=>{$('rfade').classList.remove('on');ROOMS.busy=0},140)},380)}
+function roomsTick(dt,tt){if(!inRoom())return;const R=RDEF[ROOMS.cur];
+ for(const f of R.fx){const u=f.userData;if(u.mote){u.p+=dt;const y=(u.p*.6)%2.4;f.position.set(u.x+Math.sin(u.p*2)*.15,.5+y,u.z);f.material.opacity=.8*(1-y/2.4)}else if(u.pulse)f.material.opacity=.24+.06*Math.sin(tt*1.3);else{const k=1+Math.sin(tt*(9+u.b)+u.b)*.12;f.scale.setScalar(f.userData.s0||(f.userData.s0=f.scale.x));f.scale.multiplyScalar(k)}}
+ for(const o of RTG)if(o.ring&&o.room===ROOMS.cur){const near=hubNear===o;o.ring.material.opacity=o.rOp?(near?.95:.6+.15*Math.sin(tt*2)):(near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2))}}
 function applyHubArt(redraw){const m=HUBART.mode,hall=m==='hall';HUBART.on=m!=='old';hubArtG.visible=m==='court';hubCourt.visible=!hall;hallG.visible=hall;
- for(const st of HUBST){const L=hall?st.hallAt:st.courtAt,rc=L.reach||1.05;st.x=L.x;st.z=L.z;st.n=L.n||st.courtAt.n;st.g.position.set(L.x,0,L.z);st.g.rotation.y=L.ry;
+ for(const st of HUBST){const L=hall?(roomsOn()&&st.roomAt?st.roomAt:st.hallAt):st.courtAt,rc=L.reach||1.05;st.x=L.x;st.z=L.z;st.n=L.n||st.courtAt.n;st.g.position.set(L.x,0,L.z);st.g.rotation.y=L.ry;
   st.old.visible=m==='old';st.art.visible=m==='court'||(hall&&st.id!=='gate');if(st.hall)st.hall.visible=hall;if(st.portal)st.portal.visible=!hall;st.ring.position.z=rc;
   st.px=L.x+Math.sin(L.ry)*rc;st.pz=L.z+Math.cos(L.ry)*rc}
  if(hall){FIREP.x=HALL.fire.x;FIREP.z=HALL.wallN+.7}else{FIREP.x=0;FIREP.z=0}
  hubFire.position.set(FIREP.x,hall?.3:.5,FIREP.z);hubFire.scale.setScalar(hall?.8:1);hubFire.userData.L.position.set(FIREP.x,1.4,FIREP.z+(hall?1.2:0));for(const e of hubEmb)e.position.set(FIREP.x,.6+Math.random()*3,FIREP.z);
- hubSolid.length=0;if(hall)hubSolid.push(...hallSolids());else hubSolid.push(...SOLID_COURT.filter(o=>!o.art||m==='court'));
+ hubSolid.length=0;if(hall)hubSolid.push(...(roomsOn()?hallSolids().slice(3):hallSolids()));else hubSolid.push(...SOLID_COURT.filter(o=>!o.art||m==='court'));{const f=HUBST.find(s=>s.id==='forge');f.s=roomsOn()?'Weapons, reforging and infusions':'Armory: weapons, infusions and gear'}roomShow();
  if(redraw)drawHubUI()}
 applyHubArt();
 function hallTick(dt,tt){if(HUBART.mode!=='hall')return;
@@ -2727,16 +2840,17 @@ function start(ti){
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(G.tip)toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
 function drawHubUI(){hubSigils();$('hech').textContent=SAVE.echo+' embers';$('hquick').innerHTML=HUBST.map(s=>`<button data-st="${s.id}" style="--c:${s.css}"><i></i>${s.n}</button>`).join('')+`<button data-st="cast" style="--c:#c8c0d0"><i></i>Cast lineup</button>`}
-function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI()}
+function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI();roomShow();if(inRoom()&&P){camT.set(P.pos.x,.9,P.pos.z-.4)}}
 function leaveHub(){talkEnd();$('hubui').hidden=true;$('ctl').classList.remove('on','hubm','panel');showHub(false);hubPanel=null;hubNear=null;J.x=J.y=0;J.id=null;$('base').style.display='none';if(P)P.moving=false}
 // a station opens its panel; the menu sheet slides over the courtyard and its Back button returns here
 function useStation(id){talkEnd();if(UI!=='hub')return;sfx('echo');
- if(id==='forge'){leaveHub();openAr();return}
+ if(id==='armory'){arTab='class';leaveHub();openAr();return}
+ if(id==='forge'){if(roomsOn())arTab='wpn';leaveHub();openAr();return}
  if(id==='cast'){leaveHub();openCast();return}
  hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;
  if(id==='shrine'){drawShrine();$('shr').hidden=false;return}
@@ -2762,7 +2876,7 @@ $('shBody').addEventListener('click',e=>{
  if(a.includes(id))a=a.filter(x=>x!==id);else if(a.length<slotsN())a.push(id);else{toast('All slots are full. Tap an equipped ability to remove it.',2000);return}
  SAVE.ab=a;saveS();sfx('echo',.6);drawShrine()});
 $('hquick').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)useStation(b.dataset.st)});
-function hubUse(){if(!hubNear)return;if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else useStation(hubNear.id)}
+function hubUse(){if(!hubNear)return;if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else if(hubNear.to)goRoom(hubNear.to);else useStation(hubNear.id)}
 $('hprompt').addEventListener('click',hubUse);
 $('hset').addEventListener('click',()=>{$('sheet').hidden=false});
 addEventListener('keydown',e=>{if(UI!=='hub'||e.repeat)return;if(SPK){if(['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();talkNext()}else if(e.code==='Escape')talkEnd();return}if(hubPanel){if(e.code==='Escape')closeHubPanel();return}if(hubNear&&['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();hubUse()}});
@@ -2772,24 +2886,27 @@ function upHub(dt,tt){
  let ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;ml=1}
  const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
- for(const o of hubSolid){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
+ for(const o of (inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
  if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
  if(SOULP)for(const s of SOULP){if(!s.on)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
-  if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
+  if(inRoom()){const R=RDEF[ROOMS.cur];p.pos.x=Math.max(R.ox+R.b[0],Math.min(R.ox+R.b[1],p.pos.x));p.pos.z=Math.max(R.oz+R.b[2],Math.min(R.oz+R.b[3],p.pos.z))}
+  else if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
  let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
+ if(roomsOn())for(const o of RTG){if(o.room!==ROOMS.cur)continue;const d=Math.hypot(p.pos.x-o.px,p.pos.z-o.pz);if(d<nd){nd=d;near=o}}
  if(SOULP&&!SPK)for(const s of SOULP){if(!s.on||s.arr)continue;const d=Math.hypot(p.pos.x-s.x,p.pos.z-s.z);if(d<1.5&&d<nd){nd=d;near=s.tg}}
-  if(SPK)near=null;
+  if(SPK||ROOMS.busy)near=null;
   if(near!==hubNear){hubNear=near;const b=$('hprompt');b.hidden=!near||!!hubPanel;if(near){$('hpn').textContent=near.n;$('hps').textContent=near.s;b.style.setProperty('--c',near.css)}}
  // fire flicker, rising embers, the gate's portal breathing, the shrine orb bobbing
  const L=hubFire.userData.L;L.intensity=2.4+Math.sin(tt*11)*.25+Math.sin(tt*23)*.15;hubFire.children.forEach((f,i)=>{const k=1+Math.sin(tt*(7+i*2)+f.userData.b)*.12;f.scale.set(k*(1.1-i*.12),k*(1.3-i*.12),1)});
  for(const e of hubEmb){e.position.y+=dt*(.7+e.userData.p*.08);e.position.x+=Math.sin(tt*2+e.userData.p)*dt*.3;if(e.position.y>(HUBART.mode==='hall'?2.6:4.2)){e.position.set(FIREP.x+(Math.random()-.5)*.6,.6,FIREP.z+(Math.random()-.5)*.6)}}
- for(const s of HUBST){if(s.portal)s.portal.material.opacity=.36+.1*Math.sin(tt*2.2);if(s.orb)s.orb.position.y=2.2+Math.sin(tt*1.6)*.12}hubArtTick(dt,tt)}
+ for(const s of HUBST){if(s.portal)s.portal.material.opacity=.36+.1*Math.sin(tt*2.2);if(s.orb)s.orb.position.y=2.2+Math.sin(tt*1.6)*.12}hubArtTick(dt,tt);roomsTick(dt,tt)}
 {const lab=()=>$('arenabtn').textContent='Arena look: '+(ARENA_ART.mode==='gothic'?'Gothic':'Classic');lab();
  $('arenabtn').addEventListener('click',()=>{ARENA_ART.mode=ARENA_ART.mode==='gothic'?'classic':'gothic';try{localStorage.setItem('ih34-arena',ARENA_ART.mode)}catch(e){}lab();applyArenaArt()})}
 {const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
- $('hubartbtn').addEventListener('click',()=>{HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
+ $('hubartbtn').addEventListener('click',()=>{ROOMS.cur='hall';HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
+{const lab=()=>$('roomsbtn').textContent='Hub rooms: '+(ROOMS.on?'on':'off');lab();$('roomsbtn').addEventListener('click',()=>{ROOMS.on=!ROOMS.on;try{localStorage.setItem('ih56-rooms',ROOMS.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';applyHubArt(UI==='hub');if(UI==='hub'){showHub(true);if(P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
  if(G&&G.run)return;if(HUB.on&&UI==='menu')enterHub();else if(!HUB.on&&UI==='hub'){leaveHub();UI='menu';$('menu').hidden=false;goView('home');resetActors(0);drawMenu()}});
 let UI='menu',arTab='class',arYaw=0,arDrag=null,arIdle=9;
@@ -3911,7 +4028,7 @@ function updateCam(dt,tt){
   const zt=cn?0:RED?.35:camFit(dt);G.cz=(G.cz||0)+(zt-(G.cz||0))*(1-Math.exp(-2.5*dt));G.cy=(G.cy||0)+((cn?0:G.cyT||0)-(G.cy||0))*(1-Math.exp(-3*dt));
   CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO)}
  else if(UI==='hub'){// follow the hero from the fight camera's angle, a little closer; with a panel open, frame the bonfire
-  if(hubPanel)tmp.set(0,.9,-1.5);else tmp.set(P.pos.x,.9,P.pos.z-.4);camT.lerp(tmp,1-Math.exp(-5*dt));const por=innerWidth<innerHeight;cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(hubPanel?(por?.95:1.05):(por?.82:.88)))}
+  if(hubPanel){if(inRoom()){const R=RDEF[ROOMS.cur];tmp.set(R.ox+.8,.9,R.oz-1.2)}else tmp.set(0,.9,-1.5)}else tmp.set(P.pos.x,.9,P.pos.z-.4);camT.lerp(tmp,1-Math.exp(-5*dt));const por=innerWidth<innerHeight;cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(hubPanel?(por?.95:1.05):(por?.82:.88)))}
  else if(UI==='cast'){const bo=castMode==='bosses';camT.set(0,bo?3:.6,bo?.6:1.2);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar((innerWidth<innerHeight?.95:.7)*(bo?1.55:1)))}
  else if(UI==='armory'){const lp=innerWidth>innerHeight&&innerHeight<=600,por=!lp&&(innerWidth<innerHeight||innerWidth<=820);if(lp){const d=7.2,hw=d*Math.tan(cam.fov*PI/360)*cam.aspect,k=hw*.56;camT.set(k,1.25,0);cam.position.set(k,1.7,d)}else{camT.set(0,por?-.56:1.1,0);cam.position.set(0,1.5,por?11:5.6)}}
  else{const a=.75+Math.sin(tt*.12)*.45;camT.set(1.4,1.1,3.6);const r=innerWidth<innerHeight?12:9;cam.position.set(camT.x+Math.cos(a)*r,camT.y+3.2,camT.z+Math.sin(a)*r);
