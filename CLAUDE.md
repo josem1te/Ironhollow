@@ -3,6 +3,8 @@
 The owner is Alonzo. He designs and playtests on his phone; you build. Treat yourself as co-developer: if a request is outdated, conflicts with what's built, or would hurt the game, say so plainly and propose the better version. He wants honesty over agreement.
 
 ## Start here
+**Project memory (since 2026-12-17):** read `START_UP.md`, `RULES_CARD.md` and the newest `CHANGELOG.md` entries first. When they disagree with chat memory, they win. "Run Start Up" and "Exit" / "save progress" follow the routine in `RULES_CARD.md`.
+
 Read `docs/FIRST-TASKS.md` first: eleven fixes from Alonzo's phone playtest and a review pass, in order. Then `docs/ROADMAP.md`.
 
 ## Product
