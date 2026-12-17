@@ -63,7 +63,7 @@ During a boss entrance, the big boss name, arena name and quote sit under the Pa
 The tip box ("Raise a wall in his charge path…") sits at the bottom middle of the screen, which is where many telegraphs land.
 - Move it higher (under the HP bars), and fade it out after a few seconds or on the player's next action.
 
-## 11. Offline fallback for three.js
+## 11. ~~Offline fallback for three.js~~ Done in v0.57: a fallback script loads `vendor/three.min.js` when the CDN fails, and the smoke test blocks the CDN on every run to check it.
 The README says `vendor/three.min.js` is there for offline play, but `index.html` only loads three.js from the CDN. With no connection the game is a black screen.
 - Right after the CDN `<script>`, add a fallback that loads `vendor/three.min.js` when `window.THREE` is missing, e.g. `<script>window.THREE||document.write('<script src="vendor/three.min.js"><\/script>')</script>`.
 - Check: block the CDN (or go offline) and the game still loads.
