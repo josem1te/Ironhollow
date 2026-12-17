@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The First Smith joins the lore
+**Changed**
+- `docs/LORE-BIBLE.md` has a First Smith section: the Forgemaster's teacher, who gave the fire one arm while his student gave it everything and became the Magma Colossus. He forges a sword that is never finished, at the one fire where things may end. No game text changed; he still says only Alonzo's two lines.
+
+**Decided**
+- "Also yes to all 3 questions" (Alonzo): the concept art was the one he sent; the First Smith is the Forgemaster's teacher; his Branna line plays once her gatekeeper is beaten (as built in v0.71). Recorded in RULES_CARD.md.
+
 ## 2026-12-17 — The First Smith (v0.71)
 **Changed**
 - The Forge has its smith: Alonzo's concept (`art/reference/first-smith-concept.webp`) rigged by `art/pipeline/smith.py` into `game/smith.webp` (8 frames) and `game/smith_blade.webp`. He stands left of the painted anvil, about 1.5 times the hero's height. His own anvil was cut from the concept; his blade lies across the painted one.

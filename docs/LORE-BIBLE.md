@@ -57,6 +57,11 @@ The Hollow Rest is **the one fire the bargain does not reach.** Death returns yo
 
 **The Ashkeeper's secret:** she was **the Queen.** She refused the bargain, and keeps the last fire that still lets things end. Her lines grow warmer as the souls gather and break when the King falls. She never says his name.
 
+## The First Smith (added Dec 17, approved by Alonzo)
+In the Hollow Rest's forge works **the First Smith**, the oldest smith in Ironhollow and **the Forgemaster's teacher.** When the vow of Warmth was sworn, he gave the fire one arm, which became living slag. His student gave it everything, and became the Magma Colossus. The Smith stayed by the anvil, at the one fire where things may end, and forges a sword that is never finished: a smith's answer to a world where nothing ends. He knew Branna from the Deep. He reforges and infuses the hero's weapons.
+- Lines so far (Alonzo's): "Steel remembers. So do I." Once Branna's soul sits at the fire: "Branna. You dug too deep, girl. Sit."
+- He never names his student. If he speaks more later, the teacher's grief is under it, never said outright.
+
 ## Memory fragments: seven
 1. **The Squire's fragment (prologue):** the night the Order rode out under the Eclipse.
 2. **Six fragments,** one from each side path: the bargain seen from six angles (the bell, the forge, the graves, the street, the hymn, the storm). Each is concrete, and none tells the whole truth.
