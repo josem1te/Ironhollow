@@ -2284,7 +2284,7 @@ const NPCS=[];
  add('vael',knight,'forge',1.95,.35,-PI/2,'strike');add('isolde',mage,'shrine',-1.75,.35,PI*.75,'idle')}
 const _nv=new THREE.Vector3();
 function npcPos(n){const st=HUBST.find(s=>s.id===n.st);st.g.updateMatrixWorld();return st.g.localToWorld(_nv.set(n.lx,0,n.lz))}
-function npcTick(dt,tt){const on=UI==='hub'&&HUBART.mode!=='old';soulsTick(dt,tt,on&&HUBART.mode==='hall');
+function npcTick(dt,tt){const on=UI==='hub'&&HUBART.mode!=='old';soulsTick(dt,tt,on);
  for(const n of NPCS){const V=n.V;V.sp.visible=V.sh.visible=on;if(!on)continue;const st=HUBST.find(s=>s.id===n.st),w=npcPos(n);
   V.sp.position.set(w.x,0,w.z);V.sh.position.set(w.x,.035,w.z);sprFace(V,st.g.rotation.y+n.face);V.sp.scale.set(V.b.FW*.04,V.b.FH*.04,1);V.mat.color.setRGB(1,1,1);V.mat.rotation=0;
   let row='idle',fi=Math.floor((tt*4.5+n.ph))%V.b.rows.idle.length;
@@ -2706,7 +2706,8 @@ function upHub(dt,tt){
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
  for(const o of hubSolid){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
  if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
- if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
+ if(SOULP)for(const s of SOULP){if(!s.on)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
+  if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
  let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
@@ -3419,7 +3420,7 @@ function redeemScene(){if(!G||!G.run)return;const b=B;RED={t:0,x:b.pos.x,z:b.pos
  const beam=new THREE.Mesh(new THREE.CylinderGeometry(1,1.3,16,20,1,true),new THREE.MeshBasicMaterial({color:RED.hex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(b.pos.x,8,b.pos.z);beam.renderOrder=3;S.add(beam);RED.beam=beam;
  const orb=new THREE.Group();orb.add(glow(RED.hex,3.2,.85),glow(0xffffff,1.3,1));orb.visible=false;S.add(orb);RED.orb=orb;
  $('hud').classList.remove('on');$('ctl').classList.remove('on');$('toast').classList.remove('on');
- $('rdn').textContent=BD.n;$('rds').textContent='Their soul goes to rest at the fire.';const r=$('red');r.hidden=false;r.classList.remove('on','txt');requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('on')))}
+ $('rdn').textContent=BD.n;$('rds').textContent='Their soul is freed.';const r=$('red');r.hidden=false;r.classList.remove('on','txt');requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('on')))}
 function redTick(dt,tt){if(!RED)return;const R_=RED;R_.t+=dt;const t=R_.t,x=R_.x,z=R_.z,g=Math.min(1,t);
  R_.beam.material.opacity=.3*g*Math.max(0,1-Math.max(0,t-4.8)/1.4);R_.beam.scale.set(.35+.65*g,1,.35+.65*g);
  R_.op=1-Math.max(0,Math.min(1,(t-1.4)/1.8));
@@ -3430,22 +3431,28 @@ function redTick(dt,tt){if(!RED)return;const R_=RED;R_.t+=dt;const t=R_.t,x=R_.x
  if(t>8)redEnd()}
 function redEnd(quiet){if(!RED)return;S.remove(RED.beam);S.remove(RED.orb);RED.beam.geometry.dispose();RED.beam.material.dispose();RED=null;const r=$('red');r.hidden=true;r.classList.remove('on','txt');if(!quiet)showEnd(true)}
 $('red').addEventListener('pointerdown',e=>{e.stopPropagation();if(RED&&RED.t>1)redEnd()});
-// redeemed souls kneel around the hall fireplace, one seat per boss in BOSSES order: the hero kit's kneeling frame
-// (death row, frame 1) washed pale and tinted with the boss's colour. No faces or names until the lore bible.
-const SOULS=[];let soulKey='';
-function soulTex(col){const V=SPR.vael,ri=V.b.order.indexOf('death'),cv=document.createElement('canvas');cv.width=V.b.FW;cv.height=V.b.FH;const x=cv.getContext('2d');x.drawImage(V.cv,V.b.FW,ri*V.b.FH,V.b.FW,V.b.FH,0,0,V.b.FW,V.b.FH);
- const im=x.getImageData(0,0,cv.width,cv.height),d=im.data,c=new THREE.Color(col);
- for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255,k=.45+1.5*l;d[i]=Math.min(255,255*k*(.62*.68+c.r*.32));d[i+1]=Math.min(255,255*k*(.7*.68+c.g*.32));d[i+2]=Math.min(255,255*k*(.86*.68+c.b*.32))}
- x.putImageData(im,0,0);const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;return tex}
-function soulsTick(dt,tt,on){const D=SAVE.desc,key=on&&D?BOSSES.filter(b=>D.boss[b.id]).map(b=>b.id).join():'';
- if(key!==soulKey){soulKey=key;for(const s of SOULS){S.remove(s.sp);S.remove(s.gl);s.sp.material.map.dispose();s.sp.material.dispose()}SOULS.length=0;
-  if(key)BOSSES.forEach((b,i)=>{if(!D.boss[b.id])return;const q=[[-2.4,1.4],[-1.5,2.4],[1.5,2.2],[2.5,1.1],[3.5,2.2],[4.5,1.1]][i],x=HALL.fire.x+q[0],z=HALL.fire.z+q[1];
-   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:soulTex(b.col),transparent:true,opacity:.8,depthWrite:false}));sp.center.set(.5,.08);sp.scale.set(SPR.vael.b.FW*.04,SPR.vael.b.FH*.04,1);sp.position.set(x,0,z);S.add(sp);
-   const gl=glow(new THREE.Color(b.col).getHex(),2.2,.32);gl.position.set(x,1.1,z);S.add(gl);SOULS.push({sp,gl,x,z,c:new THREE.Color(b.col).getHex(),ph:i*1.7})})}
- if(!SOULS.length)return;_cr.setFromMatrixColumn(cam.matrixWorld,0);
- for(const s of SOULS){const f=(HALL.fire.x-s.x)*_cr.x+(HALL.fire.z-s.z)*_cr.z<0,tx=s.sp.material.map;tx.repeat.x=f?-1:1;tx.offset.x=f?1:0;
-  s.sp.material.opacity=.72+.1*Math.sin(tt*1.6+s.ph);s.sp.position.y=.04*Math.sin(tt*1.1+s.ph);s.gl.material.opacity=.26+.08*Math.sin(tt*2.2+s.ph);
-  if(Math.random()<dt*1.2)burst(s.x+(Math.random()-.5)*.6,.6+Math.random()*1.2,s.z+(Math.random()-.5)*.6,Math.random()<.5?0xe8f0ff:s.c,1,.2,.22,false,1.6,-1.2)}}
+// ---------- knight souls at the fire (v0.49): six places in both hub looks, each a cold candle on a stone until that
+// knight's gatekeeper fight is won; then the soul (art/pipeline/souls.py sheet) stands there and the candle is lit.
+// The first time a soul is seen it gathers out of motes. Talk and inheritance come next.
+const SOULS6=['aldric','branna','caspian','dain','elian','fenwick'];
+const SEATS={hall:[[-2.3,1.3],[-1.9,3.1],[2.1,3.1],[3.4,1.5],[4.9,3],[6.3,1.4]].map(([dx,dz])=>({x:HALL.fire.x+dx,z:HALL.fire.z+dz})),
+ court:[72,116,158,-158,-116,-72].map(a=>({x:Math.sin(a*PI/180)*2.8,z:Math.cos(a*PI/180)*2.8}))};
+let SOULP=null;
+function buildSouls(){SOULP=SOULS6.map((k,i)=>{const A=ART_BOSS['soul_'+k],tex=new THREE.Texture(ARTIMG['soul_'+k]);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/8,1/2);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5,depthWrite:true}));sp.scale.set(A.FW*.04*A.wsc,A.FH*.04*A.wsc,1);sp.visible=false;S.add(sp);
+  const col=new THREE.Color(GKS[i].col).getHex(),gl=glow(0xbcd4ff,2.6,.22);gl.visible=false;S.add(gl);
+  const mk=new THREE.Group(),st=new THREE.Mesh(new THREE.BoxGeometry(.56,.22,.44),M(0x2c2a28)),cd=new THREE.Mesh(new THREE.CylinderGeometry(.07,.085,.34,8),M(0xd6ccb4));st.position.y=.11;cd.position.y=.39;mk.add(st,cd);
+  const fl=glow(0xffb45a,.5,.95);fl.position.y=.66;fl.visible=false;mk.add(fl);mk.visible=false;hubG.add(mk);
+  return {k,i,A,tex,sp,gl,mk,fl,col,a:1,arr:0,talk:0,x:0,z:0,on:false}})}
+function soulsTick(dt,tt,on){if(!SOULP){if(!SOULS6.every(k=>{const im=ARTIMG['soul_'+k];return im&&im.complete&&im.naturalWidth}))return;buildSouls()}
+ const mode=HUBART.mode==='hall'?'hall':'court',D=descS(),gk=D.gk,ss=D.ss||(D.ss={});_cr.setFromMatrixColumn(cam.matrixWorld,0);
+ for(const s of SOULP){const q=SEATS[mode][s.i],has=on&&!!gk[s.k];s.x=q.x;s.z=q.z;s.on=has;s.mk.position.set(q.x,0,q.z);s.mk.visible=on;s.fl.visible=has;s.sp.visible=s.gl.visible=has;if(!has)continue;
+  if(!ss[s.k]){ss[s.k]=1;saveS();s.arr=1;s.a=0;sfx('holy',.5);toast('Ser '+GKS[s.i].n+"'s soul now rests at the fire.",3000)}
+  if(s.arr){s.a=Math.min(1,s.a+dt/2.4);if(Math.random()<dt*40*(1-s.a))burst(q.x+(Math.random()-.5)*2.4,.2+Math.random()*2.6,q.z+(Math.random()-.5)*2.4,Math.random()<.5?0xe8f0ff:0x9ab8ff,1,.6,.3,false,1,-1);if(s.a>=1)s.arr=0}
+  const flip=(FIREP.x-q.x)*_cr.x+(FIREP.z-q.z)*_cr.z<0,fi=Math.floor(tt*6+s.i*1.7)%8,tx=s.tex;
+  tx.repeat.x=(flip?-1:1)/8;tx.offset.x=(fi+(flip?1:0))/8;tx.offset.y=1-(s.talk?2:1)/2;s.sp.center.set(flip?1-s.A.ax/s.A.FW:s.A.ax/s.A.FW,1-s.A.ay/s.A.FH);
+  const k=s.a*s.a;s.sp.position.set(q.x,(1-k)*.6,q.z);s.sp.material.opacity=.88*k;s.gl.position.set(q.x,1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
+  s.fl.scale.setScalar(.42+.08*Math.sin(tt*13+s.i*2)+.05*Math.random())}}
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
@@ -3556,12 +3563,12 @@ function tutTick(dt){const T=TUT;if(G.intro>0||G.over){if(G.over)$('tut').classL
 function descFight(ch,k){const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:null;
  if(bd&&bd.kit){if(!GKV){GKV=mkSpr('vael');GKV.trail.visible=false}if(GKV.pid!==bd.id){sprPaint(GKV,bd.kit);GKV.pid=bd.id}}
  if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=ch;save();if(k==='squire'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
-function drawDesc(){const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]);$('dech').textContent=SAVE.echo+' embers';
+function drawDesc(){const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]),kn=GKS.filter(g=>D.gk[g.id]);$('dech').textContent=SAVE.echo+' embers';
  const node=(ch,k)=>{const c=CH[ch],f=k==='gk'?c.gk:k==='side'?c.side:c.boss,st=descNode(ch,k),g=st==='done'?bestGr(f.id,ti,false):null;
   return `<button class="${st}" style="--c:${c.boss.col}" ${st==='lock'||st==='soon'?'disabled':''} data-ch="${ch}" data-k="${k}"><small>${k==='gk'?'Gatekeeper':k==='side'?'Side path · optional':'Beyond the fog'}</small>${st==='lock'?'???':f.n.replace('The ','')}${st==='soon'?'<em>art to come</em>':''}${g!=null?` <b class="gl g${grL(g)}">${grL(g)}</b>`:''}</button>`};
  let h=`<div class="dtier">${TIERS.map((t,i)=>`<button class="btn ${i===ti?'on':''}" data-ti="${i}">${t.n}</button>`).join('')}</div>`;
  h+=`<div class="dch"><h3>Cathedral approach<small>Prologue</small></h3><div class="dn"><button class="${descNode(0,'squire')}" style="--c:${SQUIRE.col}" data-ch="0" data-k="squire"><small>The first fight</small>Squire</button></div></div><div class="dline"></div>`;
- h+=`<div class="drest"><h3>Hollow Rest</h3><p>${sv.length?'Seated at the fire:':'No souls rest at the fire yet.'}</p><p class="dnote">Memory fragments: ${Object.keys(D.frags||{}).length} of 7</p>${sv.length?`<div class="souls">${sv.map(b=>`<span style="--c:${b.col}">${b.n.replace('The ','')}</span>`).join('')}</div>`:''}</div>`;
+ h+=`<div class="drest"><h3>Hollow Rest</h3><p>${kn.length?'Seated at the fire:':'No souls rest at the fire yet.'}</p><p class="dnote">Memory fragments: ${Object.keys(D.frags||{}).length} of 7</p>${kn.length?`<div class="souls">${kn.map(g=>`<span style="--c:${g.col}">Ser ${g.n}</span>`).join('')}</div>`:''}</div>`;
  CH.forEach((c,i)=>{const op=chOpen(i);h+=`<div class="dline"></div><div class="dch ${op?'':'lockd'}"><h3>${op?c.boss.arena:'???'}<small>Chapter ${i+1}${D.boss[c.boss.id]?' · redeemed':''}</small></h3><div class="dn">${node(i,'gk')}${node(i,'side')}${node(i,'boss')}</div></div>`});
  h+=`<div class="dline"></div><div class="dch lockd"><h3>${descDone()?'Eclipse Cathedral':'???'}<small>Finale · ${sv.length}/6 souls</small></h3><p class="dnote">A sealed gate. It opens for all six souls and the seventh fragment. Not built yet.</p></div>`;
  if(descDone())h+=`<button class="btn" id="dPur">Purist: ${PUR.on?'on':'off'}</button>`;
@@ -3574,9 +3581,9 @@ $('dBack').addEventListener('click',()=>closeHubPanel());
 function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',''),D=descS(),b=[],B_=(a,t,p)=>`<button class="btn ${p?'pri':''}" data-a="${a}">${t}</button>`;$('tut').classList.remove('on');
  if(f.k==='squire'){if(won){$('eh').textContent='The Squire falls';$('es').textContent='"Ser Vael... did we win?" A memory fragment drops from his hand: the first of seven.'}else{$('eh').textContent='Not yet';$('es').textContent="At the edge of death, the Ashkeeper's voice pulls you back to the Hollow Rest."}$('erow').innerHTML=B_('rest',won?'Rise in the Hollow Rest':'Wake in the Hollow Rest',1);return}
  if(won){
-  if(f.k==='gk'){$('es').textContent=`${nm} has fallen. The fog gate to ${c.boss.n} stands open.`;b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
+  if(f.k==='gk'){$('es').textContent=`${nm} has fallen, and Ser ${nm}'s soul goes to rest at the fire. The fog gate to ${c.boss.n} stands open.`;b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
   else if(f.k==='side'){$('es').textContent=`${nm} has fallen.`;b.push(B_('fog','Enter the fog',1))}
-  else{$('eh').textContent=nm+' redeemed';$('es').textContent=`${c.boss.n}'s soul now rests at the fire in the Hollow Rest.`+(f.ch<5?` ${CH[f.ch+1].boss.arena} lies below.`:' All six souls are redeemed.')}}
+  else{$('eh').textContent=nm+' redeemed';$('es').textContent=`${c.boss.n}'s soul is freed.`+(f.ch<5?` ${CH[f.ch+1].boss.arena} lies below.`:' All six souls are redeemed.')}}
  else{if(f.k==='boss'){$('es').textContent+=` ${c.gk.n} stays fallen. You wake at the fog gate.`;b.push(B_('fog','Try again at the fog gate',1))}
   else $('es').textContent+=` You wake in the Hollow Rest, and ${nm} rises again.`}
  b.push(B_('rest','Return to the Hollow Rest',!b.length));$('erow').innerHTML=b.join('')}
