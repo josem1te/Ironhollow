@@ -3,7 +3,7 @@
 Last updated: 2026-12-17 (Exit)
 
 ## Waiting on me (Alonzo)
-- Push `main` to GitHub in GitHub Desktop (10 commits ahead). (added 2026-12-17)
+- Push `main` to GitHub in GitHub Desktop (12 commits ahead at Exit). (added 2026-12-17)
 - Play v0.63 on your phone: the Shrine and the Watcher (watch for stutter), the Forge, the hall chairs; listen to the new sounds. (added 2026-12-17)
 - A Cast gallery painting, so the last room can be painted too. (added 2026-12-17)
 - Concept art for the Slag Hound, Gravedigger and Kite Knight side bosses (needed for 3 of the 7 memory fragments and the Last Bell ending). (added 2026-12-16)
