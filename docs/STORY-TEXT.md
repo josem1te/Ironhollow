@@ -44,3 +44,30 @@ Written to the approved lore bible (`docs/LORE-BIBLE.md`). This is a copy for re
 - The Ashkeeper does not ask how. She only tends the fire.
 - Every oath here was sworn by someone who meant it.
 - Rise. The dark has waited this long.
+
+## Finale (v0.55)
+**The Oath Unbroken, What Vael Swore.** Intro: "Every knight you freed was bound by a word spoken on their behalf. This is the word." Dying line: "We meant it. Didn't we?"
+
+### The Long Night (default)
+1. The oath falls, and the cathedral is silent.
+2. Beyond it the throne stands empty. It has always stood empty, waiting for someone who would keep the oath.
+3. Vael sits. The crown is heavy. It always was.
+4. The Eclipse holds. The bargain renews. At the Hollow Rest, the fire burns a little lower.
+5. No one kneels. No one needs to.
+
+### The Last Bell (all seven fragments)
+1. The oath falls. Beyond the throne, the tower door stands open.
+2. Vael climbs. Seven fragments, one truth: the King was only afraid.
+3. The bell has not rung since the night of the bargain. It is heavier than any oath.
+4. Once is enough.
+5. Across Ironhollow, everything that could not die is finally allowed to.
+6. At the fire, the knights stand and walk into the light. The Ashkeeper goes last.
+7. The sun rises over a quiet kingdom.
+
+### Souls before the finale (all six redeemed, finale unbeaten)
+- Aldric: "The cathedral again. It always comes back to the cathedral." / "If the tower door is open when you get there, you know what I asked."
+- Branna: "Last climb. I'll keep the fire warm for when you're back." / "Whatever's waiting up there, don't let it talk you into staying."
+- Caspian: "I keep thinking about that night. Somebody had to say the vows out loud." / "It was you. I don't hold it against you. Go and unsay them."
+- Dain: "I lit one way home already. I won't light another. Go." / "The throne will be empty, Vael. Don't sit in it just because it's there."
+- Elian: "I'll sing you up the stairs. Quietly, I promise." / "Every hymn ends. That's what makes it a hymn."
+- Fenwick: "Seven pieces of the truth, Vael. Find them all before you climb." / "Trust me on that. I lost enough to know what a missing piece costs."
