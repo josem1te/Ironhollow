@@ -72,7 +72,7 @@ The signature hook we're building toward (see docs/ROADMAP.md):
 
 ## Testing
 - Syntax: extract the last `<script>` from `index.html` and run `node --check`.
-- Smoke test: `python tests/smoke_fights.py` (Playwright with swiftshader WebGL; it serves `game/` on :8765). It must report no page errors.
+- Smoke test: `python tests/smoke_fights.py` (Playwright with swiftshader WebGL; it serves `game/` on :8765). It must report no page errors. It blocks the three.js CDN, so it also checks the offline fallback; it loads a fresh save first (Squire prologue), then turns the hub and the Descent off to fight all six bosses from the old menu. Screenshots land in `tests/*.png` (git-ignored).
 - Check phone layouts at 844×390 and 740×360 (landscape) and 390×844 (portrait).
 - WebGL can't use images opened from `file://`. Always test through a local server.
 
