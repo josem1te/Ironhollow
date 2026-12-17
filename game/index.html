@@ -717,7 +717,7 @@ function forgeStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BA
   if((bar&3)===3&&p===10)mNz(s,t,.5,'bandpass',D?1600:2600,.03,0,.12);
   if(s.br&&(D?p===12:(p===6||p===14))&&(bar&3)!==3){vAnvil(s,tt,r+(D?26:38),.03,false,D);MUS.hits.push({t:tt,h:false})}}
  if(p===0&&!(bar&1))mNz(s,t,.9,'lowpass',700,.05,1,.7);// bellows
- if(b8===7&&p===12)mNz(s,t,1.4,'highpass',3200,.035,0,.05);// quench
+ if(b8===7&&p===12){mNz(s,t,1.4,'highpass',3200,.035,0,.05);MUS.hits.push({t,q:1})}// quench (v0.71: the First Smith's blade steams)
  const ph=b8<2?MOT:b8>=4&&b8<6?MOT2:null;if(ph&&lc>0){for(const [st,m] of ph)if(st===p+(b8&1)*16)vPluck(s,tt,r+m,.06,1.6)}}
 function musWant(){if(!MUS.on)return null;
  if(ENDG)return {key:'end',fn:redStep,bpm:56,P:{r:50},lvl:.9};
@@ -1934,7 +1934,7 @@ function liveBuild(R,k){const L=LIVE[k];if(!L||(k==='armory'&&!LIVE_ARM))return;
   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:st,color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.renderOrder=-4;m.frustumCulled=false;g.add(m);return {m,o,ph:i*2.1}});
  // war table: a light on the map for every redeemed chapter, the current one pulses
  const T=L.table;L.tm=!T?[]:CH.map((c,i)=>{const a=-PI*.92+i*(PI*1.84/5),u=T.u+T.rx*Math.cos(a),v=T.v+T.ry*Math.sin(a)*.9,s=glow(0xffc060,.42,0);s.position.copy(pAt(R,u,v,v+(T.fv-T.v)));s.renderOrder=4;g.add(s);return s});
- L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));if(L.ash)L.ashW=pW(R,L.ash.u,L.ash.fv);if(L.angel)angelBuild(R,L);if(L.forge)L.forge.w=pW(R,L.forge.anvil[2],L.forge.anvil[3]);
+ L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));if(L.ash)L.ashW=pW(R,L.ash.u,L.ash.fv);if(L.angel)angelBuild(R,L);if(L.forge){L.forge.w=pW(R,L.forge.anvil[2],L.forge.anvil[3]);if(SMITH_ON&&!SMI.m)smithBuild(R,L)}
  if(!LV.bub)LV.bub=$('murm')}
 const MURM={aldric:['Quiet tonight. I keep listening for the bell.','Branna. Does the fire sound softer to you?'],
  branna:['This fire lets you go. The forge never did.','Forty days without the sun. I stopped counting the cold ones.'],
@@ -2071,12 +2071,61 @@ function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Ma
  U.lp.value[F.fur].w=L.lb[F.fur]*(1+.55*hb+.8*F.blow);RBED.hb=hb+F.blow;
  const br=!!(descS().gk||{}).branna;F.ht=(F.ht==null?4:F.ht)-dt;
  const sp=k=>{const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);for(let j=0;j<Math.round((br?18:12)*k);j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=q.m=.35+Math.random()*.5;q.x=b.x;q.y=b.y;q.z=b.z;const a=Math.random()*PI*2,s=1.5+Math.random()*2.5;q.vx=Math.cos(a)*s;q.vz=Math.sin(a)*s;q.vy=1+Math.random()*2.5;q.gv=7;q.c=br&&j%2?[.75,.85,1]:[1,.75,.35];q.s=Math.random()*9}};
- if(MUS.cur&&MUS.cur.key==='forge'&&MUS.cur.lvl>.02){F.ht=4;const ct=SND.ctx.currentTime;while(MUS.hits.length&&MUS.hits[0].t<=ct){const h=MUS.hits.shift();if(ct-h.t<.25){F.flash=Math.max(F.flash||0,h.h?1:.45);sp(h.h?1:.35)}}}// v0.66 the forge song's hammer throws the sparks on the beat
+ if(SMITH_ON&&SMI.m)smithTick(R,L,dt,tt,hp);
+ if(MUS.cur&&MUS.cur.key==='forge'&&MUS.cur.lvl>.02){F.ht=4;const ct=SND.ctx.currentTime;while(MUS.hits.length&&MUS.hits[0].t<=ct){const h=MUS.hits.shift();if(ct-h.t<.25){if(h.q){if(SMI.m)smQuench(hp);continue}F.flash=Math.max(F.flash||0,h.h?1:.45);sp(h.h?1:.35);if(SMI.m&&h.h)smHit(h.t)}}}// v0.66 the forge song's hammer throws the sparks on the beat
+ else if(SMITH_ON&&SMI.m){SMI.clk-=dt;if(SMI.clk<=0){SMI.clk=2.2;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.1,.5-d/12));sp(1);smHit(tt);if(++SMI.n%6===0)setTimeout(()=>{if(SMI.m){smQuench(hp);sfx('hiss',.5)}},900)}}// v0.71 without the song he keeps his own time
  else if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.1,.5-d/12));sp(1)}
  F.flash=Math.max(0,(F.flash||0)-dt*3);U.lp.value[F.li].w=L.lb[F.li]*(1+3*F.flash+(br?.25:0));
  F.st=(F.st==null?6:F.st)-dt;const sm=L.sm.filter(o=>o.S===L.smoke[F.steam]);if(F.st<=0){F.st=9+Math.random()*7;F.puff=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('hiss',Math.max(.15,.7-d/10))}F.puff=Math.max(0,(F.puff||0)-dt*.6);L.smoke[F.steam].puff=F.puff;
  // embers that leave the pool for a burst go back to the furnace's colour when they land
  for(const q of L.ep)if(q.l<=0){q.gv=0;q.c=null}}
+// ---------- v0.71 the First Smith (Alonzo's concept, rigged by art/pipeline/smith.py into smith.webp + smith_blade.webp)
+// He stands left of the painted anvil and works a sword that is never finished. His hammer IS the Forge song's beat:
+// smNext reads the song's next strike (scheduled, or predicted from its pattern) so the swing lands on it; without the
+// song he keeps his own time. The blade is its own layer in front of the anvil; it heats on each strike, steams and
+// cools on the song's quench, and its light falls on him (SM_FS) and on the hero. Talking to him opens the Forge panel.
+// SMITH_ON=false brings back the v0.70 Forge (empty anvil that rings by itself).
+const SMITH_ON=true,SMI={FW:574,FH:801,ax:198,ay:778.5,EX:.45,s:.36,bl:[199.8,545.4,245,63],ref:[1000,1365],at:[610,1070],box:[100,20],bfv:1250,heat:.5,last:-9,clk:2,n:0,talk:0,q:0};
+if(SMITH_ON){const R=PROOM.forge;R.sol.push([392,1196,.42],[492,1212,.3]);R.st[0]=Object.assign({},R.st[0],{n:'The First Smith',s:'Talk: reforging and infusions',p:[540,1302]})}
+const smPx=(fx,fy)=>[SMI.at[0]+(SMI.box[0]+fx/SMI.EX-SMI.ref[0])*SMI.s,SMI.at[1]+(SMI.box[1]+fy/SMI.EX-SMI.ref[1])*SMI.s];// sheet pixel → painting pixel
+const SM_VS='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
+const SM_FS=`uniform sampler2D map;uniform vec2 fr;uniform float heat;uniform float lv;uniform vec3 lp;varying vec2 vU;
+void main(){vec4 c=texture2D(map,vec2((fr.x+vU.x)/4.,1.-(fr.y+1.-vU.y)/2.));if(c.a<.5)discard;
+ float lav=smoothstep(.1,.3,c.r-max(c.g*.8,c.b))*smoothstep(.3,.6,c.r);c.rgb+=c.rgb*lav*(.15+.55*lv);// the slag arm breathes
+ vec2 p=vec2(vU.x*${574}.,(1.-vU.y)*${801}.);float d=length((p-lp.xy)/vec2(1.,.8))/lp.z,f=max(0.,1.-d);f*=f;
+ c.rgb*=1.+heat*f*vec3(1.3,.62,.3);c.rgb+=heat*f*vec3(.07,.02,0.);gl_FragColor=vec4(c.rgb,1.);}`;
+const SB_FS=`uniform sampler2D map;uniform float heat;uniform float t;varying vec2 vU;
+void main(){vec4 c=texture2D(map,vU);if(c.a<.03)discard;float l=dot(c.rgb,vec3(.3,.59,.11)),hot=smoothstep(.3,.85,l),fl=.93+.05*sin(t*23.)+.04*sin(t*37.),h=heat*fl;
+ vec3 cool=c.rgb*vec3(.5,.24,.18),hc=c.rgb*1.1+vec3(.3,.15,.04)*hot;vec3 o=mix(cool,hc,clamp(h,0.,1.))+vec3(.35,.18,.05)*hot*max(0.,h-1.);gl_FragColor=vec4(o,c.a);}`;
+function smithBuild(R,L){const ld=new THREE.TextureLoader(),tex=ld.load('smith.webp'),bt=ld.load('smith_blade.webp'),k=SMI.s/SMI.EX,f=smPx(SMI.ax,SMI.ay),c=smPx(SMI.FW/2,SMI.FH/2),b0=SMI.bl,bc=smPx(b0[0]+b0[2]/2,b0[1]+b0[3]/2);
+ SMI.U={map:{value:tex},fr:{value:new THREE.Vector2()},heat:{value:.5},lv:{value:.5},lp:{value:new THREE.Vector3(b0[0]+b0[2]*.55,b0[1]+b0[3]*.5,330)}};
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(SMI.FW*k/R.k,SMI.FH*k/R.k),new THREE.ShaderMaterial({uniforms:SMI.U,vertexShader:SM_VS,fragmentShader:SM_FS}));m.quaternion.copy(pq());m.position.copy(pAt(R,c[0],c[1],f[1]));m.renderOrder=1;R.g.add(m);
+ SMI.BU={map:{value:bt},heat:{value:.5},t:{value:0}};const bm=new THREE.Mesh(new THREE.PlaneGeometry(b0[2]*k/R.k,b0[3]*k/R.k),new THREE.ShaderMaterial({uniforms:SMI.BU,transparent:true,depthWrite:false,vertexShader:SM_VS,fragmentShader:SB_FS}));
+ bm.quaternion.copy(pq());bm.position.copy(pAt(R,bc[0],bc[1],SMI.bfv));bm.renderOrder=3;R.g.add(bm);
+ const gl=glow(0xff6a20,1.4,.3);gl.position.copy(bm.position).addScaledVector(pr_,.25);gl.renderOrder=4;R.g.add(gl);
+ SMI.st=Array.from({length:7},()=>{const s=glow(0xd8d2cc,.7,0,true);s.renderOrder=4;R.g.add(s);return {s,l:1,j:0}});
+ Object.assign(SMI,{m,bm,gl,w:pW(R,f[0],f[1]),bw:pW(R,bc[0],SMI.bfv),bp:bm.position.clone()});if(L.forge)L.forge.anvil=[545,1052,606,1240]}
+// the time of the Forge song's next heavy strike: already scheduled (MUS.hits), else predicted from the song's pattern
+function smNext(ct){const s=MUS.cur;if(!s||s.key!=='forge')return null;for(const h of MUS.hits)if(h.h&&h.t>ct)return h.t;
+ let i=s.i,t=s.next;for(let n=0;n<24;n++,i++,t+=s.sd){const bar=i>>4,p=i&15;if(bar<1)continue;const pt=(bar&3)===3?(FRG_DEEP?FHITD4:FHIT4):(FRG_DEEP?FHITD:FHIT);if(pt[p]===2)return t+((p&1)?s.sd*(FRG_DEEP?.12:.22):0)}return null}
+function smHit(t){SMI.last=t;SMI.heat=1.2;SMI.lvF=1}
+function smQuench(){SMI.heat=.08;for(const o of SMI.st){o.l=0;o.j=Math.random()*.45;o.ph=Math.random()*9}}
+function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.cur.lvl>.02,ct=song?SND.ctx.currentTime:tt;
+ let tn=9;if(song){const n=smNext(ct);if(n!=null)tn=n-ct}else tn=SMI.clk;const tl=ct-SMI.last;
+ // 0 rest, 1-2 lift, 3-5 the swing, 6 impact, 7 bounce; the recovery plays the swing back
+ let f=0;if(tl>=0&&tl<.15)f=tl<.07?6:7;else if(tn>=0&&tn<.5)f=tn>.2?(tn>.35?1:2):[3,4,5][Math.min(2,Math.floor((.2-tn)/.2*3))];else if(tl>=0&&tl<.75){const r=(tl-.15)/.6;f=r<.3?5:r<.55?4:r<.8?3:0}
+ SMI.U.fr.value.set(f%4,f>>2);
+ if(SMI.heat<.42)SMI.heat+=(.42-SMI.heat)*Math.min(1,dt*.12);else SMI.heat=Math.max(.42,SMI.heat-dt*.32);
+ SMI.lvF=Math.max(0,(SMI.lvF||0)-dt*2.5);const fl=FLK(tt,3.3),h=SMI.heat*(.85+.15*fl/.78);
+ SMI.U.heat.value=h;SMI.U.lv.value=.5+.5*Math.sin(tt*1.6)+.8*SMI.lvF;SMI.BU.heat.value=SMI.heat;SMI.BU.t.value=tt;
+ SMI.gl.material.opacity=.08+.32*h;SMI.gl.scale.setScalar(1+.7*h);
+ // the blade's light on the hero
+ if(hp){const d=Math.hypot(hp.x-SMI.bw.x,hp.z-SMI.bw.z),nr=Math.max(0,1-d/4.5)*h,a=SPRU.amb.value;a.r*=1+nr*.5;a.g*=1+nr*.24;a.b*=1+nr*.05}
+ // quench steam off the blade
+ for(const o of SMI.st){if(o.l>=1){o.s.material.opacity=0;continue}if(o.j>0){o.j-=dt;continue}o.l=Math.min(1,o.l+dt/1.8);const y=o.l;o.s.position.copy(SMI.bp).addScaledVector(pr_,(Math.sin(o.ph)*.5)+Math.sin(tt*1.3+o.ph)*.2*y).addScaledVector(pu_,.1+y*1.5);o.s.scale.setScalar(.5+y*1.6);o.s.material.opacity=.3*Math.sin(PI*y)}}
+function smithTalk(){const D=descS(),br=!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
+ SPK={s:SMI,ls:[l],i:0,c:0,smith:1};SMI.talk=1;P.moving=false;J.x=J.y=0;if(SMI.w)P.face=Math.atan2(SMI.w.x-P.pos.x,SMI.w.z-P.pos.z);
+ $('hprompt').hidden=true;$('stn').textContent='The First Smith';$('std').hidden=true;$('stl').textContent='';$('stalk').hidden=false}
 function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
 function paintTick(dt,tt){
  const R=UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null,v=!!R;
@@ -3501,7 +3550,7 @@ $('shBody').addEventListener('click',e=>{
  if(a.includes(id))a=a.filter(x=>x!==id);else if(a.length<slotsN())a.push(id);else{toast('All slots are full. Tap an equipped ability to remove it.',2000);return}
  SAVE.ab=a;saveS();sfx('echo',.6);drawShrine()});
 $('hquick').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)useStation(b.dataset.st)});
-function hubUse(){if(!hubNear)return;if(hubNear.id==='rest'){restStart();return}if(hubNear.id==='sit'){sitStart(hubNear.ci);return}if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else if(hubNear.to)goRoom(hubNear.to);else useStation(hubNear.id)}
+function hubUse(){if(!hubNear)return;if(hubNear.id==='rest'){restStart();return}if(hubNear.id==='sit'){sitStart(hubNear.ci);return}if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else if(hubNear.to)goRoom(hubNear.to);else if(hubNear.id==='forge'&&SMI.m&&paintCurR()===PROOM.forge)smithTalk();else useStation(hubNear.id)}
 $('hprompt').addEventListener('click',hubUse);
 $('hset').addEventListener('click',()=>{$('sheet').hidden=false});
 addEventListener('keydown',e=>{if(UI!=='hub'||e.repeat)return;if(SPK){if(['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();talkNext()}else if(e.code==='Escape')talkEnd();return}if(hubPanel){if(e.code==='Escape')closeHubPanel();return}if(hubNear&&['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();hubUse()}});
@@ -4321,7 +4370,7 @@ const SOUL_DRAFT=false,SOUL_LINES={"aldric":{"pre":["You spoke the vows for all 
 let SPK=null;
 function soulTalk(s){const D=descS(),post=!!D.boss[BOSSES[s.i].id],ls=descDone()&&!D.fin.oath&&SOUL_FIN[s.k]?SOUL_FIN[s.k]:SOUL_LINES[s.k][post?'post':'pre'];SPK={s,ls,i:0,c:0};s.talk=1;P.moving=false;J.x=J.y=0;
  if(P)P.face=Math.atan2(s.x-P.pos.x,s.z-P.pos.z);$('hprompt').hidden=true;$('stn').textContent='Ser '+GKS[s.i].n;$('std').hidden=!SOUL_DRAFT;$('stl').textContent='';$('stalk').hidden=false;sfx('holy',.25)}
-function talkNext(){if(!SPK||SPK.ch)return;const l=SPK.ls[SPK.i];if(SPK.c<l.length){SPK.c=l.length;$('stl').textContent=l;return}SPK.i++;SPK.c=0;if(SPK.i>=SPK.ls.length){if(!(descS().inh||{})[SPK.s.k])inhOffer();else talkEnd()}}
+function talkNext(){if(!SPK||SPK.ch)return;const l=SPK.ls[SPK.i];if(SPK.c<l.length){SPK.c=l.length;$('stl').textContent=l;return}SPK.i++;SPK.c=0;if(SPK.i>=SPK.ls.length){if(SPK.smith){talkEnd();useStation('forge');return}if(!(descS().inh||{})[SPK.s.k])inhOffer();else talkEnd()}}
 // v0.51 inheritance: the first time a soul's lines are heard through, it offers its weapon or its armour. One choice, kept for good.
 function inhOffer(){const k=SPK.s.k,w=WPNS.find(x=>x.inh===k),a=PALS.find(x=>x.inh===k);SPK.ch=1;
  $('stl').innerHTML=`<span class="inhq">Take one of mine, Vael. Only one.</span><span class="inhb"><button data-inh="w"><b>${w.n}</b><small>Weapon for Vael. ${w.s}</small></button><button data-inh="a"><b>${a.n}</b><small>Colours for any hero. ${a.perk}</small></button></span>`;$('sth').textContent='Choose one. You can’t take the other later.'}

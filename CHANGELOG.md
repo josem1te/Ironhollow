@@ -2,6 +2,24 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The First Smith (v0.71)
+**Changed**
+- The Forge has its smith: Alonzo's concept (`art/reference/first-smith-concept.webp`) rigged by `art/pipeline/smith.py` into `game/smith.webp` (8 frames) and `game/smith_blade.webp`. He stands left of the painted anvil, about 1.5 times the hero's height. His own anvil was cut from the concept; his blade lies across the painted one.
+- The molten arm is rigged on the shoulder and elbow: rest (the concept pose), a lift, an overhead swing with a motion smear, impact on the blade, and the swing back. His hammer is the Forge song's beat: the game reads the song's next strike and times the swing to land on it, and the sparks fly from the blade. Without the song he keeps his own time and the anvil rings with each blow.
+- The blade glows white-hot after each strike and cools between them. On the song's quench (every eight bars) it steams and drops dark, then heats again. Never finished.
+- The blade's flickering light falls on him (warm light on his chest, beard and arm) and on the hero when close. The cracks in his slag arm breathe and flare on each strike.
+- He has colliders and sorts with the hero: walk in front of him or behind the anvil.
+- Talking to him replaces the Forge prompt ("The First Smith · Talk: reforging and infusions"). He says "Steel remembers. So do I." and the next tap opens the Forge panel. The first time after Branna's soul is seated he says "Branna. You dug too deep, girl. Sit." instead (once; saved as `SAVE.desc.smB`).
+- `SMITH_ON=false` brings back the v0.70 Forge. Merged to `main`; the artifact is updated to v0.71.
+
+**Decided**
+- Alonzo's First Smith prompt and concept ("Here is the blacksmith").
+- Claude's defaults while two questions are open: no new lore (only Alonzo's two lines; the "teacher of the Forgemaster" idea isn't used), and the Branna line plays once her gatekeeper is beaten.
+
+**Still a guess**
+- Not seen on the phone. The swing timing was checked in code and by forcing each pose in the browser; the hidden browser pane skips frames, so the live swing on the beat hasn't been watched.
+- The impact pose brings the slag arm across his beard, a cut-out cheat that may read oddly if you look closely.
+
 ## 2026-12-17 — A heavier, slower Forge song (v0.70)
 **Changed**
 - From Alonzo's Forge recording (2:20 in the Forge, portrait): measured about 2.2 metal hits a second, most of them rebound taps 0.3 s apart, and almost no low end in the hammer itself (the depth was the furnace roar).
