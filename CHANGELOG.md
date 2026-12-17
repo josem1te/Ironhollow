@@ -2,6 +2,21 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Exit (end of session)
+**State at exit:** v0.63 on `main` (10 commits ahead of GitHub until Alonzo pushes); the Ironhollow artifact is updated to v0.63.
+
+**Decided (Alonzo's words)**
+- On v0.63: "Dude this is amazing!!"
+- "Let's run exit" — after Claude recommended next: seat the knights' souls in the hall chairs, then music.
+
+**Still a guess (not verified)**
+- Phone performance of the Shrine and the living hall (measured only on the PC).
+- The new sounds (choir, chime, bellows, hiss, distant bell) were never heard; only checked that the code runs.
+- Leaving the Shrine and Forge by walking out of their doors was not walked with real input; the door positions sit inside the walk areas and use the same code as the Armory's door.
+- The Forge's "Branna redeemed" variant (faster hammer, pale sparks) was not seen running.
+- Sitting in the hall chairs (v0.62) has not been tried on a phone.
+- Small inpainting smudges where the knights were removed.
+
 ## 2026-12-17 — Painted Shrine with the Watcher, painted Forge (v0.63)
 **Changed**
 - The Shrine and Forge are now Alonzo's paintings, with the knight painted out by an inpainting script (`art/pipeline/clean_rooms.py`). Pews, the anvil, barrels, crates and the workbench are solid cut-outs the hero walks behind.
