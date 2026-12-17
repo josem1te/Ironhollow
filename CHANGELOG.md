@@ -2,6 +2,20 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Cathedral Shrine, blacksmith Forge (v0.66)
+**Changed**
+- The Shrine has its own music: a slow pipe-organ chorale in A major (the key of the Watcher's choir), with deep pedal notes, a sung "ah" choir on every other pair of bars, and the Hollow motif on the organ's flute stop, all in a long cathedral echo. It swells as you walk toward the Watcher. The Shrine's choir hum drops back while the organ plays.
+- The Forge has a blacksmith's work song: a hammer on an anvil, tuned to the key, is the drum (a strike and two rebound taps, with a little swing). Every fourth bar the smith turns the piece with a scrape. The bellows breathe every two bars and the work is quenched with a hiss every eight. Low strings and a plucked version of the motif play underneath.
+- The anvil's sparks and flash now land on the music's hammer strikes (the random anvil ring is off while the song plays). Once Branna's gatekeeper is beaten, a second hammer answers on the off-beats.
+- The Hall and Armory keep the hub theme. `SHR_MUS` / `FRG_MUS` = false in the code give those rooms the old behaviour.
+- Merged to `main`; the artifact is updated to v0.66.
+
+**Decided**
+- "I like it, kinda gives a lofi vibe. Definitely needs a cathedral vibe for the shrine and more of a blacksmith sounds in the forge" (Alonzo, after hearing v0.65).
+
+**Still a guess**
+- Not heard yet: checked only that both songs play without errors and are about as loud as the hub theme.
+
 ## 2026-12-17 — Music, first pass (v0.65)
 **Changed**
 - The game has music, all made in code (no audio files). The hub plays a slow D-minor theme with a harp tune, "the Hollow motif"; every third time round a bell plays it. It is quieter in the Forge and silent in the Shrine, whose choir is its music.

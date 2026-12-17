@@ -625,7 +625,7 @@ function bedTick(k){const c=SND.ctx;if(!c||c.state!=='running')return;if(!RBED.o
  const b=RBED.b;if(!b)return;
  if(b.fire)b.fire.gain.setTargetAtTime(.05+.17*RBED.near,t,.25);
  if(b.roar)b.roar.gain.setTargetAtTime(.09+.15*Math.min(1.4,RBED.hb),t,.05);
- if(b.pad)b.pad.gain.setTargetAtTime(.45+1.1*RBED.an,t,.4)}
+ if(b.pad)b.pad.gain.setTargetAtTime((.45+1.1*RBED.an)*(MUS.cur&&MUS.cur.key==='shrine'?.3:1),t,.4)}// the organ carries the Shrine while music plays
 // v0.65 music (Alonzo: "a quiet hub theme, then a boss theme that builds in phase 2, made in code"). All synthesized and
 // scheduled a little ahead on the audio clock (musTick, every 60 ms). musWant picks the song from game state, so no fight or
 // hub code calls it: the hub theme (D minor, the Hollow motif on a harp, a bell on every third pass; silent in the Shrine,
@@ -634,7 +634,7 @@ function bedTick(k){const c=SND.ctx;if(!c||c.state!=='running')return;if(!RBED.o
 // a lighter theme for knights and side bosses, the motif in the Oath's theme from the start, and the motif in major for a
 // redemption and the endings. A won fight ends on a major chord. Settings "Music: on/off" (ih65-mus); the arena drones
 // play under it at lower volume and the menu drone stops while it plays.
-const MUS={on:true,cur:null,vol:.6};try{MUS.on=localStorage.getItem('ih65-mus')!=='off'}catch(e){}
+const MUS={on:true,cur:null,vol:.6,hits:[]};const SHR_MUS=true,FRG_MUS=true;// v0.66: false gives that room the hub theme again (Shrine silent)try{MUS.on=localStorage.getItem('ih65-mus')!=='off'}catch(e){}
 const mf=m=>440*Math.pow(2,(m-69)/12);
 function mEnv(t,a,pk,d,rel){const g=SND.ctx.createGain();pk=Math.max(pk,.0012);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);if(d>0)g.gain.setValueAtTime(pk,t+a+d);g.gain.exponentialRampToValueAtTime(.0006,t+a+d+rel);return g}
 function mOut(s,g,wet){g.connect(s.bus);if(wet)g.connect(s.wet)}
@@ -653,6 +653,14 @@ function vChoir(s,t,ms,dur,g){const c=SND.ctx,sum=c.createGain(),e=mEnv(t,dur*.3
  for(const m of ms)for(const d of [-10,0,10])lg.connect(mOsc('sawtooth',m,d,t,end,sum).detune)}
 function vBrass(s,t,ms,dur,g){const f=SND.ctx.createBiquadFilter();f.type='lowpass';f.Q.value=1.2;f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(2400,t+.07);f.frequency.exponentialRampToValueAtTime(650,t+dur);const e=mEnv(t,.035,g,dur*.4,dur*.6);f.connect(e);mOut(s,e,1);for(const m of ms)for(const d of [-9,9])mOsc('sawtooth',m,d,t,t+dur*1.1+.1,f)}
 function vLead(s,t,m,dur,g){const c=SND.ctx,f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;const e=mEnv(t,.09,g,dur*.6,dur*.7+.3);f.connect(e);mOut(s,e,1);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=14;l.connect(lg);const end=t+dur*1.4+.5;l.start(t);l.stop(end);for(const d of [-6,6])lg.connect(mOsc('sawtooth',m,d,t,end,f).detune)}
+// v0.66 room voices. Organ: four pipe ranks per note (8', 4', 2' and the 2 2/3' quint), a breath of air as each chord speaks.
+function vOrgan(s,t,ms,dur,g){const c=SND.ctx,e=mEnv(t,.09,g,Math.max(0,dur-.09),.6);mOut(s,e,1);
+ for(const m of ms)for(const [k,a] of [[1,1],[2,.5],[3,.14],[4,.22]]){const x=c.createOscillator();x.frequency.value=mf(m)*k;x.detune.value=(Math.random()-.5)*5;const og=c.createGain();og.gain.value=a;x.connect(og);og.connect(e);x.start(t);x.stop(t+dur+.7)}
+ mNz(s,t,.09,'bandpass',Math.min(6000,mf(ms[ms.length-1])*4),g*.5,0)}
+function vFlute(s,t,m,dur,g){const c=SND.ctx,e=mEnv(t,.07,g,dur*.6,dur*.5+.3);mOut(s,e,1);for(const [k,a] of [[1,1],[2,.25]]){const x=c.createOscillator();x.frequency.value=mf(m)*k;const og=c.createGain();og.gain.value=a;x.connect(og);og.connect(e);x.start(t);x.stop(t+dur*1.2+.4)}}// the organ's flute stop
+// anvil: inharmonic metal partials tuned to note m, a hard click; a full strike adds the hammer's thud
+function vAnvil(s,t,m,g,heavy){const c=SND.ctx;[[1,1,heavy?1.4:.5],[2.32,.55,heavy?.9:.35],[4.25,.3,.45],[6.63,.15,.25]].forEach(([k,a,d])=>{const e=mEnv(t,.001,g*a,0,d);mOut(s,e,1);const x=c.createOscillator();x.type=k===1?'triangle':'sine';x.frequency.value=mf(m)*k;x.connect(e);x.start(t);x.stop(t+d+.05)});
+ mNz(s,t,.03,'highpass',4000,g*.9,0);if(heavy){const x=c.createOscillator();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(48,t+.15);const e=mEnv(t,.002,g*.9,0,.22);x.connect(e);mOut(s,e,0);x.start(t);x.stop(t+.3)}}
 // the Hollow motif: [16th-note step over two bars, semitones above the tonic, length in 16ths]; MOT2 answers it, MOTM is it in major
 const MOT=[[0,7,4],[4,12,4],[8,10,6],[14,7,2],[16,3,8],[24,5,4],[28,7,4]],MOT2=[[0,7,4],[4,12,4],[8,14,4],[12,15,4],[16,12,8],[24,10,4],[28,7,4]],MOTM=[[0,7,4],[4,12,4],[8,11,6],[14,7,2],[16,4,8],[24,5,4],[28,7,4]];
 const HUBP={ch:[[0,3,7],[8,12,15],[5,8,12],[7,11,14],[0,3,7],[3,7,10],[5,8,12],[7,11,14]],bs:[0,-4,5,-5,0,3,5,-5]},// i VI iv V i III iv V
@@ -680,6 +688,27 @@ function fightStep(s,t,i){const P=s.P,bar=i>>4,p=i&15,b8=bar%8,r=P.r,BAR=s.sd*16
 function redStep(s,t,i){const bar=i>>4,p=i&15,b4=bar%4,r=s.P.r,BAR=s.sd*16;
  if(p===0){vPad(s,t,MAJP.ch[b4].map(x=>r+12+x),BAR+.2,.016,900,1.4);vPad(s,t,[r-12+MAJP.bs[b4]],BAR+.2,.028,380,.8)}
  if(b4<2)for(const [st,m] of MOTM)if(st===p+(b4&1)*16)vBell(s,t,r+24+m,.045)}
+// v0.66 Shrine: a cathedral organ chorale in A major (the key of the Watcher's choir), I vi IV V I iii IV Vsus at 52 bpm, pedal
+// below, a choir "ah" on the answering bars, the motif on the flute stop; its echo is the long cathedral reverb (SND.cv)
+const SHRP={ch:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14],[0,4,7],[4,7,11],[5,9,12],[7,12,14]],bs:[0,-3,5,-5,0,4,5,-5]};
+function shrStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=s.sd*16,C=SHRP.ch[b8];
+ if(p===0){vOrgan(s,t,C.map(x=>r+12+x),BAR,.016);vOrgan(s,t,[r-12+SHRP.bs[b8],r+SHRP.bs[b8]],BAR,.02)}
+ if(p===8&&b8===7)vOrgan(s,t,[r+12+7,r+12+11,r+12+14],BAR/2,.014);// the suspension resolves
+ if(p===0&&(b8&2))vChoir(s,t,[r+12+C[0],r+12+C[2],r+24+C[1]],BAR*1.05,.045);
+ if((lc>0||bar>=2)&&(b8<2||(b8>=4&&b8<6))){for(const [st,m,l] of MOTM)if(st===p+(b8&1)*16)vFlute(s,t,r+24+m,s.sd*l,.035)}}
+// v0.66 Forge: a blacksmith's work song on the hub's harmony at 76 bpm with a little swing. The drum is a hammer on an anvil
+// tuned to the key (a strike, two rebound taps); every fourth bar the smith turns the piece (a scrape), the bellows breathe
+// every two bars, the work is quenched every eight. Once Branna's gatekeeper is beaten a second hammer answers on the off-beats.
+// Each strike is queued in MUS.hits so forgeTick throws the anvil sparks on the beat.
+const FHIT={0:2,3:1,4:1,8:2,11:1,12:1},FHIT4={0:2,4:1,6:1};
+function forgeStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=s.sd*16,ch=HUBP.ch[b8].map(x=>r+12+x),sw=(p&1)?s.sd*.22:0,tt=t+sw;
+ if(p===0){vPad(s,t,ch.map(x=>x-12),BAR+.2,.016,520,1.2);vPad(s,t,[r-12+HUBP.bs[b8]],BAR+.2,.032,340,.5)}
+ if(bar>=1){const h=((bar&3)===3?FHIT4:FHIT)[p];if(h){vAnvil(s,tt,h===2?r+34:r+41,h===2?.07:.032,h===2);MUS.hits.push({t:tt,h:h===2});if(MUS.hits.length>64)MUS.hits.shift()}
+  if((bar&3)===3&&p===10)mNz(s,t,.5,'bandpass',2600,.03,0,.12);
+  if(s.br&&(p===6||p===14)&&(bar&3)!==3){vAnvil(s,tt,r+38,.03,false);MUS.hits.push({t:tt,h:false})}}
+ if(p===0&&!(bar&1))mNz(s,t,.9,'lowpass',700,.05,1,.7);// bellows
+ if(b8===7&&p===12)mNz(s,t,1.4,'highpass',3200,.035,0,.05);// quench
+ const ph=b8<2?MOT:b8>=4&&b8<6?MOT2:null;if(ph&&lc>0){for(const [st,m] of ph)if(st===p+(b8&1)*16)vPluck(s,tt,r+m,.06,1.6)}}
 function musWant(){if(!MUS.on)return null;
  if(ENDG)return {key:'end',fn:redStep,bpm:56,P:{r:50},lvl:.9};
  if(RED){const m=BMUS[BD&&BD.id]||BMUS.warden;return {key:'red',fn:redStep,bpm:58,P:{r:m.r},lvl:.9}}
@@ -687,10 +716,15 @@ function musWant(){if(!MUS.on)return null;
   if(fk==='fin')return {key:'fin',fn:fightStep,bpm:90,P:{r:38,pat:0,ch:1,br:1,dr:1,mot:1},lvl:1};
   if(fk&&fk!=='boss'){const m=BMUS[ci]||BMUS.warden;return {key:fk+ci,fn:fightStep,bpm:fk==='squire'?84:96,P:{r:m.r,pat:0,ch:fk==='side'?.4:0,br:.5,dr:fk==='squire'?.5:.8,lite:1},lvl:fk==='squire'?.7:.85}}
   const m=BMUS[BD.id]||BMUS[ci]||BMUS.warden;return {key:'b'+BD.id,fn:fightStep,bpm:m.bpm,P:m,lvl:1}}
- let lv=1;if(UI==='hub'){const rk=roomsOn()?ROOMS.cur:'hall';lv=HUBLV[rk]??1;if(hubPanel)lv*=.75}
+ let lv=1;if(UI==='hub'){const rk=roomsOn()?ROOMS.cur:'hall',pm=hubPanel?.75:1;
+  if(rk==='shrine'&&SHR_MUS)return {key:'shrine',fn:shrStep,bpm:52,P:{r:45},lvl:Math.round((.75+.45*RBED.an)*20)/20*pm,cath:1};// swells near the Watcher
+  if(rk==='forge'&&FRG_MUS)return {key:'forge',fn:forgeStep,bpm:76,P:{r:50},lvl:pm,br:!!(descS().gk||{}).branna};
+  lv=HUBLV[rk]??1;lv*=pm}
  return {key:'hub',fn:hubStep,bpm:64,P:{r:50},lvl:lv}}
+function cathVerb(){if(SND.cv)return SND.cv;const c=SND.ctx,L=c.sampleRate*5,ir=c.createBuffer(2,L,c.sampleRate);// v0.66 a long dark cathedral echo for the Shrine's organ
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++){const x=i/c.sampleRate;d[i]=x<.03?0:(Math.random()*2-1)*Math.exp(-x*1.25)}}const cv=c.createConvolver();cv.buffer=ir;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const g=c.createGain();g.gain.value=.5;cv.connect(lp);lp.connect(g);g.connect(SND.mst);SND.cv=cv;return cv}
 function musStart(w,t){const c=SND.ctx,s=Object.assign({},w,{i:0,next:t+.15,sd:60/w.bpm/4,p2:false});let lb=w.P.r+24;while(lb>66)lb-=12;s.lb=lb;
- s.bus=c.createGain();s.wl=c.createGain();s.wet=c.createGain();s.wet.gain.value=.55;s.wet.connect(s.wl);s.bus.connect(SND.mst);s.wl.connect(SND.rv);
+ MUS.hits.length=0;s.bus=c.createGain();s.wl=c.createGain();s.wet=c.createGain();s.wet.gain.value=w.cath?.9:.55;s.wet.connect(s.wl);s.bus.connect(SND.mst);s.wl.connect(w.cath?cathVerb():SND.rv);
  for(const g of [s.bus,s.wl]){g.gain.value=0;g.gain.setTargetAtTime(MUS.vol*s.lvl,t,.5)}return s}
 function musStop(s,t){let tail=.5;
  if(s.fn===fightStep&&B&&B.dead){const r=s.P.r;tail=2.4;vTimp(s,t+.05,r-12,.3,3);vPad(s,t+.05,[r+12,r+16,r+19],3,.02,900,.08);if(s.P.br)vBrass(s,t+.05,[r,r+4,r+7],2.2,.03)}// a won fight ends on a major chord
@@ -1962,8 +1996,9 @@ function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Ma
  const bs=L.sway[F.bel],bph=Math.sin(tt*bs[5]+bs[6]);if(F.bp!=null&&F.bp<0&&bph>=0){F.blow=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('bellows',Math.max(.2,1-d/8));L.eacc[0]+=6}F.bp=bph;F.blow=Math.max(0,(F.blow||0)-dt*.9);
  U.lp.value[F.fur].w=L.lb[F.fur]*(1+.55*hb+.8*F.blow);RBED.hb=hb+F.blow;
  const br=!!(descS().gk||{}).branna;F.ht=(F.ht==null?4:F.ht)-dt;
- if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.1,.5-d/12));const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);
-  for(let j=0;j<(br?18:12);j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=q.m=.35+Math.random()*.5;q.x=b.x;q.y=b.y;q.z=b.z;const a=Math.random()*PI*2,s=1.5+Math.random()*2.5;q.vx=Math.cos(a)*s;q.vz=Math.sin(a)*s;q.vy=1+Math.random()*2.5;q.gv=7;q.c=br&&j%2?[.75,.85,1]:[1,.75,.35];q.s=Math.random()*9}}
+ const sp=k=>{const b=pAt(R,F.anvil[0],F.anvil[1],F.anvil[3]);for(let j=0;j<Math.round((br?18:12)*k);j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=q.m=.35+Math.random()*.5;q.x=b.x;q.y=b.y;q.z=b.z;const a=Math.random()*PI*2,s=1.5+Math.random()*2.5;q.vx=Math.cos(a)*s;q.vz=Math.sin(a)*s;q.vy=1+Math.random()*2.5;q.gv=7;q.c=br&&j%2?[.75,.85,1]:[1,.75,.35];q.s=Math.random()*9}};
+ if(MUS.cur&&MUS.cur.key==='forge'&&MUS.cur.lvl>.02){F.ht=4;const ct=SND.ctx.currentTime;while(MUS.hits.length&&MUS.hits[0].t<=ct){const h=MUS.hits.shift();if(ct-h.t<.25){F.flash=Math.max(F.flash||0,h.h?1:.45);sp(h.h?1:.35)}}}// v0.66 the forge song's hammer throws the sparks on the beat
+ else if(F.ht<=0){F.ht=br?3.2+Math.random()*3:7+Math.random()*6;F.flash=1;const d=hp?Math.hypot(hp.x-F.w.x,hp.z-F.w.z):9;sfx('clang',Math.max(.1,.5-d/12));sp(1)}
  F.flash=Math.max(0,(F.flash||0)-dt*3);U.lp.value[F.li].w=L.lb[F.li]*(1+3*F.flash+(br?.25:0));
  F.st=(F.st==null?6:F.st)-dt;const sm=L.sm.filter(o=>o.S===L.smoke[F.steam]);if(F.st<=0){F.st=9+Math.random()*7;F.puff=1;const d=hp?Math.hypot(hp.x-L.fw[0].w.x,hp.z-L.fw[0].w.z):9;sfx('hiss',Math.max(.15,.7-d/10))}F.puff=Math.max(0,(F.puff||0)-dt*.6);L.smoke[F.steam].puff=F.puff;
  // embers that leave the pool for a burst go back to the furnace's colour when they land
