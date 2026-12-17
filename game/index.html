@@ -38,6 +38,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #bpo{background:var(--gold)}
 .poise{height:4px;max-width:70%;margin:3px auto 0}
 .me{width:min(240px,46vw)}
+#pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}/* v0.73: the two pills on one line, same height */
 #flask{pointer-events:auto;margin-top:8px;background:var(--panel);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px 6px 8px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px}
 #flask i{width:16px;height:22px;border-radius:5px 5px 8px 8px;background:linear-gradient(#ffb36b,#e0402a);box-shadow:0 0 10px #ff6a2a}
 #flask.no,#itm.no{opacity:.45}
@@ -63,7 +64,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 <div id="hud">
   <div class="boss"><b id="bname">The Hollow Warden</b><div class="bar" style="height:12px"><i class="lag" id="blag"></i><i id="bhp"></i></div><div class="bar" id="bhp2w" style="height:5px;margin-top:2px;display:none"><i id="bhp2" style="background:#c8283a"></i></div><div class="bar poise"><i id="bpo"></i></div><div class="bar poise" id="bstw" style="height:3px"><i id="bst"></i></div></div>
   <div class="me"><div class="bar"><i class="lag" id="plag"></i><i id="php"></i><i id="prl" style="background:#ff9a3a;opacity:.85;width:0"></i></div><div class="bar"><i id="pst"></i></div></div>
-  <div><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
+  <div id="pills"><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
   <button id="quit">Quit</button><div id="ech"></div><div id="runt"></div>
 </div>
 <div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
@@ -90,7 +91,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 <div id="ctl">
   <div id="pad"></div><div id="base"><div id="knob"></div></div><div id="hint">Drag here to move · hold Attack to charge</div>
   <div id="hhint">Drag here to walk</div>
-  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bB">Wall<small id="wc">0/3</small></button></div>
+  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
 </div>
 <!-- hub (v0.23): walkable courtyard; stations open the existing panels -->
 <div id="hubui" hidden>
@@ -246,6 +247,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
  #toast{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));max-width:min(380px,42vw);font-size:13px}
  /* the boss tip sits under the boss bar instead of over the floor where attacks land */
  #toast.tip{top:calc(62px + env(safe-area-inset-top));bottom:auto}
+ /* v0.73: kept between the health/flask column on the left and the Quit button, so it never covers either */
+ #toast.tip{left:calc(262px + env(safe-area-inset-left));right:calc(78px + env(safe-area-inset-right));transform:none;width:fit-content;max-width:420px;margin:0 auto}
  /* slimmer boss bar so tall and flying bosses have more headroom */
  .boss{max-width:min(46vw,460px);margin-bottom:4px}.boss b{font-size:13px}.boss .bar{height:7px!important;margin-top:3px}
  #hint{display:none}
@@ -291,7 +294,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -4807,7 +4810,7 @@ function hud(dt){
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';{const w=$('bhp2w'),on=!!(DUO&&DUO.alive);if(w.style.display!==(on?'':'none'))w.style.display=on?'':'none';if(on)$('bhp2').style.width=DUO.o.hp/DUO.o.max*100+'%'}el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
  el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';
- el.wc.textContent=walls.length+'/3';el.bB.classList.toggle('no',P.st<22);
+ el.wc.textContent=walls.length+' of 3 up';el.bB.classList.toggle('no',P.st<22);
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=P.cd>0?Math.ceil(P.cd)+'s':'ready';
  el.fc.textContent='Flask '+P.flasks;el.fl.classList.toggle('no',P.flasks<1);{const it=ITEMS.find(x=>x.id===LOOK[HEROES[sel.h].id].item);el.ic.textContent=it.n+' '+P.ic;el.it.classList.toggle('no',P.ic<1);el.it.style.setProperty('--ic',it.col)}
 }

@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 8: UI labels (v0.73)
+**Decided**
+- Alonzo pasted an eight-pass §36 fix list and asked if it was a good idea. Claude's review: mostly yes, with notes (pass 1 needs `cast-gallery-room-concept.webp`; pass 2's "only telegraphs are saturated red" clashes with the v0.69 phase-2 crimson and the bleed weapons' red trails; pass 3 needs a clip of what's unreadable; much of 7a was built in v0.62). Suggested order 8 → 4 → 5 → 6 → 7a, then 2, 1, 3, 7b. Alonzo: "Yes, start with pass 8". The build is tagged `pre-pass-8` (local tag, not pushed).
+
+**Changed**
+- The wall button reads "Raise wall" with "n of 3 up" under it (was "Wall 0/3", which counted walls standing). The help text says what it does: up to 3 earth walls at once, a fourth knocks down the oldest.
+- Flask and item pills sit in one flex row (`#pills`), so they line up (the item pill sat 3 px low).
+- The pills never actually overlapped the boss bar at any size tested (the HUD stacks top to bottom). What did overlap, in landscape, was the boss tip under the boss bar: it ran over the end of the player's health bar, and at 740 px wide over the item pill. It is now kept between the health/flask column and the Quit button (`#toast.tip` left 262 px, right 78 px, up to 420 px wide, centred in the gap).
+
+**Checked**
+- Fights at 390×844, 375×667, 844×390, 740×360 and 667×375, measured element boxes; no page errors. Not seen on a phone.
 ## 2026-12-17 — The First Smith relit (v0.72b)
 **Why**
 - Alonzo asked whether the smith matches the art style. Claude's answer: his design matches the painted Forge, but his concept was painted in cool even light, so he read grey-purple and cut out against a room lit hot orange from the furnace, and nothing grounded his feet. The bigger mismatch is the code-drawn hero. Alonzo: "Yes, do the lighting pass on the smith".
