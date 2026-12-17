@@ -2085,36 +2085,51 @@ function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Ma
 // song he keeps his own time. The blade is its own layer in front of the anvil; it heats on each strike, steams and
 // cools on the song's quench, and its light falls on him (SM_FS) and on the hero. Talking to him opens the Forge panel.
 // SMITH_ON=false brings back the v0.70 Forge (empty anvil that rings by itself).
-const SMITH_ON=true,SMI={FW:574,FH:801,ax:198,ay:778.5,EX:.45,s:.36,bl:[199.8,545.4,245,63],ref:[1000,1365],at:[610,1070],box:[100,20],bfv:1250,heat:.5,last:-9,clk:2,n:0,talk:0,q:0};
+const SMITH_ON=true,SMI={FW:584,FH:712,ax:176,ay:692,EX:.4,s:.36,bl:[177.6,484.8,218,56],ref:[1000,1365],at:[610,1070],box:[100,20],bfv:1250,heat:.5,last:-9,clk:2,n:0,talk:0,q:0};
 if(SMITH_ON){const R=PROOM.forge;R.sol.push([392,1196,.42],[492,1212,.3]);R.st[0]=Object.assign({},R.st[0],{n:'The First Smith',s:'Talk: reforging and infusions',p:[540,1302]})}
 const smPx=(fx,fy)=>[SMI.at[0]+(SMI.box[0]+fx/SMI.EX-SMI.ref[0])*SMI.s,SMI.at[1]+(SMI.box[1]+fy/SMI.EX-SMI.ref[1])*SMI.s];// sheet pixel → painting pixel
 const SM_VS='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
-const SM_FS=`uniform sampler2D map;uniform vec2 fr;uniform float heat;uniform float lv;uniform vec3 lp;varying vec2 vU;
-void main(){vec4 c=texture2D(map,vec2((fr.x+vU.x)/4.,1.-(fr.y+1.-vU.y)/2.));if(c.a<.5)discard;
+const SM_FS=`uniform sampler2D map;uniform vec2 fr;uniform float heat;uniform float lv;uniform float hit;uniform float cx;uniform vec3 lp;varying vec2 vU;
+void main(){if(vU.x*${584}.<cx)discard;vec4 c=texture2D(map,vec2((fr.x+vU.x)/4.,1.-(fr.y+1.-vU.y)/3.));if(c.a<.5)discard;
  float lav=smoothstep(.1,.3,c.r-max(c.g*.8,c.b))*smoothstep(.3,.6,c.r);c.rgb+=c.rgb*lav*(.15+.55*lv);// the slag arm breathes
- vec2 p=vec2(vU.x*${574}.,(1.-vU.y)*${801}.);float d=length((p-lp.xy)/vec2(1.,.8))/lp.z,f=max(0.,1.-d);f*=f;
+ c.rgb+=hit*(c.rgb*.45+vec3(.1,.05,.02));// v0.72 hit flash
+ vec2 p=vec2(vU.x*${584}.,(1.-vU.y)*${712}.);float d=length((p-lp.xy)/vec2(1.,.8))/lp.z,f=max(0.,1.-d);f*=f;
  c.rgb*=1.+heat*f*vec3(1.3,.62,.3);c.rgb+=heat*f*vec3(.07,.02,0.);gl_FragColor=vec4(c.rgb,1.);}`;
 const SB_FS=`uniform sampler2D map;uniform float heat;uniform float t;varying vec2 vU;
 void main(){vec4 c=texture2D(map,vU);if(c.a<.03)discard;float l=dot(c.rgb,vec3(.3,.59,.11)),hot=smoothstep(.3,.85,l),fl=.93+.05*sin(t*23.)+.04*sin(t*37.),h=heat*fl;
  vec3 cool=c.rgb*vec3(.5,.24,.18),hc=c.rgb*1.1+vec3(.3,.15,.04)*hot;vec3 o=mix(cool,hc,clamp(h,0.,1.))+vec3(.35,.18,.05)*hot*max(0.,h-1.);gl_FragColor=vec4(o,c.a);}`;
 function smithBuild(R,L){const ld=new THREE.TextureLoader(),tex=ld.load('smith.webp'),bt=ld.load('smith_blade.webp'),k=SMI.s/SMI.EX,f=smPx(SMI.ax,SMI.ay),c=smPx(SMI.FW/2,SMI.FH/2),b0=SMI.bl,bc=smPx(b0[0]+b0[2]/2,b0[1]+b0[3]/2);
- SMI.U={map:{value:tex},fr:{value:new THREE.Vector2()},heat:{value:.5},lv:{value:.5},lp:{value:new THREE.Vector3(b0[0]+b0[2]*.55,b0[1]+b0[3]*.5,330)}};
- const m=new THREE.Mesh(new THREE.PlaneGeometry(SMI.FW*k/R.k,SMI.FH*k/R.k),new THREE.ShaderMaterial({uniforms:SMI.U,vertexShader:SM_VS,fragmentShader:SM_FS}));m.quaternion.copy(pq());m.position.copy(pAt(R,c[0],c[1],f[1]));m.renderOrder=1;R.g.add(m);
+ SMI.U={map:{value:tex},fr:{value:new THREE.Vector2()},heat:{value:.5},lv:{value:.5},hit:{value:0},cx:{value:-1},lp:{value:new THREE.Vector3(b0[0]+b0[2]*.55,b0[1]+b0[3]*.5,300)}};
+ // v0.72: the plane pivots at his feet, so the game can lean him and squash him into each blow
+ const geo=new THREE.PlaneGeometry(SMI.FW*k/R.k,SMI.FH*k/R.k);geo.translate(-(SMI.ax-SMI.FW/2)*k/R.k,(SMI.ay-SMI.FH/2)*k/R.k,0);
+ const m=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:SMI.U,vertexShader:SM_VS,fragmentShader:SM_FS}));m.quaternion.copy(pq());m.position.copy(pAt(R,f[0],f[1],f[1]));m.renderOrder=1;R.g.add(m);SMI.q0=m.quaternion.clone();
  SMI.BU={map:{value:bt},heat:{value:.5},t:{value:0}};const bm=new THREE.Mesh(new THREE.PlaneGeometry(b0[2]*k/R.k,b0[3]*k/R.k),new THREE.ShaderMaterial({uniforms:SMI.BU,transparent:true,depthWrite:false,vertexShader:SM_VS,fragmentShader:SB_FS}));
  bm.quaternion.copy(pq());bm.position.copy(pAt(R,bc[0],bc[1],SMI.bfv));bm.renderOrder=3;R.g.add(bm);
+ // v0.72: his striking arm again, only right of his body (sheet x>262), at the blade's depth, so the hammer lands
+ // over the painted anvil and the blade instead of vanishing behind them; a hero in front still covers it
+ const m2=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:Object.assign({},SMI.U,{cx:{value:262}}),vertexShader:SM_VS,fragmentShader:SM_FS}));
+ m2.quaternion.copy(m.quaternion);m2.position.copy(m.position).addScaledVector(pd_,_pT.copy(bm.position).sub(m.position).dot(pd_)-.06);m2.renderOrder=3;R.g.add(m2);
  const gl=glow(0xff6a20,1.4,.3);gl.position.copy(bm.position).addScaledVector(pr_,.25);gl.renderOrder=4;R.g.add(gl);
  SMI.st=Array.from({length:7},()=>{const s=glow(0xd8d2cc,.7,0,true);s.renderOrder=4;R.g.add(s);return {s,l:1,j:0}});
- Object.assign(SMI,{m,bm,gl,w:pW(R,f[0],f[1]),bw:pW(R,bc[0],SMI.bfv),bp:bm.position.clone()});if(L.forge)L.forge.anvil=[545,1052,606,1240]}
+ Object.assign(SMI,{m,m2,bm,gl,w:pW(R,f[0],f[1]),bw:pW(R,bc[0],SMI.bfv),bp:bm.position.clone()});if(L.forge)L.forge.anvil=[600,1048,606,1240]}
+const _smQ=new THREE.Quaternion(),_smZ=new THREE.Vector3(0,0,1);
 // the time of the Forge song's next heavy strike: already scheduled (MUS.hits), else predicted from the song's pattern
 function smNext(ct){const s=MUS.cur;if(!s||s.key!=='forge')return null;for(const h of MUS.hits)if(h.h&&h.t>ct)return h.t;
  let i=s.i,t=s.next;for(let n=0;n<24;n++,i++,t+=s.sd){const bar=i>>4,p=i&15;if(bar<1)continue;const pt=(bar&3)===3?(FRG_DEEP?FHITD4:FHIT4):(FRG_DEEP?FHITD:FHIT);if(pt[p]===2)return t+((p&1)?s.sd*(FRG_DEEP?.12:.22):0)}return null}
-function smHit(t){SMI.last=t;SMI.heat=1.2;SMI.lvF=1}
+function smHit(t){SMI.last=t;SMI.heat=1.2;SMI.lvF=1;SMI.hitF=1}
 function smQuench(){SMI.heat=.08;for(const o of SMI.st){o.l=0;o.j=Math.random()*.45;o.ph=Math.random()*9}}
 function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.cur.lvl>.02,ct=song?SND.ctx.currentTime:tt;
  let tn=9;if(song){const n=smNext(ct);if(n!=null)tn=n-ct}else tn=SMI.clk;const tl=ct-SMI.last;
- // 0 rest, 1-2 lift, 3-5 the swing, 6 impact, 7 bounce; the recovery plays the swing back
- let f=0;if(tl>=0&&tl<.15)f=tl<.07?6:7;else if(tn>=0&&tn<.5)f=tn>.2?(tn>.35?1:2):[3,4,5][Math.min(2,Math.floor((.2-tn)/.2*3))];else if(tl>=0&&tl<.75){const r=(tl-.15)/.6;f=r<.3?5:r<.55?4:r<.8?3:0}
- SMI.U.fr.value.set(f%4,f>>2);
+ // v0.72, 12 frames: 0 rest, 1-3 wind-up (held as anticipation), 4-9 the swing, 10 impact, 11 bounce, then back up
+ let f=0,lean=0,sq=0;
+ if(tl>=0&&tl<.22){f=tl<.09?10:11;sq=1-tl/.22;lean=-.05*(1-tl/.22)}
+ else if(tn>=0&&tn<1.15){if(tn>=.75){const r=(1.15-tn)/.4;f=1+Math.min(2,Math.floor(r*3));lean=.05*r}else if(tn>=.26){f=3;lean=.05+.012*Math.sin(tt*9)}else{const r=(.26-tn)/.26;f=4+Math.min(5,Math.floor(r*6));lean=.05-.1*r}}
+ else if(tl>=0&&tl<.7){const r=(tl-.22)/.48;f=[9,8,6,4,1,0][Math.min(5,Math.floor(r*6))];lean=-.02*(1-r)}
+ if(SMI.dbg!=null)f=SMI.dbg;// test hook: hold one pose
+ SMI.U.fr.value.set(f%4,Math.floor(f/4));
+ SMI.lean=(SMI.lean||0)+(lean-(SMI.lean||0))*Math.min(1,dt*14);const br=Math.sin(tt*1.9)*.012;
+ _smQ.setFromAxisAngle(_smZ,SMI.lean);SMI.m.quaternion.copy(SMI.q0).multiply(_smQ);SMI.m.scale.set(1+.05*sq,1-.06*sq+br,1);SMI.m2.quaternion.copy(SMI.m.quaternion);SMI.m2.scale.copy(SMI.m.scale);
+ SMI.hitF=Math.max(0,(SMI.hitF||0)-dt*5);SMI.U.hit.value=SMI.hitF;
  if(SMI.heat<.42)SMI.heat+=(.42-SMI.heat)*Math.min(1,dt*.12);else SMI.heat=Math.max(.42,SMI.heat-dt*.32);
  SMI.lvF=Math.max(0,(SMI.lvF||0)-dt*2.5);const fl=FLK(tt,3.3),h=SMI.heat*(.85+.15*fl/.78);
  SMI.U.heat.value=h;SMI.U.lv.value=.5+.5*Math.sin(tt*1.6)+.8*SMI.lvF;SMI.BU.heat.value=SMI.heat;SMI.BU.t.value=tt;
@@ -2122,7 +2137,7 @@ function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.
  // the blade's light on the hero
  if(hp){const d=Math.hypot(hp.x-SMI.bw.x,hp.z-SMI.bw.z),nr=Math.max(0,1-d/4.5)*h,a=SPRU.amb.value;a.r*=1+nr*.5;a.g*=1+nr*.24;a.b*=1+nr*.05}
  // quench steam off the blade
- for(const o of SMI.st){if(o.l>=1){o.s.material.opacity=0;continue}if(o.j>0){o.j-=dt;continue}o.l=Math.min(1,o.l+dt/1.8);const y=o.l;o.s.position.copy(SMI.bp).addScaledVector(pr_,(Math.sin(o.ph)*.5)+Math.sin(tt*1.3+o.ph)*.2*y).addScaledVector(pu_,.1+y*1.5);o.s.scale.setScalar(.5+y*1.6);o.s.material.opacity=.3*Math.sin(PI*y)}}
+ for(const o of SMI.st){if(o.l>=1){o.s.material.opacity=0;continue}if(o.j>0){o.j-=dt;continue}o.l=Math.min(1,o.l+dt/1.8);const y=o.l;o.s.position.copy(SMI.bp).addScaledVector(pr_,(Math.sin(o.ph)*.5)+Math.sin(tt*1.3+o.ph)*.2*y).addScaledVector(pu_,.1+y*1.5);o.s.scale.setScalar(.3+y*1);o.s.material.opacity=.16*Math.sin(PI*y)}}
 function smithTalk(){const D=descS(),br=!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
  SPK={s:SMI,ls:[l],i:0,c:0,smith:1};SMI.talk=1;P.moving=false;J.x=J.y=0;if(SMI.w)P.face=Math.atan2(SMI.w.x-P.pos.x,SMI.w.z-P.pos.z);
  $('hprompt').hidden=true;$('stn').textContent='The First Smith';$('std').hidden=true;$('stl').textContent='';$('stalk').hidden=false}

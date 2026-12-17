@@ -19,16 +19,20 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 SRC = 'art/reference/first-smith-concept.webp'
-EX = .45                       # export scale (game shows him at about .36 of the concept)
-BOX = (100, 20, 1376, 1800)    # frame crop in concept pixels (room for the swing to the right)
+EX = .4                        # export scale (game shows him at about .36 of the concept)
+BOX = (100, 20, 1560, 1800)    # frame crop in concept pixels (room for the swing to the right)
 SH = (765, 720)                # shoulder pivot
 EL = (905, 690)                # elbow pivot
 FOOT = (540, 1750)             # sort point: between his boots
-# (upper arm, forearm) clockwise degrees per frame; recovery plays 5,4,3 back
-POSE = [(0, 0), (-5, -8), (-10, -17), (25, 60), (55, 130), (75, 185), (85, 216), (82, 208)]
-SMEAR = {4: [(-10, -26)], 5: [(-9, -18)], 3: [(-8, -22)]}
+# (upper arm, forearm) clockwise degrees per frame. v0.72 (Alonzo: "more arcady if it helps make him more lifelike"):
+# 12 frames, a deeper wind-up and twice the swing frames; the strike lands further out on the blade so the slag arm
+# comes down in front of his apron, not over his beard. 0 rest, 1-3 wind-up, 4-9 swing, 10 impact, 11 bounce.
+POSE = [(0, 0), (-4, -8), (-9, -18), (-13, -27), (4, 14), (16, 48), (27, 88), (38, 126), (46, 160), (51, 186), (53, 202), (50, 195)]
+SMEAR = {6: [(-11, -40)], 7: [(-11, -38)], 8: [(-8, -34)], 9: [(-5, -26)]}
+COLS, ROWS = 4, 3
 
 im = np.array(Image.open(SRC).convert('RGB')).astype(np.float32)
+im = np.pad(im, ((0, 0), (0, 240), (0, 0)))   # room on the right for the swing
 H, W, _ = im.shape
 lum = im.max(axis=2)
 # background: near-black regions that are large (the border, the gaps between limbs); his dark clothes stay
@@ -136,9 +140,9 @@ for i, (a1, a2) in enumerate(POSE):
     frames.append(Image.fromarray(a).crop(BOX))
 
 fw, fh = int((BOX[2] - BOX[0]) * EX), int((BOX[3] - BOX[1]) * EX)
-sheet = Image.new('RGBA', (fw * 4, fh * 2), (0, 0, 0, 0))
+sheet = Image.new('RGBA', (fw * COLS, fh * ROWS), (0, 0, 0, 0))
 for i, f in enumerate(frames):
-    sheet.paste(f.resize((fw, fh), Image.LANCZOS), ((i % 4) * fw, (i // 4) * fh))
+    sheet.paste(f.resize((fw, fh), Image.LANCZOS), ((i % COLS) * fw, (i // COLS) * fh))
 a = np.array(sheet)
 a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
 Image.fromarray(a).save('game/smith.webp', quality=90, alpha_quality=100, method=6)

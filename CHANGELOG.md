@@ -2,6 +2,19 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — A livelier First Smith (v0.72)
+**Why**
+- Alonzo's recording of the Forge: "he can also be more arcady if it helps make him more lifelike". In the video the swing was too quick to read (about 0.2 s), the hammer came down behind the painted anvil so the blow never showed, and the quench steam was a big grey cloud over him. His message was cut off after "A well".
+
+**Changed**
+- `art/pipeline/smith.py`: 12 frames instead of 8 (4×3 sheet, `EX` .4, canvas widened 240 px for the swing): 0 rest, 1–3 a deeper wind-up, 4–9 the swing (smeared 6–9), 10 impact, 11 bounce. The blow lands further out, on the blade, so the slag arm no longer crosses his beard as much.
+- `smithTick`: the wind-up starts 1.15 s before the strike and holds as anticipation; the swing takes 0.26 s; impact and bounce 0.22 s; then the hammer rises back. He leans back into the wind-up and forward into the blow, squashes on impact, breathes when idle (the plane now pivots at his feet), and flashes warm on each hit (`hit` in `SM_FS`).
+- A second copy of him (`SMI.m2`) draws only his striking arm (sheet x>262, `cx`) at the blade's depth, so the hammer lands over the anvil and blade; a hero standing in front still covers it.
+- Quench steam is smaller and fainter.
+- `SMI.dbg` holds one pose for testing. `SMITH_ON=false` still brings back the empty Forge.
+
+**Checked**
+- In the browser at 390×844 and 844×390: rest, wind-up, mid-swing and impact in place; no page errors. Not seen live on a phone.
 ## 2026-12-17 — The First Smith joins the lore
 **Changed**
 - `docs/LORE-BIBLE.md` has a First Smith section: the Forgemaster's teacher, who gave the fire one arm while his student gave it everything and became the Magma Colossus. He forges a sword that is never finished, at the one fire where things may end. No game text changed; he still says only Alonzo's two lines.
