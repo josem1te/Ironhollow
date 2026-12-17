@@ -306,7 +306,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .li small{display:block;font:500 12px Inter,sans-serif;color:var(--dim);opacity:.85;margin-top:2px}
 .li i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle;border:1px solid rgba(255,255,255,.4)}
 .li.on{color:var(--ink);background:linear-gradient(90deg,rgba(232,194,90,.18),transparent);border-left-color:var(--gold)}
-.arStage{position:relative;touch-action:none;cursor:grab}
+.arStage{position:relative;touch-action:none;cursor:grab}#arTry{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:4px 10px;border-radius:12px;background:rgba(20,12,8,.82);border:1px solid #c8a050;color:#f0dca8;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#arTry[hidden]{display:none}
 .arStage span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;color:var(--dim);text-shadow:0 1px 3px #000;pointer-events:none}
 .arInfo{background:linear-gradient(270deg,rgba(10,8,12,.95),rgba(10,8,12,.78));overflow-y:auto;padding:18px 20px;touch-action:pan-y}
 .arInfo h2{font-size:24px;color:var(--ink)}.arInfo .rl{font:700 12px Inter,sans-serif;color:var(--hero);margin:4px 0 10px}
@@ -1673,7 +1673,7 @@ function makeHero(h){
  S.add(g);g.visible=false;
  return {g,m,i,legL,legR,armL,armR,tip,h,A,capes,flame};
 }
-function rebuildHero(k){const old=HM[k];S.remove(old.g);old.g.traverse(o=>{if(o.isMesh&&o.material!==olM&&o.material!==shadowM&&o.material!==darkM&&o.material!==skinM)o.material.dispose()});HM[k]=makeHero(HEROES[k]);if(sel.h===k)H=HM[k]}
+function rebuildHero(k){const old=HM[k];S.remove(old.g);old.g.traverse(o=>{if(o.isMesh&&o.material!==olM&&o.material!==shadowM&&o.material!==darkM&&o.material!==skinM)o.material.dispose()});HM[k]=makeHero(HEROES[k]);if(sel.h===k)H=HM[k];cosApply(HEROES[k].id)}
 const HM=HEROES.map(makeHero);
 // ---------- pixel-art sprites (heroes drawn from code, nearest-neighbor)
 // Vael pixel-art sprite generator: draws every frame from shaded pixel primitives.
@@ -1681,6 +1681,25 @@ const HM=HEROES.map(makeHero);
 // Ironhollow hero sprites: every frame drawn in code from shaded pixel primitives on shared palette ramps.
 // Shared palette roles: 1 outline · 2-5 main ramp · 6-9 cloak ramp · 10-13 accent ramp · 14-17 weapon ramp
 // · 18 rim · 19-20 leather · 21-24 skin/trim ramp · 25 string/smoke. Frames 96x80, hips at (40,55), feet ~y77.
+// v0.57 cosmetic layers (§26a): helms, capes and colours are drawn into the hero sprites. mkSpr(id,cos) sets COS while the
+// builder runs; builders skip their class headgear for headgear() and bend their cape hem with capeAdj/capeLen. Helm colours sit in
+// palette slots 26-34 and fur in 35-38 (cosPAL); colours recolour the armour, cape and accent ramps at paint time (cosOver).
+let COS=null,SPR_OK=false;
+const hgOn=()=>!!(COS&&COS.helm&&COS.helm!=='class'),capeK=()=>(COS&&COS.cape)||'class',capeNone=()=>capeK()==='none',
+ capeLen=()=>({royal:4,coat:3,tatter:-1}[capeK()]||0),
+ capeAdj=(i,u)=>{const k=capeK();return k==='tatter'?(i%2?-7:5)*(1+(i*7%3)*.35):k==='coat'?-15*Math.max(0,1-Math.abs(u-.5)*4.5):0};
+const HGC={crown:{m:['#121016','#24222a','#3c3a44','#5e5c68'],s:['#160e0a','#36261c','#664632','#a8865e'],x:'#e8c86a'},
+ tricorn:{m:['#120c08','#2a1c12','#46301e','#6e4c30'],s:['#121218','#24242c','#3a3a44','#5a5a66'],x:'#c8b890'},
+ beak:{m:['#2a2218','#5a4a36','#8e7a5a','#c8b48a'],s:['#0e0c10','#1c1820','#2c2632','#3e3646'],x:'#d84a3a'},
+ horned:{m:['#16181e','#30343e','#5a6070','#9aa2b2'],s:['#2a2418','#6a5e48','#b0a280','#e8dcc0'],x:'#ff6a4a'},
+ hood:{m:['#120e0a','#261e16','#3e3224','#5e4c38'],s:['#060506','#0e0c0e','#161216','#201a1e'],x:'#e8d8a0'}},
+ FURC=['#5a544c','#9a9488','#d0c8ba','#f4eee4'];
+function cosPAL(pal,cos){const p=pal.slice();while(p.length<26)p.push('#000000');const h=HGC[cos&&cos.helm]||HGC.crown;return p.slice(0,26).concat(h.m,h.s,[h.x],FURC)}
+const cosOf=id=>{const l=LOOK[id];return {helm:l.helm,cape:l.cape}},cosKey=c=>c?c.helm+'|'+c.cape:'class|class';
+const hexS=(c,k,w)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k+(255-v*k)*(w||0))));return '#'+[(c>>16)&255,(c>>8)&255,c&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+function cosOver(id){const p=PALS.find(x=>x.id===LOOK[id].pal);if(!p||p.id==='class'||p.a==null)return null;const o={};
+ [.55,.9,1.3,1.95].forEach((k,i)=>o[2+i]=hexS(p.a,k));[.6,1.15,1.8,2.5].forEach((k,i)=>o[6+i]=hexS(p.c,k,i===3?.06:0));
+ [.5,1,1.4].forEach((k,i)=>o[10+i]=hexS(p.b,k));o[13]=hexS(p.b,1,.5);return o}
 const SPRITE_BUILDERS=(()=>{const SPR_FW=96,SPR_FH=80;
 function pxKit(FW=SPR_FW,FH=SPR_FH){
  const ramp=(r,n)=>r[Math.max(0,Math.min(r.length-1,Math.round((n+1)/2*(r.length-1))))];
@@ -1723,6 +1742,32 @@ function pxKit(FW=SPR_FW,FH=SPR_FH){
  return {FW,FH,ramp,put,blob,seg,poly,smear,streak,finish,rotate,rotA,body};
 }
 const K_=pxKit();
+// v0.57 headgear drawn in body space over the head (every kit hero's head sits around P(1,-25)); the class head is skipped
+const HM_=[26,27,28,29],HS_=[30,31,32,33];
+function headgear(g,P,back){const {blob,seg,poly,put}=K_,k=COS.helm;
+ const hood=(r,open)=>{poly(g,[P(-7,-22),P(-6,-30),P(0,-34),P(6,-31),P(9,-24),P(8,-18),P(-6,-17)],r);poly(g,[P(-6,-29),P(-11,-26),P(-6,-24)],r);
+  if(!back&&open){poly(g,[P(3.5,-28),P(8,-26),P(8,-20.5),P(4,-19.5)],[1,1,1,2],false)}else if(back)seg(g,...P(-3,-31),...P(2,-20),1,[r[1],r[1]],false)};
+ if(k==='hood'){hood(HM_,true);if(!back){put(g,...P(6,-24.5),34);put(g,...P(7,-24.5),34)}seg(g,...P(-5,-19),...P(7,-19),1.4,[27,28],false)}
+ else if(k==='crown'){blob(g,...P(1,-25),7,7,HM_);if(!back){poly(g,[P(4,-28),P(8.2,-27),P(8.2,-21),P(4.5,-20)],[1,1,1,2],false);put(g,...P(6.5,-25),34)}
+  for(let x=-5;x<=7;x+=2)put(g,...P(x,-22+(x%4?0:1)),28);
+  const sp=[[-5,4],[-2,6],[1,4],[4,6],[7,4]];for(const [x,h] of sp){seg(g,...P(x,-30),...P(x+(x<1?-1:1),-30-h),1.4,HS_,false);put(g,...P(x+(x<1?-1:1),-30-h),33)}
+  seg(g,...P(-6,-30),...P(8,-30.5),2.2,HS_,false)}
+ else if(k==='tricorn'){blob(g,...P(1.5,-24),7,6,HS_);if(!back){seg(g,...P(3.5,-26),...P(8.4,-26),1,[1,1],false);put(g,...P(6.5,-26),34)}
+  poly(g,[P(-5,-29),P(-4,-35),P(5,-35.5),P(7,-29)],HM_);poly(g,[P(-11,-28),P(-12.5,-32.5),P(-7,-30.5),P(9,-31),P(13.5,-33.5),P(13,-28.5),P(1,-27)],HM_);
+  seg(g,...P(-4,-30.6),...P(6.5,-30.6),1.2,[27,27],false)}
+ else if(k==='beak'){hood(HS_,false);blob(g,...P(3.5,-25.5),5,5,HM_);
+  if(!back){poly(g,[P(6,-27),P(17,-20.5),P(15.5,-19),P(6,-21.5)],HM_);blob(g,...P(5,-26.5),1.7,1.7,[34,34],false)}else poly(g,[P(6,-26),P(12,-21.5),P(6,-22.5)],HM_);
+  seg(g,...P(-9,-31),...P(11,-31.5),2,HS_,false);poly(g,[P(-5,-31),P(-4,-37),P(6,-37),P(7,-31)],HS_)}
+ else if(k==='horned'){const horn=(pts,w)=>{for(let i=0;i<pts.length-1;i++)seg(g,...P(...pts[i]),...P(...pts[i+1]),Math.max(1.2,w*(1-i/pts.length)),HS_,i<1)};
+  horn([[-3,-31],[-8,-34],[-11,-39],[-10,-44]],3.4);
+  poly(g,[P(-6,-20),P(-6.5,-29),P(-1,-33),P(5,-32.5),P(8.5,-27),P(8.5,-19.5),P(-5,-18.5)],HM_);
+  if(!back){seg(g,...P(2.5,-26),...P(8.6,-26),1.2,[1,1],false);put(g,...P(6,-26),34);seg(g,...P(6.8,-30),...P(6.8,-21),1.2,[29,29],false)}else seg(g,...P(1,-32),...P(-1,-19),1,[29,29],false);
+  horn([[4,-32],[8,-35],[10,-40],[8.5,-45]],3.4)}}
+// cape tops: a fur collar for the royal mantle, a raised collar for the hunter coat
+function capeTop(g,P,back){const {seg,poly,put}=K_,k=capeK();
+ if(k==='royal'){seg(g,...P(-7.5,-18.5),...P(7.5,-18.5),3.6,[35,36,37,38]);for(const x of [-5,-1,3,6])put(g,...P(x,-17.5),35)}
+ else if(k==='coat'){poly(g,[P(-6.5,-18),P(-8,-25),P(-3,-20)],CR);if(!back)poly(g,[P(6,-18),P(8.5,-24),P(4,-20)],CR)}}
+
 const AR=[2,3,4,5],AD=[2,2,3,4],CR=[6,7,8,9],RR=[10,11,12,13],SR=[14,15,16,17],LR=[19,20],TR=[21,22,23,24];
 // tip/hilt recorded per frame for world-space weapon trails
 const setTip=(g,h,t)=>{g.tip=[h[0],h[1],t[0],t[1]]};
@@ -1822,9 +1867,9 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
      for(const u of [9,17,25])if(u<len)Pt(u,cv(u)-1.8,17);
      setTip(g,at(4,0),at(len,cv(len)));return}
    sword()};
-  const cape=over=>{if(q.curl)return;const cl=q.cape||0,f=q.flut||0,t=P(-5,-19),t2=P(4,-18),bot=Math.min(78,hy+21-cl*7);
+  const cape=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,t=P(-5,-19),t2=P(4,-18),bot=Math.min(78,hy+21-cl*7+capeLen());
    const x0=over?hx+9-cl*3:hx+3-cl*5,x1=over?hx-11-cl*14:hx-12-cl*15;
-   const pts=[over?P(7,-18):t2,[x0,bot-3]];for(let i=0;i<=8;i++){const u=i/8,x=x0+(x1-x0)*u,y=bot-5*u*cl+(i%2?-4:1)+Math.sin(f+i*1.7)*1.5;pts.push([x,y])}pts.push([x1-2,hy-4-cl*6]);pts.push(P(-9,-14));pts.push(t);poly(g,pts,CR);
+   const pts=[over?P(7,-18):t2,[x0,bot-3]];for(let i=0;i<=8;i++){const u=i/8,x=x0+(x1-x0)*u,y=bot-5*u*cl+(i%2?-4:1)+Math.sin(f+i*1.7)*1.5+capeAdj(i,u);pts.push([x,y])}pts.push([x1-2,hy-4-cl*6]);pts.push(P(-9,-14));pts.push(t);poly(g,pts,CR);
    seg(g,x0-1,bot-6,x1+3,bot-6-5*cl,1,[10,10,11,11],false);if(over){seg(g,...P(1,-17),hx+1-cl*6,bot-4,1,[6,6],false);seg(g,...P(-4,-17),hx-6-cl*9,bot-5,1,[6,6],false)}};
   const hold=()=>{const [e,hn]=limb(sh,q.aF??.3,q.eF??.25,8,8,5,AR);blob(g,hn[0],hn[1],2.3,2.3,AR);q.hand=hn};
   if(!back)cape(false);
@@ -1838,11 +1883,12 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
   if(!back){const tb=P(2,-3);seg(g,tb[0],tb[1],hx+2+(q.tab||0),hy+13,4,RR)}
   leg(q.lF??.2,q.kF??.12,2,AR);
   if(back)cape(true);
+  capeTop(g,P,back);if(hgOn())headgear(g,P,back);else{
   poly(g,[P(-5,-31),P(7,-31),P(7.5,-21),P(5,-19.5),P(-4.5,-19.5)],AR);
   if(!back){seg(g,...P(2,-26),...P(7.5,-26),2,[12,12,13,13],false);seg(g,...P(3,-23),...P(7,-23),1,[3,3],false)}
   else seg(g,...P(-4,-25),...P(-1,-21),1,[3,3],false);
   seg(g,...P(-5.5,-31.5),...P(7.5,-31.5),2,[3,4,5],false);
-  [[-5,5],[-3,8],[-1,4],[1,10],[3,5],[5,8],[7,4]].forEach(([x,h])=>{const b=P(x,-32),t=P(x,-32-h);seg(g,b[0],b[1],t[0],t[1],1.6,[3,4,5],false);put(g,t[0],t[1],17)});
+  [[-5,5],[-3,8],[-1,4],[1,10],[3,5],[5,8],[7,4]].forEach(([x,h])=>{const b=P(x,-32),t=P(x,-32-h);seg(g,b[0],b[1],t[0],t[1],1.6,[3,4,5],false);put(g,t[0],t[1],17)})}
   blob(g,sh[0]+1,sh[1],6.4,4.6,AR);blob(g,sh[0]+2,sh[1]+4,5.2,3.6,AR);blob(g,sh[0]+2.6,sh[1]+7.2,4,2.8,AR);seg(g,sh[0]-4,sh[1]-2,sh[0]+6,sh[1]-3,1,[5,5],false);
   if(!q.swBack){hold();weapon()}
   return g}
@@ -1885,8 +1931,8 @@ function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI
  const PAL=['','#060807','#121612','#1c241d','#2b362b','#435040','#0b0e0c','#141a16','#202922','#313c33','#1c3a6a','#3a7ad8','#8ad0ff','#eaf8ff','#1f1712','#3a2a1e','#5e4630','#8a6c4a','#7e9a8a','#2a1d14','#46301f','#3a2620','#6a4638','#9a6e58','#c89a80','#c8ccc4'];
  function draw(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
   const leg=(a,b,dx,r)=>{const [k,f]=limb([hx+dx,hy-1],a,-b,11,11,5,r);blob(g,f[0]+1.5,f[1]-.5,3.4,2,LR);seg(g,k[0]-1,k[1]+2,f[0],f[1]-2,4,LR);return f};
-  const cloak=over=>{if(q.curl)return;const cl=q.cape||0,f=q.flut||0,bot=Math.min(76,hy+10-cl*6),x0=over?hx+7-cl*3:hx+2-cl*4,x1=over?hx-9-cl*12:hx-10-cl*13;
-   const pts=[over?P(6,-19):P(3,-19),[x0,bot-2]];for(let i=0;i<=7;i++){const u=i/7,x=x0+(x1-x0)*u,y=bot-4*u*cl+(i%2?-3:1)+Math.sin(f+i*1.9)*1.4;pts.push([x,y])}pts.push([x1-1,hy-8-cl*5]);pts.push(P(-8,-17));poly(g,pts,CR)};
+  const cloak=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,bot=Math.min(76,hy+10-cl*6+capeLen()),x0=over?hx+7-cl*3:hx+2-cl*4,x1=over?hx-9-cl*12:hx-10-cl*13;
+   const pts=[over?P(6,-19):P(3,-19),[x0,bot-2]];for(let i=0;i<=7;i++){const u=i/7,x=x0+(x1-x0)*u,y=bot-4*u*cl+(i%2?-3:1)+Math.sin(f+i*1.9)*1.4+capeAdj(i,u);pts.push([x,y])}pts.push([x1-1,hy-8-cl*5]);pts.push(P(-8,-17));poly(g,pts,CR)};
   const quiver=()=>{const a=P(-5,-20),b=P(-8,-5);seg(g,a[0],a[1],b[0],b[1],4,LR);for(let i=0;i<3;i++){const t=P(-4-i*1.3,-22-i*.6);put(g,t[0],t[1],i===1?13:25);put(g,t[0]-1,t[1]+1,i===1?12:25)}};
   const bow=()=>{const h=q.hand,ba=q.ba??-PI/2,ux=Math.cos(ba),uy=Math.sin(ba),nx=-uy,ny=ux,d=q.drw||0;let pr=null;const pts=[];
    for(let i=0;i<=12;i++){const s=i/6-1,x=h[0]+ux*13*s-nx*(4+d*2)*s*s,y=h[1]+uy*13*s-ny*(4+d*2)*s*s;pts.push([x,y]);if(pr)seg(g,pr[0],pr[1],x,y,2.2,SR,false);pr=[x,y]}
@@ -1913,10 +1959,11 @@ function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI
   if(back){cloak(true);quiver()}
   // hood + mantle
   blob(g,sh[0]-2,sh[1]-1,6.2,4,CR);
+  capeTop(g,P,back);if(hgOn())headgear(g,P,back);else{
   poly(g,[P(-6,-29),P(1,-33),P(6,-30),P(8.5,-24),P(7,-19),P(-5,-18),P(-7,-23)],CR);
   if(!back){poly(g,[P(3,-28),P(7.5,-26),P(7.5,-20.5),P(3.5,-20.5)],[21,22,23,23],false);seg(g,...P(3,-29),...P(8,-27),1.2,[6,6],false);
    put(g,...P(6,-25),12);put(g,...P(7,-25),13);put(g,...P(5,-23),12);put(g,...P(6,-22),13);put(g,...P(5,-21),12)}
-  else{seg(g,...P(-4,-28),...P(2,-21),1,[7,7],false);seg(g,...P(4,-30),...P(-5,-24),1,[9,9],false)}
+  else{seg(g,...P(-4,-28),...P(2,-21),1,[7,7],false);seg(g,...P(4,-30),...P(-5,-24),1,[9,9],false)}}
   front();
   return g}
  const base={},pose=o=>Object.assign({},base,o),rows={};
@@ -1945,8 +1992,8 @@ function robeRows(cfg){return function(back){const {blob,seg,poly,put,body}=K_,P
  function draw(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
   const foot=(a,b,dx)=>limb([hx+dx,hy-1],a,-b,11,11,5,AD,false)[1];
   const rs=q.curl?1:.5,fF=foot((q.lF??.2)*rs,(q.kF??.12)*rs,2),fB=foot((q.lB??-.15)*rs,(q.kB??.1)*rs,-2);
-  const mantle=over=>{if(q.curl)return;const cl=q.cape||0,f=q.flut||0,bot=hy-2-cl*3,x0=over?hx+7:hx+3,x1=hx-9-cl*9;const pts=[over?P(6,-19):P(3,-19),[x0,bot]];for(let i=0;i<=5;i++){const u=i/5;pts.push([x0+(x1-x0)*u,bot-3*u*cl+(i%2?-2:1)+Math.sin(f+i*2)*1])}pts.push(P(-8,-17));poly(g,pts,CR)};
-  cfg.behind&&!back&&cfg.behind(g,q,P,hx,hy);
+  const mantle=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,bot=hy-2-cl*3+capeLen()*.5,x0=over?hx+7:hx+3,x1=hx-9-cl*9;const pts=[over?P(6,-19):P(3,-19),[x0,bot]];for(let i=0;i<=5;i++){const u=i/5;pts.push([x0+(x1-x0)*u,bot-3*u*cl+(i%2?-2:1)+Math.sin(f+i*2)*1+capeAdj(i,u)*.6])}pts.push(P(-8,-17));poly(g,pts,CR)};
+  cfg.behind&&!back&&!hgOn()&&cfg.behind(g,q,P,hx,hy);
   if(!back)mantle(false);
   // boots under the hem
   for(const f of [fB,fF])blob(g,f[0]+1.5,f[1]-.5,3,1.8,LR);
@@ -1962,7 +2009,7 @@ function robeRows(cfg){return function(back){const {blob,seg,poly,put,body}=K_,P
   // bodice
   poly(g,[P(-6,-18),P(7,-18),P(5,-6),P(-4,-6)],AR);seg(g,...P(-5,-7),...P(6,-7),2,cfg.sash,false);
   if(back)mantle(true);
-  cfg.head(g,q,P,back);
+  capeTop(g,P,back);if(hgOn())headgear(g,P,back);else cfg.head(g,q,P,back);
   // front arm + weapon
   const [e,hn]=limb(sh,q.aF??.3,q.eF??.25,8,8,4,CR);blob(g,hn[0],hn[1],1.8,1.8,TR,false);q.hand=hn;
   blob(g,sh[0]-1,sh[1],4.6,3.4,CR);
@@ -2438,7 +2485,7 @@ function sprRast(b,cv,pal,base,slotK){const cx=cv.getContext('2d'),im=cx.createI
  const dr=(rows,r)=>rows&&rows.forEach((g,c)=>{for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++){const v=g[y*b.FW+x];if(!v)continue;const q=pal[v],i=((r*b.FH+y)*cv.width+c*b.FW+x)*4;im.data[i]=q[0];im.data[i+1]=q[1];im.data[i+2]=q[2];im.data[i+3]=255}});
  base.forEach((k,r)=>{dr(b.rows[k],r);if(slotK)dr(b.rows[slotK+'_'+k],nb+r)});cx.putImageData(im,0,0)}
 function wpnSlot(V,wk){if((V.slotK||'')===wk)return;for(const k in V.rowI)if(wkPre(k))delete V.rowI[k];V.slotK=wk;if(wk)V.base.forEach((k,i)=>{if(V.b.rows[wk+'_'+k])V.rowI[wk+'_'+k]=V.base.length+i});sprPaint(V,V.over)}
-function mkSpr(id){const b=SPRITE_BUILDERS[id](),C=6,base=b.order.filter(k=>!wkPre(k)),R=base.length*(base.length<b.order.length?2:1),cv=document.createElement('canvas');cv.width=b.FW*C;cv.height=b.FH*R;
+function mkSpr(id,cos){COS=cos||null;let b0;try{b0=SPRITE_BUILDERS[id]()}finally{COS=null}const b=b0;b.PAL=cosPAL(b.PAL,cos);const C=6,base=b.order.filter(k=>!wkPre(k)),R=base.length*(base.length<b.order.length?2:1),cv=document.createElement('canvas');cv.width=b.FW*C;cv.height=b.FH*R;
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
  sprRast(b,cv,pal,base,'');
  const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/C,1/R);
@@ -2449,10 +2496,14 @@ function mkSpr(id){const b=SPRITE_BUILDERS[id](),C=6,base=b.order.filter(k=>!wkP
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.7,20).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45,depthWrite:false}));sh.scale.set(1.25,1,.75);S.add(sh);sh.visible=false;
  const TN=16,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*6),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*6),3));const ix=[];for(let k=0;k<TN-1;k++){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}tg.setIndex(ix);
  const trail=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));trail.frustumCulled=false;trail.visible=false;trail.renderOrder=3;S.add(trail);
- return {id,b,C,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
-const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h);const VS=SPR.vael;
+ return {id,b,C,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
+const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h,cosOf(h));const VS=SPR.vael;SPR_OK=true;for(const h in SPR){SPR[h].cosPal=cosOver(h);if(SPR[h].cosPal)sprPaint(SPR[h],null)}
+// rebuild a hero's sheet when its helm or cape changes (a fraction of a second; only from the Armory, never mid-fight), repaint for colours
+function cosApply(id){if(!SPR_OK||!SPR[id])return;const V=SPR[id],c=cosOf(id),k=cosKey(c);V.cosPal=cosOver(id);
+ if(V.cosK!==k){let nb;COS=c;try{nb=SPRITE_BUILDERS[id]()}finally{COS=null}nb.PAL=cosPAL(nb.PAL,c);V.b=nb;V.cosK=k;const sk=V.slotK;V.slotK='\u0000';if(sk)wpnSlot(V,sk);else{V.slotK='';sprPaint(V,V.over)}}
+ else sprPaint(V,V.over)}
 // v0.28: weapons with a `look` recolor the sprite's weapon ramp (palette slots 14-17), the swing trail and add a mist off the tip
-function sprPaint(V,over){const b=V.b;V.over=over||null;const pal=b.PAL.map((h,i)=>{h=(over&&over[i])||h;return h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null});
+function sprPaint(V,over){const b=V.b;V.over=over||null;const cp=V.cosPal;const pal=b.PAL.map((h,i)=>{h=(over&&over[i])||(cp&&cp[i])||h;return h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null});
  sprRast(b,V.cv,pal,V.base,V.slotK);V.tex.needsUpdate=true}
 // ---------- hub NPCs (v0.28): a knight at the forge and a mage at the shrine, built from the hero kit with their own palettes.
 // No names or dialogue until the lore bible. Placed in their station's local space, so they follow the station in every hub look.
@@ -2919,7 +2970,7 @@ function drawAr(){
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
  else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button><button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
- if(spriteOn&&SPR[H.id]&&['helm','cape','pal'].includes(arTab))top+=`<p><b>Pixel art:</b> ${H.n} is drawn as a sprite. Helm, cape and color choices will return as sprite layers in a later pass. For now ${H.id==='vael'||H.id==='wren'?'':''}the class look is shown. Switch Heroes to 3D on the main menu to see these choices.</p>`;
+ {const tr=['wpn','inf','helm','cape','pal'].filter(k=>!owned(lk[k]));let tg=$('arTry');if(!tg){tg=document.createElement('b');tg.id='arTry';$('arStage').appendChild(tg)}tg.hidden=!tr.length;tg.textContent=tr.length?'Trying on: '+tr.map(k=>({wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS}[k]).find(x=>x.id===lk[k]).n).join(', '):''}
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
  <h3>Loadout</h3><div class="slots">${[['Head',HELMS,'helm'],['Cape',CAPES,'cape'],['Colors',PALS,'pal'],['Item',ITEMS,'item']].map(([l,a,k])=>`<div class="slot">${l}<b>${a.find(x=>x.id===lk[k]).n}</b></div>`).join('')}</div>`;
