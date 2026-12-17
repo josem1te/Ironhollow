@@ -2,6 +2,23 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The living Eclipse Cathedral, arena pass 1 (v0.68)
+**Changed**
+- The Warden's arena (gothic look) now moves: the braziers' flames and light flicker, each on its own clock. New candle clusters stand on the plinths of the tall piers and two long banners hang from the piers and sway. Motes drift in the window light, and the window light and rose window slowly breathe.
+- The arena answers the fight:
+  - In phase 2 the fires, the rose window and the window light turn crimson and the banners stir.
+  - A big slam (the boss's shock rings) shakes dust down from the piers with a crumbling sound, gutters the candles, flares the braziers and whips the banners.
+  - When the boss falls, the fires sink low and the window light turns to a soft dawn.
+- The floor emblem does not brighten in phase 2: a bright ring on that floor reads as an attack warning (the lesson from v0.34).
+- Rendering and sound only; the fight is unchanged. `LIVE_ARENA=false` leaves the arena still. It also runs in the Oath finale, which uses this arena.
+- Merged to `main`; the artifact is updated to v0.68.
+
+**Decided**
+- "Love it!!! Do we update the arenas or what do you think?", then "Yes, start with the Eclipse Cathedral" (Alonzo), after Claude proposed two arena passes: life without new art first, then his painted arena art.
+
+**Still a guess**
+- The fight camera looks down at the floor, so the far piers, candles and banners are mostly seen in the boss intro and when the fight drifts toward the far side. How much of the life reads during a fight needs Alonzo's eyes on the phone.
+
 ## 2026-12-17 — The Armory comes alive (v0.67)
 **Changed**
 - The Armory painting now moves like the other rooms: the two banners and the chandelier sway, all twelve candle flames and the brazier flicker and light the room, the stained glass breathes, dust drifts, and the brazier gives off embers and thin smoke.

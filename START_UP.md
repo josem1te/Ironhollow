@@ -3,8 +3,9 @@
 Last updated: 2026-12-17 (Exit)
 
 ## Waiting on me (Alonzo)
-- Push `main` to GitHub in GitHub Desktop (18 commits ahead after v0.67). (added 2026-12-17)
-- Play v0.67 with sound on the phone and say what to change: the Shrine organ, the Forge's anvil song, a boss into phase 2, and walk the Armory past the racks, the suits of armour and onto the dais. A screen recording with sound helps most. (added 2026-12-17)
+- Push `main` to GitHub in GitHub Desktop (19 commits ahead after v0.68). (added 2026-12-17)
+- Play v0.68 with sound on the phone and say what to change: the Hollow Warden fight into phase 2 and to the end (the living cathedral), the Shrine organ, the Forge's anvil song, and the Armory.
+- Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17) A screen recording with sound helps most. (added 2026-12-17)
 - A Cast gallery painting, so the last room can be painted too. (added 2026-12-17)
 - Concept art for the Slag Hound, Gravedigger and Kite Knight side bosses (needed for 3 of the 7 memory fragments and the Last Bell ending). (added 2026-12-16)
 - Mage outfit designs (front, and back if possible) for Isolde and Ashka. (added 2026-12-16)
@@ -15,14 +16,15 @@ Last updated: 2026-12-17 (Exit)
 - Check sound with the iPhone on silent (FIRST-TASKS task 1, only testable on your phone). (added 2026-12-15)
 
 ## Current status
-- Version v0.67 on `main`; the Ironhollow artifact is updated to it. (Updated mid-session 2026-12-17: the Armory's living layers.)
+- Version v0.68 on `main`; the Ironhollow artifact is updated to it. (Updated mid-session 2026-12-17: the Armory's living layers, then arena pass 1 on the Eclipse Cathedral.)
+- Arenas: pass 1 (life and fight reactions, no new art) is done for the Eclipse Cathedral only; the other five wait for Alonzo's verdict on it. Pass 2 would use his painted arena art.
 - Sound: each painted room has its own background sound (v0.64). Music is made in code (v0.65–v0.66): a lofi-feeling hub theme in the Hall and Armory, a cathedral organ in the Shrine, a blacksmith's anvil song in the Forge (sparks on the beat), and a theme per boss that builds in phase 2.
 - Painted, living rooms: Great Hall (solid table and chairs, souls seated round the fire), Armory (glinting racks, glowing dais, ember-lit visors), Shrine (the Watcher angel), Forge (heartbeat furnace, bellows, ghost hammer). The Cast gallery is the last plain 3D room.
 
 ## Next steps (Claude's recommendation; Alonzo to confirm)
-1. Music pass 2 from what Alonzo hears: balance, instruments, the boss themes. (added 2026-12-17)
-2. Cast gallery as a "mini church" room, once there's a painting (or built in the hall's style). (added 2026-12-17)
-3. Lighter boss images (open item: about 7MB load before the first fight). (added 2026-12-17)
+1. Arena pass 1 for the other five arenas, once Alonzo has played the Eclipse Cathedral. (added 2026-12-17)
+2. Music pass 2 from what Alonzo hears: balance, instruments, the boss themes. (added 2026-12-17)
+3. Cast gallery as a "mini church" room, once there's a painting; then lighter boss images. (added 2026-12-17)
 
 ## Open items
 - Unverified: the boss themes, the Shrine organ and the Forge song haven't been heard (Alonzo heard and liked the hub theme). (added 2026-12-17)
