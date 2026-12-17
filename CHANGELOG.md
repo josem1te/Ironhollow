@@ -2,6 +2,21 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Exit (v0.67 to v0.69 session)
+**Changed**
+- This session: v0.67 (Armory living layers), v0.68 (living Eclipse Cathedral) and v0.69 (all six arenas alive). All merged to `main` and in the artifact. START_UP.md rewritten.
+- Correction: the v0.69 commit first went in with v0.68's message (a stale message file, the same slip as v0.65). It wasn't pushed, so Claude fixed the message. A merged line in START_UP.md's "Waiting on me" list was also fixed.
+
+**Decided**
+- "Let's do the Armory living layers" (Alonzo, at Start Up).
+- "Love it!!! Do we update the arenas or what do you think?", "Yes, start with the Eclipse Cathedral", then "Do the other five arenas the same way" (Alonzo).
+- "Let's run exit" (Alonzo).
+
+**Still a guess**
+- None of v0.67–v0.69 has been seen on the phone: the Armory's glints and visor glow, and how much of the arenas' life shows from the fight camera (the Wyrm's phase-2 lightning rate, Lantern Street's dark windows).
+- The boss themes, the Shrine organ and the Forge song still haven't been heard.
+- The fight smoke test and syntax check didn't run (Playwright and node aren't installed); every change was checked in the browser at 844×390 and 390×844 with no console errors.
+
 ## 2026-12-17 — All six arenas come alive, arena pass 1 (v0.69)
 **Changed**
 - The Eclipse Cathedral's life code is now shared by every gothic arena. Each one moves, answers phase 2 and big slams, and settles when its boss falls:
