@@ -1,6 +1,6 @@
 # Ironhollow — lore bible (DRAFT for Alonzo's approval)
 
-Status: **draft, not approved.** Nothing here goes into player-facing text until Alonzo signs off. Built around the fixed points already in the game or written by Alonzo: the hero and boss lines, the six arenas, the Hollow Rest and the Ashkeeper, the Squire ("Ser Vael... did we win?"), the six knights and their dying lines, embers, and the seven memory fragments. Tone: archaic but readable, sadness under the horror. The player never reads this page; they piece it together.
+Status: **approved by Alonzo (Dec 16).** Story text written to this bible lives in `docs/STORY-TEXT.md`. Built around the fixed points already in the game or written by Alonzo: the hero and boss lines, the six arenas, the Hollow Rest and the Ashkeeper, the Squire ("Ser Vael... did we win?"), the six knights and their dying lines, embers, and the seven memory fragments. Tone: archaic but readable, sadness under the horror. The player never reads this page; they piece it together.
 
 ## The one tragedy: the bargain that nobody shall die
 
@@ -60,7 +60,8 @@ The Hollow Rest is **the one fire the bargain does not reach.** Death returns yo
 ## Memory fragments: seven
 1. **The Squire's fragment (prologue):** the night the Order rode out under the Eclipse.
 2. **Six fragments,** one from each side path: the bargain seen from six angles (the bell, the forge, the graves, the street, the hymn, the storm). Each is concrete, and none tells the whole truth.
-3. **The seventh fragment, "the truth about the King",** unlocked when the other six are joined. **He did not bargain to save the kingdom. He bargained because he was afraid to die.** "None shall die" was his own fear, written over a whole people.
+
+When all seven are held they join, and the journal shows **the truth about the King**: he did not bargain to save the kingdom. He bargained because he was afraid to die. "None shall die" was his own fear, written over a whole people.
 
 ## Endings
 - **The Long Night (default):**
