@@ -1,76 +1,76 @@
-# Knight soul lines — DRAFT, awaiting Alonzo's approval
+# Knight soul lines (v0.54)
 
-Status: **draft**. These are in the game behind `SOUL_DRAFT=true`, which tags the talk box "Draft" so they can be read in place on the phone. Once approved (or rewritten), set `SOUL_DRAFT=false`. Edit the lines in `SOUL_LINES` in `game/index.html` and keep this file in step.
+Status: **written to the approved lore bible** (`docs/LORE-BIBLE.md`). In the game as `SOUL_LINES` in `game/index.html`; `SOUL_DRAFT=false`, so the Draft tag is gone. Edit both together.
 
-Rules from the souls prompt: 2–3 lines each, calmer than their dying line; lines change after their chapter's boss dies, and again before the finale (the finale isn't built yet, so there's no third set).
+Rules: three lines each, calmer than their dying line. "Before" plays until their chapter's boss is redeemed and carries one practical hint about that boss; "after" plays once it is. A third set for before the finale comes with the finale.
 
-Tone: tired, warm, a little wry. Each "before" set carries one practical hint about the boss ahead, so talking is worth it. Nobody explains the whole story.
+Planted on purpose: Aldric's first line ("You spoke the vows for all of us") reads as loyalty now and as Vael's secret later; his last "after" line is the clue to the secret ending; Dain confirms the crown before the Demon King fight; Fenwick gets his name back once the Wyrm falls. Nothing here gives away the seventh fragment.
 
-## Ser Aldric — the bell-keeper (Ch. 1, Eclipse Cathedral → Hollow Warden)
-Before the Warden falls:
-1. The bell still hangs in the tower, Vael. I can hear it, even here.
-2. The Warden kept the doors after we fell. It doesn't know the prayers ended.
-3. Ring it for me, when it's done. Once is enough.
+## Ser Aldric the Bell-Keeper (Ch. 1, Eclipse Cathedral → Hollow Warden)
+Before the Hollow Warden falls:
+1. You spoke the vows for all of us that night, Vael. We were proud of you.
+2. The High Warden set himself in stone to guard the tower. When he charges, put a wall in his way. Stone answers stone.
+3. The bell must not ring. That was my vow. Gods, I'm tired of silence.
 
 After:
-1. It's quiet up there now. I never thought I'd miss the quiet.
-2. The Warden kept its post until you relieved it. So did I.
-3. Rest a while. The fire doesn't ask anything of you.
+1. It's quiet up there now. A different quiet. Lighter.
+2. The Warden kept his post until you relieved him. So did I.
+3. Ring it for me, when it's done. Once is enough.
 
-## Ser Branna — the miner-knight (Ch. 2, Molten Deep → Magma Colossus)
-Before:
-1. Still warm. Funny. I thought being dead would be colder.
-2. The deep forges never went out. Something down there keeps feeding them.
+## Ser Branna of the Deep (Ch. 2, Molten Deep → Magma Colossus)
+Before the Magma Colossus falls:
+1. Forty days without sun, and the deep was the only warm place left. So we dug.
+2. The Forgemaster gave himself to the fires so we'd never be cold. He's still giving.
 3. Mind the floor in the Deep. When it glows, it's about to give.
 
 After:
 1. The forges are cooling. You can hear the stone sigh.
-2. I carried this ember up from the Deep. Couldn't leave it in the dark.
-3. Go on. I'll keep the fire fed.
+2. He kept us warm for a hundred winters. Someone should have let him stop sooner.
+3. Go on. I'll keep this fire fed. This one, I choose.
 
-## Ser Caspian — the young duelist (Ch. 3, Vale of the Dead → Pale Wraith)
-Before:
-1. I used to count my duels. I stopped when the numbers stopped meaning anything.
-2. Something in the Vale carries a scythe and won't stay buried.
+## Ser Caspian the Pale (Ch. 3, Vale of the Dead → Pale Wraith)
+Before the Pale Wraith falls:
+1. I was nineteen when the vows were spoken. Nobody dies, they said. Best news I ever heard.
+2. The Mother of Graves closed every grave in the Vale, then her own. It didn't hold her.
 3. When she sinks into the ground, keep moving. She rises where you stand.
 
 After:
 1. The Vale is only a graveyard now. That's all it ever should have been.
-2. I'd have liked one more duel. A fair one, with someone who'd laugh after.
-3. Thank you, Vael. I mean that.
+2. She kept her promise. That was the cruel part.
+3. I'd have liked one more duel. A fair one, with someone who'd laugh after.
 
-## Ser Dain — the lantern-bearer (Ch. 4, Lantern Street → Demon King)
-Before:
-1. I couldn't keep it lit. The lantern, I mean. Or the street.
-2. Something walks Lantern Street with a fire in its chest. The lamps die as it passes.
+## Ser Dain the Lantern-Bearer (Ch. 4, Lantern Street → Demon King)
+Before the Demon King falls:
+1. I waited at the gate with the lantern, the way he ordered. Something answered the light.
+2. It wears his crown, Vael. Don't let that stay your hand.
 3. It never tires. Make it miss, then strike.
 
 After:
 1. The lamps on Lantern Street are burning again. All on their own.
-2. Maybe this one will catch, given time.
-3. Walk carefully. I'll watch the door.
+2. Whatever came home, it's gone now. I hope he went with it.
+3. Maybe this lantern will catch, given time.
 
-## Ser Elian — the choir knight (Ch. 5, Sanctum of Embers → Crimson Seraph)
-Before:
-1. We sang until the god stopped listening. Then we sang louder.
-2. An angel in the Sanctum still keeps its last command. It burns for it.
+## Ser Elian the Choir-Bound (Ch. 5, Sanctum of Embers → Crimson Seraph)
+Before the Crimson Seraph falls:
+1. We sang until the god stopped listening. The vow said the hymn must not end, so we sang louder.
+2. The Seraph's last command was 'let none pass.' She never got another.
 3. Her light gathers before it falls. Don't be under it.
 
 After:
 1. The choir is silent. For the first time, that sounds like peace.
 2. She was only ever obedient. I understand her better than I'd like.
-3. Go gently, Ser Vael.
+3. If you hear singing by the fire, it's only me. Old habit.
 
-## Ser Fenwick — the storm knight (Ch. 6, Stormcrown Ruins → Storm Wyrm)
-Before:
-1. Up on the Stormcrown you can see the whole kingdom. What's left of it.
-2. A wyrm was born in that storm and never left it.
+## Ser Fenwick Storm-Sworn (Ch. 6, Stormcrown Ruins → Storm Wyrm)
+Before the Storm Wyrm falls:
+1. They tell me my name is Fenwick. I'll take their word for it.
+2. The Wyrm collects what the bargain is owed. Names, mostly. It starts with yours.
 3. When the sky goes white, don't be where you were standing.
 
 After:
-1. The sky's clearing over the Stormcrown. I can see stars again.
-2. I used to think the storm was angry. Now I think it was only lonely.
-3. Fly well, wherever you're going.
+1. Fenwick. I remembered it this morning, all on my own.
+2. The sky's clearing over the Stormcrown. I can see stars again.
+3. Whatever waits at the bottom, Vael, you don't have to be what it wants.
 
 ## Inheritance offer (every knight, after their first talk)
 Take one of mine, Vael. Only one.
