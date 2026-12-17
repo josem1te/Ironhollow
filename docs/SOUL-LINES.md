@@ -71,3 +71,6 @@ After:
 1. The sky's clearing over the Stormcrown. I can see stars again.
 2. I used to think the storm was angry. Now I think it was only lonely.
 3. Fly well, wherever you're going.
+
+## Inheritance offer (every knight, after their first talk)
+Take one of mine, Vael. Only one.
