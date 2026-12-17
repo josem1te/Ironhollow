@@ -2,6 +2,20 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Music, first pass (v0.65)
+**Changed**
+- The game has music, all made in code (no audio files). The hub plays a slow D-minor theme with a harp tune, "the Hollow motif"; every third time round a bell plays it. It is quieter in the Forge and silent in the Shrine, whose choir is its music.
+- Each boss has its own theme in its own key and tempo, in tune with its arena's drone. Phase 1 is a pulse and drums. When the boss enters phase 2, a timpani roll builds into the full theme: strings open up, choir, brass and the Hollow motif join, 6% faster. Knights and side bosses get a lighter version, the prologue a quiet one. The final fight with the Oath plays the motif from the start.
+- A won fight ends on a major chord. The redemption scene and the endings play the motif in a major key on bells.
+- Arena drones play under the music at about half volume; the old menu hum stops while music plays. Settings "Music: off" brings back the sound as it was in v0.64.
+- Merged to `main`; the artifact is updated to v0.65.
+
+**Decided**
+- "Let's start on the music next" (Alonzo), after Start Up listed music as the next step.
+
+**Still a guess**
+- Nobody has heard it: Claude measured loudness and checked every theme plays without errors, but can't listen. Measured on a PC: hub music about 4 dB louder than the hall's fire bed, boss themes about 4–9 dB louder in phase 2 than in phase 1, all well below the combat sounds.
+
 ## 2026-12-17 — Room sounds, portrait framing, souls in the chairs (v0.64)
 **Changed**
 - Each painted room has its own background sound in place of the old menu hum: the Hall's fire (louder as you get close), the Forge's furnace roaring in time with its heartbeat light, a soft choir in the Shrine that swells as you near the Watcher, a quiet draught in the Armory. Settings "Hub sound: old" brings the hum back.

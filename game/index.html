@@ -291,7 +291,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -539,7 +539,7 @@ $('pxbtn').addEventListener('click',()=>{pixel=!pixel;save();size();drawMenu()})
 const SND={ctx:null,on:true};
 try{SND.on=localStorage.getItem('ih7-snd')!=='0'}catch(e){}
 function au(){if(SND.ctx)return SND.ctx;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const c=new C();SND.ctx=c;
- SND.mst=c.createGain();SND.mst.gain.value=SND.on?.9:0;const cp=c.createDynamicsCompressor();SND.mst.connect(cp);cp.connect(c.destination);
+ SND.mst=c.createGain();SND.mst.gain.value=SND.on?.9:0;const cp=c.createDynamicsCompressor();SND.mst.connect(cp);cp.connect(c.destination);SND.dr=c.createGain();SND.dr.connect(SND.mst);
  SND.rv=c.createConvolver();const L=c.sampleRate*2.2,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}SND.rv.buffer=ir;SND.wet=c.createGain();SND.wet.gain.value=.28;SND.rv.connect(SND.wet);SND.wet.connect(SND.mst);
  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);let lst=0;for(let i=0;i<nd.length;i++){nd[i]=Math.random()*2-1}SND.nb=nb;
  const bb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),bd=bb.getChannelData(0);for(let i=0;i<bd.length;i++){lst=(lst+.02*(Math.random()*2-1))/1.02;bd[i]=lst*3.5}SND.bb=bb;
@@ -595,7 +595,7 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  }}
 let AMB=null;
 function ambient(kind){const c=SND.ctx;if(!c)return;if(AMB){const a=AMB;a.g.gain.setTargetAtTime(0,c.currentTime,.5);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop())}catch(e){}},2500);AMB=null}if(!kind)return;
- const g=c.createGain();g.gain.value=0;g.connect(SND.mst);const nodes=[];
+ const g=c.createGain();g.gain.value=0;g.connect(SND.dr||SND.mst);const nodes=[];
  const base={warden:55,colossus:41,wraith:62,beast:49,seraph:58,dragon:44,menu:46}[kind]||50;
  for(const d of [0,.37,7.02]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=base*(d>5?1.5:1)+d;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=kind==='wraith'?520:300;const og=c.createGain();og.gain.value=d>5?.025:.05;o.connect(f);f.connect(og);og.connect(g);o.start();nodes.push(o)}
  const w=c.createBufferSource();w.buffer=kind==='colossus'?SND.bb:SND.nb;w.loop=true;const wf=c.createBiquadFilter();wf.type='lowpass';wf.frequency.value=kind==='colossus'?160:420;const wg=c.createGain();wg.gain.value=kind==='colossus'?.45:.05;w.connect(wf);wf.connect(wg);wg.connect(g);w.start();nodes.push(w);
@@ -626,6 +626,89 @@ function bedTick(k){const c=SND.ctx;if(!c||c.state!=='running')return;if(!RBED.o
  if(b.fire)b.fire.gain.setTargetAtTime(.05+.17*RBED.near,t,.25);
  if(b.roar)b.roar.gain.setTargetAtTime(.09+.15*Math.min(1.4,RBED.hb),t,.05);
  if(b.pad)b.pad.gain.setTargetAtTime(.45+1.1*RBED.an,t,.4)}
+// v0.65 music (Alonzo: "a quiet hub theme, then a boss theme that builds in phase 2, made in code"). All synthesized and
+// scheduled a little ahead on the audio clock (musTick, every 60 ms). musWant picks the song from game state, so no fight or
+// hub code calls it: the hub theme (D minor, the Hollow motif on a harp, a bell on every third pass; silent in the Shrine,
+// whose choir pad is its music), each boss's theme (its own key, matching its arena drone, and tempo: pulse and drums in
+// phase 1; when B.p2 turns on, a timpani roll, then the strings open and choir, brass and the Hollow motif join, 6% faster),
+// a lighter theme for knights and side bosses, the motif in the Oath's theme from the start, and the motif in major for a
+// redemption and the endings. A won fight ends on a major chord. Settings "Music: on/off" (ih65-mus); the arena drones
+// play under it at lower volume and the menu drone stops while it plays.
+const MUS={on:true,cur:null,vol:.6};try{MUS.on=localStorage.getItem('ih65-mus')!=='off'}catch(e){}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function mEnv(t,a,pk,d,rel){const g=SND.ctx.createGain();pk=Math.max(pk,.0012);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);if(d>0)g.gain.setValueAtTime(pk,t+a+d);g.gain.exponentialRampToValueAtTime(.0006,t+a+d+rel);return g}
+function mOut(s,g,wet){g.connect(s.bus);if(wet)g.connect(s.wet)}
+function mOsc(type,m,det,t,end,dst){const x=SND.ctx.createOscillator();x.type=type;x.frequency.value=mf(m);x.detune.value=det||0;x.connect(dst);x.start(t);x.stop(end);return x}
+function mNz(s,t,dur,type,f,g,brown,a){const c=SND.ctx,n=c.createBufferSource();n.buffer=brown?SND.bb:SND.nb;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;const e=mEnv(t,a||.002,g,0,dur);n.connect(fl);fl.connect(e);mOut(s,e,1);n.start(t,Math.random()*1.5);n.stop(t+(a||0)+dur+.05)}
+function vPad(s,t,ms,dur,g,cut,a){const f=SND.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=.4;a=Math.min(a||1,dur*.8);const e=mEnv(t,a,g,dur-a,1.4);f.connect(e);mOut(s,e,1);for(const m of ms)for(const d of [-7,7])mOsc('sawtooth',m,d,t,t+dur+1.5,f)}// strings
+function vPluck(s,t,m,g,dec){const c=SND.ctx;dec=dec||1.8;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(3000,t);f.frequency.exponentialRampToValueAtTime(600,t+dec);const e=mEnv(t,.004,g,0,dec);f.connect(e);mOut(s,e,1);mOsc('triangle',m,0,t,t+dec+.1,f);const h=c.createGain();h.gain.value=.3;h.connect(f);mOsc('sine',m+12,3,t,t+dec+.1,h)}// harp
+function vBell(s,t,m,g){const c=SND.ctx;[[1,1,2.6],[2.76,.4,1.2],[5.4,.18,.6]].forEach(([k,a,d])=>{const e=mEnv(t,.003,g*a,0,d);mOut(s,e,1);const x=c.createOscillator();x.frequency.value=mf(m)*k;x.connect(e);x.start(t);x.stop(t+d+.1)})}
+function vBass(s,t,m,dur,g,cut){const f=SND.ctx.createBiquadFilter();f.type='lowpass';f.Q.value=3;f.frequency.setValueAtTime(cut*2.4,t);f.frequency.exponentialRampToValueAtTime(cut*.7,t+dur);const e=mEnv(t,.006,g,dur*.35,dur*.9);f.connect(e);mOut(s,e,0);mOsc('sawtooth',m,0,t,t+dur*1.3+.05,f)}
+function vTimp(s,t,m,g,dec){const c=SND.ctx,x=c.createOscillator();dec=dec||1.3;x.frequency.setValueAtTime(mf(m)*1.04,t);x.frequency.exponentialRampToValueAtTime(mf(m),t+.15);const e=mEnv(t,.004,g,0,dec);x.connect(e);mOut(s,e,1);x.start(t);x.stop(t+dec+.1);mNz(s,t,.25,'lowpass',500,g*.5,1)}
+function vTaiko(s,t,g){const c=SND.ctx,x=c.createOscillator();x.frequency.setValueAtTime(130,t);x.frequency.exponentialRampToValueAtTime(48,t+.3);const e=mEnv(t,.002,g,0,.45);x.connect(e);mOut(s,e,1);x.start(t);x.stop(t+.55);mNz(s,t,.12,'bandpass',260,g*.7,0)}
+function vSnare(s,t,g){mNz(s,t,.16,'bandpass',1900,g,0);const x=SND.ctx.createOscillator();x.frequency.value=185;const e=mEnv(t,.002,g*.4,0,.1);x.connect(e);mOut(s,e,0);x.start(t);x.stop(t+.15)}
+function vChoir(s,t,ms,dur,g){const c=SND.ctx,sum=c.createGain(),e=mEnv(t,dur*.3,g,dur*.35,dur*.6);// "ah": saws through three vowel formants
+ for(const [fq,q,k] of [[650,5,1],[1100,7,.55],[2600,8,.2]]){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;f.Q.value=q;const fg=c.createGain();fg.gain.value=k;sum.connect(f);f.connect(fg);fg.connect(e)}mOut(s,e,1);
+ const l=c.createOscillator(),lg=c.createGain();l.frequency.value=4.8;lg.gain.value=12;l.connect(lg);const end=t+dur*1.3+.1;l.start(t);l.stop(end);
+ for(const m of ms)for(const d of [-10,0,10])lg.connect(mOsc('sawtooth',m,d,t,end,sum).detune)}
+function vBrass(s,t,ms,dur,g){const f=SND.ctx.createBiquadFilter();f.type='lowpass';f.Q.value=1.2;f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(2400,t+.07);f.frequency.exponentialRampToValueAtTime(650,t+dur);const e=mEnv(t,.035,g,dur*.4,dur*.6);f.connect(e);mOut(s,e,1);for(const m of ms)for(const d of [-9,9])mOsc('sawtooth',m,d,t,t+dur*1.1+.1,f)}
+function vLead(s,t,m,dur,g){const c=SND.ctx,f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;const e=mEnv(t,.09,g,dur*.6,dur*.7+.3);f.connect(e);mOut(s,e,1);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=14;l.connect(lg);const end=t+dur*1.4+.5;l.start(t);l.stop(end);for(const d of [-6,6])lg.connect(mOsc('sawtooth',m,d,t,end,f).detune)}
+// the Hollow motif: [16th-note step over two bars, semitones above the tonic, length in 16ths]; MOT2 answers it, MOTM is it in major
+const MOT=[[0,7,4],[4,12,4],[8,10,6],[14,7,2],[16,3,8],[24,5,4],[28,7,4]],MOT2=[[0,7,4],[4,12,4],[8,14,4],[12,15,4],[16,12,8],[24,10,4],[28,7,4]],MOTM=[[0,7,4],[4,12,4],[8,11,6],[14,7,2],[16,4,8],[24,5,4],[28,7,4]];
+const HUBP={ch:[[0,3,7],[8,12,15],[5,8,12],[7,11,14],[0,3,7],[3,7,10],[5,8,12],[7,11,14]],bs:[0,-4,5,-5,0,3,5,-5]},// i VI iv V i III iv V
+ BOSP={ch:[[0,3,7],[0,3,7],[8,12,15],[10,14,17],[0,3,7],[5,8,12],[7,11,14],[7,11,14]],bs:[0,0,-4,-2,0,5,-5,-5]},// i i VI VII i iv V V
+ MAJP={ch:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],bs:[0,-5,-3,5]};// I V vi IV
+// per boss: tonic (MIDI; its bass octave matches the arena drone), tempo, bass pattern, how much choir, brass and drums
+const BMUS={warden:{r:45,bpm:92,pat:0,ch:.5,br:1,dr:1},colossus:{r:40,bpm:80,pat:1,ch:.4,br:1.2,dr:1.3},wraith:{r:47,bpm:100,pat:2,ch:1.1,br:.3,dr:.7},beast:{r:43,bpm:112,pat:3,ch:.4,br:1,dr:1.2},seraph:{r:46,bpm:88,pat:0,ch:1.4,br:.6,dr:.8},dragon:{r:41,bpm:104,pat:3,ch:.7,br:1.1,dr:1.2}};
+const BPAT=[[0,null,0,null,12,null,0,null,0,null,12,null,0,null,10,null],[0,null,null,null,0,null,null,null,12,null,null,null,0,null,0,null],[0,null,null,7,null,null,0,null,12,null,null,7,null,null,0,null],[0,null,0,0,12,null,0,0,0,null,0,0,12,null,10,0]];
+const HUBLV={hall:1,armory:.8,forge:.6,shrine:0,war:1,cast:.9};
+function hubStep(s,t,i){const bar=i>>4,p=i&15,b8=bar%8,lc=(bar/8)|0,r=s.P.r,BAR=s.sd*16,ch=HUBP.ch[b8].map(x=>r+12+x);
+ if(p===0){vPad(s,t,ch,BAR+.2,.016,700,1.6);vPad(s,t,[r-12+HUBP.bs[b8]],BAR+.2,.03,380,.6)}
+ const ph=b8<2?MOT:b8>=4&&b8<6?MOT2:null,off=(b8&1)*16;
+ if(ph){if(lc>0||bar>=2)for(const [st,m] of ph)if(st===p+off){if(lc%3===2)vBell(s,t,r+24+m,.05);else vPluck(s,t,r+12+m,.07,2.4)}}
+ else{const a=(b8&1?{0:2,8:1}:{0:0,6:1,10:2,14:1})[p];if(a!=null)vPluck(s,t,ch[a],.045,2)}}
+function fightStep(s,t,i){const P=s.P,bar=i>>4,p=i&15,b8=bar%8,r=P.r,BAR=s.sd*16,C=BOSP.ch[b8],ch=C.map(x=>r+12+x),hi=s.p2;
+ const bp=BPAT[P.pat][p];if(bp!=null&&(hi||P.pat!==3||!(p&1)))vBass(s,t,r-12+BOSP.bs[b8]+bp,s.sd*(P.pat===1?3:1.6),P.lite?.06:.075,hi?800:380);
+ if(p===0&&(b8===0||b8===4))vTimp(s,t,r-12,.22*P.dr,1.6);
+ if(bar<2)return;// two bars of pulse before the rest comes in
+ if(p===0||p===10||(hi&&(p===6||p===8)))vTaiko(s,t,(p===0?.32:.22)*P.dr);
+ if(hi){if(p===4||p===12)vSnare(s,t,.09*P.dr);if((p&3)===2)mNz(s,t,.04,'highpass',7000,.05*P.dr,0)}
+ if(p===0)vPad(s,t,ch,BAR+.1,hi?.014:.011,hi?1300:650,.25);
+ if(hi&&p===0&&!(b8&1)&&P.ch)vChoir(s,t,[ch[0],ch[2],ch[1]+12],BAR*2,.06*P.ch);
+ if(hi&&P.br&&(p===0||(p===10&&(b8&3)===3)))vBrass(s,t,C.map(x=>r+x),s.sd*(p?4:6),.03*P.br*(P.lite?.6:1));
+ if((hi||P.mot)&&(b8<2||(b8>=4&&b8<6))){const ph=b8<2?MOT:MOT2,off=(b8&1)*16;for(const [st,m,l] of ph)if(st===p+off)vLead(s,t,s.lb+m,s.sd*l,hi?.03:.018)}}
+function redStep(s,t,i){const bar=i>>4,p=i&15,b4=bar%4,r=s.P.r,BAR=s.sd*16;
+ if(p===0){vPad(s,t,MAJP.ch[b4].map(x=>r+12+x),BAR+.2,.016,900,1.4);vPad(s,t,[r-12+MAJP.bs[b4]],BAR+.2,.028,380,.8)}
+ if(b4<2)for(const [st,m] of MOTM)if(st===p+(b4&1)*16)vBell(s,t,r+24+m,.045)}
+function musWant(){if(!MUS.on)return null;
+ if(ENDG)return {key:'end',fn:redStep,bpm:56,P:{r:50},lvl:.9};
+ if(RED){const m=BMUS[BD&&BD.id]||BMUS.warden;return {key:'red',fn:redStep,bpm:58,P:{r:m.r},lvl:.9}}
+ if(G&&G.run){if(G.over)return null;const fk=FOE&&FOE.k,ci=(BOSSES[sel.b]||BOSSES[0]).id;
+  if(fk==='fin')return {key:'fin',fn:fightStep,bpm:90,P:{r:38,pat:0,ch:1,br:1,dr:1,mot:1},lvl:1};
+  if(fk&&fk!=='boss'){const m=BMUS[ci]||BMUS.warden;return {key:fk+ci,fn:fightStep,bpm:fk==='squire'?84:96,P:{r:m.r,pat:0,ch:fk==='side'?.4:0,br:.5,dr:fk==='squire'?.5:.8,lite:1},lvl:fk==='squire'?.7:.85}}
+  const m=BMUS[BD.id]||BMUS[ci]||BMUS.warden;return {key:'b'+BD.id,fn:fightStep,bpm:m.bpm,P:m,lvl:1}}
+ let lv=1;if(UI==='hub'){const rk=roomsOn()?ROOMS.cur:'hall';lv=HUBLV[rk]??1;if(hubPanel)lv*=.75}
+ return {key:'hub',fn:hubStep,bpm:64,P:{r:50},lvl:lv}}
+function musStart(w,t){const c=SND.ctx,s=Object.assign({},w,{i:0,next:t+.15,sd:60/w.bpm/4,p2:false});let lb=w.P.r+24;while(lb>66)lb-=12;s.lb=lb;
+ s.bus=c.createGain();s.wl=c.createGain();s.wet=c.createGain();s.wet.gain.value=.55;s.wet.connect(s.wl);s.bus.connect(SND.mst);s.wl.connect(SND.rv);
+ for(const g of [s.bus,s.wl]){g.gain.value=0;g.gain.setTargetAtTime(MUS.vol*s.lvl,t,.5)}return s}
+function musStop(s,t){let tail=.5;
+ if(s.fn===fightStep&&B&&B.dead){const r=s.P.r;tail=2.4;vTimp(s,t+.05,r-12,.3,3);vPad(s,t+.05,[r+12,r+16,r+19],3,.02,900,.08);if(s.P.br)vBrass(s,t+.05,[r,r+4,r+7],2.2,.03)}// a won fight ends on a major chord
+ else if(P&&P.dead)tail=.3;
+ for(const g of [s.bus,s.wl]){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t+(tail>1?2:0),tail>1?.9:tail)}
+ setTimeout(()=>{try{s.bus.disconnect();s.wl.disconnect()}catch(e){}},9000)}
+function musRise(s,t){const r=s.P.r;for(let k=0;k<10;k++)vTimp(s,t+k*.09,r-12,.06+k*.022,.5);mNz(s,t,.25,'lowpass',2500,.12,0,.9)}// phase 2: a timpani roll and a swell
+function musTick(){const c=SND.ctx;if(!c||c.state!=='running')return;try{
+ const w=musWant(),t=c.currentTime;let s=MUS.cur;
+ if((w&&w.key)!==(s&&s.key)){if(s)musStop(s,t);s=MUS.cur=w?musStart(w,t):null}
+ if(SND.dr)SND.dr.gain.setTargetAtTime(!s?1:AMB&&AMB.kind==='menu'?0:.45,t,.8);
+ if(!s)return;
+ if(w.lvl!==s.lvl){s.lvl=w.lvl;for(const g of [s.bus,s.wl])g.gain.setTargetAtTime(MUS.vol*s.lvl,t,.8)}
+ if(s.fn===fightStep&&B&&B.p2&&!s.p2){s.p2=true;const t0=Math.max(t+.05,s.next);musRise(s,t0);s.bpm*=1.06;s.sd=60/s.bpm/4;s.next=t0+1;s.i=Math.max(256,Math.ceil(s.i/128)*128)}
+ if(s.next<t-.15)s.next=t+.05;
+ while(s.next<t+.35){if(s.lvl>.02)s.fn(s,s.next,s.i);s.i++;s.next+=s.sd}
+}catch(e){MUS.err=e}}
+setInterval(musTick,60);
 function unlockAudio(){const c=au();if(c&&c.state==='suspended')c.resume();if(c&&!AMB)ambient(G&&G.run?BD.id:'menu')}
 addEventListener('pointerdown',unlockAudio);addEventListener('keydown',unlockAudio);
 $('sndbtn').addEventListener('click',()=>{SND.on=!SND.on;try{localStorage.setItem('ih7-snd',SND.on?'1':'0')}catch(e){}au();if(SND.mst)SND.mst.gain.value=SND.on?.9:0;$('sndbtn').textContent='Sound: '+(SND.on?'on':'off')});
@@ -3343,6 +3426,7 @@ function upHub(dt,tt){
 {const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
  $('hubartbtn').addEventListener('click',()=>{ROOMS.cur='hall';HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
 {const lab=()=>$('roomsbtn').textContent='Hub rooms: '+(ROOMS.on?'on':'off');lab();$('roomsbtn').addEventListener('click',()=>{ROOMS.on=!ROOMS.on;try{localStorage.setItem('ih56-rooms',ROOMS.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';applyHubArt(UI==='hub');if(UI==='hub'){showHub(true);if(P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}}})}
+{const lab=()=>$('musbtn').textContent='Music: '+(MUS.on?'on':'off');lab();$('musbtn').addEventListener('click',()=>{MUS.on=!MUS.on;try{localStorage.setItem('ih65-mus',MUS.on?'on':'off')}catch(e){}lab()})}
 {const lab=()=>$('bedbtn').textContent='Hub sound: '+(RBED.on?'rooms':'old');lab();$('bedbtn').addEventListener('click',()=>{RBED.on=!RBED.on;try{localStorage.setItem('ih64-bed',RBED.on?'on':'off')}catch(e){}lab()})}
 {const lab=()=>$('paintbtn').textContent='Hub art: '+(PAINT.on?'painted':'built');lab();$('paintbtn').addEventListener('click',()=>{PAINT.on=!PAINT.on;try{localStorage.setItem('ih59-paint',PAINT.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';if(UI==='hub'&&P){const s=paintSpawn('hall','');if(s){P.pos.set(s.x,0,s.z)}else{P.pos.set(0,0,3.4)}hubPos.x=P.pos.x;hubPos.z=P.pos.z;roomShow()}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
