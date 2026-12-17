@@ -71,3 +71,16 @@ Written to the approved lore bible (`docs/LORE-BIBLE.md`). This is a copy for re
 - Dain: "I lit one way home already. I won't light another. Go." / "The throne will be empty, Vael. Don't sit in it just because it's there."
 - Elian: "I'll sing you up the stairs. Quietly, I promise." / "Every hymn ends. That's what makes it a hymn."
 - Fenwick: "Seven pieces of the truth, Vael. Find them all before you climb." / "Trust me on that. I lost enough to know what a missing piece costs."
+
+
+## Murmurs at the fire (v0.60)
+Seated souls say one of these to each other now and then. The second set is what a soul says when the hero rests at the fire.
+
+| Knight | Murmurs | When you rest |
+|---|---|---|
+| Aldric | Quiet tonight. I keep listening for the bell. / Branna. Does the fire sound softer to you? | Sit. The fire asks nothing of us. |
+| Branna | This fire lets you go. The forge never did. / Forty days without the sun. I stopped counting the cold ones. | Warm your hands. You've earned that much. |
+| Caspian | Nineteen, I was. Forever sounded generous. / We all knelt the same night. Only one of us spoke. | Stay a while. We're not going anywhere. |
+| Dain | I can still smell the lamp oil. Every road, every night. / Don't look at me like that, Elian. I know what I lit. | Rest. The road will still be dark tomorrow. |
+| Elian | Hum it with me. Just the first line, then let it stop. / A hymn that never ends isn't a hymn. It's a wound. | Close your eyes. I'll keep the quiet for you. |
+| Fenwick | Did someone say my name? Say it again. / The storm's still in my ears. Less, here. | Good. Sit. Tell me if I start to forget again. |
