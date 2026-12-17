@@ -558,6 +558,8 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
   case 'bellows':nz(t,1,{type:'lowpass',f:220,f2:900,g:.2*v,a:.32,brown:1});break;
   case 'hiss':nz(t,1.5,{type:'highpass',f:3800,f2:2200,g:.16*v,a:.06});break;
   case 'hum':tn(t,2.4,{f:147,g:.05*v,vib:3,vd:2});tn(t+.5,2,{f:196,g:.035*v,vib:3,vd:2});tn(t+1.2,1.4,{f:175,g:.03*v,vib:3,vd:2});break;
+ case 'shing':nz(t,.4,{type:'highpass',f:6500,f2:3200,g:.05*v,a:.06});tn(t+.02,1,{f:2637,g:.022*v,a:.01});tn(t+.06,.8,{f:3951,g:.014*v,a:.01});break;// v0.67 light running along a blade
+ case 'rune':tn(t,2.4,{f:73.4,g:.12*v,a:.6,vib:.5,vd:1});tn(t,2.2,{f:110,g:.06*v,a:.7});nz(t,2,{type:'bandpass',f:300,q:2,g:.06*v,a:.6,brown:1});break;
  case 'whisper':nz(t,.9,{f:1700,f2:1100,q:1.6,g:.05*v});nz(t+.25,.6,{f:2400,f2:1500,q:2,g:.035*v});break;
  case 'swing':nz(t,.2,{f:1400,f2:350,q:1.4,g:.22*v});break;
  case 'heavy':nz(t,.35,{f:900,f2:180,q:1.2,g:.35});tn(t,.3,{f:110,f2:45,g:.25});break;
@@ -1822,7 +1824,24 @@ const LIVE={
    smoke:[{u:1030,v:965,fv:1150,c:0xd0ccc8,n:8,sp:5,h:3,o:.16}],
    fires:[[510,880,0],[440,1065,2]],crk:9,
    dust:36,dustR:[320,1300,900,1600],dustC:[1,.62,.32],
-   forge:{anvil:[575,1045,606,1240],li:3,fur:0,bel:10,steam:0}}};
+   forge:{anvil:[575,1045,606,1240],li:3,fur:0,bel:10,steam:0}},
+  // v0.67 Armory: banners and the chandelier sway, every candle flickers, the stained glass breathes. Light runs along the
+  // blades as the hero walks past a rack (and now and then by itself), the red circle on the dais glows when he steps on
+  // it, and the empty suits of armour catch a faint ember light behind their visors as he passes. Dust, brazier embers.
+  armory:{
+   sway:[[705,305,800,600,6,.9,0,0],[1205,545,1310,885,7,1.05,2.2,0],[880,330,1115,560,2.5,.55,1,0],[1265,335,1340,495,.2,.05,0,3],
+    [670,478,696,510,1.5,9,0,2],[932,415,960,448,1.5,9,1.1,2],[988,415,1016,448,1.5,9,2.3,2],[1036,427,1064,460,1.5,9,3.4,2],[1088,808,1114,842,1.5,9,.6,2],
+    [1283,922,1309,955,1.5,9,1.7,2],[610,975,636,1008,1.5,9,2.8,2],[762,1055,788,1088,1.5,9,3.9,2],[812,1340,848,1378,3,8,.4,2],
+    [25,520,375,900,0,1,0,7],[25,935,255,1125,0,1,0,7],[905,505,1065,850,0,1,0,7],[850,1215,995,1405,0,1,0,7],[445,500,565,620,0,1,0,7],[830,385,905,570,0,1,0,7],
+    [470,1050,910,1290,1,0,0,8]],
+   lights:[[683,505,110,.4,1,.7,.35,0,683,505],[1000,450,170,.4,1,.7,.35,0,1000,450],[1100,835,110,.4,1,.7,.35,1,1080,1010],[1295,950,100,.4,1,.7,.35,0,1295,950],
+    [623,1000,110,.45,1,.7,.35,1,623,1040],[775,1078,110,.45,1,.7,.35,1,775,1110],[830,1365,150,.5,1,.55,.22,1,830,1400],[1300,420,120,.25,.75,.6,1,0,1300,420]],
+   emit:[{u:830,v:1355,fv:1400,sp:.2,rate:2}],
+   smoke:[{u:830,v:1335,fv:1400,c:0x3a3430,n:5,sp:7,h:2,o:.12}],
+   fires:[[623,1040,4],[775,1110,5],[830,1400,6]],crk:1.5,
+   dust:30,dustR:[250,1100,950,1450],dustC:[1,.85,.65],
+   armory:{gl:[{i:13,f:[300,1180],r:2.6},{i:14,f:[220,1250],r:2.4},{i:15,f:[980,1030],r:2.4},{i:16,f:[900,1290],r:2},{i:17,f:[520,1000],r:2.2},{i:18,f:[860,990],r:2.2}],
+    rune:{i:19,f:[690,1170]},visor:[[365,767,990],[490,723,930],[610,676,890],[771,670,890],[864,754,900]]}}};
 // world point that the camera sees at pixel (u,v) and stands above the floor point under (u,fv)
 function pAt(R,u,v,fv,out){const w=pW(R,u,fv);return (out||new THREE.Vector3()).set(w.x,(fv-v)/(R.k*PCS),w.z)}
 function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THREE.Vector4()),B=o.U||{t:{value:0},sz:{value:new THREE.Vector2(R.W,R.H)},sw:{value:V4(20)},swp:{value:V4(20)},lp:{value:V4(20)},lc:{value:V4(20)},la:{value:new Array(20).fill(0)},dr:{value:V4(2)},dg:{value:V4(2)}},m=!!o.mask;
@@ -1830,7 +1849,7 @@ function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THR
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   fragmentShader:`uniform sampler2D map;uniform sampler2D mask;uniform float um;uniform vec4 rc;uniform float mid;uniform float t;uniform vec2 sz;uniform vec4 sw[20];uniform vec4 swp[20];uniform vec4 lp[20];uniform vec4 lc[20];uniform float la[20];uniform vec4 dr[2];uniform vec4 dg[2];varying vec2 vU;
 float fl(float s){float t=t*(1.+fract(s*7.)*.35);return .78+.12*sin(t*7.3+s*13.)+.07*sin(t*13.7+s*5.)+.05*sin(t*23.1+s*2.);}
-void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5){float ma=texture2D(mask,vec2(p.x/sz.x,1.-p.y/sz.y)).a;if(mid>0.?abs(ma*255.-mid)>4.:ma<.5)discard;}
+void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5){float ma=texture2D(mask,vec2(p.x/sz.x,1.-p.y/sz.y)).a;if(mid>0.?abs(ma*255.-mid)>4.:ma<.5)discard;}float gl=0.,rg=0.;
  for(int i=0;i<20;i++){vec4 r=sw[i],a=swp[i];if(a.x==0.)continue;if(p.x<r.x||p.x>r.z||p.y<r.y||p.y>r.w)continue;
   float nx=(p.x-r.x)/(r.z-r.x),ny=(p.y-r.y)/(r.w-r.y),ex=smoothstep(0.,.2,nx)*smoothstep(1.,.8,nx);
   if(a.w<.5){q.x-=a.x*ex*pow(ny,1.4)*smoothstep(1.,.86,ny)*(sin(t*a.y+a.z+ny*2.6)+.35*sin(t*a.y*2.3+a.z*1.7+ny*5.));}
@@ -1839,8 +1858,12 @@ void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5)
   else if(a.w<3.5){float e=ex*smoothstep(0.,.15,ny)*smoothstep(1.,.85,ny);br*=1.+a.x*e*(sin(t*a.y+a.z)+.3*sin(t*a.y*7.+a.z));}
    else if(a.w<4.5){float e=smoothstep(0.,.14,ny)*smoothstep(1.,.86,ny)*smoothstep(0.,.1,nx),s=a.x*(.5+.5*sin(t*a.y+a.z))*(1.-nx),cy=(r.y+r.w)*.5;q.y=cy+(p.y-cy)*(1.+s*e);}
    else if(a.w<5.5){float e=ex*smoothstep(0.,.25,ny)*smoothstep(1.,.75,ny);q.x+=a.x*e*sin(p.y*.21-t*a.y+a.z);q.y+=a.x*.5*e*sin(p.x*.17+t*a.y*.7);}
-   else{float e=ex*smoothstep(0.,.2,ny)*smoothstep(1.,.8,ny);q.y-=a.x*e*sin(t*a.y+a.z);br*=1.+.35*e*(.5+.5*sin(t*a.y*1.7+a.z));}}
+   else if(a.w<6.5){float e=ex*smoothstep(0.,.2,ny)*smoothstep(1.,.8,ny);q.y-=a.x*e*sin(t*a.y+a.z);br*=1.+.35*e*(.5+.5*sin(t*a.y*1.7+a.z));}
+   else if(a.w<7.5){float d=nx*.75+ny*.55-(a.x*1.9-.45);gl+=a.y*ex*exp(-d*d*140.);}// v0.67 glint: a band of light runs across a rack (a.x = progress, set from JS)
+   else{vec2 e2=vec2(nx-.5,ny-.5)*2.;rg+=a.y*smoothstep(1.,.55,length(e2));}}// v0.67 runes: red marks inside the rect glow (a.y from JS)
  vec3 c=texture2D(map,vec2(q.x/sz.x,1.-q.y/sz.y)).rgb;vec3 m=vec3(0.);
+ if(gl>0.){float lm=dot(c,vec3(.3,.59,.11)),sa=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));c+=vec3(1.,.93,.8)*gl*smoothstep(.18,.42,lm)*(1.-smoothstep(.07,.2,sa))*1.4;}// only on steel: bright, grey pixels
+ if(rg>0.){float rd=smoothstep(.03,.12,c.r-max(c.g,c.b));c+=(vec3(1.,.28,.12)*.35+c*2.2)*rg*rd;}
  for(int i=0;i<20;i++){vec4 l=lp[i];if(l.w==0.)continue;float d=length((p-l.xy)/vec2(1.,.62))/l.z;if(d>=1.)continue;float f=(1.-d)*(1.-d);m+=lc[i].rgb*l.w*f*(fl(lc[i].w)-.78)*(1.+3.*la[i]);}
  c*=br*(1.+m*3.);c+=max(m,vec3(0.))*.07;
  for(int i=0;i<2;i++){vec4 r=dr[i],g=dg[i];if(g.x<=0.)continue;float y=p.y-g.y*(p.x-r.x);if(p.x<r.x||p.x>r.y||y<r.z||y>r.w)continue;
@@ -1849,7 +1872,8 @@ void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5)
  gl_FragColor=vec4(c,1.);}`})}
 const LIVE_TALK=false;// soul murmurs and rest replies (v0.60); off since Alonzo's Great Hall pass asked for no new dialogue
 const LV={stir:0,rest:null,murmT:14,stirT:9,humT:4,creak:{},cr:0,puffT:0,sh0:null,shV:null,bub:null};
-function liveBuild(R,k){const L=LIVE[k];if(!L)return;R.live=L;const U=R.g.children[0].material.uniforms;
+const LIVE_ARM=true;// v0.67: false leaves the Armory painting still, as before
+function liveBuild(R,k){const L=LIVE[k];if(!L||(k==='armory'&&!LIVE_ARM))return;R.live=L;const U=R.g.children[0].material.uniforms;
  L.sway.forEach((s,i)=>{U.sw.value[i].set(s[0],s[1],s[2],s[3]);U.swp.value[i].set(s[4],s[5],s[6],s[7])});
  L.lights.forEach((l,i)=>{U.lp.value[i].set(l[0],l[1],l[2],l[3]);U.lc.value[i].set(l[4],l[5],l[6],i*.37+.11)});L.lw=L.lights.map(l=>l[7]?pW(R,l[8],l[9]):null);L.lb=L.lights.map(l=>l[3]);
  (L.doors||[]).forEach((d,i)=>{U.dr.value[i].set(d.x0,d.x1,d.yT,d.yB);U.dg.value[i].set(0,d.s,0,0);d.o=0;d.rt=RTG.find(o=>o.paint&&o.room===k&&o.to===d.to)});
@@ -1898,7 +1922,7 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
  L.lights.forEach((l,i)=>{let a=0;if(L.lw[i]&&hp){const d=Math.hypot(hp.x-L.lw[i].x,hp.z-L.lw[i].z);a=Math.max(0,1-d/(L.lights[i][10]||1.4))}U.la.value[i]+=(a-U.la.value[i])*Math.min(1,dt*4)});
  (L.doors||[]).forEach((d,i)=>{let o=0;if(!d.rt)d.rt=RTG.find(q=>q.paint&&q.room===ROOMS.cur&&q.to===d.to);if(d.rt&&hp){const dd=Math.hypot(hp.x-d.rt.px,hp.z-d.rt.pz);o=Math.max(0,Math.min(1,(2.6-dd)/2))}if(ROOMS.busy&&d.o>.3)o=1;const was=d.o;d.o+=(o-d.o)*Math.min(1,dt*5);if(was<.18&&d.o>=.18&&tt-(LV.creak[d.to]||-9)>1.6){LV.creak[d.to]=tt;sfx('creak',.9)}U.dg.value[i].x=d.o});
  // Ashkeeper: stirs the hearth now and then (spark burst, light swell), hums when the hero is near
- if(L.angel)angelTick(R,L,dt,tt,hp);if(L.forge)forgeTick(R,L,dt,tt,hp);if(L.shards)shardTick(R,L,dt,tt,hp);
+ if(L.angel)angelTick(R,L,dt,tt,hp);if(L.forge)forgeTick(R,L,dt,tt,hp);if(L.armory)armoryTick(R,L,dt,tt,hp);if(L.shards)shardTick(R,L,dt,tt,hp);
   if(L.ash){LV.stirT-=dt;const A=L.ash;if(LV.stirT<=0){LV.stirT=13+Math.random()*12;LV.stir=1;L.eacc[A.emit]+=22;const d=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):9;sfx('stir',Math.max(.25,1-d/14))}
  if(LV.stir>0)LV.stir=Math.max(0,LV.stir-dt*.8);U.lp.value[A.fire].w=L.lb[A.fire]*(1+LV.stir*1.4);{const ad=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):99;LV.ashN=(LV.ashN||0)+(Math.max(0,1-(ad-1)/2.5)-(LV.ashN||0))*Math.min(1,dt*2)}U.lp.value[A.light].w=L.lb[A.light]*(1+LV.stir*1.8+.25*Math.sin(tt*1.7)+LV.ashN*1.3);
  LV.humT-=dt;if(LV.humT<=0&&hp){LV.humT=9+Math.random()*7;if(Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z)<4)sfx('hum',.9)}}
@@ -1989,6 +2013,16 @@ function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.
   const a=q.l>0?Math.min(1,q.l/q.m*2)*Math.min(1,(q.m-q.l)*3):0;pa[i*3]=q.x;pa[i*3+1]=q.l>0?q.y:-9;pa[i*3+2]=q.z;if(q.e){ca[i*3]=a;ca[i*3+1]=a*.25;ca[i*3+2]=a*.12}else{ca[i*3]=a*.92;ca[i*3+1]=a*.9;ca[i*3+2]=a*.86}});A.fp.geometry.attributes.position.needsUpdate=A.fp.geometry.attributes.color.needsUpdate=true}
  // a far bell, now and then
  LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;bellToll(.16)}}
+// v0.67 the Armory's life: glints on the racks, the dais circle, ember light behind the empty visors
+function armoryTick(R,L,dt,tt,hp){const A=L.armory,SW=L.U.swp.value,dd=w=>hp?Math.hypot(hp.x-w.x,hp.z-w.z):99;
+ if(!A.vs){A.gl.forEach(g=>{g.W=pW(R,g.f[0],g.f[1]);g.t=-1;g.cd=0});A.rw=pW(R,A.rune.f[0],A.rune.f[1]);A.rn=0;A.idle=4;A.wt=0;
+  A.vs=A.visor.map(([u,v,fv])=>{const s=glow(0xff5a2a,.16,0);s.position.copy(pAt(R,u,v,fv));s.renderOrder=4;R.g.add(s);return {s,w:pW(R,u,fv),n:0,ph:Math.random()*9}})}
+ const go=(g,k)=>{g.t=0;g.k=k;g.cd=6;sfx('shing',k)};
+ for(const g of A.gl){g.cd-=dt;if(g.t<0&&g.cd<=0&&P&&P.moving&&dd(g.W)<g.r)go(g,.75);if(g.t>=0){g.t+=dt/.75;if(g.t>1){g.t=-1;SW[g.i].x=0}else{SW[g.i].x=Math.max(.001,g.t);SW[g.i].y=g.k}}}
+ A.idle-=dt;if(A.idle<=0){A.idle=5+Math.random()*7;const g=A.gl[Math.floor(Math.random()*A.gl.length)];if(g.t<0)go(g,.4)}
+ const rt=hubPanel==='armory'?1:Math.max(0,Math.min(1,1-(dd(A.rw)-1.2)/2.2));A.rn+=(rt-A.rn)*Math.min(1,dt*2);SW[A.rune.i].y=A.rn*(.75+.25*Math.sin(tt*2.2))+.05*(.5+.5*Math.sin(tt*.7));
+ if(A.rn>.5&&!A.rs){A.rs=1;sfx('rune',.8)}else if(A.rn<.15)A.rs=0;
+ A.wt-=dt;for(const v of A.vs){const n=Math.max(0,Math.min(1,1-(dd(v.w)-1.5)/2.5));v.n+=(n-v.n)*Math.min(1,dt*(n>v.n?1.2:.6));v.s.material.opacity=v.n*.55*(.8+.2*Math.sin(tt*3+v.ph));if(v.n>.6&&!v.on&&A.wt<=0){v.on=1;A.wt=8;sfx('whisper',.45)}else if(v.n<.2)v.on=0}}
 // the memory shards: they float (sway kind 6), and chime and flare when the hero comes close
 function shardTick(R,L,dt,tt,hp){if(!L.shW)L.shW=L.shards.map(([li,u,v])=>({li,w:pW(R,u,v),t:-9}));for(const s of L.shW){if(!hp)continue;const d=Math.hypot(hp.x-s.w.x,hp.z-s.w.z);if(d<1.5&&tt-s.t>5){s.t=tt;sfx('chime',.55)}const f=Math.max(0,1-(tt-s.t)/1.6);L.U.lp.value[s.li].w=L.lb[s.li]*(1+2.5*f)}}
 // ---------- v0.63 the Forge's life: heartbeat furnace, pumping bellows, steam, and the anvil that rings by itself

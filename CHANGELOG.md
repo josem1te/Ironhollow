@@ -2,6 +2,21 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The Armory comes alive (v0.67)
+**Changed**
+- The Armory painting now moves like the other rooms: the two banners and the chandelier sway, all twelve candle flames and the brazier flicker and light the room, the stained glass breathes, dust drifts, and the brazier gives off embers and thin smoke.
+- Light runs along the swords and axes on a rack as you walk past it, with a soft metal ring; now and then candlelight catches a rack by itself.
+- The red marks in the dais circle glow when you step onto it (and while the Armory panel is open), with a low hum.
+- The five empty suits of armour catch a faint ember light behind their visors as you pass, with a whisper.
+- Rendering and sound only. `LIVE_ARM=false` leaves the Armory still, as before.
+- Merged to `main`; the artifact is updated to v0.67.
+
+**Decided**
+- "Let's do the Armory living layers" (Alonzo, at Start Up).
+
+**Still a guess**
+- Checked in the browser at 844×390 and 390×844 with no errors; not seen on the phone. Whether the visor glow reads as eerie in a good way or too much is Alonzo's call.
+
 ## 2026-12-17 — Exit (v0.64 to v0.66 session)
 **Changed**
 - This session: v0.64 (room sounds, portrait framing, souls in the chairs), v0.65 (music) and v0.66 (cathedral Shrine, blacksmith Forge). All merged to `main` and in the artifact. START_UP.md rewritten.
