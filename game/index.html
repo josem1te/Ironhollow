@@ -1551,6 +1551,7 @@ const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
 const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
+for(const f of ['hub_hall.webp','hub_hall_fg.webp']){const im=new Image();im.src=f}
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1730,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
@@ -1598,18 +1599,18 @@ function paintBuild(k){const R=PROOM[k];if(R.g)return;const g=new THREE.Group();
 // lights (lp/lc) make the painted fire and candle light breathe and flicker, and brushed candles flicker harder (la);
 // a door (dr/dg) opens onto darkness from its free edge as the hero comes near. Per room data is in LIVE. Particles
 // (embers, smoke, dust, footstep puffs) are capped and live in the room's group, so they hide with it.
-const FLK=(t,s)=>.78+.12*Math.sin(t*7.3+s*13)+.07*Math.sin(t*13.7+s*5)+.05*Math.sin(t*23.1+s*2);
+const FLK=(t,s)=>{t*=1+(s*7%1)*.35;return .78+.12*Math.sin(t*7.3+s*13)+.07*Math.sin(t*13.7+s*5)+.05*Math.sin(t*23.1+s*2)};
 const LIVE={
  hall:{
   sway:[[12,598,104,908,9,1.05,0,0],[266,494,348,748,8,.9,1.9,0],[462,383,544,618,8.5,1.18,3.7,0],[607,288,693,562,7.5,.82,5.1,0],
    [699,288,778,572,8,1.27,.8,0],[905,353,991,508,6,.96,2.6,0],[1115,518,1198,778,8.5,1.12,4.4,0],[1292,628,1376,918,9,.88,6,0],
    [538,362,612,618,.24,.045,0,3],[343,443,407,648,.2,.06,2,3],[1203,608,1267,708,.2,.05,4,3],
    [138,886,248,992,3.2,8,0,2],[586,842,700,968,4,9,1.7,2],[214,893,318,1073,.02,1.7,0,1]],
-  lights:[[640,930,330,.6,1,.55,.22,0,640,960],[195,945,250,.55,1,.5,.2,0,200,990],[273,977,62,.6,1,.45,.15,0,265,1068],
+  lights:[[640,930,430,.6,1,.55,.22,0,640,960],[195,945,250,.55,1,.5,.2,0,200,990],[273,977,62,.6,1,.45,.15,0,265,1068],
    [948,950,110,.38,1,.7,.35,1,948,1002],[465,944,70,.4,1,.7,.35,1,465,986],[512,757,62,.35,1,.7,.35,0,512,792],
    [800,612,95,.4,1,.65,.3,0,800,612],[1068,762,95,.4,1,.65,.3,0,1068,762],[1148,944,72,.4,1,.7,.35,1,1140,988],
    [1285,905,70,.35,1,.7,.35,0,1285,905],[1255,1020,62,.35,1,.7,.35,1,1250,1048],[100,877,72,.38,1,.66,.3,0,100,877],
-   [271,795,62,.35,1,.66,.3,0,271,795],[613,1527,74,.4,1,.7,.35,1,616,1560],[1066,1058,60,.35,1,.72,.4,0,1066,1058],[1088,1078,58,.3,1,.72,.4,0,1088,1078]],
+   [271,795,62,.35,1,.66,.3,0,271,795],[613,1527,74,.4,1,.7,.35,1,616,1560],[1066,1058,130,.38,1,.72,.4,0,1066,1058],[905,1040,120,.3,1,.7,.38,0,905,1040]],
   doors:[{to:'armory',x0:380,x1:442,yT:652,yB:797,s:.5},{to:'shrine',x0:1190,x1:1262,yT:803,yB:963,s:.5}],
   emit:[{u:640,v:922,fv:960,sp:.55,rate:13},{u:192,v:948,fv:990,sp:.35,rate:7}],
   smoke:{u:640,v:880,fv:960},
@@ -1624,7 +1625,7 @@ function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THR
  return new THREE.ShaderMaterial({depthWrite:m,depthTest:m,uniforms:{t:B.t,sz:B.sz,sw:B.sw,swp:B.swp,lp:B.lp,lc:B.lc,la:B.la,dr:B.dr,dg:B.dg,map:{value:tex},mask:{value:o.mask||null},um:{value:m?1:0},rc:{value:new THREE.Vector4(...(o.rc||[0,0,R.W,R.H]))}},
   vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   fragmentShader:`uniform sampler2D map;uniform sampler2D mask;uniform float um;uniform vec4 rc;uniform float t;uniform vec2 sz;uniform vec4 sw[14];uniform vec4 swp[14];uniform vec4 lp[16];uniform vec4 lc[16];uniform float la[16];uniform vec4 dr[2];uniform vec4 dg[2];varying vec2 vU;
-float fl(float s){return .78+.12*sin(t*7.3+s*13.)+.07*sin(t*13.7+s*5.)+.05*sin(t*23.1+s*2.);}
+float fl(float s){float t=t*(1.+fract(s*7.)*.35);return .78+.12*sin(t*7.3+s*13.)+.07*sin(t*13.7+s*5.)+.05*sin(t*23.1+s*2.);}
 void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5&&texture2D(mask,vec2(p.x/sz.x,1.-p.y/sz.y)).a<.5)discard;
  for(int i=0;i<14;i++){vec4 r=sw[i],a=swp[i];if(a.x==0.)continue;if(p.x<r.x||p.x>r.z||p.y<r.y||p.y>r.w)continue;
   float nx=(p.x-r.x)/(r.z-r.x),ny=(p.y-r.y)/(r.w-r.y),ex=smoothstep(0.,.2,nx)*smoothstep(1.,.8,nx);
@@ -1634,11 +1635,12 @@ void main(){vec2 p=mix(rc.xy,rc.zw,vec2(vU.x,1.-vU.y)),q=p;float br=1.;if(um>.5&
   else{float e=ex*smoothstep(0.,.15,ny)*smoothstep(1.,.85,ny);br*=1.+a.x*e*(sin(t*a.y+a.z)+.3*sin(t*a.y*7.+a.z));}}
  vec3 c=texture2D(map,vec2(q.x/sz.x,1.-q.y/sz.y)).rgb;vec3 m=vec3(0.);
  for(int i=0;i<16;i++){vec4 l=lp[i];if(l.w==0.)continue;float d=length((p-l.xy)/vec2(1.,.62))/l.z;if(d>=1.)continue;float f=(1.-d)*(1.-d);m+=lc[i].rgb*l.w*f*(fl(lc[i].w)-.78)*(1.+3.*la[i]);}
- c*=br*(1.+m*2.2);
+ c*=br*(1.+m*3.);c+=max(m,vec3(0.))*.07;
  for(int i=0;i<2;i++){vec4 r=dr[i],g=dg[i];if(g.x<=0.)continue;float y=p.y-g.y*(p.x-r.x);if(p.x<r.x||p.x>r.y||y<r.z||y>r.w)continue;
   float nx=(p.x-r.x)/(r.y-r.x),ny=(y-r.z)/(r.w-r.z);if(ny<.3&&pow((nx-.5)/.5,2.)+pow((ny-.3)/.3,2.)>1.)continue;float gap=g.x*.7,fe=1.-nx;
   if(fe<gap){c=mix(c,vec3(.02,.015,.02),.92);}else if(fe<gap+.06){c+=vec3(.5,.28,.12)*g.x*(1.-(fe-gap)/.06);}}
  gl_FragColor=vec4(c,1.);}`})}
+const LIVE_TALK=false;// soul murmurs and rest replies (v0.60); off since Alonzo's Great Hall pass asked for no new dialogue
 const LV={stir:0,rest:null,murmT:14,stirT:9,humT:4,creak:{},cr:0,puffT:0,sh0:null,shV:null,bub:null};
 function liveBuild(R,k){const L=LIVE[k];if(!L)return;R.live=L;const U=R.g.children[0].material.uniforms;
  L.sway.forEach((s,i)=>{U.sw.value[i].set(s[0],s[1],s[2],s[3]);U.swp.value[i].set(s[4],s[5],s[6],s[7])});
@@ -1672,8 +1674,9 @@ const MURM={aldric:['Quiet tonight. I keep listening for the bell.','Branna. Doe
 const MURM_REST={aldric:'Sit. The fire asks nothing of us.',branna:'Warm your hands. You\'ve earned that much.',caspian:'Stay a while. We\'re not going anywhere.',dain:'Rest. The road will still be dark tomorrow.',elian:'Close your eyes. I\'ll keep the quiet for you.',fenwick:'Good. Sit. Tell me if I start to forget again.'};
 function murmSay(s,line){const b=LV.bub;if(!b||!s)return;b.textContent=line;b.hidden=false;LV.ms={s,t:4.6};requestAnimationFrame(()=>b.style.opacity=1);sfx('whisper',.8)}
 function restStart(){if(LV.rest||!P||!PAINT.cur)return;const R=PAINT.cur,f=PAINT.fire;P.face=Math.atan2(f.x-P.pos.x,f.z-P.pos.z);P.moving=false;J.x=J.y=0;LV.rest={t:0,said:0};hubNear=null;$('hprompt').hidden=true;toast('You rest at the fire.',2200);sfx('fire',.4)}
-function liveOff(){const L=LV;if(L.shV&&L.sh0){L.shV.sh.scale.copy(L.sh0);L.shV.sh.rotation.y=0;L.shV=null}LV.rest=null;if(L.bub){L.bub.style.opacity=0;L.bub.hidden=true}LV.ms=null}
-function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;const h=HEROES[sel.h],V=SPR[h.id],hp=P?P.pos:null;
+function liveOff(){const L=LV;if(L.capeV){L.capeV.capeU.a.value=0;L.capeV=null}if(L.shV&&L.sh0){L.shV.sh.scale.copy(L.sh0);L.shV.sh.rotation.y=0;L.shV=null}LV.rest=null;if(L.bub){L.bub.style.opacity=0;L.bub.hidden=true}LV.ms=null}
+function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;const h=HEROES[sel.h],V=SPR[h.id],hp=P?P.pos:null;SPRU.ct.value=tt;
+ if(V&&V.capeU){const a=LV.rest?0:P&&P.moving?3.6:2.4;V.capeU.a.value+=(a-V.capeU.a.value)*Math.min(1,dt*3);V.capeU.f.value=V.back?1:0;LV.capeV=V}
  // candles flicker harder when brushed past; doors open onto darkness as the hero nears them
  L.lights.forEach((l,i)=>{let a=0;if(L.lw[i]&&hp){const d=Math.hypot(hp.x-L.lw[i].x,hp.z-L.lw[i].z);a=Math.max(0,1-d/1.4)}U.la.value[i]+=(a-U.la.value[i])*Math.min(1,dt*4)});
  (L.doors||[]).forEach((d,i)=>{let o=0;if(!d.rt)d.rt=RTG.find(q=>q.paint&&q.room===ROOMS.cur&&q.to===d.to);if(d.rt&&hp){const dd=Math.hypot(hp.x-d.rt.px,hp.z-d.rt.pz);o=Math.max(0,Math.min(1,(2.6-dd)/2))}if(ROOMS.busy&&d.o>.3)o=1;const was=d.o;d.o+=(o-d.o)*Math.min(1,dt*5);if(was<.18&&d.o>=.18&&tt-(LV.creak[d.to]||-9)>1.6){LV.creak[d.to]=tt;sfx('creak',.9)}U.dg.value[i].x=d.o});
@@ -1702,9 +1705,9 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
   const dx=hp.x-nf.w.x,dz=hp.z-nf.w.z,d=Math.hypot(dx,dz)||1,len=1+Math.min(1.6,d*.22)*(near>0?1:.4)*(.92+.08*fl);V.sh.rotation.y=-Math.atan2(dz,dx);V.sh.scale.set(LV.sh0.x*len,LV.sh0.y,LV.sh0.z*.85);V.sh.position.x+=dx/d*(len-1)*.42;V.sh.position.z+=dz/d*(len-1)*.42}
  if(P&&P.moving&&!LV.rest){LV.puffT-=dt;if(LV.puffT<=0){LV.puffT=.32;const o=L.pf.find(q=>q.l>=1);if(o){o.l=0;o.x=hp.x+(Math.random()-.5)*.25;o.z=hp.z+(Math.random()-.5)*.25}}}
  for(const o of L.pf){if(o.l<1){o.l=Math.min(1,o.l+dt/.7);o.s.position.set(o.x,.12+o.l*.35,o.z);o.s.scale.setScalar(.35+o.l*.6);o.s.material.opacity=.32*(1-o.l)}else o.s.material.opacity=0}
- if(LV.rest){const r=LV.rest;r.t+=dt;if(P.moving){LV.rest=null}else if(V){setFrame(V,'death',1,V.flip);$('hprompt').hidden=true;if(!r.said&&r.t>1.3){r.said=1;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr);if(ss.length){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM_REST[s.k])}}}}
+ if(LV.rest){const r=LV.rest;r.t+=dt;if(P.moving){LV.rest=null}else if(V){setFrame(V,'death',1,V.flip);$('hprompt').hidden=true;if(LIVE_TALK&&!r.said&&r.t>1.3){r.said=1;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr);if(ss.length){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM_REST[s.k])}}}}
  // souls murmur to each other now and then
- if(!LV.ms){LV.murmT-=dt;if(LV.murmT<=0){LV.murmT=17+Math.random()*16;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr&&!s.talk);if(ss.length>=2&&!SPK){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM[s.k][Math.floor(Math.random()*MURM[s.k].length)])}}}
+ if(LIVE_TALK&&!LV.ms){LV.murmT-=dt;if(LV.murmT<=0){LV.murmT=17+Math.random()*16;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr&&!s.talk);if(ss.length>=2&&!SPK){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM[s.k][Math.floor(Math.random()*MURM[s.k].length)])}}}
  if(LV.ms){const m=LV.ms;m.t-=dt;const v=_pV.set(m.s.x,3.3,m.s.z).project(pcam);LV.bub.style.left=((v.x+1)/2*innerWidth)+'px';LV.bub.style.top=((1-v.y)/2*innerHeight)+'px';if(m.t<.8)LV.bub.style.opacity=0;if(m.t<=0||SPK){LV.bub.hidden=true;LV.bub.style.opacity=0;LV.ms=null}}}
 function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
 function paintTick(dt,tt){
@@ -2676,7 +2679,7 @@ const bossSprOn=true;
 const FOOT={on:true,circle:.42,back:.6,crowd:.7,flipMin:1.2,flipRnd:1.6,recTail:.4,recMul:.5};try{FOOT.on=localStorage.getItem('ih21-foot')!=='off'}catch(e){}
 // boss view angles (v0.22): front three-quarter / side profile / back three-quarter, chosen from how far the boss faces into the screen (dep). Gaps between bands hold the current view so it doesn't flicker.
 const BVIEW={side:true,backIn:.55,frontIn:-.4,sideLo:-.3,sideHi:.4};try{BVIEW.side=localStorage.getItem('ih22-side')!=='off'}catch(e){}
-const SPRU={rimCol:{value:new THREE.Color(0xe0404e)},rimMix:{value:0},amb:{value:new THREE.Color(1,1,1)}};
+const SPRU={rimCol:{value:new THREE.Color(0xe0404e)},rimMix:{value:0},amb:{value:new THREE.Color(1,1,1)},ct:{value:0}};
 // v0.52 weapon slot: a hero sheet holds its base rows plus ONE slot for the equipped weapon's rows (wpnSlot repaints it), instead of
 // every weapon's rows. Vael has nine weapon sets; baking them all made a 14,400px-tall sheet (~33MB a copy), too big for many phones.
 const wkPre=k=>{const u=k.indexOf('_');return u>0&&VAEL_WK.includes(k.slice(0,u))?k.slice(0,u):''};
@@ -2688,14 +2691,14 @@ function mkSpr(id,cos){COS=cos||null;let b0;try{b0=SPRITE_BUILDERS[id]()}finally
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
  sprRast(b,cv,pal,base,'');
  const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/C,1/R);
- const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5});const rk=pal[18],key=new THREE.Vector3(rk[0]/255,rk[1]/255,rk[2]/255);
+ const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5});const rk=pal[18],key=new THREE.Vector3(rk[0]/255,rk[1]/255,rk[2]/255),capeU={k:{value:[0,1,2,3].map(()=>new THREE.Vector3(-1,-1,-1))},a:{value:0},f:{value:0}};capeKeys(capeU,pal);
  // HD-2D light: rim pixels take the arena's rim colour, everything else is tinted by the arena's ambient light
- mat.onBeforeCompile=sh=>{sh.uniforms.rimKey={value:key};sh.uniforms.rimCol=SPRU.rimCol;sh.uniforms.rimMix=SPRU.rimMix;sh.uniforms.amb=SPRU.amb;sh.fragmentShader='uniform vec3 rimKey,rimCol,amb;uniform float rimMix;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)diffuseColor.rgb=mix(cc,rimCol*1.15,rimMix);else diffuseColor.rgb=cc*amb;}')};
+ mat.onBeforeCompile=sh=>{sh.uniforms.rimKey={value:key};sh.uniforms.rimCol=SPRU.rimCol;sh.uniforms.rimMix=SPRU.rimMix;sh.uniforms.amb=SPRU.amb;sh.uniforms.ct=SPRU.ct;sh.uniforms.capeK=capeU.k;sh.uniforms.capeA=capeU.a;sh.uniforms.capeF=capeU.f;sh.uniforms.sR={value:R};sh.uniforms.sW={value:b.FW*C};sh.fragmentShader='uniform vec3 rimKey,rimCol,amb;uniform float rimMix,ct,capeA,capeF,sR,sW;uniform vec3 capeK[4];\nbool isCape(vec3 c){for(int i=0;i<4;i++)if(distance(c,capeK[i])<.03)return true;return false;}\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(capeA>0.){float ny=1.-fract(vUv.y*sR),w=smoothstep(.3,1.,ny);if(w>0.){float dx=capeA*w*(sin(ct*2.3+ny*9.)+.4*sin(ct*4.1+ny*17.))/sW;vec4 s2=texture2D(map,vUv+vec2(dx,0.));bool c1=sampledDiffuseColor.a>.5&&isCape(sampledDiffuseColor.rgb),c2=s2.a>.5&&isCape(s2.rgb);if(capeF>.5&&(c1||c2)&&(c1||sampledDiffuseColor.a<.5||c2))diffuseColor=vec4(diffuse,opacity)*s2;else if(sampledDiffuseColor.a<.5&&c2)diffuseColor=vec4(diffuse,opacity)*s2;else if(c1&&s2.a<.5)diffuseColor.a=0.;}}\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)diffuseColor.rgb=mix(cc,rimCol*1.15,rimMix);else diffuseColor.rgb=cc*amb;}')};
  const sp=new THREE.Sprite(mat);const TX=.04;sp.scale.set(b.FW*TX,b.FH*TX,1);sp.center.set(40/b.FW,3/b.FH);sp.renderOrder=1;S.add(sp);sp.visible=false;
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.7,20).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45,depthWrite:false}));sh.scale.set(1.25,1,.75);S.add(sh);sh.visible=false;
  const TN=16,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*6),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*6),3));const ix=[];for(let k=0;k<TN-1;k++){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}tg.setIndex(ix);
  const trail=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));trail.frustumCulled=false;trail.visible=false;trail.renderOrder=3;S.add(trail);
- return {id,b,C,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
+ return {capeU,id,b,C,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
 const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h,cosOf(h));const VS=SPR.vael;SPR_OK=true;for(const h in SPR){SPR[h].cosPal=cosOver(h);if(SPR[h].cosPal)sprPaint(SPR[h],null)}
 // rebuild a hero's sheet when its helm or cape changes (a fraction of a second; only from the Armory, never mid-fight), repaint for colours
 function cosApply(id){if(!SPR_OK||!SPR[id])return;const V=SPR[id],c=cosOf(id),k=cosKey(c);V.cosPal=cosOver(id);
@@ -2703,7 +2706,8 @@ function cosApply(id){if(!SPR_OK||!SPR[id])return;const V=SPR[id],c=cosOf(id),k=
  else sprPaint(V,V.over)}
 // v0.28: weapons with a `look` recolor the sprite's weapon ramp (palette slots 14-17), the swing trail and add a mist off the tip
 function sprPaint(V,over){const b=V.b;V.over=over||null;const cp=V.cosPal;const pal=b.PAL.map((h,i)=>{h=(over&&over[i])||(cp&&cp[i])||h;return h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null});
- sprRast(b,V.cv,pal,V.base,V.slotK);V.tex.needsUpdate=true}
+ sprRast(b,V.cv,pal,V.base,V.slotK);V.tex.needsUpdate=true;if(V.capeU)capeKeys(V.capeU,pal)}
+function capeKeys(U,pal){for(let i=0;i<4;i++){const c=pal[6+i];if(c)U.k.value[i].set(c[0]/255,c[1]/255,c[2]/255);else U.k.value[i].set(-1,-1,-1)}}
 // ---------- hub NPCs (v0.28): a knight at the forge and a mage at the shrine, built from the hero kit with their own palettes.
 // No names or dialogue until the lore bible. Placed in their station's local space, so they follow the station in every hub look.
 const NPCS=[];
