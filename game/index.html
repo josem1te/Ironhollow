@@ -291,7 +291,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Wall sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -527,9 +527,10 @@ const postM=new THREE.ShaderMaterial({uniforms:{t:{value:null}},depthTest:false,
  fragmentShader:'uniform sampler2D t;varying vec2 vU;void main(){vec3 c=texture2D(t,vU).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.2);c=(c-.5)*1.1+.5;vec2 p=mod(floor(gl_FragCoord.xy),2.);float d=(mod(p.x*2.+p.y*3.,4.)/4.-.375)*.6;float L=16.;c=floor(c*L+d+.5)/L;gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});
 postS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),postM));
 function setRT(){const v=new THREE.Vector2();R.getDrawingBufferSize(v);if(rt)rt.dispose();rt=new THREE.WebGLRenderTarget(v.x,v.y,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});postM.uniforms.t.value=rt.texture}
+let PVIEW=false;
 function size(){const w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.updateProjectionMatrix();const k=w<h?14.5:9;CO.set(k,k*1.45,k);CO0.copy(CO);
  $('view').classList.toggle('px',pixel);
- if(pixel){const px=MODE.ui==='armory'?Math.max(1,Math.round(Math.min(w,h)/480)):Math.max(2,Math.round(Math.min(w,h)/300));R.setPixelRatio(1);R.setSize(Math.ceil(w/px),Math.ceil(h/px),false)}
+ if(pixel&&!PVIEW){const px=MODE.ui==='armory'?Math.max(1,Math.round(Math.min(w,h)/480)):Math.max(2,Math.round(Math.min(w,h)/300));R.setPixelRatio(1);R.setSize(Math.ceil(w/px),Math.ceil(h/px),false)}
  else{R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false)}setRT()}
 addEventListener('resize',size);size();
 $('pxbtn').addEventListener('click',()=>{pixel=!pixel;save();size();drawMenu()});
@@ -610,9 +611,9 @@ function jitter(geo,amt,ytop){const p=geo.attributes.position,map={};for(let i=0
 
 // ---------- sky + lights
 const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},low:{value:new THREE.Color()}};
-S.add(new THREE.Mesh(new THREE.SphereGeometry(150,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+const skyM=new THREE.Mesh(new THREE.SphereGeometry(150,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
  vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
- fragmentShader:'uniform vec3 top;uniform vec3 mid;uniform vec3 low;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.0?mix(mid,top,smoothstep(0.0,.45,h)):mix(mid,low,smoothstep(0.0,-.45,h));gl_FragColor=vec4(c,1.0);}'})));
+ fragmentShader:'uniform vec3 top;uniform vec3 mid;uniform vec3 low;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.0?mix(mid,top,smoothstep(0.0,.45,h)):mix(mid,low,smoothstep(0.0,-.45,h));gl_FragColor=vec4(c,1.0);}'}));S.add(skyM);
 const hemi=new THREE.HemisphereLight(0xffffff,0x000000,.5);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-9,22,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:60});sun.shadow.bias=-.001;S.add(sun);
@@ -1530,10 +1531,84 @@ HUBST.find(s=>s.id==='shrine').roomAt={x:RDEF.shrine.ox+.8,z:RDEF.shrine.oz-3,ry
  const cg=glow(0xffd8a0,.5,.9);cg.position.set(1.4,1.25,.4);g.add(cg);cg.userData.b=2;R.fx.push(cg);W_(R,R.ox+1,R.oz+.5,.45);
  RTG.push({id:'cast',room:'cast',n:'Cast lineup',s:'Heroes and bosses',css:R.css,px:R.ox+1,pz:R.oz+1.35,ring:roomRing(g,1,1.35,R.css)})}
 for(const d of HDOORS){const R=RDEF[d.to];const dg=makeDoor(hallDoors,d.x,d.z,d.ry,R.n,R.css,{sign:d.sign,stub:d.stub});RTG.push({to:d.to,room:'hall',n:R.n,s:'Enter',css:R.css,px:d.px,pz:d.pz,dg})}
+
+// ---------- v0.59 painted hub rooms: Alonzo's paintings ARE the rooms (art/pipeline/hubpaint.py)
+// Each painting is 2:1 isometric (camera azimuth 45°, elevation 30°). An orthographic camera (pcam) looks along the same
+// axes as the fight camera, so the joystick mapping is unchanged. A room's floor point (x,z) maps to image pixels by
+// u=C.x+k(x-z)/√2, v=C.y+k·sin30·(x+z)/√2 (pS / pW); k is image pixels per world unit, chosen so a painted person is about
+// the hero's height. The painting is a plane far behind everything; props the hero can walk behind (occ) are cut out into
+// <img>_fg.webp and drawn as sprites standing at their foot point, so the depth buffer sorts them against the hero.
+// Walk area (walk) is a polygon in image pixels, colliders (sol) are circles. Forge and Shrine stay 3D rooms until there
+// are paintings without the knight in them. "Hub art: painted/built" in Settings (ih59-paint) switches it.
+const PAINT={on:true,view:false,cur:null,snap:1,cx:0,cy:0,fire:{x:0,z:0}};try{if(localStorage.getItem('ih59-paint')==='off')PAINT.on=false}catch(e){}
+const paintOn=()=>PAINT.on&&roomsOn(),paintCurR=()=>UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null;
+const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
+const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
+const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
+const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
+const PROOM={
+ hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1730,amb:[1.05,.86,.74],rim:0xffa050,
+  walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
+  sol:[[635,955,1.8],[962,1148,1.6],[1140,965,.4],[1292,1048,.36],[262,1062,.36],[140,1268,.44],[500,782,.36],[345,885,.4]],
+  occ:[{r:[795,925,1140,1272],f:[962,1150]},{r:[455,760,805,1078],f:[632,958]}],fire:[632,958],
+  st:[{id:'gate',n:'War table',s:'The Descent: choose your path down',p:[962,1258],css:'#ff4a5a'},{id:'gate',n:'The Descent',s:'Choose your path down',p:[948,838],css:'#ff4a5a'}],
+  doors:[{to:'armory',p:[448,868]},{to:'shrine',p:[1188,1000]},{to:'forge',p:[262,1318]},{to:'cast',p:[1262,1262]}],
+  sp:{def:[640,1185,PI/4],armory:[452,928,PI/4],shrine:[1150,1022,0],forge:[300,1292,PI],cast:[1222,1252,-PI/2]},
+  fx:[[632,905,1.2,0xff9a40],[190,935,1.5,0xff7a30],[948,958,.5,0xffd080],[1068,765,.45,0xffd080],[800,612,.45,0xffd080],[104,872,.45,0xffd080],[1150,940,.4,0xffd080],[1284,905,.4,0xffd080],[618,1528,.4,0xffd080],[498,688,.4,0xffd080],[466,940,.35,0xffd080]]},
+ armory:{n:'Armory',img:'hub_armory',W:1376,H:1856,k:90,C:[690,1245],ox:60,oz:130,top:220,bot:1700,amb:[.95,.88,.86],rim:0xffb070,
+  walk:[[300,1140],[430,1030],[570,955],[700,935],[850,950],[980,1020],[1010,1180],[870,1232],[818,1345],[700,1468],[560,1452],[400,1392],[250,1312],[160,1242]],
+  sol:[[705,1105,.57]],
+  occ:[{r:[625,795,790,1150],f:[705,1105]},{r:[865,1150,1025,1412],f:[940,1395]},{r:[790,1335,865,1432],f:[828,1420]}],
+  st:[{id:'armory',n:'Armory',s:'Class, weapons and gear',p:[640,1232],css:'#d8b878'}],
+  doors:[{to:'hall',p:[238,1300]}],
+  sp:{def:[330,1262,PI]},
+  fx:[[688,508,.5,0xffd080],[620,1000,.4,0xffd080],[775,1075,.4,0xffd080],[1105,850,.45,0xffd080],[1297,945,.45,0xffd080],[828,1362,.6,0xffa050],[1000,470,.6,0xffd080]]}};
+function pW(R,u,v){const a=(u-R.C[0])/R.k,b=(v-R.C[1])/(R.k*PSN);return {x:R.ox+(a+b)*PR2,z:R.oz+(b-a)*PR2}}
+function pS(R,x,z){const lx=x-R.ox,lz=z-R.oz;return [R.C[0]+R.k*(lx-lz)*PR2,R.C[1]+R.k*PSN*(lx+lz)*PR2]}
+function pScr(R,u,v,dz,out){return out.set(R.ox,0,R.oz).addScaledVector(pr_,(u-R.C[0])/R.k).addScaledVector(pu_,(R.C[1]-v)/R.k).addScaledVector(pd_,dz)}
+// keep a point inside a polygon (image pixels): outside, move it to the nearest point on the outline
+function pInPoly(P_,x,y){let c=false;for(let i=0,j=P_.length-1;i<P_.length;j=i++){const [xi,yi]=P_[i],[xj,yj]=P_[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function paintClamp(p,R){if(Math.hypot(p.pos.x-R.ox,p.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);p.pos.x=w.x;p.pos.z=w.z;p.face=s[2];PAINT.snap=1;return}const [u,v]=pS(R,p.pos.x,p.pos.z);if(pInPoly(R.walk,u,v))return;let bd=1e9,bu=u,bv=v;
+ for(let i=0,j=R.walk.length-1;i<R.walk.length;j=i++){const [ax,ay]=R.walk[j],[bx,by]=R.walk[i],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1,s=Math.max(0,Math.min(1,((u-ax)*dx+(v-ay)*dy)/l)),qx=ax+dx*s,qy=ay+dy*s,d=(qx-u)**2+(qy-v)**2;if(d<bd){bd=d;bu=qx;bv=qy}}
+ const w=pW(R,bu,bv);p.pos.x=w.x;p.pos.z=w.z}
+function paintBuild(k){const R=PROOM[k];if(R.g)return;const g=new THREE.Group();g.visible=false;paintG.add(g);R.g=g;R.fxs=[];R.emb=[];
+ const ld=new THREE.TextureLoader(),q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(pr_,pu_,_pV.copy(pd_).negate()));
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(R.W/R.k,R.H/R.k),new THREE.MeshBasicMaterial({map:ld.load(R.img+'.webp'),depthWrite:false,depthTest:false,fog:false}));pl.renderOrder=-5;pl.quaternion.copy(q);pScr(R,R.W/2,R.H/2,60,pl.position);g.add(pl);
+ const bk=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshBasicMaterial({color:0,depthWrite:false,depthTest:false,fog:false}));bk.renderOrder=-6;bk.quaternion.copy(q);pScr(R,R.W/2,R.H/2,62,bk.position);g.add(bk);
+ ld.load(R.img+'_fg.webp',fg=>{for(const o of R.occ){const [x0,y0,x1,y1]=o.r,t=fg.clone();t.needsUpdate=true;t.repeat.set((x1-x0)/R.W,(y1-y0)/R.H);t.offset.set(x0/R.W,1-y1/R.H);
+   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.5,fog:false}));s.center.set((o.f[0]-x0)/(x1-x0),(y1-o.f[1])/(y1-y0));s.scale.set((x1-x0)/R.k,(y1-y0)/R.k,1);
+   const w=pW(R,o.f[0],o.f[1]);s.position.set(w.x,0,w.z);s.renderOrder=1;g.add(s)}});
+ R.solW=R.sol.map(([u,v,r])=>Object.assign(pW(R,u,v),{r}));
+ for(const [u,v,s,c] of R.fx){const f=glow(c,s,.5);pScr(R,u,v,30,f.position);f.userData={s,b:Math.random()*6};g.add(f);R.fxs.push(f)}
+ if(R.fire){const w=pW(R,R.fire[0],R.fire[1]);for(let i=0;i<14;i++){const e=glow(0xffa040,.12,.9);e.userData={p:Math.random()*3,x:w.x,z:w.z};g.add(e);R.emb.push(e)}}
+ const ring=(u,v,css,r0,r1)=>{const w=pW(R,u,v),m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(css),transparent:true,opacity:.3,depthWrite:false,fog:false}));m.position.set(w.x,.03,w.z);g.add(m);return [m,w]};
+ for(const s of R.st){const [m,w]=ring(s.p[0],s.p[1],s.css,.6,.72);RTG.push({id:s.id,room:k,n:s.n,s:s.s,css:s.css,px:w.x,pz:w.z,ring:m,paint:1})}
+ for(const d of R.doors){const css=d.to==='hall'?'#e8c25a':RDEF[d.to].css,[m,w]=ring(d.p[0],d.p[1],css,.32,.5);RTG.push({to:d.to,room:k,n:d.to==='hall'?'Great Hall':RDEF[d.to].n,s:'Enter',css,px:w.x,pz:w.z,ring:m,door:1,paint:1})}}
+function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
+function paintTick(dt,tt){
+ const R=UI==='hub'&&paintOn()?PROOM[ROOMS.cur]||null:null,v=!!R;
+ if(v!==PAINT.view){PAINT.view=PVIEW=v;size();if(!v&&UI==='hub')showHub(true);PAINT.snap=1}
+ skyM.visible=!v;paintG.visible=v;if(UI==='hub')hubG.visible=!v;
+ if(!v)return;
+ for(const k in PROOM){paintBuild(k);PROOM[k].g.visible=PROOM[k]===R}
+ if(PAINT.cur!==R){PAINT.cur=R;PAINT.snap=1;if(R.fire){const f=pW(R,R.fire[0],R.fire[1]);PAINT.fire.x=f.x;PAINT.fire.z=f.z}}
+ S.fog.near=1e3;S.fog.far=2e3;SPRU.amb.value.setRGB(R.amb[0],R.amb[1],R.amb[2]);SPRU.rimCol.value.set(R.rim);SPRU.rimMix.value=.35;
+ // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
+ if(P&&Math.hypot(P.pos.x-R.ox,P.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);P.pos.set(w.x,0,w.z);P.face=s[2];hubPos.x=w.x;hubPos.z=w.z;hubPos.face=s[2];PAINT.snap=1}
+ const por=innerWidth<innerHeight,ppu=por?31:28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
+ let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2}
+ const x0=-R.C[0]/R.k,x1=(R.W-R.C[0])/R.k,y0=-(R.bot-R.C[1])/R.k,y1=(R.C[1]-R.top)/R.k;
+ tx=x1-x0<=2*hw?(x0+x1)/2:Math.max(x0+hw,Math.min(x1-hw,tx));ty=y1-y0<=2*hh?(y0+y1)/2:Math.max(y0+hh,Math.min(y1-hh,ty));
+ const e=PAINT.snap?1:1-Math.exp(-5*dt);PAINT.snap=0;PAINT.cx+=(tx-PAINT.cx)*e;PAINT.cy+=(ty-PAINT.cy)*e;
+ pcam.left=-hw;pcam.right=hw;pcam.top=hh;pcam.bottom=-hh;pcam.updateProjectionMatrix();
+ _pT.set(R.ox,0,R.oz).addScaledVector(pr_,PAINT.cx).addScaledVector(pu_,PAINT.cy);pcam.position.copy(_pT).addScaledVector(pd_,-80);pcam.up.set(0,1,0);pcam.lookAt(_pT);pcam.updateMatrixWorld();
+ for(const f of R.fxs){const u=f.userData,k=1+Math.sin(tt*(7+u.b)+u.b)*.1+Math.sin(tt*17+u.b*3)*.05;f.scale.set(u.s*k,u.s*k,1);f.material.opacity=.42+.12*Math.sin(tt*5+u.b)}
+ for(const m of R.emb){const u=m.userData;u.p+=dt*.9;const y=(u.p%3)/3;m.position.set(u.x+Math.sin(u.p*3+u.x)*.35*y,.6+y*2.6,u.z+Math.cos(u.p*2.3)*.3*y);m.material.opacity=.9*(1-y)}
+ for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o;o.ring.material.opacity=o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2)}}
 function roomShow(){const on=roomsOn();for(const k in RDEF)RDEF[k].g.visible=on&&ROOMS.cur===k;hallDoors.visible=on;$('hquick').hidden=on;
  const R=inRoom()?RDEF[ROOMS.cur]:null;RL.intensity=R?1.25:0;RL2.intensity=R?.65:0;if(R){RL.color.set(R.lc);RL.position.set(R.ox+.6,4.3,R.oz-.8);RL2.color.set(R.lc);RL2.position.set(R.ox+R.b[0]+1.2,2.6,R.oz+R.b[3]-.4)}}
 function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;ROOMS.hold=1;ROOMS.walk={a:P.face,t:.3};talkEnd();hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx('echo',.5);
- setTimeout(()=>{const from=ROOMS.cur;ROOMS.cur=to;let sx,sz,sf=0;if(to==='hall'){const d=HDOORS.find(o=>o.to===from);sx=d.sx;sz=d.sz;sf=d.sf}else{const R=RDEF[to];sx=R.ox+R.door;sz=R.oz+R.b[2]+1.2}
+ setTimeout(()=>{const from=ROOMS.cur;ROOMS.cur=to;let sx,sz,sf=0;const ps=paintSpawn(to,from);PAINT.snap=1;if(ps){sx=ps.x;sz=ps.z;sf=ps.f}else if(to==='hall'){const d=HDOORS.find(o=>o.to===from);sx=d.sx;sz=d.sz;sf=d.sf}else{const R=RDEF[to];sx=R.ox+R.door;sz=R.oz+R.b[2]+1.2}
   P.pos.set(sx,0,sz);P.face=sf;ROOMS.walk={a:sf,t:.6};hubPos.x=sx;hubPos.z=sz;hubPos.face=sf;roomShow();camT.set(sx,.9,sz-.4);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(innerWidth<innerHeight?.82:.88));
   setTimeout(()=>{$('rfade').classList.remove('on');ROOMS.busy=0},90)},290)}
 function roomsTick(dt,tt){if(!roomsOn())return;for(const o of RTG){if(!o.dg||o.room!==ROOMS.cur)continue;const lf=o.dg.userData.leaf;if(!lf)continue;const tg=(ROOMS.busy||(o.dd!=null&&o.dd<2.4))?-1.3:0;lf.rotation.y+=(tg-lf.rotation.y)*Math.min(1,dt*7)}
@@ -2941,10 +3016,11 @@ function upHub(dt,tt){
  const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
   if(ROOMS.walk){const w=ROOMS.walk,sp=HEROES[sel.h].spd*.7;w.t-=dt;p.pos.x+=Math.sin(w.a)*sp*dt;p.pos.z+=Math.cos(w.a)*sp*dt;p.face=w.a;p.moving=true;if(w.t<=0)ROOMS.walk=null}
- for(const o of (inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
+ for(const o of (paintCurR()?paintCurR().solW||[]:inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
  if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
  if(SOULP)for(const s of SOULP){if(!s.on)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
-  if(inRoom()){const R=RDEF[ROOMS.cur];p.pos.x=Math.max(R.ox+R.b[0],Math.min(R.ox+R.b[1],p.pos.x));p.pos.z=Math.max(R.oz+R.b[2],Math.min(R.oz+R.b[3],p.pos.z))}
+  if(paintCurR())paintClamp(p,paintCurR());
+   else if(inRoom()){const R=RDEF[ROOMS.cur];p.pos.x=Math.max(R.ox+R.b[0],Math.min(R.ox+R.b[1],p.pos.x));p.pos.z=Math.max(R.oz+R.b[2],Math.min(R.oz+R.b[3],p.pos.z))}
   else if(HUBART.mode==='hall'){p.pos.x=Math.max(HALL.x0,Math.min(HALL.x1,p.pos.x));p.pos.z=Math.max(HALL.z0,Math.min(HALL.z1,p.pos.z))}
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
@@ -2962,6 +3038,7 @@ function upHub(dt,tt){
 {const HL={hall:'Castle hall',court:'Courtyard',old:'Blockout'},lab=()=>$('hubartbtn').textContent='Hub look: '+HL[HUBART.mode];lab();
  $('hubartbtn').addEventListener('click',()=>{ROOMS.cur='hall';HUBART.mode={hall:'court',court:'old',old:'hall'}[HUBART.mode];try{localStorage.setItem('ih28-hub',HUBART.mode)}catch(e){}lab();applyHubArt(UI==='hub');if(UI==='hub')showHub(true);if(UI==='hub'&&P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}})}
 {const lab=()=>$('roomsbtn').textContent='Hub rooms: '+(ROOMS.on?'on':'off');lab();$('roomsbtn').addEventListener('click',()=>{ROOMS.on=!ROOMS.on;try{localStorage.setItem('ih56-rooms',ROOMS.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';applyHubArt(UI==='hub');if(UI==='hub'){showHub(true);if(P){P.pos.x=hubPos.x=0;P.pos.z=hubPos.z=3.4}}})}
+{const lab=()=>$('paintbtn').textContent='Hub art: '+(PAINT.on?'painted':'built');lab();$('paintbtn').addEventListener('click',()=>{PAINT.on=!PAINT.on;try{localStorage.setItem('ih59-paint',PAINT.on?'on':'off')}catch(e){}lab();ROOMS.cur='hall';if(UI==='hub'&&P){const s=paintSpawn('hall','');if(s){P.pos.set(s.x,0,s.z)}else{P.pos.set(0,0,3.4)}hubPos.x=P.pos.x;hubPos.z=P.pos.z;roomShow()}})}
 $('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('hubbtn').addEventListener('click',()=>{HUB.on=!HUB.on;try{localStorage.setItem('ih23-hub',HUB.on?'on':'off')}catch(e){}$('hubbtn').textContent='Hub: '+(HUB.on?'on':'off');$('sheet').hidden=true;
  if(G&&G.run)return;if(HUB.on&&UI==='menu')enterHub();else if(!HUB.on&&UI==='hub'){leaveHub();UI='menu';$('menu').hidden=false;goView('home');resetActors(0);drawMenu()}});
 let UI='menu',arTab='class',arYaw=0,arDrag=null,arIdle=9;
@@ -3683,8 +3760,9 @@ $('red').addEventListener('pointerdown',e=>{e.stopPropagation();if(RED&&RED.t>1)
 // The first time a soul is seen it gathers out of motes. Talk and inheritance come next.
 const SOULS6=['aldric','branna','caspian','dain','elian','fenwick'];
 const SEATS={hall:[[-2.3,1.3],[-1.9,3.1],[2.1,3.1],[3.4,1.5],[4.9,3],[6.3,1.4]].map(([dx,dz])=>({x:HALL.fire.x+dx,z:HALL.fire.z+dz})),
- court:[72,116,158,-158,-116,-72].map(a=>({x:Math.sin(a*PI/180)*2.8,z:Math.cos(a*PI/180)*2.8}))};
+ paint:null,court:[72,116,158,-158,-116,-72].map(a=>({x:Math.sin(a*PI/180)*2.8,z:Math.cos(a*PI/180)*2.8}))};
 let SOULP=null;
+function paintSeats(){if(!SEATS.paint){const R=PROOM.hall;SEATS.paint=[[468,940],[560,848],[775,858],[515,1090],[790,1078],[858,972]].map(([u,v])=>pW(R,u,v))}}
 function buildSouls(){SOULP=SOULS6.map((k,i)=>{const A=ART_BOSS['soul_'+k],tex=new THREE.Texture(ARTIMG['soul_'+k]);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/8,1/2);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5,depthWrite:true}));sp.scale.set(A.FW*.04*A.wsc,A.FH*.04*A.wsc,1);sp.visible=false;S.add(sp);
   const col=new THREE.Color(GKS[i].col).getHex(),gl=glow(0xbcd4ff,2.6,.22);gl.visible=false;S.add(gl);
@@ -3707,13 +3785,13 @@ function talkEnd(){if(!SPK)return;SPK.s.talk=0;SPK=null;$('stalk').hidden=true;h
 function talkTick(dt){if(!SPK||SPK.ch)return;const l=SPK.ls[SPK.i];if(SPK.c<l.length){SPK.c=Math.min(l.length,SPK.c+dt*42);$('stl').textContent=l.slice(0,Math.floor(SPK.c))}$('sth').textContent=SPK.c<l.length?'':SPK.i<SPK.ls.length-1?'Tap to continue':'Tap to close'}
 $('stalk').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-inh]');if(b){if(SPK&&SPK.ch)inhTake(b.dataset.inh);return}talkNext()});
 function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!SOULS6.every(k=>{const im=ARTIMG['soul_'+k];return im&&im.complete&&im.naturalWidth}))return;buildSouls()}
- const mode=HUBART.mode==='hall'?'hall':'court',D=descS(),gk=D.gk,ss=D.ss||(D.ss={});_cr.setFromMatrixColumn(cam.matrixWorld,0);
- for(const s of SOULP){const q=SEATS[mode][s.i],has=on&&!!gk[s.k];s.x=q.x;s.z=q.z;s.on=has;s.mk.position.set(q.x,0,q.z);s.mk.visible=on;s.fl.visible=has;s.sp.visible=s.gl.visible=has;if(!has)continue;
+ const mode=paintOn()?'paint':HUBART.mode==='hall'?'hall':'court',D=descS(),gk=D.gk,ss=D.ss||(D.ss={});_cr.setFromMatrixColumn(cam.matrixWorld,0);
+ if(mode==='paint')paintSeats();for(const s of SOULP){const q=SEATS[mode][s.i],has=on&&!!gk[s.k];s.x=q.x;s.z=q.z;s.on=has;s.mk.position.set(q.x,0,q.z);s.mk.visible=on;s.fl.visible=has;s.sp.visible=s.gl.visible=has;if(!has)continue;
   if(!ss[s.k]){ss[s.k]=1;saveS();s.arr=1;s.a=0;sfx('holy',.5);toast('The Ashkeeper: “'+(STORY.ash[s.k]||'')+'”',6000)}
   if(s.arr){s.a=Math.min(1,s.a+dt/2.4);if(Math.random()<dt*40*(1-s.a))burst(q.x+(Math.random()-.5)*2.4,.2+Math.random()*2.6,q.z+(Math.random()-.5)*2.4,Math.random()<.5?0xe8f0ff:0x9ab8ff,1,.6,.3,false,1,-1);if(s.a>=1)s.arr=0}
-  const flip=(FIREP.x-q.x)*_cr.x+(FIREP.z-q.z)*_cr.z<0,fi=Math.floor(tt*6+s.i*1.7)%8,tx=s.tex;
+  const fp=mode==='paint'?PAINT.fire:FIREP,flip=(fp.x-q.x)*_cr.x+(fp.z-q.z)*_cr.z<0,fi=Math.floor(tt*6+s.i*1.7)%8,tx=s.tex;
   tx.repeat.x=(flip?-1:1)/8;tx.offset.x=(fi+(flip?1:0))/8;tx.offset.y=1-(s.talk?2:1)/2;s.sp.center.set(flip?1-s.A.ax/s.A.FW:s.A.ax/s.A.FW,1-s.A.ay/s.A.FH);
-  const k=s.a*s.a;s.sp.position.set(q.x,(1-k)*.6,q.z);s.sp.material.opacity=.88*k;s.gl.position.set(q.x,1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
+  const k=s.a*s.a,ssc=mode==='paint'?.9:1;s.sp.scale.set(s.A.FW*.04*s.A.wsc*ssc,s.A.FH*.04*s.A.wsc*ssc,1);s.sp.position.set(q.x,(1-k)*.6,q.z);s.sp.material.opacity=.88*k;s.gl.position.set(q.x,1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
   s.fl.scale.setScalar(.42+.08*Math.sin(tt*13+s.i*2)+.05*Math.random())}}
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
@@ -4115,8 +4193,8 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);duoTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);redTick(dt,tt);hud(dt);
- if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
+ upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);hud(dt);
+ if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
 resetActors(0);if(HUB.on)enterHub();
 // forge every sprite sheet up front (one boss per tick so the bar can paint), then warm the shaders once
