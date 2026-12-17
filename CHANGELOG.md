@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The First Smith relit (v0.72b)
+**Why**
+- Alonzo asked whether the smith matches the art style. Claude's answer: his design matches the painted Forge, but his concept was painted in cool even light, so he read grey-purple and cut out against a room lit hot orange from the furnace, and nothing grounded his feet. The bigger mismatch is the code-drawn hero. Alonzo: "Yes, do the lighting pass on the smith".
+
+**Changed**
+- `SM_FS` (when `rl` is on): his colours are pulled 42% toward a warm version of their own brightness (the room's palette); his far side and legs fall into shadow (down to 62%); the furnace behind him rims his near edge, hair and shoulders in orange (an edge found from the frame's own alpha toward the furnace); all of it breathes with the furnace heartbeat (`fz` = `RBED.hb`). The slag arm keeps its own colours.
+- A soft dark ellipse on the floor at his feet (`glowTex`, opacity .62), thrown a little toward the camera.
+- `SMITH_LIT=false` brings back v0.72's lighting.
+
+**Checked**
+- Browser at 390×844 and 844×390, old and new side by side; no page errors. Not seen on a phone.
 ## 2026-12-17 — A livelier First Smith (v0.72)
 **Why**
 - Alonzo's recording of the Forge: "he can also be more arcady if it helps make him more lifelike". In the video the swing was too quick to read (about 0.2 s), the hammer came down behind the painted anvil so the blow never showed, and the quench steam was a big grey cloud over him. His message was cut off after "A well".

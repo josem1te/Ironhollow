@@ -2085,13 +2085,24 @@ function forgeTick(R,L,dt,tt,hp){const F=L.forge,U=L.U,hb=Math.pow(Math.max(0,Ma
 // song he keeps his own time. The blade is its own layer in front of the anvil; it heats on each strike, steams and
 // cools on the song's quench, and its light falls on him (SM_FS) and on the hero. Talking to him opens the Forge panel.
 // SMITH_ON=false brings back the v0.70 Forge (empty anvil that rings by itself).
+const SMITH_LIT=true;// v0.72b: relit to the Forge's furnace light, with a floor shadow; false = v0.72's lighting
 const SMITH_ON=true,SMI={FW:584,FH:712,ax:176,ay:692,EX:.4,s:.36,bl:[177.6,484.8,218,56],ref:[1000,1365],at:[610,1070],box:[100,20],bfv:1250,heat:.5,last:-9,clk:2,n:0,talk:0,q:0};
 if(SMITH_ON){const R=PROOM.forge;R.sol.push([392,1196,.42],[492,1212,.3]);R.st[0]=Object.assign({},R.st[0],{n:'The First Smith',s:'Talk: reforging and infusions',p:[540,1302]})}
 const smPx=(fx,fy)=>[SMI.at[0]+(SMI.box[0]+fx/SMI.EX-SMI.ref[0])*SMI.s,SMI.at[1]+(SMI.box[1]+fy/SMI.EX-SMI.ref[1])*SMI.s];// sheet pixel → painting pixel
 const SM_VS='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
-const SM_FS=`uniform sampler2D map;uniform vec2 fr;uniform float heat;uniform float lv;uniform float hit;uniform float cx;uniform vec3 lp;varying vec2 vU;
-void main(){if(vU.x*${584}.<cx)discard;vec4 c=texture2D(map,vec2((fr.x+vU.x)/4.,1.-(fr.y+1.-vU.y)/3.));if(c.a<.5)discard;
- float lav=smoothstep(.1,.3,c.r-max(c.g*.8,c.b))*smoothstep(.3,.6,c.r);c.rgb+=c.rgb*lav*(.15+.55*lv);// the slag arm breathes
+const SM_FS=`uniform sampler2D map;uniform vec2 fr;uniform float heat;uniform float lv;uniform float hit;uniform float cx;uniform float fz;uniform float rl;uniform vec3 lp;varying vec2 vU;
+vec2 fu(vec2 u){return vec2((fr.x+u.x)/4.,1.-(fr.y+1.-u.y)/3.);}
+float aAt(vec2 u){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;return texture2D(map,fu(u)).a;}
+void main(){if(vU.x*${584}.<cx)discard;vec4 c=texture2D(map,fu(vU));if(c.a<.5)discard;
+ float lav=smoothstep(.1,.3,c.r-max(c.g*.8,c.b))*smoothstep(.3,.6,c.r);
+ if(rl>.5){// v0.72b relight: the concept was painted in cool even light; the Forge is lit hot from the furnace behind him
+  float L=dot(c.rgb,vec3(.3,.59,.11));vec3 g=mix(c.rgb,L*vec3(1.2,.86,.66),.42);// pull the grey-purple skin into the room's warm palette
+  float sd=smoothstep(.05,.8,vU.x)*.55+smoothstep(.15,.95,vU.y)*.45;g*=mix(.62,1.08,sd)*(.92+.14*fz);// his far side and legs fall into shadow
+  vec2 o=vec2(.55,.8)*vec2(1./${584}.,1./${712}.);float rim=0.;// the furnace behind him rims his near edge, hair and shoulders
+  for(int k=1;k<5;k++){float d=float(k)*3.5;rim+=(1.-step(.5,aAt(vU+o*d)))*(1.-float(k)*.18);}
+  rim=clamp(rim*.8,0.,1.)*smoothstep(.12,.5,vU.y);g+=vec3(1.,.42,.12)*rim*(.45+.75*L)*(.75+.5*fz);
+  c.rgb=mix(g,c.rgb,lav);}
+ c.rgb+=c.rgb*lav*(.15+.55*lv);// the slag arm breathes
  c.rgb+=hit*(c.rgb*.45+vec3(.1,.05,.02));// v0.72 hit flash
  vec2 p=vec2(vU.x*${584}.,(1.-vU.y)*${712}.);float d=length((p-lp.xy)/vec2(1.,.8))/lp.z,f=max(0.,1.-d);f*=f;
  c.rgb*=1.+heat*f*vec3(1.3,.62,.3);c.rgb+=heat*f*vec3(.07,.02,0.);gl_FragColor=vec4(c.rgb,1.);}`;
@@ -2099,7 +2110,7 @@ const SB_FS=`uniform sampler2D map;uniform float heat;uniform float t;varying ve
 void main(){vec4 c=texture2D(map,vU);if(c.a<.03)discard;float l=dot(c.rgb,vec3(.3,.59,.11)),hot=smoothstep(.3,.85,l),fl=.93+.05*sin(t*23.)+.04*sin(t*37.),h=heat*fl;
  vec3 cool=c.rgb*vec3(.5,.24,.18),hc=c.rgb*1.1+vec3(.3,.15,.04)*hot;vec3 o=mix(cool,hc,clamp(h,0.,1.))+vec3(.35,.18,.05)*hot*max(0.,h-1.);gl_FragColor=vec4(o,c.a);}`;
 function smithBuild(R,L){const ld=new THREE.TextureLoader(),tex=ld.load('smith.webp'),bt=ld.load('smith_blade.webp'),k=SMI.s/SMI.EX,f=smPx(SMI.ax,SMI.ay),c=smPx(SMI.FW/2,SMI.FH/2),b0=SMI.bl,bc=smPx(b0[0]+b0[2]/2,b0[1]+b0[3]/2);
- SMI.U={map:{value:tex},fr:{value:new THREE.Vector2()},heat:{value:.5},lv:{value:.5},hit:{value:0},cx:{value:-1},lp:{value:new THREE.Vector3(b0[0]+b0[2]*.55,b0[1]+b0[3]*.5,300)}};
+ SMI.U={map:{value:tex},fr:{value:new THREE.Vector2()},heat:{value:.5},lv:{value:.5},hit:{value:0},cx:{value:-1},fz:{value:.5},rl:{value:SMITH_LIT?1:0},lp:{value:new THREE.Vector3(b0[0]+b0[2]*.55,b0[1]+b0[3]*.5,300)}};
  // v0.72: the plane pivots at his feet, so the game can lean him and squash him into each blow
  const geo=new THREE.PlaneGeometry(SMI.FW*k/R.k,SMI.FH*k/R.k);geo.translate(-(SMI.ax-SMI.FW/2)*k/R.k,(SMI.ay-SMI.FH/2)*k/R.k,0);
  const m=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:SMI.U,vertexShader:SM_VS,fragmentShader:SM_FS}));m.quaternion.copy(pq());m.position.copy(pAt(R,f[0],f[1],f[1]));m.renderOrder=1;R.g.add(m);SMI.q0=m.quaternion.clone();
@@ -2109,6 +2120,9 @@ function smithBuild(R,L){const ld=new THREE.TextureLoader(),tex=ld.load('smith.w
  // over the painted anvil and the blade instead of vanishing behind them; a hero in front still covers it
  const m2=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:Object.assign({},SMI.U,{cx:{value:262}}),vertexShader:SM_VS,fragmentShader:SM_FS}));
  m2.quaternion.copy(m.quaternion);m2.position.copy(m.position).addScaledVector(pd_,_pT.copy(bm.position).sub(m.position).dot(pd_)-.06);m2.renderOrder=3;R.g.add(m2);
+ if(SMITH_LIT){// a soft shadow where his feet meet the floor, thrown a little toward the camera by the furnace behind him
+  const sw=260*k/R.k,sh=new THREE.Mesh(new THREE.PlaneGeometry(sw*1.15,sw*.5),new THREE.MeshBasicMaterial({color:0,map:glowTex,transparent:true,opacity:.62,depthWrite:false}));
+  sh.rotation.set(-PI/2,0,PI/4);const w0=pW(R,f[0],f[1]);sh.position.set(w0.x+.12,.02,w0.z+.12);sh.renderOrder=.5;R.g.add(sh)}
  const gl=glow(0xff6a20,1.4,.3);gl.position.copy(bm.position).addScaledVector(pr_,.25);gl.renderOrder=4;R.g.add(gl);
  SMI.st=Array.from({length:7},()=>{const s=glow(0xd8d2cc,.7,0,true);s.renderOrder=4;R.g.add(s);return {s,l:1,j:0}});
  Object.assign(SMI,{m,m2,bm,gl,w:pW(R,f[0],f[1]),bw:pW(R,bc[0],SMI.bfv),bp:bm.position.clone()});if(L.forge)L.forge.anvil=[600,1048,606,1240]}
@@ -2129,7 +2143,7 @@ function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.
  SMI.U.fr.value.set(f%4,Math.floor(f/4));
  SMI.lean=(SMI.lean||0)+(lean-(SMI.lean||0))*Math.min(1,dt*14);const br=Math.sin(tt*1.9)*.012;
  _smQ.setFromAxisAngle(_smZ,SMI.lean);SMI.m.quaternion.copy(SMI.q0).multiply(_smQ);SMI.m.scale.set(1+.05*sq,1-.06*sq+br,1);SMI.m2.quaternion.copy(SMI.m.quaternion);SMI.m2.scale.copy(SMI.m.scale);
- SMI.hitF=Math.max(0,(SMI.hitF||0)-dt*5);SMI.U.hit.value=SMI.hitF;
+ SMI.hitF=Math.max(0,(SMI.hitF||0)-dt*5);SMI.U.hit.value=SMI.hitF;SMI.U.fz.value=Math.min(1.4,RBED.hb||0);
  if(SMI.heat<.42)SMI.heat+=(.42-SMI.heat)*Math.min(1,dt*.12);else SMI.heat=Math.max(.42,SMI.heat-dt*.32);
  SMI.lvF=Math.max(0,(SMI.lvF||0)-dt*2.5);const fl=FLK(tt,3.3),h=SMI.heat*(.85+.15*fl/.78);
  SMI.U.heat.value=h;SMI.U.lv.value=.5+.5*Math.sin(tt*1.6)+.8*SMI.lvF;SMI.BU.heat.value=SMI.heat;SMI.BU.t.value=tt;
