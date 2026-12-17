@@ -1720,7 +1720,7 @@ function paintTick(dt,tt){
  S.fog.near=1e3;S.fog.far=2e3;SPRU.amb.value.setRGB(R.amb[0],R.amb[1],R.amb[2]);SPRU.rimCol.value.set(R.rim);SPRU.rimMix.value=.35;
  // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
  if(P&&Math.hypot(P.pos.x-R.ox,P.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);P.pos.set(w.x,0,w.z);P.face=s[2];hubPos.x=w.x;hubPos.z=w.z;hubPos.face=s[2];PAINT.snap=1}
- const por=innerWidth<innerHeight,ppu=por?31:28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
+ const por=innerWidth<innerHeight,ppu=por?(R===PROOM.hall?40:31):28,hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
  let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2}
  const x0=-R.C[0]/R.k,x1=(R.W-R.C[0])/R.k,y0=-(R.bot-R.C[1])/R.k,y1=(R.C[1]-R.top)/R.k;
  tx=x1-x0<=2*hw?(x0+x1)/2:Math.max(x0+hw,Math.min(x1-hw,tx));ty=y1-y0<=2*hh?(y0+y1)/2:Math.max(y0+hh,Math.min(y1-hh,ty));
@@ -1729,7 +1729,7 @@ function paintTick(dt,tt){
  _pT.set(R.ox,0,R.oz).addScaledVector(pr_,PAINT.cx).addScaledVector(pu_,PAINT.cy);pcam.position.copy(_pT).addScaledVector(pd_,-80);pcam.up.set(0,1,0);pcam.lookAt(_pT);pcam.updateMatrixWorld();
  for(const f of R.fxs){const u=f.userData,k=1+Math.sin(tt*(7+u.b)+u.b)*.1+Math.sin(tt*17+u.b*3)*.05;f.scale.set(u.s*k,u.s*k,1);f.material.opacity=.42+.12*Math.sin(tt*5+u.b)}
  for(const m of R.emb){const u=m.userData;u.p+=dt*.9;const y=(u.p%3)/3;m.position.set(u.x+Math.sin(u.p*3+u.x)*.35*y,.6+y*2.6,u.z+Math.cos(u.p*2.3)*.3*y);m.material.opacity=.9*(1-y)}
- liveTick(R,dt,tt);for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o;o.ring.material.opacity=o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2)}}
+ liveTick(R,dt,tt);for(const o of RTG)if(o.paint&&o.room===ROOMS.cur&&o.ring){const near=hubNear===o,rd=P?Math.hypot(o.ring.position.x-P.pos.x,o.ring.position.z-P.pos.z):99,fade=R===PROOM.hall?Math.max(0,Math.min(1,(6-rd)/2.5)):1;o.ring.material.opacity=fade*(o.door?.32+.18*Math.sin(tt*3):near?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2))}}
 function roomShow(){const on=roomsOn();for(const k in RDEF)RDEF[k].g.visible=on&&ROOMS.cur===k;hallDoors.visible=on;$('hquick').hidden=on;
  const R=inRoom()?RDEF[ROOMS.cur]:null;RL.intensity=R?1.25:0;RL2.intensity=R?.65:0;if(R){RL.color.set(R.lc);RL.position.set(R.ox+.6,4.3,R.oz-.8);RL2.color.set(R.lc);RL2.position.set(R.ox+R.b[0]+1.2,2.6,R.oz+R.b[3]-.4)}}
 function goRoom(to){if(ROOMS.busy||!P)return;ROOMS.busy=1;ROOMS.hold=1;ROOMS.walk={a:P.face,t:.3};talkEnd();hubNear=null;$('hprompt').hidden=true;$('rfade').classList.add('on');sfx('echo',.5);
