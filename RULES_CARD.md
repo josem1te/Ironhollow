@@ -19,6 +19,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Hub: "the table needs to be a table as well as I the chairs need to feel like chairs rather then just being an image" (2026-12-17).
 - Hub feel: "I'm ok with it looking a bit more arcade like to bring life to the room ... it needs to breathe and I don't want to just run onto tables or have a weird cut off" (2026-12-17).
 - Rooms: "the shrine and the cast line up needs to be designed in the same type of architecture that the hall is in, I love the idea of it being like a mini church. Forge needs more life as well." (2026-12-17)
+- Music: made in code. The hub theme "kinda gives a lofi vibe" (liked); "Definitely needs a cathedral vibe for the shrine and more of a blacksmith sounds in the forge" (2026-12-17).
 - Look: 2D / HD-2D pixel art; 3D is retired ("i think we can scratch the 3d idea, i like this 2d/2d.5 vibe more", 2026-12-15).
 - Story text must follow the approved lore bible (`docs/LORE-BIBLE.md`, approved 2026-12-16).
 - Currency is "embers" ("Rename to embers", 2026-12-16).

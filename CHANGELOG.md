@@ -2,6 +2,22 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Exit (v0.64 to v0.66 session)
+**Changed**
+- This session: v0.64 (room sounds, portrait framing, souls in the chairs), v0.65 (music) and v0.66 (cathedral Shrine, blacksmith Forge). All merged to `main` and in the artifact. START_UP.md rewritten.
+- Correction: the v0.65 commit first went in with v0.64's message (a stale message file). The commit wasn't pushed, so Claude fixed its message before updating the artifact.
+
+**Decided**
+- "Let's do it all if possible, we can always edit it later" (Alonzo, on the sound fixes, portrait framing and seated souls).
+- "Let's start on the music next" (Alonzo).
+- "I like it, kinda gives a lofi vibe. Definitely needs a cathedral vibe for the shrine and more of a blacksmith sounds in the forge" (Alonzo).
+- "Let's run exit" (Alonzo).
+
+**Still a guess**
+- Nobody has heard the boss themes, the Shrine organ or the Forge song.
+- The seated souls, the room sounds and the portrait framing haven't been seen or heard on the phone since v0.64.
+- The fight smoke test and the syntax check didn't run (Playwright and node aren't installed); every change was checked in the browser at 844×390 and 390×844 with no console errors.
+
 ## 2026-12-17 — Cathedral Shrine, blacksmith Forge (v0.66)
 **Changed**
 - The Shrine has its own music: a slow pipe-organ chorale in A major (the key of the Watcher's choir), with deep pedal notes, a sung "ah" choir on every other pair of bars, and the Hollow motif on the organ's flute stop, all in a long cathedral echo. It swells as you walk toward the Watcher. The Shrine's choir hum drops back while the organ plays.
