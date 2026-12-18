@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 7a: Great Hall sitting (v0.77)
+**Decided**
+- Alonzo: "Start pass 7a", without answering the two open questions (souls speaking when you sit; the war table has stools, not chairs). Claude's calls, to be confirmed: souls stay silent (v0.61 "no new dialogue" stands), and the stools count as the table's seats. Flask refill on sitting was left out (flasks already refill before every fight). Tagged `pre-pass-7a` first (local, not pushed).
+
+**Changed**
+- While the hero sits (fire chairs or stools) the painted-room camera eases in about 16% and eases back out on standing (`SIT_ZOOM`, 0 turns it off). It eases out while a panel is open.
+- The war table's three stools are seats (`STOOL_MAP`): "A stool at the war table · Sit: open the map". The hero sits facing the table, and after a moment the Descent map opens. Back leaves him seated; moving the stick stands him up. The war table's own prompt still opens the map directly.
+
+**Checked**
+- 390×844 and 844×390: the stool prompt shows, sitting eases the camera in, the map opens after about 0.85 s, Back returns to the seated hero without reopening it. No page errors. The seated pose on a stool (hero facing away, legs folded) was not looked at closely, and nothing was seen on a phone.
 ## 2026-12-17 — §36 pass 6: damage numbers (v0.76)
 **Decided**
 - Alonzo: "Start pass 6". Tagged `pre-pass-6` first (local, not pushed). Alonzo also pushed `main` to GitHub up to v0.72b.

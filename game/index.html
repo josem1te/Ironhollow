@@ -1752,6 +1752,7 @@ const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
 for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp']){const im=new Image();im.src=f}
+const STOOL_MAP=true,SIT_ZOOM=.16;
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1550,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
@@ -1761,8 +1762,9 @@ const PROOM={
    // chairs facing the camera are split at the seat: their seat front and arms (…f) stand at the chair's front edge, so a seated hero sits between back and arms
    {n:'chair1f',r:[458,884,553,942],f:[505,946],id:208},{n:'chair2f',r:[540,862,621,919],f:[581,926],id:224},{n:'chair3f',r:[703,878,799,939],f:[752,938],id:240}],fire:[653,968],
   // chairs: [cut-out, floor point under the seat, backs to the camera?]
-  chairs:[['chair1',505,918,0],['chair2',581,898,0],['chair3',752,910,0],['chair4',541,1045,1],['chair5',751,1040,1]],
-  st:[0,1,2,3,4].map(i=>({id:'sit',ci:i,n:'A chair by the fire',s:'Sit',p:[[505,918],[581,898],[752,910],[541,1045],[751,1040]][i],css:'#ffb060'})).concat([{id:'gate',n:'War table',s:'The Descent: choose your path down',p:[962,1258],css:'#ff4a5a'},{id:'gate',n:'The Descent',s:'Choose your path down',p:[948,838],css:'#ff4a5a'}]),
+  // v0.77 (§36 pass 7a): the war table's three stools sit too; a 5th value 't' means face the table and open the Descent map once seated (STOOL_MAP)
+  chairs:[['chair1',505,918,0],['chair2',581,898,0],['chair3',752,910,0],['chair4',541,1045,1],['chair5',751,1040,1],['stool1',844,1250,0,'t'],['stool2',1095,1250,0,'t'],['stool3',1150,1162,0,'t']],
+  st:[0,1,2,3,4].map(i=>({id:'sit',ci:i,n:'A chair by the fire',s:'Sit',p:[[505,918],[581,898],[752,910],[541,1045],[751,1040]][i],css:'#ffb060'})).concat(STOOL_MAP?[5,6,7].map(i=>({id:'sit',ci:i,n:'A stool at the war table',s:'Sit: open the map',p:[[844,1250],[1095,1250],[1150,1162]][i-5],css:'#ff4a5a'})):[]).concat([{id:'gate',n:'War table',s:'The Descent: choose your path down',p:[962,1258],css:'#ff4a5a'},{id:'gate',n:'The Descent',s:'Choose your path down',p:[948,838],css:'#ff4a5a'}]),
   doors:[{to:'armory',p:[448,868]},{to:'shrine',p:[1188,1000]},{to:'forge',p:[262,1318]},{to:'cast',p:[1262,1262]}],
   sp:{def:[640,1185,PI/4],armory:[452,928,PI/4],shrine:[1150,1022,0],forge:[300,1292,PI],cast:[1222,1252,-PI/2]},
   fx:[[632,905,1.2,0xff9a40],[190,935,1.5,0xff7a30],[948,958,.5,0xffd080],[1068,765,.45,0xffd080],[800,612,.45,0xffd080],[104,872,.45,0xffd080],[1150,940,.4,0xffd080],[1284,905,.4,0xffd080],[618,1528,.4,0xffd080],[498,688,.4,0xffd080],[466,940,.35,0xffd080]]},
@@ -1961,8 +1963,8 @@ function sitFit(V){if(V.sitF)return V.sitF;const b=V.b,r=V.rowI&&V.rowI.idle!=nu
  for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++)if(d[(y*b.FW+x)*4+3]>128){if(yt<0)yt=y;yb=y;break}
  if(yt<0)return V.sitF=[.3,.15];const h=yb-yt,knee=yb-.27*h,hip=yb-.5*h;return V.sitF=[1-knee/b.FH,(knee-hip)/b.FH]}
 function sitStart(ci){if(LV.sit||LV.rest||!P||!PAINT.cur)return;const R=PAINT.cur,c=R.chairs&&R.chairs[ci],V=SPR[HEROES[sel.h].id];if(!c||!V||!V.capeU)return;
- const f=PAINT.fire,w=pW(R,c[1],c[2]+(c[3]?-6:0)),fit=sitFit(V);P.face=Math.atan2(f.x-w.x,f.z-w.z);P.moving=false;J.x=J.y=0;
- LV.sit={n:c[0],w,t:0,sk:fit[0],sd:fit[1]};hubNear=null;$('hprompt').hidden=true;sfx('creak',.45)}
+ const tb=c[4]==='t',f=tb?pW(R,962,1155):PAINT.fire,w=pW(R,c[1],c[2]+(c[3]?-6:tb?4:0)),fit=sitFit(V);P.face=Math.atan2(f.x-w.x,f.z-w.z);P.moving=false;J.x=J.y=0;
+ LV.sit={n:c[0],w,t:0,sk:fit[0],sd:fit[1],map:tb};hubNear=null;$('hprompt').hidden=true;sfx('creak',.45)}
 function sitEnd(){const s=LV.sit;if(!s)return;LV.sit=null;const V=SPR[HEROES[sel.h].id];if(V&&V.capeU)V.capeU.sd.value=0;const R=PAINT.cur;if(R&&R.occM)for(const n of [s.n,s.n+'f']){const c=R.occM[n];if(c){c.m.scale.y=1;c.m.position.copy(c.p0)}}}
 function restStart(){if(LV.rest||!P||!PAINT.cur)return;const R=PAINT.cur,f=PAINT.fire;P.face=Math.atan2(f.x-P.pos.x,f.z-P.pos.z);P.moving=false;J.x=J.y=0;LV.rest={t:0,said:0};hubNear=null;$('hprompt').hidden=true;toast('You rest at the fire.',2200);sfx('fire',.4)}
 function liveOff(){const L=LV;if(L.sit)sitEnd();if(L.capeV){L.capeV.capeU.a.value=0;L.capeV=null}if(L.shV&&L.sh0){L.shV.sh.scale.copy(L.sh0);L.shV.sh.rotation.y=0;L.shV=null}LV.rest=null;if(L.bub){L.bub.style.opacity=0;L.bub.hidden=true}LV.ms=null}
@@ -2006,7 +2008,7 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
   // near the bonfire, footsteps kick up embers
   if(nf&&nf.li===0&&nd<3.6)for(let j=0;j<2;j++){const q=L.ep.find(e=>e.l<=0);if(!q)break;q.l=.6+Math.random()*.5;q.m=q.l;q.x=hp.x+(Math.random()-.5)*.4;q.y=.15;q.z=hp.z+(Math.random()-.5)*.4;q.vx=(Math.random()-.5)*.8;q.vz=(Math.random()-.5)*.8;q.vy=.6+Math.random()*.6;q.s=Math.random()*9}}}
  for(const o of L.pf){if(o.l<1){o.l=Math.min(1,o.l+dt/.7);o.s.position.set(o.x,.12+o.l*.35,o.z);o.s.scale.setScalar(.35+o.l*.6);o.s.material.opacity=.32*(1-o.l)}else o.s.material.opacity=0}
- if(LV.sit){const s=LV.sit;s.t+=dt;if(P.moving)sitEnd();else if(V){const k=Math.min(1,s.t/.22);V.capeU.sk.value=s.sk;V.capeU.sd.value=s.sd*k*k*(3-2*k);V.sp.position.set(s.w.x,0,s.w.z);V.sh.position.set(s.w.x,.035,s.w.z);$('hprompt').hidden=true;
+ if(LV.sit){const s=LV.sit;s.t+=dt;if(P.moving)sitEnd();else if(V){const k=Math.min(1,s.t/.22);V.capeU.sk.value=s.sk;V.capeU.sd.value=s.sd*k*k*(3-2*k);V.sp.position.set(s.w.x,0,s.w.z);V.sh.position.set(s.w.x,.035,s.w.z);$('hprompt').hidden=true;if(s.map&&!s.op&&s.t>.85&&!hubPanel){s.op=1;useStation('gate')}
   const u=Math.min(1,s.t/.3),sy=1-.05*Math.sin(u*PI);if(R.occM)for(const n of [s.n,s.n+'f']){const c=R.occM[n];if(c){c.m.scale.y=sy;c.m.position.copy(c.p0).addScaledVector(pu_,-c.H*(1-sy)/2)}}}}
  if(LV.rest){const r=LV.rest;r.t+=dt;if(P.moving){LV.rest=null}else if(V){setFrame(V,'death',1,V.flip);$('hprompt').hidden=true;if(LIVE_TALK&&!r.said&&r.t>1.3){r.said=1;const ss=(SOULP||[]).filter(s=>s.on&&!s.arr);if(ss.length){const s=ss[Math.floor(Math.random()*ss.length)];murmSay(s,MURM_REST[s.k])}}}}
  // souls murmur to each other now and then
@@ -2180,7 +2182,9 @@ function paintTick(dt,tt){
  // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
  if(P&&Math.hypot(P.pos.x-R.ox,P.pos.z-R.oz)>40){const s=R.sp.def,w=pW(R,s[0],s[1]);P.pos.set(w.x,0,w.z);P.face=s[2];hubPos.x=w.x;hubPos.z=w.z;hubPos.face=s[2];PAINT.snap=1}
  // v0.64: on a tall screen, zoom in until the painting fills the height (no black band under it), capped so the hero never gets huge
- const por=innerWidth<innerHeight,ppu=Math.max(R.ppu?R.ppu[por?1:0]:por?(R===PROOM.hall?40:31):28,por&&PFILL.on?Math.min(R.pcap||PFILL.cap,innerHeight*R.k/(R.bot-R.top)):0),hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
+ // v0.77: while seated the camera eases in a little (SIT_ZOOM); standing eases it back out
+ PAINT.zs=(PAINT.zs||0)+((LV.sit&&SIT_ZOOM&&!hubPanel?1:0)-(PAINT.zs||0))*Math.min(1,dt*1.4);const zk=1+SIT_ZOOM*PAINT.zs*PAINT.zs*(3-2*PAINT.zs);
+ const por=innerWidth<innerHeight,ppu=zk*Math.max(R.ppu?R.ppu[por?1:0]:por?(R===PROOM.hall?40:31):28,por&&PFILL.on?Math.min(R.pcap||PFILL.cap,innerHeight*R.k/(R.bot-R.top)):0),hw=innerWidth/2/ppu,hh=innerHeight/2/ppu;
  let tx=PAINT.cx,ty=PAINT.cy;if(P&&!hubPanel){const lx=P.pos.x-R.ox,lz=P.pos.z-R.oz;tx=(lx-lz)*PR2;ty=-PSN*(lx+lz)*PR2+1.2;const An=R.live&&R.live.angel;if(An&&An.near)ty+=An.near*(por?1.6:2.8)}
  const x0=-R.C[0]/R.k,x1=(R.W-R.C[0])/R.k,y0=-(R.bot-R.C[1])/R.k,y1=(R.C[1]-R.top)/R.k;
  // a painting shorter than a tall screen sits on the screen's bottom edge: the spare space goes up under the title bar, not under the floor
