@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Bleed numbers in blood (v0.78)
+**Decided**
+- Alonzo on pass 2: "Keep the phase 2 crimson and bleed trails" (on the rules card), and "Make the bleed ones look kinda like blood". Read as the bleed burst's numbers. Souls stay silent when you sit: "Keep them silent" (rules card). Whether ordinary hurt numbers stay red is still open.
+
+**Changed**
+- When the bleed meter bursts, its damage number and the "Hemorrhage" word use `.num.blood`: bright blood red with a thin dark outline, a darker drip under each glyph, and two drops that run down from the text and fall (CSS `::before`/`::after`, `ndrip`). Before, both showed gold. `NUMS.blood` marks the burst's `hitBoss` call. With `NUMS.on=false` they are gold as in v0.75.
+
+**Checked**
+- Gatekeeper fight at 844×390, burst shown over the boss: the first two versions were too dark and heavy (the digits merged into blobs on the red cape); the third reads clearly. No page errors. Not seen on a phone or in portrait.
 ## 2026-12-17 — §36 pass 7a: Great Hall sitting (v0.77)
 **Decided**
 - Alonzo: "Start pass 7a", without answering the two open questions (souls speaking when you sit; the war table has stools, not chairs). Claude's calls, to be confirmed: souls stay silent (v0.61 "no new dialogue" stands), and the stools count as the table's seats. Flask refill on sitting was left out (flasks already refill before every fight). Tagged `pre-pass-7a` first (local, not pushed).
