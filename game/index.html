@@ -486,7 +486,7 @@ const WPNS=[
  {id:'axe',n:'Headsman axe',for:['vael'],t:'melee',d:'Heavy enough to end an argument. Slow, short, and it breaks guards.',m:{dmg:1.35,spd:1.25,poise:1.6,reach:-.1,arc:1.15,lunge:.8},s:'+35% damage, +60% poise damage, 25% slower swings.'},
  {id:'spear',n:'Pilgrim spear',for:['vael'],t:'melee',d:'Carried to the cathedral by a hundred dead pilgrims. Long and narrow.',m:{dmg:.9,spd:.85,poise:.8,reach:1.3,arc:.55,lunge:1.6},s:'Much longer reach and lunge, faster thrusts, narrow arc.'},
  {id:'xbow',n:'Siege crossbow',for:['vael','wren'],t:'ranged',d:'A wall-breaker cut down to carry. Slow bolts that hit like a hammer.',s:'Slow, heavy bolts. Hold for a piercing bolt.'},
- {id:'fangs',n:'Twin fangs',for:['wren'],t:'melee',d:'Two short, hooked blades. Close, fast and cruel.',m:{dmg:.55,spd:.6,poise:.45,reach:-.4,arc:.85,lunge:1.4},bleed:1.3,s:'Melee instead of arrows: very fast, short reach, little poise damage. Builds bleed faster than anything else. The skill is still the arrow volley.',look:{pal:{14:'#12050a',15:'#2e0812',16:'#7a1424',17:'#e0484e'},trail:[.85,.08,.14],mist:0x5a0410}},
+ {id:'fangs',n:'Twin fangs',for:['wren'],t:'melee',d:'Two short, hooked blades. Close, fast and cruel.',m:{dmg:.55,spd:.6,poise:.45,reach:-.4,arc:.85,lunge:1.4},dag:1,bleed:1.3,s:'Melee instead of arrows: very fast, short reach, little poise damage. Builds bleed faster than anything else. The skill is still the arrow volley.',look:{pal:{14:'#12050a',15:'#2e0812',16:'#7a1424',17:'#e0484e'},trail:[.85,.08,.14],mist:0x5a0410}},
  {id:'bow',n:'Storm longbow',for:['wren'],t:'ranged',d:'Strung with a gut that hums before lightning.',s:'Fast arrows. Hold for a piercing shot.'},
  {id:'frostaff',n:'Rime staff',for:['isolde'],t:'staff',d:'A staff that has never once been warm.',s:'Homing frost bolts.'},
  {id:'embstaff',n:'Ember staff',for:['ashka'],t:'staff',d:'The coal at its tip has burned since before she was born.',s:'Burning fireballs.'},
@@ -498,10 +498,13 @@ const WPNS=[
  {id:'i_elian',inh:'elian',shape:'choir',n:'Choir spear',for:['vael'],t:'melee',d:"Elian's. A crimson feather is still tied below the blade.",m:{dmg:.95,spd:.85,poise:.85,reach:1.3,arc:.6,lunge:1.6},bleed:.8,s:'Spear reach. Every thrust builds bleed, even uninfused.',look:{pal:{14:'#3a3434',15:'#a8a4a0',16:'#e8e4dc',17:'#ff4a5a'},trail:[.9,.15,.22],mist:0x5a0410}},
  {id:'i_fenwick',inh:'fenwick',shape:'curved',n:'Storm blade',for:['vael'],t:'melee',d:"Fenwick's. It never quite stops crackling.",m:{dmg:.95,spd:.9,poise:.9,reach:.1,arc:1.05,lunge:1.15},bleed:.8,bi:'storm',s:'10% faster swings. Every hit gathers storm charge, even uninfused.',look:{pal:{14:'#0c1222',15:'#2a3a6a',16:'#6a9ae0',17:'#d8ecff'},trail:[.45,.65,1]}},
   // v0.79 forged weapons (Alonzo's concepts in art/reference/weapons): always listed, owned only once the First Smith forges them (WFORGE: weapon -> the redeemed boss it comes from)
-  {id:'eclipse',wab:'w_crescent',shape:'eclipse',n:'Eclipse Edge',for:['vael'],t:'melee',d:'A black sun burns in the guard. The cracks in the blade never quite go dark.',m:{dmg:1,spd:1.05,poise:1.05,reach:.15,arc:1,lunge:1},s:'A greatsword, slightly slower. A charged heavy throws a dark crescent ahead of the swing.',look:{pal:{14:'#0b0712',15:'#2a1d3c',16:'#8a55d0',17:'#d9c4ff'},trail:[.6,.35,1],mist:0x3a1468}}];
-const WFORGE={eclipse:'warden'},EE_WAVE=true;
+  {id:'eclipse',wab:'w_crescent',shape:'eclipse',n:'Eclipse Edge',for:['vael'],t:'melee',d:'A black sun burns in the guard. The cracks in the blade never quite go dark.',m:{dmg:1,spd:1.05,poise:1.05,reach:.15,arc:1,lunge:1},s:'A greatsword, slightly slower. A charged heavy throws a dark crescent ahead of the swing.',look:{pal:{14:'#0b0712',15:'#2a1d3c',16:'#8a55d0',17:'#d9c4ff'},trail:[.6,.35,1],mist:0x3a1468}},
+  {id:'needle',wab:'w_riposte',shape:'needle',n:'Pale Needle',for:['vael'],t:'melee',d:'A white flower blooms at the guard. The tip is never quite clean.',m:{dmg:.78,spd:.7,poise:.55,reach:.8,arc:.5,lunge:1.5},bleed:.4,s:'Fast, long and narrow thrusts with light poise damage. Every hit builds a little bleed.',look:{pal:{14:'#2a2630',15:'#7a7884',16:'#c8c6d0',17:'#f4f2f8'},trail:[.9,.88,.95],mist:0x5a0a14}},
+  {id:'cleaver',wab:'w_slag',shape:'cleaver',n:'Slag Cleaver',for:['vael'],t:'melee',d:'Cooled slag on a chained haft. The seams still glow.',m:{dmg:1.45,spd:1.32,poise:1.75,reach:-.05,arc:1.2,lunge:.75},bleed:.5,bi:'fire',s:'+45% damage and very heavy poise damage, 32% slower swings. Every hit builds heat, even uninfused.',look:{pal:{14:'#141012',15:'#2e2826',16:'#ff6a1a',17:'#9a928c'},trail:[1,.45,.1],mist:0x5a1a04}},
+  {id:'widow',wab:'w_hemo',dag:1,n:"Widow's Kiss",for:['wren'],t:'melee',d:'A thorned blade with a blood gem in the pommel. It drinks before it cuts.',m:{dmg:.62,spd:.62,poise:.45,reach:-.35,arc:.85,lunge:1.4},bleed:1.5,s:'Melee instead of arrows: very fast, short reach. Builds bleed fastest of all. The skill is still the arrow volley.',look:{pal:{14:'#0e080a',15:'#2a1a1e',16:'#8a1020',17:'#ff4050'},trail:[.9,.05,.12],mist:0x6a0410}}];
+const WFORGE={eclipse:'warden',needle:'wraith',cleaver:'colossus',widow:'beast'},EE_WAVE=true;
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
-const VAEL_WK=['eclipse','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir'],CHOP_WK=['axe','bell','twin'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
+const VAEL_WK=['eclipse','needle','cleaver','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir','needle'],CHOP_WK=['axe','bell','twin','cleaver'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses
 const INFS=[{id:'none',n:'Uninfused',col:'#9a9aa8',hex:0xffffff,d:'Your weapon as it was forged. Uses your class element.'},
@@ -516,7 +519,7 @@ const curW=()=>WPNS.find(w=>w.id===LOOK[HEROES[sel.h].id].wpn)||WPNS[0],curI=()=
 // v0.28: a weapon with built-in bleed (W.bleed) builds the bleed meter on its own; with the Bleed infusion it builds faster; another infusion replaces it
 const effI=()=>{const I=curI(),W=curW();return W.bleed&&I.id==='none'?INFS.find(x=>x.id===(W.bi||'bleed')):I},effRate=()=>{const W=curW(),I=curI();return W.bleed?(I.id==='none'?W.bleed:I.id===(W.bi||'bleed')?1+W.bleed:1):1};
 const heroEl=()=>curI().el||HEROES[sel.h].el;
-const wtype=kind=>{const h=HEROES[sel.h],w=LOOK[h.id].wpn;return kind!=='skill'&&w==='xbow'?'bow':kind!=='skill'&&w==='fangs'?'sword':h.w};
+const wtype=kind=>{const h=HEROES[sel.h],w=LOOK[h.id].wpn;return kind!=='skill'&&w==='xbow'?'bow':kind!=='skill'&&(WPNS.find(x=>x.id===w)||{}).dag?'sword':h.w};
 const DAGROW={idle:'kidle',run:'krun',s1:'k1',s2:'k2',s3:'k3',heavy:'kh'};
 const saveLook=()=>{try{localStorage.setItem('ih5-look',JSON.stringify(LOOK))}catch(e){}};
 const save=()=>{try{localStorage.setItem('ih3-sel',JSON.stringify(sel));localStorage.setItem('ih3-px',pixel?'1':'0')}catch(e){}};
@@ -2191,7 +2194,10 @@ function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.
  if(hp){const d=Math.hypot(hp.x-SMI.bw.x,hp.z-SMI.bw.z),nr=Math.max(0,1-d/4.5)*h,a=SPRU.amb.value;a.r*=1+nr*.5;a.g*=1+nr*.24;a.b*=1+nr*.05}
  // quench steam off the blade
  for(const o of SMI.st){if(o.l>=1){o.s.material.opacity=0;continue}if(o.j>0){o.j-=dt;continue}o.l=Math.min(1,o.l+dt/1.8);const y=o.l;o.s.position.copy(SMI.bp).addScaledVector(pr_,(Math.sin(o.ph)*.5)+Math.sin(tt*1.3+o.ph)*.2*y).addScaledVector(pu_,.1+y*1.5);o.s.scale.setScalar(.3+y*1);o.s.material.opacity=.16*Math.sin(PI*y)}}
-const SMITH_GIVE={eclipse:['Your Warden went dark. I kept what was left of its light.','Here. An edge that remembers the eclipse.']};
+const SMITH_GIVE={eclipse:['Your Warden went dark. I kept what was left of its light.','Here. An edge that remembers the eclipse.'],
+ needle:['The Wraith wove with this. Pale as the hand that held it.','Light in the hand. Heavy on the conscience.'],
+ cleaver:['Slag from the deep fire. Still warm.','Swing it slow. It remembers what it cost.'],
+ widow:["Pulled from the Demon King's hall. The thorns were already wet.",'Give it to the archer. Quick hands suit it.']};
 function smithTalk(){const D=descS(),fw=Object.keys(WFORGE).find(w=>(D.boss||{})[WFORGE[w]]&&!SAVE.own.includes(w)),br=!fw&&!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
  // v0.79: the first talk after a boss is redeemed hands over the weapon forged from it
  const ls=fw?SMITH_GIVE[fw].slice():[l];if(fw){SAVE.own.push(fw);(SAVE.wr||(SAVE.wr={}))[fw]=rollAb();saveS();toast((WPNS.find(w=>w.id===fw)||{}).n+' added to the Armory · '+WABIL.find(a=>a.id===SAVE.wr[fw]).n,3600)}
@@ -2500,7 +2506,7 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
     poly(g,[at(c-2,1),at(c-6,5),at(c-5,8.5),at(c-1,9.5),at(c+3,8.4),at(c+3.5,4),at(c+2,1)],SR);S(c-5,8.5,c-1,9.5,1.2,[17,17],false);S(c-1,9.5,c+3,8.4,1.2,[17,17],false);
     S(c+1,-1,c+3,-3.2,1.6,SR,false);const p=at(c,5);put(g,p[0],p[1],14);if(tip)setTip(g,at(c,0),at(c+3,8.4))};
   // v0.30 weapon shapes (q.wk): each Vael weapon gets its own silhouette; poses are shared with the greatsword
-  const weapon=()=>{if(q.sw==null)return;const wk=q.wk;if(!wk)return sword();const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand,sl=(q.sl||0)*(wk==='rapier'?.35:1),
+  const weapon=()=>{if(q.sw==null)return;const wk=q.wk;if(!wk)return sword();const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand,sl=(q.sl||0)*(wk==='rapier'||wk==='needle'?.35:1),
     at=(u,v)=>[h[0]+dx*(u-sl)+px*v,h[1]+dy*(u-sl)+py*v],S=(u0,v0,u1,v1,w,r,e)=>{const p0=at(u0,v0),p1=at(u1,v1);seg(g,p0[0],p0[1],p1[0],p1[1],w,r,e)},Pt=(u,v,c)=>{const p=at(u,v);put(g,p[0],p[1],c)},Pl=(pts,r)=>poly(g,pts.map(([u,v])=>at(u,v)),r);
    if(wk==='rend'){// Bloodletter: a jagged, serrated blade crusted with blood, wrapped grip, hooked pommel
     const len=(q.slen||34)+1;
@@ -2561,6 +2567,24 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
      let pu=3,pv=0;for(let u=5;u<=len;u+=2){const v=cv(u),w=u>len-6?1.6:3.2;S(pu,pv,u,v,w,SR,false);S(pu,pv+1.1,u,v+1.1*(w>2?1:.4),1,[17,17],false);pu=u;pv=v}
      for(const u of [9,17,25])if(u<len)Pt(u,cv(u)-1.8,17);
      setTip(g,at(4,0),at(len,cv(len)));return}
+    if(wk==='needle'){// v0.82 Pale Needle (Alonzo's concept): long slim silver blade with a bloodied tip, a white petal guard round a red heart, curled quillons
+     const len=(q.slen||34)*1.1;
+     S(-5,0,2,0,2.2,LR);blob(g,...at(-6,0),1.4,1.4,SR,false);Pt(-7.4,0,17);
+     S(2,-1,0,-5,1,[15,15],false);S(2,1,4.5,5,1,[15,15],false);Pt(0,-5.4,16);Pt(4.8,5.4,16);
+     for(let k=0;k<6;k++){const an=k*PI/3+.3,c=Math.cos(an),s=Math.sin(an);S(2.6,0,2.6+c*2.2,s*3.4,1.2,[16,17],false);Pt(2.6+c*2.6,s*3.9,17)}
+     blob(g,...at(2.6,0),1.2,1.2,[12,12],false);
+     S(3.5,0,len-4,0,1.4,SR);S(len-5,0,len+1,0,1,[17,17],false);
+     for(let u=len-11;u<=len;u+=2)Pt(u,(u|0)%4?.4:-.4,u>len-5?12:11);
+     setTip(g,at(4,0),at(len+1,0));return}
+    if(wk==='cleaver'){// v0.82 Slag Cleaver (Alonzo's concept): chained haft with a spiked butt, a huge crescent head of cracked slag with molten seams
+     const len=(q.slen||34)*.98,c=len-6,K=1.6,A=(u,v)=>[c+u*K,v*K];
+     S(-7,0,len-1,0,3,LR);Pl([[-7,-1.6],[-11,0],[-7,1.6]],SR);
+     for(const u of [-3,2,7,12])if(u<c-4)S(u,-1.9,u+1.5,1.9,1,[15,16],false);
+     Pl([A(-5,1.2),A(-10,7),A(-8,12),A(-2,13.5),A(5,12.5),A(8,8),A(4,3.5),A(3,1.2)],[14,15,15,15]);
+     const E=(a,b)=>S(...A(...a),...A(...b),1.2,[17,17],false);E([-10,7],[-8,12]);E([-8,12],[-2,13.5]);E([-2,13.5],[5,12.5]);E([5,12.5],[8,8]);
+     for(const [p0,p1] of [[[-3,2.5],[-5,6]],[[-5,6],[-3,9]],[[-3,9],[-5,11.5]],[[-3,9],[1,10.5]],[[1,10.5],[4,11.5]],[[1,10.5],[2,6]],[[2,6],[5,8.5]],[[-5,6],[-8,8]]])S(...A(...p0),...A(...p1),1,[16,16],false);
+     Pl([A(-1,-1.2),A(2,-6),A(5,-7.5),A(3,-4),A(2,-1.2)],SR);S(...A(2,0),...A(7,0),2.2,SR,false);Pt(...A(7.3,0),17);
+     setTip(g,at(c,0),at(...A(-2,13.5)));return}
     if(wk==='eclipse'){// v0.79 Eclipse Edge (Alonzo's concept): spiked black-sun pommel, thorned guard, an eclipse ring at the base of a broad black blade with violet cracks and pale edges
      const len=(q.slen||34)+2;
      S(-5,0,2,0,3,LR);for(const u of [-4,-1.5,1])Pt(u,.9,15);
@@ -4759,7 +4783,7 @@ function animModels(dt,tt){
  if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
-  if(h.id==='wren'&&LOOK.wren.wpn==='fangs'&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw')))row=DAGROW[row];
+  if(h.id==='wren'&&(WPNS.find(x=>x.id===LOOK.wren.wpn)||{}).dag&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw')))row=DAGROW[row];
   if(h.id==='vael'&&(VWK=wkOf(LOOK.vael.wpn),VAEL_WK.includes(VWK))&&V.rowI[VWK+'_'+row]!=null)row=VWK+'_'+row;
   setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}

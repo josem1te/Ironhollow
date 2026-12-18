@@ -2,6 +2,45 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — The other three concept weapons (v0.82)
+**Decided**
+- Alonzo: "Demon King" is the Widow's Kiss's home boss. Claude kept its earlier proposal for the other two: the Pale Needle from the Pale Wraith, the Slag Cleaver from the Magma Colossus.
+
+**Changed (gameplay)**
+- **Pale Needle** (`needle`, Vael):
+  - Fast, long, narrow thrusts with light poise damage and a little built-in bleed.
+  - It uses the thrust poses (`THRUST_WK`), with the rapier's short slide.
+  - Default ability: Riposte edge.
+- **Slag Cleaver** (`cleaver`, Vael):
+  - +45% damage, very heavy poise damage, 32% slower swings, built-in heat.
+  - It uses the chop poses (`CHOP_WK`).
+  - Default ability: Slag pool.
+- **Widow's Kiss** (`widow`, Wren):
+  - A dagger like Twin fangs: slightly harder hits and the most bleed.
+  - Default ability: Deep wounds.
+- **Dagger flag:** a new `dag:1` weapon flag replaces the hard-coded `'fangs'` checks in `wtype` and the `DAGROW` swap, so any dagger weapon uses Wren's dagger rows. Twin fangs has `dag:1`.
+- **Home bosses:** `WFORGE` = eclipse→warden, needle→wraith, cleaver→colossus, widow→beast.
+- **Smith lines:** each new weapon has two `SMITH_GIVE` lines, Claude's drafts:
+  - Needle: "The Wraith wove with this. Pale as the hand that held it." / "Light in the hand. Heavy on the conscience."
+  - Cleaver: "Slag from the deep fire. Still warm." / "Swing it slow. It remembers what it cost."
+  - Widow: "Pulled from the Demon King's hall. The thorns were already wet." / "Give it to the archer. Quick hands suit it."
+
+**Changed (rendering)**
+- **Needle drawing:** slim silver blade with a bloodied tip, a white six-petal guard round a red heart, curled quillons.
+- **Cleaver drawing:** chained haft with a spiked butt, a big crescent head of dark slag with glowing seams and cracks.
+- The Widow's Kiss uses Wren's dagger drawing in its own colours (dark blade, blood-red edge and trail).
+
+**Checked**
+- 844×390:
+  - All three show in the Armory preview.
+  - A Warden fight with Wren and the Widow's Kiss swung the dagger with a red trail.
+- 390×844: the same fight read well.
+- No page errors.
+
+**Not checked**
+- Not seen on a phone.
+- The Needle's and Cleaver's drops weren't forced in a test (same code path as the Eclipse Edge, checked in v0.81).
+- The stats are first guesses.
 ## 2026-12-17 — Weapon drops with random abilities (v0.81)
 **Decided**
 - Alonzo: "Build drops next", after Claude's proposal: a guaranteed first drop, a random ability rolled per weapon, and keep-or-swap on later drops.

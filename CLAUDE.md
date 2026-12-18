@@ -84,6 +84,11 @@ The signature hook we're building toward (see docs/ROADMAP.md):
     - `waOn(id)` (next to `wLearnHit`; it must stay in the scope that can see `G`) is true for the held weapon's ability or a slotted learned one (`G.wab`).
     - In `win()`, a non-trial, non-Pilgrimage, non-first-redemption win over a `WFORGE` home boss drops a copy with chance `DROP.p`, stored in `G.drop`.
     - `showEnd` appends the `.drop` card to `#est`; its keep or take buttons are handled by the `#est` click listener.
+  - **v0.82 three more forged weapons:**
+    - The Vael shapes `needle` (Pale Needle, home boss `wraith`, a thrust weapon) and `cleaver` (Slag Cleaver, home boss `colossus`, a chop weapon) are drawn in `weapon()`.
+    - Wren's `widow` (Widow's Kiss, home boss `beast`) is a dagger.
+    - `dag:1` on a weapon means Wren's dagger rows (`DAGROW`) and sword-type attacks; it replaces the old `'fangs'` checks.
+    - `SMITH_GIVE` has their hand-over lines (Claude's drafts).
   - **Known gap:** the Slag Hound, Gravedigger and Kite Knight side paths still have no art or fight, so only four fragments can be found (Squire, Acolyte, Toll Collector, Choir) and the Last Bell can't be reached in real play yet.
   - Not built yet: the opening panels, and the world after an ending (the hub is unchanged).
 - **Boss hit flash (v0.33, task 4):** the boss sprite shader's hit flash is `HITF_GLSL`, an 80 ms warm multiply that keeps the boss's own colours (`BSU.flash` ramps from 1 down while `b.flash` falls from .12 to .04). The old 65% mix toward white made pale bosses look like ghosts. `HIT_TINT=false` brings it back. Stun, ice, burn and other tints are unchanged.
