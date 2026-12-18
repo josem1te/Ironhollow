@@ -2,6 +2,42 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 2: combat readability (v0.85)
+**Decided**
+- Alonzo: the red damage numbers the hero takes stay red ("Keep them red", on the rules card).
+- Pass 2 as pasted: "Telegraphs are the ONLY saturated red in fights. Desaturate arena floors, slash effects go white/gold, parry glint white, unparryable red stays. Verify in Aldric and Warden fights."
+- His exceptions stand: the phase-2 crimson and the bleed weapons' red trails.
+- The build was tagged `pre-pass-2` (local).
+
+**Measured first** (fight camera at 844×390, the floor in the middle of the screen)
+- Eclipse Cathedral: 6% of the floor was strong red, from the sigil's burning corona, rays and outer inlay plus a salmon sun, pink sky light and red rim light.
+- Molten Deep and Sanctum of Embers: almost fully saturated orange; Sanctum was 40% strong orange.
+- Vale, Lantern and Storm: no strong red.
+- The hero ground ring took Vael's red accent in every arena.
+- Vael's default greatsword slash was red.
+
+**Changed (rendering only; `READ_FL=false` brings back v0.84)**
+- **Eclipse sigil:** the corona, rays and outer inlay are dark carved stone, like the other five arenas' sigils.
+- **Arena light** (overrides on `ARENAS[i]`):
+  - Warden: hemi 0x9c949c, sun 0xffd8c8, rim 0xb0989e.
+  - Molten: hemi 0xd8b8a8, sun 0xffcca8.
+  - Sanctum: hemi 0xe8d2c0, sun 0xffd8bc.
+- **Sanctum (gothic) floor:** warm grey slabs; its candle point lights are 0xffc890.
+- **Hero ring:** a red-hued hero colour becomes pale gold (`READ_GOLD` 0xe8d6b0) in `heroFind`.
+- **Vael's default slash trail:** white-gold `[1,.86,.55]`. Bleed weapons keep their red trails.
+- **Unchanged:** the parry success flash was already gold, and the parry glint on boss blades was already white. Telegraphs, movesets, timing and damage are untouched.
+
+**Checked**
+- Strong red on the floor:
+  - Warden: 6.0% → 0.0% (mean saturation .66 → .37).
+  - Molten: 0.4% → 0.2% (saturation .86 → .75).
+  - Sanctum strong orange: 40% → 10% (saturation .86 → .62).
+- Warden and Aldric (chapter 1 gatekeeper) fights at 844×390, and the Warden at 390×844. No page errors.
+
+**Not checked**
+- A boss telegraph wasn't caught at full size in a screenshot; small frames showed them red on the now grey floor.
+- Not seen on a phone.
+- Molten keeps its lava glow (lava is a hazard anyway).
 ## 2026-12-17 — Smarter ability rolls (v0.84)
 **Decided**
 - Alonzo picked "Smarter ability rolls" as the next step.

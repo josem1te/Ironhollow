@@ -509,6 +509,8 @@ const WPNS=[
   {id:'cleaver',wab:'w_slag',shape:'cleaver',n:'Slag Cleaver',for:['vael'],t:'melee',d:'Cooled slag on a chained haft. The seams still glow.',m:{dmg:1.45,spd:1.32,poise:1.75,reach:-.05,arc:1.2,lunge:.75},bleed:.5,bi:'fire',s:'+45% damage and very heavy poise damage, 32% slower swings. Every hit builds heat, even uninfused.',look:{pal:{14:'#141012',15:'#2e2826',16:'#ff6a1a',17:'#9a928c'},trail:[1,.45,.1],mist:0x5a1a04}},
   {id:'widow',wab:'w_hemo',dag:1,n:"Widow's Kiss",for:['wren'],t:'melee',d:'A thorned blade with a blood gem in the pommel. It drinks before it cuts.',m:{dmg:.62,spd:.62,poise:.45,reach:-.35,arc:.85,lunge:1.4},bleed:1.5,s:'Melee instead of arrows: very fast, short reach. Builds bleed fastest of all. The skill is still the arrow volley.',look:{pal:{14:'#0e080a',15:'#2a1a1e',16:'#8a1020',17:'#ff4050'},trail:[.9,.05,.12],mist:0x6a0410}}];
 // v0.83 Armory card art: Alonzo's concept paintings, shown in the weapon panel; tap to see it full screen
+// v0.85 combat readability (§36 pass 2): attack warnings are the only strong red on the fight floor. Warden sigil carved dark, Warden/Molten/Sanctum light less saturated, a red hero ring and Vael's red default slash go pale gold. READ_FL=false brings back v0.84.
+const READ_FL=true,READ_GOLD=0xe8d6b0;
 const WCARD_ON=true,WCARD=WCARD_ON?{eclipse:'wcard_eclipse.webp',needle:'wcard_needle.webp',cleaver:'wcard_cleaver.webp',widow:'wcard_widow.webp'}:{};
 document.addEventListener('click',e=>{const w=document.getElementById('wbig');if(w){w.remove();e.stopPropagation();return}const c=e.target.closest&&e.target.closest('.wcard');if(!c)return;e.stopPropagation();const d=document.createElement('div');d.id='wbig';d.innerHTML='<img src="'+c.getAttribute('src')+'" alt=""><b>'+c.dataset.n+'</b><small>Tap to close</small>';document.body.appendChild(d)},true);
 const WFORGE={eclipse:'warden',needle:'wraith',cleaver:'colossus',widow:'beast'},EE_WAVE=true;
@@ -919,11 +921,11 @@ function buildCathedralGothic(g,ai,L){
  const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x2e2934,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
  const inl=(c,e,o)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.7,roughness:.6,transparent:true,opacity:o});
  const ring=(r0,r1,m,y)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),m);o.position.y=y;o.receiveShadow=true;g.add(o);return o};
- ring(3.28,3.44,inl(0x5a2a26,0x2a0604,.55),-.019);ring(3.5,3.58,inl(0x3a2a30,0x100406,.5),-.019);
+ ring(3.28,3.44,READ_FL?inl(0x3e3238,0x0c0608,.55):inl(0x5a2a26,0x2a0604,.55),-.019);ring(3.5,3.58,inl(0x3a2a30,0x100406,.5),-.019);
  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.95,48).rotateX(-PI/2),M(0x26202b,{roughness:.9,flatShading:false}));disc.position.y=-.018;disc.receiveShadow=true;g.add(disc);ring(.9,1.0,inl(0x3a2a30,0x140406,.45),-.0175);
- const cor=ring(1.95,2.1,inl(0xc83a26,0x8a1406,.85),-.017);
+ const cor=ring(1.95,2.1,READ_FL?inl(0x4a3c44,0x140a0c,.85):inl(0xc83a26,0x8a1406,.85),-.017);
  {const sh=[];for(let i=0;i<24;i++){const a=i/24*PI*2,r1=i%2?2.75:3.15,w=.07,s=new THREE.Shape();s.moveTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);s.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);s.lineTo(Math.cos(a+w)*2.22,Math.sin(a+w)*2.22);s.lineTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);sh.push(s)}
-  const ry=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-PI/2),inl(0x7a2a22,0x4a0806,.5));ry.position.y=-.018;g.add(ry)}
+  const ry=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-PI/2),(READ_FL?inl(0x3e3238,0x0c0608,.5):inl(0x7a2a22,0x4a0806,.5)));ry.position.y=-.018;g.add(ry)}
  g.userData.corona=cor;
  // the nave arcade: on the far half, clustered piers joined by pointed arches with pinnacles; on the near half (towards the camera)
  // only broken stumps, so nothing tall stands between the camera and the fight
@@ -1203,7 +1205,7 @@ function buildSanctumGothic(g,ai,L){
  const stone=M(0x6a4a40,{roughness:1}),K=gothKit(g,L,5519,{stone,stoneD:M(0x3a2420,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  // v0.69 living arena: phase 2 turns the candles and the rose window crimson, away from the Seraph's gold telegraphs
  const LV=liveKit(g,{dc:0x9a7a6a,p2c:0xff3a2a,dawn:0xfff0d0,dh:6.5});
- K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x34241f:k<.25?0x48332c:0x3e2b25).multiplyScalar(.94+rnd()*.1)},3.75);
+ K.floor(()=>{const k=rnd();return K.C.setHex(READ_FL?(k<.1?0x302a28:k<.25?0x443c38:0x3a3330):(k<.1?0x34241f:k<.25?0x48332c:0x3e2b25)).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2a1612}),30);
  // the sigil: a dark carved halo with two swept wings of feather grooves
  const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x3e2a26,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
@@ -1222,7 +1224,7 @@ function buildSanctumGothic(g,ai,L){
  // candle clusters where the classic ones stand (they light the arena)
  const wax=K.inst(new THREE.CylinderGeometry(1,1,1,5),M(0xe8dcc8),60);
  for(let i=0;i<5;i++){const a=i/5*PI*2+.6,x=Math.cos(a)*11.5,z=Math.sin(a)*11.5;for(let k=0;k<6;k++){const h=.3+rnd()*.5,cx=x+(rnd()-.5)*.8,cz=z+(rnd()-.5)*.8;K.put(wax,cx,h/2,cz,.06,h,.06);if(k<3){const f=glow(0xffb050,.5,1);f.position.set(cx,h+.1,cz);g.add(f);LV.br.push({f,s:.5,o:1,c:0xffb050})}}
-  if(i%2===0){const l=new THREE.PointLight(0xff9a40,1.3,11,2);l.position.set(x,1.5,z);g.add(l);LV.br.push({l,li:1.3,c:0xff9a40})}}
+  if(i%2===0){const l=new THREE.PointLight(READ_FL?0xffc890:0xff9a40,1.3,11,2);l.position.set(x,1.5,z);g.add(l);LV.br.push({l,li:1.3,c:0xff9a40})}}
  // fallen choir stones below the far rim
  for(let i=0,n=0;i<140&&n<20;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
   if(n%4===0)K.put(K.shaft,x,-2-rnd()*4,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.6);else K.put(K.blk,x,-1.5-rnd()*5,z,1.5+rnd()*2.5,.35+rnd()*.3,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.5,(rnd()-.5)*.5)}
@@ -1381,6 +1383,7 @@ const ARENAS=[
   L:{c:[[0,0,16],[-26,-6,7],[4,-27,7]],b:[[-15,-3,-19.5,-5,3.4],[1.5,-15.5,3,-20.5,3.4]],h:[[8,6,1.8],[-8,-7,1.6]]}},
  {sky:[0x14161c,0x5a5c66,0x101216],fog:0x3a3c44,fn:30,ff:92,hemi:[0xc8d0e0,0x18181c,.6],sun:[0xd8e0ff,.7],rock:0x7a7a7c,rim:0x8ab4ff,build:buildStorm,build2:buildStormGothic,
   L:{c:[[0,0,18],[-29,-4,6]],b:[[-17,-2,-23.5,-3.5,3]],h:[[11,-9,2],[-10,10,1.8]]}}];
+if(READ_FL)for(const [i,v] of [[0,{hemi:[0x9c949c,0x140c10,.6],sun:[0xffd8c8,.8],rim:0xb0989e}],[1,{hemi:[0xd8b8a8,0x2a0a04,.55],sun:[0xffcca8,.75]}],[4,{hemi:[0xe8d2c0,0x2a1008,.6],sun:[0xffd8bc,.85]}]])Object.assign(ARENAS[i],v);
 ARENAS.forEach((a,i)=>{a.g=new THREE.Group();a.solids=[];if(a.build2){a.gC=new THREE.Group();a.gG=new THREE.Group();a.g.add(a.gC,a.gG);a.build(a.gC,i,a.L,a);a.pmC=a.L.pm;a.build2(a.gG,i,a.L,a);a.pmG=a.L.pm}else a.build(a.g,i,a.L,a);a.g.visible=false;S.add(a.g)});applyArenaArt();
 const room=new THREE.Group();room.visible=false;S.add(room);
 {const fl=new THREE.Mesh(new THREE.CircleGeometry(3.2,40).rotateX(-PI/2),M(0x2a2428,{roughness:1,flatShading:false}));fl.receiveShadow=true;room.add(fl);
@@ -2661,7 +2664,7 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
   // chops get a tall arc from overhead down to the floor in front
   if(CHOP_WK.includes(p.slice(0,-1))&&AXE_CHOP){sm(R[p+'s1'+s][1],-1.65,1.15,24,32,2);sm(R[p+'s2'+s][1],1.1,-1.15,24,30);sm(R[p+'s3'+s][1],-1.85,1.25,24,33,2);sm(R[p+'heavy'+s][1],-2.05,1.4,25,35,3);continue}
   const k=p==='spear_'?6:p==='axe_'?-2:0;sm(R[p+'s1'+s][1],-1.5,.35,27+k,33+k,4);sm(R[p+'s2'+s][1],1.1,-1.15,26+k,32+k);sm(R[p+'s3'+s][1],-2.3,.5,26+k,35+k);sm(R[p+'heavy'+s][1],-2.2,.35,27+k,36+k,2)}};
- return {PAL,order,rows,post,trail:[.88,.25,.3],acc:0xe0404e};
+ return {PAL,order,rows,post,trail:READ_FL?[1,.86,.55]:[.88,.25,.3],acc:0xe0404e};
 }
 
 // ================= WREN · storm ranger · electric blue-white =================
@@ -4878,7 +4881,7 @@ function silFor(V){if(V.sil)return V.sil;const col={value:new THREE.Color()},m=n
 function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR[h.id];
  const show=run&&V&&V.sp.visible&&!P.fell&&!P.dead;heroRing.visible=!!show;
  for(const k in SPR)if(SPR[k].sil&&SPR[k]!==V)SPR[k].sil.s.visible=false;if(!V)return;
- _hc.set(h.col);if(show){heroRing.position.x=P.pos.x;heroRing.position.z=P.pos.z;heroRing.userData.o.material.color.copy(_hc);const pu=.5+.12*Math.sin(performance.now()/260);heroRing.userData.o.material.opacity=pu}
+ _hc.set(h.col);if(READ_FL){const hs={};_hc.getHSL(hs);if((hs.h<.05||hs.h>.93)&&hs.s>.35)_hc.set(READ_GOLD)}if(show){heroRing.position.x=P.pos.x;heroRing.position.z=P.pos.z;heroRing.userData.o.material.color.copy(_hc);const pu=.5+.12*Math.sin(performance.now()/260);heroRing.userData.o.material.opacity=pu}
  // behind = hero's on-screen center falls inside the boss sprite's box and the boss is nearer the camera
  let behind=false;const bs=show?curBossSpr():null;
  if(bs&&bs.mat.opacity>.3){const sx=bs.sp.scale.x,sy=bs.sp.scale.y,cx=bs.sp.center.x,cy=bs.sp.center.y,bp=bs.sp.position;_cr.setFromMatrixColumn(cam.matrixWorld,0);

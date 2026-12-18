@@ -99,6 +99,13 @@ The signature hook we're building toward (see docs/ROADMAP.md):
     - Weight 0 never rolls: Deep wounds on a weapon that doesn't bleed.
     - `abOdds(id)` feeds the Armory's "Copies you win can carry" line.
     - `AB_SMART=false` brings back the even roll.
+  - **v0.85 combat readability (§36 pass 2):** `READ_FL` is the switch.
+    - The Eclipse sigil's corona, rays and outer inlay are carved dark.
+    - `ARENAS[0,1,4]` hemi, sun and rim colours are overridden with less saturated ones.
+    - The gothic Sanctum slabs are warm grey and its candle lights pale.
+    - `heroFind` turns a red hero ring pale gold (`READ_GOLD`).
+    - Vael's default trail is white-gold.
+    - Attack warnings stay the only strong red on fight floors. Exceptions Alonzo kept: phase-2 crimson, bleed trails, red hurt numbers.
   - **Known gap:** the Slag Hound, Gravedigger and Kite Knight side paths still have no art or fight, so only four fragments can be found (Squire, Acolyte, Toll Collector, Choir) and the Last Bell can't be reached in real play yet.
   - Not built yet: the opening panels, and the world after an ending (the hub is unchanged).
 - **Boss hit flash (v0.33, task 4):** the boss sprite shader's hit flash is `HITF_GLSL`, an 80 ms warm multiply that keeps the boss's own colours (`BSU.flash` ramps from 1 down while `b.flash` falls from .12 to .04). The old 65% mix toward white made pale bosses look like ghosts. `HIT_TINT=false` brings it back. Stun, ice, burn and other tints are unchanged.

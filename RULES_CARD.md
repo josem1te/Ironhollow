@@ -23,6 +23,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Look: 2D / HD-2D pixel art; 3D is retired ("i think we can scratch the 3d idea, i like this 2d/2d.5 vibe more", 2026-12-15).
 - Story text must follow the approved lore bible (`docs/LORE-BIBLE.md`, approved 2026-12-16).
 - Combat readability (§36 pass 2): the phase-2 crimson in arenas and the bleed weapons' red trails stay, as exceptions to "only telegraphs are saturated red": "Keep the phase 2 crimson and bleed trails" (2026-12-17).
+- Combat readability (§36 pass 2): the red damage numbers the hero takes stay red: "Keep them red" (2026-12-17).
 - The First Smith's Eclipse Edge hand-over lines ("Your Warden went dark. I kept what was left of its light." / "Here. An edge that remembers the eclipse.") are approved: "Lines are fine" (2026-12-17).
 - The First Smith's hand-over lines for the Pale Needle, Slag Cleaver and Widow's Kiss (`SMITH_GIVE`) are approved (Alonzo, 2026-12-17: "Lines are fine"). Don't reword them.
 - Souls stay silent when the hero sits by the fire; v0.61's "no new dialogue" stands: "Keep them silent" (2026-12-17).
