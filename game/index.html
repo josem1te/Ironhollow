@@ -4046,7 +4046,7 @@ function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*
 
 // ---------- boss AI
 const DK_MOVES=true;
-const MV={eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
+const MV={vigil:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.4},chainx:{t:0,c:(d,r)=>d<r+11&&!hzs.some(z=>z.sig),w:1.4},duet:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
  nova:{t:0,c:(d,r)=>d<r+3.6,w:2},swords:{t:0,c:()=>true,w:1.3},fly:{t:0,c:(d,r)=>d>r+1,w:1.3},avatar:{t:1,p2:1,c:()=>!(B.avT>0),w:1.4},
  bite:{t:0,c:(d,r,bh)=>!bh&&d<r+3.6,w:3},tail:{t:0,c:(d,r,bh)=>bh&&d<r+4.6,w:6},breath:{t:0,c:(d,r,bh)=>!bh&&d<r+12,w:2},storm:{t:0,c:()=>true,w:1.3},buffet:{t:0,c:(d,r)=>d<r+4,w:1.2},flyrun:{t:1,c:(d,r)=>d>r+3,w:1.3},warp:{t:1,c:(d,r)=>d>r+6,w:.9},
  slam:{t:0,c:(d,r)=>d<r+3.2,w:2.5},swipe:{t:0,c:(d,r)=>d<r+3.8,w:3},charge:{t:0,c:(d,r)=>d>r+2,w:2},dash:{t:0,c:(d,r)=>d>r+2,w:1.8},
@@ -4491,8 +4491,23 @@ const SIGB={
   sfx('thunder');const cx=P.pos.x,cz=P.pos.z;
   [[5.4,9,0],[3,6,.55],[0,1,1.1]].forEach(([r,n,w])=>{const pts=[],gap=n>1?Math.random()*n|0:-1;for(let i=0;i<n;i++){if(i===gap)continue;const a=i/n*PI*2+w,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(onGround(x,z,0))pts.push({x,z})}if(!pts.length)return;
    hzCirc(pts,1.5,.9,w,z=>{sfx('thunder');let hit=false;for(const q of z.pts){bolt(q.x,q.z);if(!hit&&!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<1.6){hit=true;hurt(20,q,false)}}G.shake=Math.max(G.shake,.35)})})}
+,
+ vigil(b){// v0.89 Candle Acolyte: a ring of candle flames flares around the hero one after another, the last one on the hero
+  const cx=P.pos.x,cz=P.pos.z,a0=Math.random()*PI*2;sfx('fire');flash(b.pos.x,2.4,b.pos.z,0xffb050,4,.3);
+  for(let i=0;i<7;i++){const last=i===6,a=a0+i/6*PI*2,x=last?cx:cx+Math.cos(a)*2.6,z=last?cz:cz+Math.sin(a)*2.6;if(!onGround(x,z,0))continue;
+   hzCirc([{x,z}],1.25,.7,i*.18,q=>{sfx('fire');flash(x,1.4,z,0xffb050,4,.25);burst(x,1,z,0xffb050,10,4,.5);lingerFire(x,z,.8,1.6);if(!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<1.35)hurt(16,{x,z},false)},0xffa040)}},
+ chainx(b){// v0.89 Toll Collector: he flings his hammer out on its chain and drags it back along the same line
+  const ang=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z),L2=12;sfx('heavy');
+  for(let i=0;i<2;i++)hzLine(b.pos.x,b.pos.z,ang,L2,1.6,i?.35:.8,i?.95:0,z=>{sfx(i?'crack':'boom');const [ax,az,bx,bz]=segHit(z,i?12:18);for(let j=1;j<=L2;j+=1.5)burst(ax+(bx-ax)*j/L2,.6,az+(bz-az)*j/L2,0xffc040,3,3,.4);if(!i){flash(bx,1,bz,0xffc040,5,.3);G.shake=Math.max(G.shake,.4)}})},
+ duet(b){// v0.89 Choir of Two: both knights level their spears at the hero; the two thrusts cross where the hero stands
+  if(hzs.some(z=>z.sig))return;sfx('holy');const src=[b.pos];if(DUO&&DUO.alive&&DUO.o&&!DUO.o.dead)src.push(DUO.o.pos);
+  for(const s of src){const ang=Math.atan2(P.pos.x-s.x,P.pos.z-s.z),L2=Math.hypot(P.pos.x-s.x,P.pos.z-s.z)+5;
+   hzLine(s.x,s.z,ang,L2,1.2,.85,0,z=>{sfx('heavy');const [ax,az,bx,bz]=segHit(z,20);for(let j=1;j<=L2;j+=1.6)burst(ax+(bx-ax)*j/L2,1.4,az+(bz-az)*j/L2,0xf0e8ff,2,2,.35)})}}
 };
 if(BOSS_SIG)BOSSES.forEach(bd=>{const k=SIGM[bd.id];if(k)bd.moves=bd.moves.concat(k)});
+// v0.89 side bosses and the Oath (SIDE_SIG=false brings back v0.88): the Oath fights the way Vael was taught, so it takes three knights' signatures and the Warden's eclipse
+const SIDE_SIG=true,SIGS={acolyte:'vigil',toll:'chainx',choir:'duet'};
+if(SIDE_SIG){SIDES.forEach(s=>{const k=SIGS[s.id];if(k&&s.moves)s.moves=s.moves.concat(k)});OATH.moves=OATH.moves.concat('kbell','kthrust','kbolt','eclipse')}
 function hzExec(z){
  if(z.go){z.go(z);if(z.dark)S.remove(z.dark);if(z.lit)S.remove(z.lit);return}
  let hit=false;

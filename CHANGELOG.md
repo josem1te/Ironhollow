@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 Â· v0.89 side bosses and the Oath get signature moves (gameplay change Alonzo asked for: "Yes, do them")
+- **Candle Acolyte Â· Vigil** (`vigil`): six candle flames flare one after another in a ring around you, then a seventh on where you stand (16 each, leaves brief fire).
+- **Toll Collector Â· Chain** (`chainx`): he flings his hammer out along a line on its chain (18) and drags it back along the same line (12). First version did 22 + 16; with chapter scaling a hero who stood in both took 53, so it was trimmed.
+- **Choir of Two Â· Duet** (`duet`): both knights level their spears at you; the two thrusts cross where you stand (20 each). Only one is cast even though the partner mirrors the lead's moves.
+- **The Oath Unbroken:** it "fights the way you were taught", so it now also uses Aldric's bell feint, Elian's long thrust, Fenwick's lightning dashes and the Warden's eclipse.
+- The Squire prologue is unchanged (it is the tutorial). Slag Hound, Gravedigger and Kite Knight still have no fight.
+- `SIDE_SIG=false` brings back v0.88. Tag `pre-side-moves`.
+- Tested at 844Ã—390 and 390Ã—844 with no errors: each move ran and hit a hero who stood still (Acolyte 18, Toll 53 before the trim, Choir 24, Oath eclipse 36, bell 39, thrust 39 with the finale's damage boost). Test save restored afterwards. Not seen on a phone.
+
 ## 2026-12-17 Â· v0.88 signature moves for the other five bosses (gameplay change Alonzo asked for: "Do the bosses")
 - Every main boss now has one attack of its own, built on delayed hazards (`hzs` entries with `go`), at most one at a time:
 - **Hollow Warden Â· Eclipse** (`eclipse`): his bell tolls and darkness closes over the floor for 2.6 s; only one lit circle near you stays safe. Outside it when the eclipse falls: 22.
