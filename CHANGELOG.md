@@ -2,6 +2,18 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 Â· v0.87 the six knights fight differently (gameplay change Alonzo asked for: "every one of them should get signature moves or at least have different fighting styles")
+- Each gatekeeper knight now has a style (speed, how long their combos run, how often they hold a swipe late) and a signature move. Their fight tip describes both.
+- **Aldric:** slower, shorter combos, often holds a swipe late. **Bell feint** (`kbell`): his bell rings and his blade glints early to bait the parry; the real blow lands about half a second later (24).
+- **Branna:** fastest of the early knights, longer combos. **Ember axe** (`kaxe`): a burning axe skips 13 units along the floor, leaving fire (20).
+- **Caspian:** **En garde** (`kguard`): a 1.5 s guard stance. Hitting him in it does 20% damage and draws an instant counter-swipe; if you wait, he lunges.
+- **Dain:** **Lantern flare** (`kflare`): a long narrow cone of light (14), then he dashes through it.
+- **Elian:** shorter combos. **Long thrust** (`kthrust`): a spear thrust about 8 units long, only from range, parryable (24).
+- **Fenwick:** fastest knight. **Lightning dashes** (`kbolt`): three short dashes, re-aimed at you each time (18 each), then a long rest.
+- `KN_STYLE=false` brings back v0.86. Tag `pre-knight-moves`. Numbers above are before chapter scaling.
+- Tested in a knight fight at 844Ã—390 and 390Ã—844 with no errors: each move ran and hit (bell 28, axe 23, flare 16 then a dash, thrust 28, three dashes then a rest, at chapter-1 scaling), and a 40-damage hit into Caspian's guard did 8 and started his counter. Not seen on a phone or in a full real fight; numbers are first guesses.
+- Next: signature moves for the Warden, Colossus, Wraith, Seraph and Storm Wyrm.
+
 ## 2026-12-17 · v0.86 Demon King signature moves (gameplay change Alonzo asked for: "Start with the Demon King")
 - Alonzo felt many bosses fight alike. Claude checked every moveset: the Demon King had the fewest attacks (swipe, leap, dash, howl). Plan agreed: one enemy per pass, each approved before the next.
 - **Hellbrand** (`brand`): he roars and marks the hero with a spiked red ring for 3 s. Parrying any of his attacks before then breaks it ("Brand broken"). In the last 0.9 s the mark drops a 2.4-radius warning circle where the hero stands, so walking or rolling out also works; otherwise it bursts for 28. Never cast while a mark is already ticking.
