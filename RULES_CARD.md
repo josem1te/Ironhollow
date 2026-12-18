@@ -23,6 +23,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Look: 2D / HD-2D pixel art; 3D is retired ("i think we can scratch the 3d idea, i like this 2d/2d.5 vibe more", 2026-12-15).
 - Story text must follow the approved lore bible (`docs/LORE-BIBLE.md`, approved 2026-12-16).
 - Combat readability (§36 pass 2): the phase-2 crimson in arenas and the bleed weapons' red trails stay, as exceptions to "only telegraphs are saturated red": "Keep the phase 2 crimson and bleed trails" (2026-12-17).
+- The First Smith's Eclipse Edge hand-over lines ("Your Warden went dark. I kept what was left of its light." / "Here. An edge that remembers the eclipse.") are approved: "Lines are fine" (2026-12-17).
 - Souls stay silent when the hero sits by the fire; v0.61's "no new dialogue" stands: "Keep them silent" (2026-12-17).
 - The First Smith is the Forgemaster's teacher (added to the lore bible), and his Branna line plays once her gatekeeper is beaten: "yes to all 3 questions" (2026-12-17).
 - Currency is "embers" ("Rename to embers", 2026-12-16).
