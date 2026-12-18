@@ -2,6 +2,34 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Smarter ability rolls (v0.84)
+**Decided**
+- Alonzo picked "Smarter ability rolls" as the next step.
+
+**Changed (gameplay)**
+- `rollAb(not, weaponId)` now picks by weight from `abW(w,id)`:
+  - Deep wounds: 3 on weapons that build bleed; 0 (never) on the others.
+  - Slag pool: 2 on slow weapons (`spd`≥1), .5 on fast ones; +1 with built-in fire.
+  - Eclipse crescent: 2 slow, .6 fast.
+  - Riposte edge and Leech: 2 on fast weapons (`spd`<.85), 1 on the rest.
+  - The weapon's own default ability ×1.5.
+- The smith's hand-over and boss drops pass the weapon.
+- `AB_SMART=false` brings back the even roll.
+
+**Changed (UI)**
+- Forged weapons' learning block adds "Copies you win can carry: …" with each ability marked often (≥30%), sometimes (≥15%) or rarely (`abOdds`, `.odds`).
+
+**Checked**
+- 4,000 rolls per weapon came out as:
+  - Eclipse Edge: crescent 42%, slag 29%, riposte 15%, leech 15%.
+  - Pale Needle: hemo 33%, riposte 32%, leech 23%, crescent 7%, slag 5%.
+  - Slag Cleaver: slag 52%, crescent 24%, riposte 12%, leech 12%.
+  - Widow's Kiss: hemo 46%, riposte 21%, leech 21%, crescent 6%, slag 5%.
+- A swap roll never repeats the current ability.
+- The odds line reads well at 844×390 and 390×844. No page errors.
+
+**Not checked**
+- Not seen on a phone. The weights are first guesses.
 ## 2026-12-17 — Armory card art for the four weapons (v0.83)
 **Decided**
 - Alonzo picked "Armory card art" as the next weapon step.

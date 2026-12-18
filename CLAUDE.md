@@ -94,6 +94,11 @@ The signature hook we're building toward (see docs/ROADMAP.md):
     - The weapon panel shows it as `.wcard`.
     - A capture-phase document click listener opens or closes the full-screen `#wbig`.
     - `WCARD_ON=false` turns it off.
+  - **v0.84 smarter rolls:**
+    - `rollAb(not, weaponId)` weights the pool with `abW(w,id)`, from the weapon's bleed, speed, built-in element and default ability.
+    - Weight 0 never rolls: Deep wounds on a weapon that doesn't bleed.
+    - `abOdds(id)` feeds the Armory's "Copies you win can carry" line.
+    - `AB_SMART=false` brings back the even roll.
   - **Known gap:** the Slag Hound, Gravedigger and Kite Knight side paths still have no art or fight, so only four fragments can be found (Squire, Acolyte, Toll Collector, Choir) and the Last Bell can't be reached in real play yet.
   - Not built yet: the opening panels, and the world after an ending (the hub is unchanged).
 - **Boss hit flash (v0.33, task 4):** the boss sprite shader's hit flash is `HITF_GLSL`, an 80 ms warm multiply that keeps the boss's own colours (`BSU.flash` ramps from 1 down while `b.flash` falls from .12 to .04). The old 65% mix toward white made pale bosses look like ghosts. `HIT_TINT=false` brings it back. Stun, ice, burn and other tints are unchanged.
