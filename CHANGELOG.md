@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 4: no more hub rings (v0.74)
+**Decided**
+- Alonzo: "Start pass 4". Tagged `pre-pass-4` first (local, not pushed).
+
+**Changed**
+- The coloured floor rings at hub stations and doors are hidden in every hub look (painted rooms, built rooms, courtyard stations). Each one now has a soft warm light floating just above the spot instead (`ringCue`/`cueTick`): faint from about 8 units away, bright and slightly larger when the station is in reach (with the prompt, unchanged). Doors get a dimmer, paler light that grows as the hero walks up to the threshold. The built Armory's gold platform rim is part of the platform, not a marker, and stays. `HUB_RINGS=true` brings the rings back.
+- The pack also asked for door rings to go; doors already glow and creak open (v0.58/v0.60), so the light is the only extra cue.
+
+**Checked**
+- Painted Great Hall and Armory at 390×844 and 844×390: no rings, the war-table and Armory prompts appear in reach, the dais light reads clearly when the hero is on it, no page errors. The first brightness was too faint to see from 3 units away and was raised. Not seen on a phone.
 ## 2026-12-17 — §36 pass 8: UI labels (v0.73)
 **Decided**
 - Alonzo pasted an eight-pass §36 fix list and asked if it was a good idea. Claude's review: mostly yes, with notes (pass 1 needs `cast-gallery-room-concept.webp`; pass 2's "only telegraphs are saturated red" clashes with the v0.69 phase-2 crimson and the bleed weapons' red trails; pass 3 needs a clip of what's unreadable; much of 7a was built in v0.62). Suggested order 8 → 4 → 5 → 6 → 7a, then 2, 1, 3, 7b. Alonzo: "Yes, start with pass 8". The build is tagged `pre-pass-8` (local tag, not pushed).
