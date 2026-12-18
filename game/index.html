@@ -3724,7 +3724,11 @@ function slow(t){if(G)G.slow=Math.max(G.slow||0,t)}
 function iceBurst(x,z,n,r,big){for(let k=0;k<n;k++){const a=k/n*PI*2+Math.random()*.3,mm=new THREE.Mesh(spikeG,iceM);mm.position.set(x+Math.cos(a)*r,0,z+Math.sin(a)*r);mm.rotation.z=-Math.cos(a)*.45;mm.rotation.x=Math.sin(a)*.45;const sc=(big||.6)*(.7+Math.random()*.5);mm.scale.set(sc,.01,sc);S.add(mm);fxs.push({m:mm,t:0,d:1.2,k:'spike',sy:sc})}}
 function lingerFire(x,z,r,life){const g=new THREE.Group();for(let k=0;k<7;k++){const f=glow(k%2?0xff5a1a:0xffb040,.9+Math.random()*.6,.9);f.position.set((Math.random()-.5)*r*2,.4+Math.random()*.4,(Math.random()-.5)*r*2);g.add(f)}g.position.set(x,0,z);S.add(g);fxs.push({m:g,t:0,d:life,k:'linger'})}
 function slash2(x,z,f,r0,r1,len,c,y){slash(x,z,f,r0,r1,len,c,y);slash(x,z,f,r1-.35,r1-.05,len*.92,0xffffff,(y||1)+.02)}
-function num(x,y,z,t,cls){t=String(t).replace(/\d+\.\d+/g,m=>String(Math.round(+m)));if(!OPTS.nums&&/^[+-]?\d+$/.test(t))return;const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);nums.push({d,p:new THREE.Vector3(x,y,z),l:.85})}
+function num(x,y,z,t,cls){t=String(t).replace(/\d+\.\d+/g,m=>String(Math.round(+m)));if(!OPTS.nums&&/^[+-]?\d+$/.test(t))return;const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);
+ // v0.76 (§36 pass 6): numbers spawned close together stack upward and fan sideways instead of printing on top of each other, and at most NUMS.cap stay on screen (the oldest goes first). NUMS.on=false brings back v0.75.
+ let ox=0,oy=0;if(NUMS.on){const busy=nums.some(n=>n.l>.85-NUMS.win);NUMS.i=busy?NUMS.i+1:0;const s=NUMS.sl[NUMS.i%NUMS.sl.length];ox=s[0]+(Math.random()-.5)*6;oy=s[1];while(nums.length>=NUMS.cap){const o=nums.shift();o.d.remove()}}
+ nums.push({d,p:new THREE.Vector3(x,y,z),l:.85,ox,oy})}
+const NUMS={on:true,cap:6,win:.3,i:0,sl:[[0,0],[30,-14],[-30,-24],[8,-36],[-38,6],[40,2]]};
 function shock(x,z,R,c,d){if(R>=4.5)arenaJolt(x,z,R);const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:c||0xffd0a0,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,.35,z);S.add(m);fxs.push({m,t:0,d:d||.32,R,k:'shock',own:1})}
 function slash(x,z,face,r0,r1,len,c,y){const g=new THREE.RingGeometry(r0,r1,20,1,-PI/2-len/2,len).rotateX(-PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,y||1,z);m.rotation.y=face;S.add(m);fxs.push({m,t:0,d:.24,k:'fade',own:1,geo:g})}
 function spikeAt(x,z){const m=new THREE.Mesh(BD.id==='wraith'?handG:spikeG,BMod.spike);m.position.set(x,0,z);m.scale.set(BD.id==='colossus'?1.3:1,.01,BD.id==='colossus'?1.3:1);m.rotation.y=Math.random()*3;m.rotation.z=(Math.random()-.5)*.3;m.castShadow=true;S.add(m);fxs.push({m,t:0,d:.9,k:'spike'})}
@@ -3929,7 +3933,7 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
  const stun=B.s==='stun',mul=el&&el===BD.weak?1.3:el&&el===BD.resist?.6:1;
  dmg=Math.round(dmg*mul*(stun?1.6:1)*(B.fb>0?1.2:1)*(.9+Math.random()*.2));BHIT.k=Math.max(BHIT.k,heavy?1:.45);BHIT.x=B.pos.x-P.pos.x;BHIT.z=B.pos.z-P.pos.z;
  if(el!=='')dmg=Math.round(dmg*(G.dm||1));B.hp-=dmg;B.flash=.12;B.since=0;sfx(heavy?'hitBig':'hit');if(P.rally>0&&!P.dead){const hv=Math.min(P.rally,Math.max(1,Math.round(dmg*.5*(G.rlm||1))),P.max-P.hp);if(hv>0){P.rally-=hv;P.hp+=hv;num(P.pos.x,2.7,P.pos.z,'+'+hv,'heal')}}G.stop=Math.max(G.stop,heavy?.09:.045);G.shake=Math.max(G.shake,heavy?.32:.16);
- flash(x,1.6,z,stun?0xffe066:c,heavy?3.4:2);if(heavy)slow(.1);burst(x,1.6,z,stun?0xffe066:c,heavy?14:7,5,.55);num(x,2.8,z,dmg,stun?'crit':mul>1?'weak':'');
+ flash(x,1.6,z,stun?0xffe066:c,heavy?3.4:2);if(heavy)slow(.1);burst(x,1.6,z,stun?0xffe066:c,heavy?14:7,5,.55);num(x,2.8,z,dmg,stun?'crit':NUMS.on&&heavy?'crit big':mul>1?'weak':'');
  if(B.hp<=0&&tutHold())B.hp=1;
  if(B.hp<=0){B.hp=0;if(DUO&&DUO.alive){duoFall();return}win();return}
  if(!stun&&poise){B.poise-=poise*(B.fly?2.2:1);if(B.poise<=0&&B.fly){B.poise=B.maxPoise;killTele();B.fly=false;B.fl=null;B.y=0;B.s='stun';B.stunType='stagger';B.t=2.6;sfx('boom');shock(B.pos.x,B.pos.z,3,BMod.fx);num(B.pos.x,4,B.pos.z,'Grounded','crit big')}
@@ -4359,7 +4363,7 @@ function upFx(dt){
   if(k>=1){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose();if(f.k==='linger'||f.k==='blade')f.m.children.forEach(c=>c.material.dispose());fxs.splice(i,1)}}
  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.vy-=q.g*dt;if(q.g<0){const g2=q.s0*(1+(1-q.l/q.L)*1.3);q.m.scale.set(g2,g2,1)}q.m.position.x+=q.vx*dt;q.m.position.y=Math.max(.05,q.m.position.y+q.vy*dt);q.m.position.z+=q.vz*dt;q.l-=dt;q.m.material.opacity=Math.max(0,q.l/q.L);if(q.l<=0){S.remove(q.m);q.m.material.dispose();parts.splice(i,1)}}
  const w=innerWidth,h=innerHeight;
- for(let i=nums.length-1;i>=0;i--){const n=nums[i];n.l-=dt;n.p.y+=1.6*dt;const v=n.p.clone().project(cam);n.d.style.left=(v.x+1)/2*w+'px';n.d.style.top=(1-v.y)/2*h+'px';n.d.style.opacity=Math.min(1,n.l*2.5);if(n.l<=0){n.d.remove();nums.splice(i,1)}}
+ for(let i=nums.length-1;i>=0;i--){const n=nums[i];n.l-=dt;n.p.y+=1.6*dt;const v=n.p.clone().project(cam);n.d.style.left=(v.x+1)/2*w+(n.ox||0)+'px';n.d.style.top=(1-v.y)/2*h+(n.oy||0)+'px';n.d.style.opacity=Math.min(1,n.l*2.5);if(n.l<=0){n.d.remove();nums.splice(i,1)}}
 }
 
 // ---------- redemption (v0.47): the first time a Descent boss falls, its soul leaves the body before the end screen.

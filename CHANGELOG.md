@@ -2,6 +2,18 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 6: damage numbers (v0.76)
+**Decided**
+- Alonzo: "Start pass 6". Tagged `pre-pass-6` first (local, not pushed). Alonzo also pushed `main` to GitHub up to v0.72b.
+
+**Changed**
+- Numbers that appear within 0.3 s of each other take the next spot in a fixed fan (centre, up-right, up-left, high, far left, far right) instead of printing on top of each other; a pause resets the fan to the centre.
+- At most six numbers stay on screen; a seventh removes the oldest.
+- Heavy (charged) hits on the boss show in gold at the larger size (`crit big`), like hits on a stunned boss already did. There is no separate critical-hit roll in the game, so "big hit" means heavy or on a stunned boss.
+- `NUMS.on=false` brings back v0.75. Words like "Parried" use the same spread and cap.
+
+**Checked**
+- Gatekeeper fight at 844×390 and 390×844 with bursts of 5–6 hits (two of them heavy): numbers read separately, gold for the heavy ones, never more than six. The first spread rule stacked too high and drifted to one side; replaced with the fixed fan. No page errors. Not seen on a phone.
 ## 2026-12-17 — §36 pass 5: hero grounding (v0.75)
 **Decided**
 - Alonzo: "Start pass 5". Tagged `pre-pass-5` first (local, not pushed). The hero already had a contact shadow in painted rooms that stretches away from the nearest fire (v0.60), so the new part is the rim light.
