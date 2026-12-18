@@ -2,6 +2,27 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Weapons teach abilities (v0.80)
+**Decided**
+- Alonzo on weapons: "You should be able to win them and they should be random abilities should be learned as well as well as upgrades".
+- Claude proposed four things:
+  - a guaranteed first drop
+  - a random ability rolled per weapon
+  - abilities learned by hits and slotted in the Shrine
+  - the smith reforging and rerolling
+- Alonzo answered "exactly like this", quoting only the learning part. So v0.80 builds learning only. Drops and random abilities are not built yet and need his confirmation.
+
+**Changed (gameplay)**
+- `WABIL` lists abilities weapons teach. So far only `w_crescent` "Eclipse crescent", taught by the Eclipse Edge (`wab`), needing 150 boss hits.
+- `wLearnHit` (from `meleeB`) adds one per boss hit with that weapon, never in trial fights. It saves every 10 hits and toasts "Learned: …" when full.
+- Learned abilities join the Shrine list (`shrAbil()` = `ABIL` plus learned `WABIL`) and take an ordinary ability slot. When slotted, `start` sets `G.cres` and any melee charged heavy throws the crescent (Purist skips it like other abilities). Holding the Eclipse Edge still gives the crescent without a slot.
+- Armory weapon panel: a "Teaches …" block with a violet progress bar (`learnHTML`, `.lbar`), shown for owned and tried-on weapons.
+
+**Checked**
+- 844×390: the bar shows 37 of 150. Two real boss hits from 148 gave 150 and the toast. The Shrine lists Eclipse crescent and equips it into slot 1. A new gatekeeper fight with the Ruin greatsword had `G.cres` and a charged heavy threw the crescent.
+- 390×844: the Shrine slot reads correctly.
+- No page errors. A broken comment (a PowerShell escape) stopped the page loading once and was fixed before commit. The test browser's save was restored afterwards.
+- Not seen on a phone.
 ## 2026-12-17 — Eclipse Edge (v0.79)
 **Decided**
 - Alonzo sent four weapon concepts (Eclipse Edge, Pale Needle, Slag Cleaver, Widow's Kiss; kept in `art/reference/weapons/`) and said "Start Eclipse Edge". He did not answer Claude's three questions (First Smith forges them from redeemed bosses vs Armory purchase; which boss the Widow's Kiss belongs to; special abilities vs stats only), so v0.79 follows Claude's proposal and stays easy to change. Tagged `pre-eclipse-edge` first (local).

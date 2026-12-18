@@ -55,6 +55,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 @keyframes barP{from{opacity:.55}to{opacity:1}}
 .num{position:absolute;transform:translate(-50%,-50%);font:16px Silkscreen,Inter,monospace;text-shadow:2px 2px 0 #000;white-space:nowrap}
 .num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.weak{color:#9ef0ff}
+.lbar{height:6px;border-radius:3px;background:#1c1622;overflow:hidden;margin:6px 0}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#5a2ea0,#b88cff)}
 /* v0.78: a bleed burst (Hemorrhage) prints in blood: dark wet red with a lighter sheen, thick dark drips under the letters, and two drops that run down and fall */
 .num.blood{color:#ff2a3a;text-shadow:-1px 0 0 #160002,1px 0 0 #160002,0 -1px 0 #160002,0 1px 0 #160002,0 3px 0 #7a000e,2px 3px 0 #160002;letter-spacing:2px}
 .num.blood::before,.num.blood::after{content:'';position:absolute;top:96%;width:4px;height:6px;border-radius:2px 2px 3px 3px;background:#8a0a14;box-shadow:inset 1px 0 0 #d02030;animation:ndrip .8s ease-in forwards}
@@ -412,6 +413,11 @@ const PIL_DMG_CAP=2;
 const lvlCap=()=>Math.min(LVL.max,2+2*felledN());
 const slotsN=()=>LVL.slots.filter(l=>(SAVE.lvl||0)>=l).length;
 const abOn=()=>(SAVE.ab||[]).slice(0,slotsN());
+// v0.80 weapon abilities (Alonzo: "every hit with a weapon fills a bar for its ability. When it's full, the ability is learned, and you can slot it from the Shrine's ability slots with any weapon").
+// A weapon with wab always has its ability while held; boss hits with it (not in trial fights) fill SAVE.wl[ability] up to need; once full it joins the Shrine's list.
+const WABIL=[{id:'w_crescent',n:'Eclipse crescent',d:'Charged heavy hits throw a dark crescent ahead of the swing (melee weapons).',from:'eclipse',need:150}];
+const wlN=id=>(SAVE.wl||{})[id]||0,wLearned=id=>{const a=WABIL.find(x=>x.id===id);return !!a&&wlN(id)>=a.need};
+const shrAbil=()=>ABIL.concat(WABIL.filter(a=>wLearned(a.id)));
 function felledSet(){const f=Object.assign({},SAVE.felled||{});try{for(const k in best)for(const b of BIDS)if(k.includes(b))f[b]=1}catch(e){}return f}
 function felledN(){const f=felledSet();return BIDS.filter(b=>f[b]).length}
 // ---------- THE DESCENT (v0.43, a structure Alonzo asked for). Six chapters walked in order; each is
@@ -481,7 +487,7 @@ const WPNS=[
  {id:'i_elian',inh:'elian',shape:'choir',n:'Choir spear',for:['vael'],t:'melee',d:"Elian's. A crimson feather is still tied below the blade.",m:{dmg:.95,spd:.85,poise:.85,reach:1.3,arc:.6,lunge:1.6},bleed:.8,s:'Spear reach. Every thrust builds bleed, even uninfused.',look:{pal:{14:'#3a3434',15:'#a8a4a0',16:'#e8e4dc',17:'#ff4a5a'},trail:[.9,.15,.22],mist:0x5a0410}},
  {id:'i_fenwick',inh:'fenwick',shape:'curved',n:'Storm blade',for:['vael'],t:'melee',d:"Fenwick's. It never quite stops crackling.",m:{dmg:.95,spd:.9,poise:.9,reach:.1,arc:1.05,lunge:1.15},bleed:.8,bi:'storm',s:'10% faster swings. Every hit gathers storm charge, even uninfused.',look:{pal:{14:'#0c1222',15:'#2a3a6a',16:'#6a9ae0',17:'#d8ecff'},trail:[.45,.65,1]}},
   // v0.79 forged weapons (Alonzo's concepts in art/reference/weapons): always listed, owned only once the First Smith forges them (WFORGE: weapon -> the redeemed boss it comes from)
-  {id:'eclipse',shape:'eclipse',n:'Eclipse Edge',for:['vael'],t:'melee',d:'A black sun burns in the guard. The cracks in the blade never quite go dark.',m:{dmg:1,spd:1.05,poise:1.05,reach:.15,arc:1,lunge:1},s:'A greatsword, slightly slower. A charged heavy throws a dark crescent ahead of the swing.',look:{pal:{14:'#0b0712',15:'#2a1d3c',16:'#8a55d0',17:'#d9c4ff'},trail:[.6,.35,1],mist:0x3a1468}}];
+  {id:'eclipse',wab:'w_crescent',shape:'eclipse',n:'Eclipse Edge',for:['vael'],t:'melee',d:'A black sun burns in the guard. The cracks in the blade never quite go dark.',m:{dmg:1,spd:1.05,poise:1.05,reach:.15,arc:1,lunge:1},s:'A greatsword, slightly slower. A charged heavy throws a dark crescent ahead of the swing.',look:{pal:{14:'#0b0712',15:'#2a1d3c',16:'#8a55d0',17:'#d9c4ff'},trail:[.6,.35,1],mist:0x3a1468}}];
 const WFORGE={eclipse:'warden'},EE_WAVE=true;
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
 const VAEL_WK=['eclipse','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir'],CHOP_WK=['axe','bell','twin'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
@@ -3566,7 +3572,7 @@ function start(ti){
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
   if(h('parry'))G.pwm*=1.25;if(h('rally'))G.rlm*=1.3;if(h('breath'))G.stm*=1.2;if(h('rite'))G.cdm*=.85;if(h('pouch'))P.ic+=1;
-  if(h('flask')){P.flasks+=1;P.max-=10}if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
+  if(h('flask')){P.flasks+=1;P.max-=10}if(h('w_crescent')&&wLearned('w_crescent'))G.cres=1;if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
   {const pl=LOOK[HEROES[sel.h].id].pal;if(pl==='a_aldric')G.pwm*=1.15;if(pl==='a_branna')P.max+=15;if(pl==='a_caspian')G.stm*=1.15;if(pl==='a_dain')G.rlm*=1.2;if(pl==='a_elian')G.cdm*=.88;if(pl==='a_fenwick')G.dm*=1.06}
   P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}}
  if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
@@ -3608,8 +3614,8 @@ function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('
  if(L>=LVL.max)h+='<p><b>Highest level reached.</b></p>';
  else if(L>=cap)h+=`<p><b>Level cap reached.</b> Fell another boss to raise the level cap (each one raises it by 2).</p>`;
  else{const c=LVL.cost(L),ns=LVL.slots.indexOf(L+1);h+=`<p>Next: <b>level ${L+1}</b>, +${LVL.hp} max health${ns>=0?`, and <b>opens ability slot ${ns+1}</b>`:''}.</p><button class="btn pri" id="lvUp" ${SAVE.echo>=c?'':'disabled'}>Level up · ${c} embers</button>`}
- h+=`</div><h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?ABIL.find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
- h+=`<h3>Abilities</h3><p>${sn?'Tap to equip or remove. Changes apply from the next fight.':'Reach level 1 to open your first slot.'}</p><div class="abl">${ABIL.map(a=>`<button class="ab ${on.includes(a.id)?'on':''}" data-ab="${a.id}" ${sn?'':'disabled'}><b>${a.n}</b><small>${a.d}</small></button>`).join('')}</div>`;
+ h+=`</div><h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?shrAbil().find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
+ h+=`<h3>Abilities</h3><p>${sn?'Tap to equip or remove. Changes apply from the next fight.':'Reach level 1 to open your first slot.'}</p><div class="abl">${shrAbil().map(a=>`<button class="ab ${on.includes(a.id)?'on':''}" data-ab="${a.id}" ${sn?'':'disabled'}><b>${a.n}</b><small>${a.d}</small></button>`).join('')}</div>`;
  if(DESC.on&&!descDone())h+='<p class="pilh">The Pilgrimage opens once all six souls are redeemed in the Descent.</p>';else h+=`<button class="btn pil" id="shPil">Pilgrimage: all six bosses, back to back ›</button>`;
  $('shBody').innerHTML=h}
 $('shBack').addEventListener('click',()=>closeHubPanel());
@@ -3668,12 +3674,14 @@ function drawAr(){
  $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${WFORGE[o.id]?'Forged by the First Smith':PRICE[o.id]+' embers'}</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p>${WFORGE[o.id]?`<p>The First Smith forges it once ${BOSSES.find(b=>b.id===WFORGE[o.id]).n} is redeemed.</p>`:`<button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button>`}<button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o)+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o):'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p>${WFORGE[o.id]?`<p>The First Smith forges it once ${BOSSES.find(b=>b.id===WFORGE[o.id]).n} is redeemed.</p>`:`<button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button>`}<button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
  {const tr=['wpn','inf','helm','cape','pal'].filter(k=>!owned(lk[k]));let tg=$('arTry');if(!tg){tg=document.createElement('b');tg.id='arTry';$('arStage').appendChild(tg)}tg.hidden=!tr.length;tg.textContent=tr.length?'Trying on: '+tr.map(k=>({wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS}[k]).find(x=>x.id===lk[k]).n).join(', '):''}
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
  <h3>Loadout</h3><div class="slots">${[['Head',HELMS,'helm'],['Cape',CAPES,'cape'],['Colors',PALS,'pal'],['Item',ITEMS,'item']].map(([l,a,k])=>`<div class="slot">${l}<b>${a.find(x=>x.id===lk[k]).n}</b></div>`).join('')}</div>`;
 }
+// v0.80: the ability a weapon teaches and how far along it is
+function learnHTML(o){const a=o.wab&&WABIL.find(x=>x.id===o.wab);if(!a)return '';const n=Math.min(a.need,wlN(a.id)),k=n/a.need;return `<div class="upg"><h3>Teaches <b>${a.n}</b></h3><p>${a.d}</p><div class="lbar"><i style="width:${(k*100).toFixed(1)}%"></i></div><p>${k>=1?'Learned. Slot it at the Shrine to use it with any weapon.':`Learning: ${n} of ${a.need} boss hits with this weapon. Learned abilities can be slotted at the Shrine.`}</p></div>`}
 // the Forge's reforge block, shown under an owned weapon in the Weapon tab
 function upgHTML(o){const L=wLvl(o.id),F=felledN(),pc=n=>Math.round(n*UPG.dmg*100);
  let h=`<div class="upg"><h3>Forge level <b>+${L}</b> <small>of +${UPG.max}</small></h3><div class="pips">${[...Array(UPG.max)].map((_,i)=>`<i class="${i<L?'on':''}"></i>`).join('')}</div><p>${L?`+${pc(L)}% damage with this weapon.`:'Not reforged yet.'}</p>`;
@@ -3880,7 +3888,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   return}
  if(w==='sword'){sfx(a.kind==='light'&&a.step<3?'swing':'heavy');
   if(a.kind==='skill'){slash2(p.pos.x,p.pos.z,p.face,1,3.4,PI*2,c,.9);meleeHit(3.4,PI,26,15);shock(p.pos.x,p.pos.z,3.4,c,.3);burst(p.pos.x,.8,p.pos.z,c,16,5,.5);decal(p.pos.x,p.pos.z,3,0x3a0610,2.5,.45);burst(p.pos.x,.2,p.pos.z,0x8a7a70,10,4,.8,true,.6,6)}
-  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(EE_WAVE&&curW().id==='eclipse'){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
+  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(EE_WAVE&&(curW().wab==='w_crescent'||G.cres)){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
   else{const st=a.step,r=st===3?3:2.6;slash2(p.pos.x,p.pos.z,p.face,.9,r+.2,st===3?1.6:2.2,st===3?c:0xb8a8b0,1);meleeHit(r,1.25,[17,19,32][st-1],[6,6,15][st-1]);if(st===3){burst(p.pos.x+fx*2,.2,p.pos.z+fz*2,0x8a7a70,8,3,.7,true,.5,6)}}
   return;
  }
@@ -3906,12 +3914,14 @@ function meleeHit(reach,arc,dmg,poise){
  {const W=curW(),WM=W.m;if(WM&&W.t==='melee'){reach+=WM.reach;arc=Math.min(PI,arc*WM.arc);dmg=Math.round(dmg*WM.dmg);poise=Math.round(poise*WM.poise)}}
  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-P.pos.x,mz=q.pos.z-P.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=reach&&(Math.abs(angDiff(P.face,Math.atan2(mx,mz)))<=arc||md<q.r+.5))hitMin(q,dmg,mx/md*(poise>=20?16:9),mz/md*(poise>=20?16:9))}
  duoBoth(()=>meleeB(reach,arc,dmg,poise))}
+// v0.80: a boss hit with a weapon that teaches an ability fills its bar; at the top it is learned for good
+function wLearnHit(){const w=curW(),a=w&&w.wab&&WABIL.find(x=>x.id===w.wab);if(!a||!G||G.trial||wLearned(a.id))return;const wl=SAVE.wl||(SAVE.wl={});wl[a.id]=(wl[a.id]||0)+1;if(wl[a.id]>=a.need){saveS();sfx('echo');toast('Learned: '+a.n+'. Slot it at the Shrine to use it with any weapon.',3600)}else if(wl[a.id]%10===0)saveS()}
 function meleeB(reach,arc,dmg,poise){
  if(B.dead||gone())return;
  const dx=B.pos.x-P.pos.x,dz=B.pos.z-P.pos.z,d=Math.hypot(dx,dz)||.01;
  if(d-B.r>reach)return;
  if(Math.abs(angDiff(P.face,Math.atan2(dx,dz)))>arc&&d>B.r+.6)return;
- hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);
+ hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);wLearnHit();
 }
 function shoot(from,ang,spd,dmg,poise,life,kind,o){
  const g=new THREE.Group(),c=o.c||HEROES[sel.h].hex,sc=o.sc||1;
