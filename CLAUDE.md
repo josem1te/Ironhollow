@@ -88,7 +88,12 @@ The signature hook we're building toward (see docs/ROADMAP.md):
     - The Vael shapes `needle` (Pale Needle, home boss `wraith`, a thrust weapon) and `cleaver` (Slag Cleaver, home boss `colossus`, a chop weapon) are drawn in `weapon()`.
     - Wren's `widow` (Widow's Kiss, home boss `beast`) is a dagger.
     - `dag:1` on a weapon means Wren's dagger rows (`DAGROW`) and sword-type attacks; it replaces the old `'fangs'` checks.
-    - `SMITH_GIVE` has their hand-over lines (Claude's drafts).
+    - `SMITH_GIVE` has their hand-over lines (approved by Alonzo).
+  - **v0.83 Armory card art:**
+    - `WCARD` maps a weapon to `game/wcard_<id>.webp` (480×648, cut from `art/reference/weapons/`).
+    - The weapon panel shows it as `.wcard`.
+    - A capture-phase document click listener opens or closes the full-screen `#wbig`.
+    - `WCARD_ON=false` turns it off.
   - **Known gap:** the Slag Hound, Gravedigger and Kite Knight side paths still have no art or fight, so only four fragments can be found (Squire, Acolyte, Toll Collector, Choir) and the Last Bell can't be reached in real play yet.
   - Not built yet: the opening panels, and the world after an ending (the hub is unchanged).
 - **Boss hit flash (v0.33, task 4):** the boss sprite shader's hit flash is `HITF_GLSL`, an 80 ms warm multiply that keeps the boss's own colours (`BSU.flash` ramps from 1 down while `b.flash` falls from .12 to .04). The old 65% mix toward white made pale bosses look like ghosts. `HIT_TINT=false` brings it back. Stun, ice, burn and other tints are unchanged.

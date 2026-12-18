@@ -2,6 +2,24 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Armory card art for the four weapons (v0.83)
+**Decided**
+- Alonzo picked "Armory card art" as the next weapon step.
+
+**Changed (UI only)**
+- **Card images:** `game/wcard_{eclipse,needle,cleaver,widow}.webp` (480×648, 6–14 KB each) are made from Alonzo's paintings in `art/reference/weapons/`.
+- **In the Armory:** the weapon panel shows the card at the right of the weapon's name, 88 px wide in landscape and 104 px in portrait. It shows whether the weapon is owned or not.
+- **Full screen:** tapping the card opens the painting full screen (`#wbig`) with the name; any tap closes it.
+- `WCARD` maps weapons to images. `WCARD_ON=false` turns it off.
+
+**Checked**
+- 844×390: the Slag Cleaver's card shows, opens full screen and closes without touching the Armory.
+- 390×844: the Widow's Kiss card sits beside its name and description.
+- No page errors.
+
+**Not checked**
+- Not seen on a phone.
+- A first version dimmed the card for locked weapons; it was too dark to read and was removed.
 ## 2026-12-17 — The other three concept weapons (v0.82)
 **Decided**
 - Alonzo: "Demon King" is the Widow's Kiss's home boss. Claude kept its earlier proposal for the other two: the Pale Needle from the Pale Wraith, the Slag Cleaver from the Magma Colossus.
