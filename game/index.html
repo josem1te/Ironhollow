@@ -55,6 +55,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 @keyframes barP{from{opacity:.55}to{opacity:1}}
 .num{position:absolute;transform:translate(-50%,-50%);font:16px Silkscreen,Inter,monospace;text-shadow:2px 2px 0 #000;white-space:nowrap}
 .num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.weak{color:#9ef0ff}
+.drop{flex-basis:100%;margin-top:8px;padding:10px 12px;border:1px solid #6a3ab0;border-radius:10px;background:#140c1e;text-align:left}.drop small{display:block;color:#b88cff;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.drop b{font-size:18px}.drop p{margin:4px 0;font-size:13px;opacity:.9}.drop em{color:#d9c4ff;font-style:normal}.drow{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.drow .btn{flex:1;min-width:120px}
 .lbar{height:6px;border-radius:3px;background:#1c1622;overflow:hidden;margin:6px 0}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#5a2ea0,#b88cff)}
 /* v0.78: a bleed burst (Hemorrhage) prints in blood: dark wet red with a lighter sheen, thick dark drips under the letters, and two drops that run down and fall */
 .num.blood{color:#ff2a3a;text-shadow:-1px 0 0 #160002,1px 0 0 #160002,0 -1px 0 #160002,0 1px 0 #160002,0 3px 0 #7a000e,2px 3px 0 #160002;letter-spacing:2px}
@@ -415,7 +416,17 @@ const slotsN=()=>LVL.slots.filter(l=>(SAVE.lvl||0)>=l).length;
 const abOn=()=>(SAVE.ab||[]).slice(0,slotsN());
 // v0.80 weapon abilities (Alonzo: "every hit with a weapon fills a bar for its ability. When it's full, the ability is learned, and you can slot it from the Shrine's ability slots with any weapon").
 // A weapon with wab always has its ability while held; boss hits with it (not in trial fights) fill SAVE.wl[ability] up to need; once full it joins the Shrine's list.
-const WABIL=[{id:'w_crescent',n:'Eclipse crescent',d:'Charged heavy hits throw a dark crescent ahead of the swing (melee weapons).',from:'eclipse',need:150}];
+const WABIL=[{id:'w_crescent',n:'Eclipse crescent',d:'Charged heavy hits throw a dark crescent ahead of the swing (melee weapons).',need:150},
+ {id:'w_riposte',n:'Riposte edge',d:'For 2 seconds after a parry, your melee hits deal 50% more damage.',need:150},
+ {id:'w_leech',n:'Leech',d:'Each melee hit on a boss restores 2 health.',need:150},
+ {id:'w_slag',n:'Slag pool',d:'Charged heavy hits leave burning slag that sets the boss alight.',need:150},
+ {id:'w_hemo',n:'Deep wounds',d:'Bleed bursts deal 50% more damage.',need:150}];
+// v0.81 drops (Alonzo: "You should be able to win them and they should be random"): every copy of a weapon carries one ability from WABIL,
+// rolled at random when you get it (SAVE.wr[weapon]); without a roll it has its default wab. Wins against a weapon's home boss (WFORGE) after the
+// first redemption can drop another copy (DROP.p) with a different ability; the end screen offers keep or swap.
+const DROP={p:.3};
+const wabOf=w=>w&&w.wab?((SAVE.wr||{})[w.id]||w.wab):null;
+const rollAb=not=>{const p=WABIL.filter(a=>a.id!==not);return p[Math.floor(Math.random()*p.length)].id};
 const wlN=id=>(SAVE.wl||{})[id]||0,wLearned=id=>{const a=WABIL.find(x=>x.id===id);return !!a&&wlN(id)>=a.need};
 const shrAbil=()=>ABIL.concat(WABIL.filter(a=>wLearned(a.id)));
 function felledSet(){const f=Object.assign({},SAVE.felled||{});try{for(const k in best)for(const b of BIDS)if(k.includes(b))f[b]=1}catch(e){}return f}
@@ -2183,7 +2194,7 @@ function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.
 const SMITH_GIVE={eclipse:['Your Warden went dark. I kept what was left of its light.','Here. An edge that remembers the eclipse.']};
 function smithTalk(){const D=descS(),fw=Object.keys(WFORGE).find(w=>(D.boss||{})[WFORGE[w]]&&!SAVE.own.includes(w)),br=!fw&&!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
  // v0.79: the first talk after a boss is redeemed hands over the weapon forged from it
- const ls=fw?SMITH_GIVE[fw].slice():[l];if(fw){SAVE.own.push(fw);saveS();toast((WPNS.find(w=>w.id===fw)||{}).n+' added to the Armory',3200)}
+ const ls=fw?SMITH_GIVE[fw].slice():[l];if(fw){SAVE.own.push(fw);(SAVE.wr||(SAVE.wr={}))[fw]=rollAb();saveS();toast((WPNS.find(w=>w.id===fw)||{}).n+' added to the Armory · '+WABIL.find(a=>a.id===SAVE.wr[fw]).n,3600)}
  SPK={s:SMI,ls,i:0,c:0,smith:1};SMI.talk=1;P.moving=false;J.x=J.y=0;if(SMI.w)P.face=Math.atan2(SMI.w.x-P.pos.x,SMI.w.z-P.pos.z);
  $('hprompt').hidden=true;$('stn').textContent='The First Smith';$('std').hidden=true;$('stl').textContent='';$('stalk').hidden=false}
 function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
@@ -3572,7 +3583,7 @@ function start(ti){
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
  {const a=abOn(),h=id=>a.includes(id);P.max+=LVL.hp*(SAVE.lvl||0);
   if(h('parry'))G.pwm*=1.25;if(h('rally'))G.rlm*=1.3;if(h('breath'))G.stm*=1.2;if(h('rite'))G.cdm*=.85;if(h('pouch'))P.ic+=1;
-  if(h('flask')){P.flasks+=1;P.max-=10}if(h('w_crescent')&&wLearned('w_crescent'))G.cres=1;if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
+  if(h('flask')){P.flasks+=1;P.max-=10}G.wab={};for(const id of a)if(id.startsWith('w_')&&wLearned(id))G.wab[id]=1;if(h('glass')){G.dm*=1.15;P.max-=20}if(h('iron')){P.max+=20;G.dm*=.92}
   {const pl=LOOK[HEROES[sel.h].id].pal;if(pl==='a_aldric')G.pwm*=1.15;if(pl==='a_branna')P.max+=15;if(pl==='a_caspian')G.stm*=1.15;if(pl==='a_dain')G.rlm*=1.2;if(pl==='a_elian')G.cdm*=.88;if(pl==='a_fenwick')G.dm*=1.06}
   P.max=Math.max(40,P.max);P.hp=P.max;G.ab=a}}
  if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
@@ -3681,7 +3692,7 @@ function drawAr(){
  <h3>Loadout</h3><div class="slots">${[['Head',HELMS,'helm'],['Cape',CAPES,'cape'],['Colors',PALS,'pal'],['Item',ITEMS,'item']].map(([l,a,k])=>`<div class="slot">${l}<b>${a.find(x=>x.id===lk[k]).n}</b></div>`).join('')}</div>`;
 }
 // v0.80: the ability a weapon teaches and how far along it is
-function learnHTML(o){const a=o.wab&&WABIL.find(x=>x.id===o.wab);if(!a)return '';const n=Math.min(a.need,wlN(a.id)),k=n/a.need;return `<div class="upg"><h3>Teaches <b>${a.n}</b></h3><p>${a.d}</p><div class="lbar"><i style="width:${(k*100).toFixed(1)}%"></i></div><p>${k>=1?'Learned. Slot it at the Shrine to use it with any weapon.':`Learning: ${n} of ${a.need} boss hits with this weapon. Learned abilities can be slotted at the Shrine.`}</p></div>`}
+function learnHTML(o){const a=wabOf(o)&&WABIL.find(x=>x.id===wabOf(o));if(!a)return '';const n=Math.min(a.need,wlN(a.id)),k=n/a.need;return `<div class="upg"><h3>${owned(o.id)?'This one carries':'Teaches'} <b>${a.n}</b></h3><p>${a.d}</p><div class="lbar"><i style="width:${(k*100).toFixed(1)}%"></i></div><p>${k>=1?'Learned. Slot it at the Shrine to use it with any weapon.':`Learning: ${n} of ${a.need} boss hits with this weapon. Learned abilities can be slotted at the Shrine.`}</p></div>`}
 // the Forge's reforge block, shown under an owned weapon in the Weapon tab
 function upgHTML(o){const L=wLvl(o.id),F=felledN(),pc=n=>Math.round(n*UPG.dmg*100);
  let h=`<div class="upg"><h3>Forge level <b>+${L}</b> <small>of +${UPG.max}</small></h3><div class="pips">${[...Array(UPG.max)].map((_,i)=>`<i class="${i<L?'on':''}"></i>`).join('')}</div><p>${L?`+${pc(L)}% damage with this weapon.`:'Not reforged yet.'}</p>`;
@@ -3712,6 +3723,7 @@ $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
 $('quit').addEventListener('click',toMenu);
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
+$('est').addEventListener('click',e=>{const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
 $('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='fin'&&FOE){descFight(6,'fin');return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
@@ -3814,7 +3826,7 @@ function dmgWall(w,n){w.hp-=n;if(w.hp<=0)breakWall(w);else{w.mat.color.multiplyS
 function parryWin(){return(G.ti===0?.3:G.ti===1?.24:.19)*(G.pwm||1)}
 function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.parry.t;if(t<.03||t>.03+parryWin())return false;
  const sx=src.x-p.pos.x,sz=src.z-p.pos.z;if(Math.abs(angDiff(p.face,Math.atan2(sx,sz)))>1.6)return false;
- p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
+ p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
  if(q){q.s='stag';q.t=2;q.parried=1;num(q.pos.x,2,q.pos.z,'Parried','crit')}
  else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,'Parried','crit big')}
  return true}
@@ -3888,7 +3900,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   return}
  if(w==='sword'){sfx(a.kind==='light'&&a.step<3?'swing':'heavy');
   if(a.kind==='skill'){slash2(p.pos.x,p.pos.z,p.face,1,3.4,PI*2,c,.9);meleeHit(3.4,PI,26,15);shock(p.pos.x,p.pos.z,3.4,c,.3);burst(p.pos.x,.8,p.pos.z,c,16,5,.5);decal(p.pos.x,p.pos.z,3,0x3a0610,2.5,.45);burst(p.pos.x,.2,p.pos.z,0x8a7a70,10,4,.8,true,.6,6)}
-  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(EE_WAVE&&(curW().wab==='w_crescent'||G.cres)){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
+  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(waOn('w_slag')){lingerFire(hx,hz,1.3,3);burst(hx,.3,hz,0xff6a1a,14,4,.6);if(!B.dead&&Math.hypot(B.pos.x-hx,B.pos.z-hz)<B.r+1.8)burnBoss(2.5)}if(EE_WAVE&&waOn('w_crescent')){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
   else{const st=a.step,r=st===3?3:2.6;slash2(p.pos.x,p.pos.z,p.face,.9,r+.2,st===3?1.6:2.2,st===3?c:0xb8a8b0,1);meleeHit(r,1.25,[17,19,32][st-1],[6,6,15][st-1]);if(st===3){burst(p.pos.x+fx*2,.2,p.pos.z+fz*2,0x8a7a70,8,3,.7,true,.5,6)}}
   return;
  }
@@ -3914,14 +3926,16 @@ function meleeHit(reach,arc,dmg,poise){
  {const W=curW(),WM=W.m;if(WM&&W.t==='melee'){reach+=WM.reach;arc=Math.min(PI,arc*WM.arc);dmg=Math.round(dmg*WM.dmg);poise=Math.round(poise*WM.poise)}}
  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-P.pos.x,mz=q.pos.z-P.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=reach&&(Math.abs(angDiff(P.face,Math.atan2(mx,mz)))<=arc||md<q.r+.5))hitMin(q,dmg,mx/md*(poise>=20?16:9),mz/md*(poise>=20?16:9))}
  duoBoth(()=>meleeB(reach,arc,dmg,poise))}
+// v0.81: is a weapon ability active this fight (the held weapon's own, or a learned one slotted at the Shrine)
+function waOn(id){return !!G&&!!((G.wab&&G.wab[id])||wabOf(curW())===id)}
 // v0.80: a boss hit with a weapon that teaches an ability fills its bar; at the top it is learned for good
-function wLearnHit(){const w=curW(),a=w&&w.wab&&WABIL.find(x=>x.id===w.wab);if(!a||!G||G.trial||wLearned(a.id))return;const wl=SAVE.wl||(SAVE.wl={});wl[a.id]=(wl[a.id]||0)+1;if(wl[a.id]>=a.need){saveS();sfx('echo');toast('Learned: '+a.n+'. Slot it at the Shrine to use it with any weapon.',3600)}else if(wl[a.id]%10===0)saveS()}
+function wLearnHit(){const w=curW(),a=wabOf(w)&&WABIL.find(x=>x.id===wabOf(w));if(!a||!G||G.trial||wLearned(a.id))return;const wl=SAVE.wl||(SAVE.wl={});wl[a.id]=(wl[a.id]||0)+1;if(wl[a.id]>=a.need){saveS();sfx('echo');toast('Learned: '+a.n+'. Slot it at the Shrine to use it with any weapon.',3600)}else if(wl[a.id]%10===0)saveS()}
 function meleeB(reach,arc,dmg,poise){
- if(B.dead||gone())return;
+ if(B.dead||gone())return;if(G.rip&&G.t<G.rip)dmg=Math.round(dmg*1.5);
  const dx=B.pos.x-P.pos.x,dz=B.pos.z-P.pos.z,d=Math.hypot(dx,dz)||.01;
  if(d-B.r>reach)return;
  if(Math.abs(angDiff(P.face,Math.atan2(dx,dz)))>arc&&d>B.r+.6)return;
- hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);wLearnHit();
+ hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);wLearnHit();if(waOn('w_leech')&&!P.dead)P.hp=Math.min(P.max,P.hp+2);
 }
 function shoot(from,ang,spd,dmg,poise,life,kind,o){
  const g=new THREE.Group(),c=o.c||HEROES[sel.h].hex,sc=o.sc||1;
@@ -3960,7 +3974,7 @@ function upShots(dt){
 }
 function infBuild(dmg){const I=effI();if(I.id==='none'||B.dead||!G||!G.run)return;B.bu=(B.bu||0)+dmg*.6*effRate();B.bs=0;const th=100*(1+.2*G.T.tier);if(B.bu<th)return;B.bu=0;const x=B.pos.x,z=B.pos.z;
  if(I.id==='fire'){if(BD.resist==='fire'){num(x,5,z,'Resisted','');return}B.burn=Math.max(B.burn,5);num(x,5,z,'Ignited','crit big');flash(x,2,z,0xff7a2a,5);burst(x,2,z,0xff7a2a,20,5,.6);sfx('fire')}
- else if(I.id==='bleed'){const d=Math.round(30+B.max*.07);sfx('visceral');burst(x,2,z,0x9a0a14,30,6,.6,true,.9,12);decal(x,z,2,0x4a0408,8,.7);NUMS.blood=NUMS.on;hitBoss(d,0,x,z,0xd0283a,true,'');NUMS.blood=0;num(x,5.4,z,'Hemorrhage',NUMS.on?'blood big':'crit big')}
+ else if(I.id==='bleed'){const d=Math.round((30+B.max*.07)*(waOn('w_hemo')?1.5:1));sfx('visceral');burst(x,2,z,0x9a0a14,30,6,.6,true,.9,12);decal(x,z,2,0x4a0408,8,.7);NUMS.blood=NUMS.on;hitBoss(d,0,x,z,0xd0283a,true,'');NUMS.blood=0;num(x,5.4,z,'Hemorrhage',NUMS.on?'blood big':'crit big')}
  else if(I.id==='frost'){B.fb=6;sfx('ice');iceBurst(x,z,10,B.r+.6,.7);num(x,5,z,'Frostbite','crit big')}
  else if(I.id==='storm'){sfx('boom');flash(x,4,z,0xd8d0ff,8,.2);bolt3(x,z);hitBoss(25,40,x,z,0xb8a8ff,true,'storm');aoeMins(x,z,6,25);num(x,5.4,z,'Lightning','crit big')}}
 function bolt3(x,z){const pts=[];let px=x,py=14,pz=z;for(let i=0;i<9;i++){pts.push(new THREE.Vector3(px,py,pz));px+= (Math.random()-.5)*1.2;pz+=(Math.random()-.5)*1.2;py-=14/8}pts.push(new THREE.Vector3(x,.2,z));const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xe8e0ff,transparent:true}));S.add(l);let t=0;const f=()=>{t+=.05;l.material.opacity=1-t*3;if(t<.34)requestAnimationFrame(f);else S.remove(l)};f()}
@@ -4479,7 +4493,8 @@ function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!S
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE){if(FOE.k==='boss'&&!descS().boss[BD.id])G.redeem=1;descS()[FOE.k][BD.id]=1}if(FOE&&FOE.k==='squire')descS().frags.f1=1;if(FOE&&FOE.k==='side'&&!descS().frags[BD.id]){descS().frags[BD.id]=1;G.frag=BD.id}
+ sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE){if(FOE.k==='boss'&&!descS().boss[BD.id])G.redeem=1;descS()[FOE.k][BD.id]=1}if(FOE&&FOE.k==='squire')descS().frags.f1=1;
+    {const dw=Object.keys(WFORGE).find(w=>WFORGE[w]===BD.id&&BD===BOSSES.find(b=>b.id===BD.id));if(dw&&!RUN&&!G.redeem&&Math.random()<DROP.p){const W=WPNS.find(w=>w.id===dw),had=SAVE.own.includes(dw),cur=wabOf(W),ab=rollAb(had?cur:null);if(!had){SAVE.own.push(dw);(SAVE.wr||(SAVE.wr={}))[dw]=ab}G.drop={w:dw,ab,had,cur}}}if(FOE&&FOE.k==='side'&&!descS().frags[BD.id]){descS().frags[BD.id]=1;G.frag=BD.id}
    G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
    if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
     if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}if(FOE&&(FOE.k==='gk'||FOE.k==='fin')&&STORY.dying[BD.id]){const d=$('dyl');d.textContent='“'+STORY.dying[BD.id]+'”';d.classList.add('on');setTimeout(()=>d.classList.remove('on'),2600)}else stampOn(BD.n.replace('The ','')+' felled',false);
@@ -4500,6 +4515,7 @@ function showEnd(won){
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'Hollowed';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
  $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
+ if(won&&G.drop){const d=G.drop,W=WPNS.find(w=>w.id===d.w),A=id=>WABIL.find(a=>a.id===id);$('est').innerHTML+=`<div class="drop"><small>Dropped</small><b>${W.n}</b><p>Carries <em>${A(d.ab).n}</em>: ${A(d.ab).d}</p>`+(d.had?`<p>Yours carries <em>${A(d.cur).n}</em>. Keep one.</p><div class="drow"><button class="btn" data-drop="keep">Keep ${A(d.cur).n}</button><button class="btn pri" data-drop="take">Take ${A(d.ab).n}</button></div>`:'<p>Added to the Armory.</p>')+'</div>'}
  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
  {let ln='';if(!won&&!(FOE&&FOE.k==='squire')){const fr=FOE?fragHas(descS()):[],pool=STORY.death.concat(fr.map(f=>f[3].split('. ')[0]+'.'));ln=pool[Math.floor(Math.random()*pool.length)]}$('eline').textContent=ln}
   if(RUN&&won&&RUN.i<5){e.hidden=true;showRest();return}

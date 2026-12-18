@@ -2,6 +2,39 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Weapon drops with random abilities (v0.81)
+**Decided**
+- Alonzo: "Build drops next", after Claude's proposal: a guaranteed first drop, a random ability rolled per weapon, and keep-or-swap on later drops.
+
+**Changed (gameplay)**
+- **Ability pool `WABIL`:**
+  - `w_crescent` Eclipse crescent
+  - `w_riposte` Riposte edge: +50% melee damage for 2 s after a parry (`G.rip`)
+  - `w_leech` Leech: +2 health per melee boss hit
+  - `w_slag` Slag pool: charged heavies leave burning slag, `lingerFire` plus `burnBoss(2.5)` if the boss is within reach
+  - `w_hemo` Deep wounds: bleed bursts ×1.5
+
+  All are learnable and slottable as in v0.80.
+- **Your copy:** each weapon carries one ability (`SAVE.wr[weapon]`, read through `wabOf`, default `wab`). `waOn(id)` is true for the held weapon's ability or a learned and slotted one (`G.wab`, built in `start`). It must live next to the combat code: placed at the top, it could not see `G` and crashed the first test.
+- **The First Smith's guaranteed hand-over** (first talk after the home boss is redeemed) now rolls a random ability and names it in the toast.
+- **Drops:** a later win (not the first redemption, not a trial, not the Pilgrimage) against a weapon's home boss (`WFORGE`) drops a copy with chance `DROP.p` (.3).
+  - If you don't own the weapon, it is added with the rolled ability.
+  - If you do, the roll is always different from yours, and the end screen's drop card (`.drop`) offers "Keep <yours>" or "Take <new>" (handled on `#est`).
+- **Armory:** an owned weapon's block reads "This one carries <ability>".
+
+**Checked**
+- 844×390, with Warden redeemed, Eclipse Edge carrying Leech, and `DROP.p` forced to 1:
+  - a melee hit healed 2
+  - the win dropped an Eclipse Edge with Riposte edge
+  - the card showed Keep Leech / Take Riposte edge, and Take swapped it and saved
+- 390×844: the card reads well under the stats.
+- The smith's hand-over rolled Deep wounds and said so.
+- No page errors. The test browser's save was restored.
+
+**Not checked**
+- Not seen on a phone.
+- Random rolls can give a poor fit (Deep wounds on a weapon without bleed). Weighting rolls per weapon is a possible next step.
+- Only the Eclipse Edge exists so far, so only the Warden drops anything.
 ## 2026-12-17 — Weapons teach abilities (v0.80)
 **Decided**
 - Alonzo on weapons: "You should be able to win them and they should be random abilities should be learned as well as well as upgrades".
