@@ -22,6 +22,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Music: made in code. The hub theme "kinda gives a lofi vibe" (liked); "Definitely needs a cathedral vibe for the shrine and more of a blacksmith sounds in the forge" (2026-12-17).
 - Look: 2D / HD-2D pixel art; 3D is retired ("i think we can scratch the 3d idea, i like this 2d/2d.5 vibe more", 2026-12-15).
 - Story text must follow the approved lore bible (`docs/LORE-BIBLE.md`, approved 2026-12-16).
+- Souls stay silent when the hero sits by the fire; v0.61's "no new dialogue" stands: "Keep them silent" (2026-12-17).
 - The First Smith is the Forgemaster's teacher (added to the lore bible), and his Branna line plays once her gatekeeper is beaten: "yes to all 3 questions" (2026-12-17).
 - Currency is "embers" ("Rename to embers", 2026-12-16).
 
