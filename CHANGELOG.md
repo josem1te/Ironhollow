@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 · v0.86 Demon King signature moves (gameplay change Alonzo asked for: "Start with the Demon King")
+- Alonzo felt many bosses fight alike. Claude checked every moveset: the Demon King had the fewest attacks (swipe, leap, dash, howl). Plan agreed: one enemy per pass, each approved before the next.
+- **Hellbrand** (`brand`): he roars and marks the hero with a spiked red ring for 3 s. Parrying any of his attacks before then breaks it ("Brand broken"). In the last 0.9 s the mark drops a 2.4-radius warning circle where the hero stands, so walking or rolling out also works; otherwise it bursts for 28. Never cast while a mark is already ticking.
+- **Rending combo** (`rend`): three quick swipes, then a held fourth blow (`rendx`: 1.45× tell, a wider and longer cone, 30 damage, parryable) and a long opening after it. Punishes dodging early.
+- His fight tip now mentions both. `DK_MOVES=false` removes them. Tag `pre-demon-moves`.
+- Tested at 844×390 and 390×844 with no errors: the mark shows, the warning circle drops, the burst took 21 through armour, a parry broke the mark, and the combo ran 3 swipes → held blow (23 through armour) → recovery. Not seen on a phone; damage and timing are first guesses.
+
 ## 2026-12-17 — §36 pass 2: combat readability (v0.85)
 **Decided**
 - Alonzo: the red damage numbers the hero takes stay red ("Keep them red", on the rules card).

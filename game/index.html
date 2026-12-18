@@ -3011,7 +3011,7 @@ const beast=(P2)=>{const FW=224,FH=208,K=mk(FW,FH),hx=116,hy=200;
  R.death=[draw(p({lean:-.2,ox:-5,cr:10,hy:8,ha:.4,jaw:8,ax:30,ay:-14,mane:-.2,glow:.4,t:1})),draw(p({lean:.35,cr:30,hy:20,ha:.8,jaw:6,ax:60,ay:-4,bx:40,by:-4,mane:-.3,glow:.2,t:2})),draw(p({lean:.8,cr:50,hy:24,ha:1,jaw:4,ax:70,ay:0,bx:50,by:0,mane:-.4,glow:0,t:3})),null];
  R.death[3]=(()=>{const g=draw(p({lean:.95,cr:58,hy:26,ha:1.1,jaw:3,ax:72,ay:0,bx:52,by:0,mane:-.4,glow:0,t:4}));dissolve(K,g,40,208,25);return g})();
  const post=O=>{K.smear(O.a_swipe[0],hx+24,hy-80,34,60,-1.8,.6,13)};
- const o=finishAll(K,R,post);return Object.assign(o,{FW,FH,PAL,ax:hx,ay:hy,fx:[1,.7,.4],arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl'}})};
+ const o=finishAll(K,R,post);return Object.assign(o,{FW,FH,PAL,ax:hx,ay:hy,fx:[1,.7,.4],arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl',brand:'howl',rendx:'swipe'}})};
 
 // ======================= wings (shared by Seraph and Wyrm) =======================
 // root, open angle (radians, 0 = straight back/out), span, fold 0..1
@@ -3197,7 +3197,7 @@ Object.assign(ART_BOSS.dragon,{arch:{bite:'bite',tail:'swipe',breath:'breath',st
 Object.assign(ART_BOSS.seraph,{arch:{swipe:'swipe',dash:'charge',nova:'cast',swords:'cast',avatar:'cast',ring:'cast',fly:'cast'},fx:[1,.35,.25]});
 Object.assign(ART_BOSS.wraith,{arch:{swipe:'swipe',burrow:'sink',dash:'charge',hands:'cast',souls:'cast',blink:'cast',ring:'cast',summon:'cast'},fx:[.5,1,.9]});
 Object.assign(ART_BOSS.warden,{arch:{slam:'slam',swipe:'swipe',charge:'charge',spikes:'cast',leap:'leap',orbs:'cast',ring:'cast'},fx:[1,.25,.3],wsc:.8});
-Object.assign(ART_BOSS.beast,{arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl'},fx:[1,.2,.15],wsc:.82});
+Object.assign(ART_BOSS.beast,{arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl',brand:'howl',rendx:'swipe'},fx:[1,.2,.15],wsc:.82});
 Object.assign(ART_BOSS.wraith,{wsc:.75});
 Object.assign(ART_BOSS.colossus,{arch:{slam:'slam',swipe:'swipe',charge:'charge',geyser:'cast',leap:'leap',fireballs:'cast',ring:'cast'},fx:[1,.55,.15],wsc:.85});
 // mini-bosses (Cast lineup only until chapters exist): one sheet, no phase 2. Not in BOSSES, so the war table, gate and Pilgrimage ignore them.
@@ -3862,7 +3862,7 @@ function dmgWall(w,n){w.hp-=n;if(w.hp<=0)breakWall(w);else{w.mat.color.multiplyS
 function parryWin(){return(G.ti===0?.3:G.ti===1?.24:.19)*(G.pwm||1)}
 function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.parry.t;if(t<.03||t>.03+parryWin())return false;
  const sx=src.x-p.pos.x,sz=src.z-p.pos.z;if(Math.abs(angDiff(p.face,Math.atan2(sx,sz)))>1.6)return false;
- p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
+ p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
  if(q){q.s='stag';q.t=2;q.parried=1;num(q.pos.x,2,q.pos.z,'Parried','crit')}
  else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,'Parried','crit big')}
  return true}
@@ -4037,13 +4037,15 @@ function hurt(n,from,big){
 function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*G.T.dmg));p.hp-=dmg;G.dtk+=dmg;p.hurt=.15;num(p.pos.x,2.2,p.pos.z,'-'+dmg,'burn');if(p.hp<=0){p.hp=0;lose()}}
 
 // ---------- boss AI
-const MV={
+const DK_MOVES=true;
+const MV={brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
  nova:{t:0,c:(d,r)=>d<r+3.6,w:2},swords:{t:0,c:()=>true,w:1.3},fly:{t:0,c:(d,r)=>d>r+1,w:1.3},avatar:{t:1,p2:1,c:()=>!(B.avT>0),w:1.4},
  bite:{t:0,c:(d,r,bh)=>!bh&&d<r+3.6,w:3},tail:{t:0,c:(d,r,bh)=>bh&&d<r+4.6,w:6},breath:{t:0,c:(d,r,bh)=>!bh&&d<r+12,w:2},storm:{t:0,c:()=>true,w:1.3},buffet:{t:0,c:(d,r)=>d<r+4,w:1.2},flyrun:{t:1,c:(d,r)=>d>r+3,w:1.3},warp:{t:1,c:(d,r)=>d>r+6,w:.9},
  slam:{t:0,c:(d,r)=>d<r+3.2,w:2.5},swipe:{t:0,c:(d,r)=>d<r+3.8,w:3},charge:{t:0,c:(d,r)=>d>r+2,w:2},dash:{t:0,c:(d,r)=>d>r+2,w:1.8},
  spikes:{t:0,c:(d,r)=>d>r+1,w:1.5},geyser:{t:0,c:(d,r)=>d>r+1,w:1.5},hands:{t:0,c:(d,r)=>d>r+1,w:1.4},
  leap:{t:1,c:(d,r)=>d>r+3,w:1.6},orbs:{t:1,c:(d,r)=>d>r+2.5,w:1.6},fireballs:{t:1,c:(d,r)=>d>r+2.5,w:1.6},souls:{t:0,c:(d,r)=>d>r+2,w:1.3},
  ring:{t:2,p2:1,c:()=>true,w:1.6},howl:{t:0,c:()=>!(B.frenzy>0),w:.9},summon:{t:1,c:()=>mins.filter(q=>!q.dead).length<2,w:1.3},blink:{t:1,c:(d,r)=>d>r+1.5,w:1.5},burrow:{t:0,c:(d,r)=>d>r+1.5,w:1.5}};
+if(DK_MOVES){const bk=BOSSES.find(b=>b.id==='beast');bk.moves.push('brand','rend');bk.tip+=' Parry him to break his brand, and wait out the last blow of his combo.'}
 // ---------- Choir of Two (v0.46): two knights in one fight. The game keeps one boss in B/BD/BMod; the partner lives in DUO.o
 // and runs through the same code by swapping in (duoX). The lead starts an attack, the partner answers with the same one
 // from her flank. When one falls, the survivor becomes B and enrages (phase-2 sheet: crimson light wings).
@@ -4101,13 +4103,30 @@ function footwork(b,dt,dx,dz,d,spd,mul){if(!FOOT.on||BD.id==='dragon'||b.fly||b.
  if(!b.sd)b.sd=Math.random()<.5?-1:1;b.sdT=(b.sdT||0)-dt;if(b.sdT<=0){b.sdT=FOOT.flipMin+Math.random()*FOOT.flipRnd;if(Math.random()<.45)b.sd=-b.sd}
  const nx=dx/(d||1),nz=dz/(d||1);let vx=-nz*b.sd,vz=nx*b.sd,s=FOOT.circle;if(d<b.r+FOOT.crowd){vx-=nx*1.4;vz-=nz*1.4;s=FOOT.back}
  const l=Math.hypot(vx,vz)||1,k=2.5*spd*s*mul*dt;b.pos.x+=vx/l*k;b.pos.z+=vz/l*k}
+// v0.86 the Demon King's Hellbrand: he marks the hero; the mark bursts 3 s later. Parrying any of his attacks first breaks it;
+// in the last .9 s the mark drops a warning circle where the hero stands, so walking or rolling out also works. DK_MOVES=false removes his new moves.
+let BRAND=null;
+function brandClear(){if(!BRAND)return;for(const o of [BRAND.m,BRAND.tel,BRAND.gl])if(o){S.remove(o);o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material)x.material.dispose()})}BRAND=null}
+function brandStart(){brandClear();const m=new THREE.Group(),mat=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,depthWrite:false,depthTest:false});
+ const r1=new THREE.Mesh(new THREE.RingGeometry(.62,.74,36).rotateX(-PI/2),mat(0xff2a2a));m.add(r1);
+ for(let i=0;i<6;i++){const a=i*PI/3,s=new THREE.Mesh(new THREE.PlaneGeometry(.12,.34).rotateX(-PI/2),mat(0xff5a3a));s.position.set(Math.sin(a)*.9,0,Math.cos(a)*.9);s.rotation.y=a;m.add(s)}
+ m.traverse(o=>{if(o.isMesh)o.renderOrder=19});m.position.set(P.pos.x,.06,P.pos.z);S.add(m);const gl=glow(0xff3a2a,.9,.9);S.add(gl);
+ BRAND={g:G,t:3,d:3,m,gl,tel:null,x:0,z:0};num(P.pos.x,3,P.pos.z,'Branded','crit');sfx('crack')}
+function brandBreak(){if(!BRAND)return;const x=P.pos.x,z=P.pos.z;burst(x,1,z,0xffe08a,16,5,.5);flash(x,1,z,0xffe08a,4,.25);num(x,3.4,z,'Brand broken','crit');brandClear()}
+function brandTick(dt){if(!BRAND)return;const br=BRAND;if(br.g!==G||!G||!G.run||P.dead){brandClear();return}br.t-=dt;
+ const fast=br.t<1.2?3:1;br.m.rotation.y+=dt*2*fast;const pu=.6+.4*Math.sin(G.t*(6+10*(1-br.t/br.d)));br.m.children.forEach(o=>o.material.opacity=.45+.45*pu);
+ if(!br.tel){br.m.position.set(P.pos.x,.06,P.pos.z);br.gl.position.set(P.pos.x,2.6,P.pos.z);
+  if(br.t<=.9){br.x=P.pos.x;br.z=P.pos.z;br.tel=mkTele('circle',2.4);br.tel.position.x=br.x;br.tel.position.z=br.z;sfx('crack')}}
+ else{const k=1-Math.max(0,br.t)/.9;for(const f of br.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));br.m.position.set(br.x,.06,br.z);br.gl.position.set(br.x,1.2+k,br.z)}
+ if(br.t<=0){const x=br.x,z=br.z;sfx('boom');shock(x,z,2.4,0xff3a2a,.35);flash(x,1,z,0xff3a2a,7,.3);burst(x,.6,z,0xff4a2a,26,7,.6);G.shake=Math.max(G.shake,.5);
+  if(P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<2.6)hurt(28,{x,z},true);brandClear()}}
 function pick(d,tele){if(B.twin&&DUO&&DUO.alive&&!DUO.o.dead&&DUO.o.s!=='stun'&&Math.random()<.9){B.t=.45;return}
  if(TUT&&TUT.i===3&&d<B.r+5){startMove('swipe',tele);B.t*=1.8;B.wt=B.t;B.glint=1;return}
- const T=G.T,b=B,opts=[];b.chained=false;
+ const T=G.T,b=B,opts=[];b.chained=false;b.rend=0;b.rc=0;
  const bh=Math.abs(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)))>1.7;if(b.avT>0)b.avT--;
  for(const k of BD.moves){const mv=MV[k];if(mv.t>T.tier||(mv.p2&&!b.p2)||!mv.c(d,b.r,bh))continue;let w=mv.w;if(b.last===k)w*=.3;for(let i=0;i<w*10;i++)opts.push(k)}
  if(!opts.length)opts.push(BD.id==='dragon'?(bh?'tail':'bite'):'swipe');
- startMove(opts[Math.random()*opts.length|0],tele);
+ {const mk=opts[Math.random()*opts.length|0];if(mk==='rend'){b.rend=1;b.rc=0;startMove('swipe',tele)}else startMove(mk,tele)}
 }
 function startMove(k,tele,quick){
  const b=B;b.last=b.atk=k;b.s='wind';const q=quick?.6:1,wr=BD.id==='wraith';
@@ -4121,6 +4140,8 @@ function startMove(k,tele,quick){
   b.ptR=R;b.tel=mkTele('multi',R,0,b.pts)}
  else if(k==='leap'){b.t=(BD.id==='beast'?.42:.55)*tele}
  else if(k==='howl'){b.t=.9*tele;b.tel=t0('circle',b.r+1.4)}
+ else if(k==='brand'){b.t=.8*tele}
+ else if(k==='rendx'){b.t=1.45*tele;b.tel=t0('cone',b.r+4.2,2.6)}
  else if(k==='summon'){b.t=.9*tele}
  else if(k==='orbs'||k==='fireballs'){b.t=.7*tele}
  else if(k==='nova'){b.t=.8*tele*q;b.tel=t0('circle',b.r+2.8)}
@@ -4155,8 +4176,15 @@ function exec(tele){
   if(Math.hypot(dx,dz)<R2+.4&&Math.abs(angDiff(b.face,Math.atan2(dx,dz)))<arc&&P.inv<=0){if(tryParry(b.pos))return;hurt(wr?17:20,b.pos,false)}
   if(!wr)walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z;if(Math.hypot(wx,wz)<R2+1.2&&Math.abs(angDiff(b.face,Math.atan2(wx,wz)))<arc)dmgWall(w,1)});
   if(BD.id==='colossus')for(let i=0;i<3;i++){const a=b.face+(i-1)*.7;pool(b.pos.x+Math.sin(a)*(b.r+2),b.pos.z+Math.cos(a)*(b.r+2),1.1,3)}
-  if(BD.id==='beast'||BD.id==='seraph'||BD.kit||BD.duo){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if((b.cn||0)<1+T.tier+(BD.kit?1:0)&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
+  if(BD.id==='beast'||BD.id==='seraph'||BD.kit||BD.duo){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if(b.rend){b.rc++;if(b.rc<3)startMove('swipe',tele,true);else{b.rend=0;b.rc=0;b.cn=0;startMove('rendx',tele)}}else if((b.cn||0)<1+T.tier+(BD.kit?1:0)&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
   else if(!b.chained&&(wr?Math.random()<.6:(T.combo&&Math.random()<.5))){b.chained=true;startMove(wr?'swipe':'slam',tele,true);b.chained=true}else{b.s='rec';b.t=.75*T.rec}
+ }else if(k==='rendx'){// v0.86 the Rending combo's fourth blow: held late, wide and heavy, then a long opening
+  const R2=b.r+4.2,arc=1.3;sfx('heavy');sfx('boom');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.8);shock(b.pos.x+Math.sin(b.face)*2,b.pos.z+Math.cos(b.face)*2,2.2,BMod.fx,.3);G.shake=Math.max(G.shake,.6);
+  {const nx=b.pos.x+Math.sin(b.face)*1.6,nz=b.pos.z+Math.cos(b.face)*1.6;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}}
+  const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z;if(Math.hypot(dx,dz)<R2+.4&&Math.abs(angDiff(b.face,Math.atan2(dx,dz)))<arc&&P.inv<=0){if(tryParry(b.pos))return;hurt(30,b.pos,true)}
+  walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z;if(Math.hypot(wx,wz)<R2+1.2&&Math.abs(angDiff(b.face,Math.atan2(wx,wz)))<arc)dmgWall(w,2)});
+  b.s='rec';b.t=1.15*T.rec;
+ }else if(k==='brand'){sfx('roar');flash(b.pos.x,3,b.pos.z,0xff3a2a,5,.25);if(!(BRAND&&BRAND.g===G)){burst(P.pos.x,1.2,P.pos.z,0xff3a2a,14,4,.5);brandStart()}b.s='rec';b.t=.45*T.rec;
  }else if(k==='spikes'||k==='geyser'||k==='hands'){
   sfx('crack');let hit=false;for(const q of b.pts){spikeAt(q.x,q.z);if(k==='geyser')pool(q.x,q.z,1.2,2.5);if(!hit&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<b.ptR+.1){hit=true;hurt(k==='geyser'?20:18,q,false)}
    if(k!=='hands')walls.slice().forEach(w=>{if(segD(q.x,q.z,w).d<b.ptR+WT)dmgWall(w,1)})}
@@ -4374,7 +4402,7 @@ function makeChandelier(){const g=new THREE.Group(),iron=M(0x2a2428,{metalness:.
 function upHazards(dt){
  const kind=['chandelier','erupt','hands',null,null,'bolt'][sel.b];
  if(G.ti>0&&kind&&G.t>6&&!P.dead){if(G.hzT==null)G.hzT=4;G.hzT-=dt;if(G.hzT<=0){G.hzT=(G.ti===2?5.5:9)+Math.random()*4;spawnHz(kind)}}
- for(let i=hzs.length-1;i>=0;i--){const z=hzs[i];z.t-=dt;const k=1-Math.max(0,z.t)/z.d;for(const f of z.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));for(const o of z.tel.userData.outs)o.material.opacity=.5+.4*Math.sin(G.t*16);
+ brandTick(dt);for(let i=hzs.length-1;i>=0;i--){const z=hzs[i];z.t-=dt;const k=1-Math.max(0,z.t)/z.d;for(const f of z.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));for(const o of z.tel.userData.outs)o.material.opacity=.5+.4*Math.sin(G.t*16);
   if(z.obj){z.obj.position.y=z.t>.4?11:Math.max(.2,11*(z.t/.4));z.obj.rotation.y+=dt*.6}
   if(z.t<=0){hzExec(z);S.remove(z.tel);z.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});hzs.splice(i,1)}}}
 function spawnHz(kind){
