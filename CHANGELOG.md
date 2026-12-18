@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 Â· v0.88 signature moves for the other five bosses (gameplay change Alonzo asked for: "Do the bosses")
+- Every main boss now has one attack of its own, built on delayed hazards (`hzs` entries with `go`), at most one at a time:
+- **Hollow Warden Â· Eclipse** (`eclipse`): his bell tolls and darkness closes over the floor for 2.6 s; only one lit circle near you stays safe. Outside it when the eclipse falls: 22.
+- **Magma Colossus Â· Slag lines** (`slagx`): three lines of molten slag pour across the floor one after another, through and either side of you, leaving lava pools (22 each).
+- **Pale Wraith Â· Crossings** (`cross`): three ghostly streaks cross the floor through you, each re-aimed as it appears (18 each). Standing still gets you hit by all three.
+- **Crimson Seraph Â· Judgment** (`judg`): seven pillars of light fall in a line from her through you and beyond, one after another (20).
+- **Storm Wyrm Â· Thunder rings** (`thring`): lightning strikes an outer ring around you, then an inner ring, then the centre (20). Each ring leaves one gap to slip through.
+- `BOSS_SIG=false` brings back v0.87. Tag `pre-boss-moves`.
+- Tested in each boss fight at 844Ã—390, and the Wyrm at 390Ã—844, with no errors: each move ran, hit a hero who stood still (Warden 17, Colossus 17, Wraith 42 for all three, Seraph 15, Wyrm 15 at Initiate after armour), and cleaned up. Not seen on a phone or in a full real fight; damage and timings are first guesses.
+- Test-only side effect: the local test browser's save took a Wraith death during testing (not the phone or the artifact).
+
 ## 2026-12-17 Â· v0.87 the six knights fight differently (gameplay change Alonzo asked for: "every one of them should get signature moves or at least have different fighting styles")
 - Each gatekeeper knight now has a style (speed, how long their combos run, how often they hold a swipe late) and a signature move. Their fight tip describes both.
 - **Aldric:** slower, shorter combos, often holds a swipe late. **Bell feint** (`kbell`): his bell rings and his blade glints early to bait the parry; the real blow lands about half a second later (24).

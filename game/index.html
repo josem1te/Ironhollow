@@ -3611,7 +3611,7 @@ function clearWorld(){
  for(const f of fxs){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose()}
  for(const q of parts){S.remove(q.m);q.m.material.dispose()}for(const n of nums)n.d.remove();
  if(stain){S.remove(stain.g);stain=null}if(B&&B.av){S.remove(B.av);B.av=null}
- for(const z of hzs){S.remove(z.tel);if(z.obj)S.remove(z.obj)}hzs=[];for(const q of mins)S.remove(q.o.g);mins=[];for(const q of bombs)S.remove(q.m);bombs=[];if(typeof doomMesh!=='undefined')doomMesh.visible=false;$('doomv').style.boxShadow='';
+ for(const z of hzs){S.remove(z.tel);if(z.obj)S.remove(z.obj);if(z.dark)S.remove(z.dark);if(z.lit)S.remove(z.lit)}hzs=[];for(const q of mins)S.remove(q.o.g);mins=[];for(const q of bombs)S.remove(q.m);bombs=[];if(typeof doomMesh!=='undefined')doomMesh.visible=false;$('doomv').style.boxShadow='';
  walls=[];orbs=[];rings=[];fxs=[];shots=[];parts=[];nums=[];pools=[];meteors=[];
 }
 function start(ti){
@@ -4046,7 +4046,7 @@ function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*
 
 // ---------- boss AI
 const DK_MOVES=true;
-const MV={kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
+const MV={eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
  nova:{t:0,c:(d,r)=>d<r+3.6,w:2},swords:{t:0,c:()=>true,w:1.3},fly:{t:0,c:(d,r)=>d>r+1,w:1.3},avatar:{t:1,p2:1,c:()=>!(B.avT>0),w:1.4},
  bite:{t:0,c:(d,r,bh)=>!bh&&d<r+3.6,w:3},tail:{t:0,c:(d,r,bh)=>bh&&d<r+4.6,w:6},breath:{t:0,c:(d,r,bh)=>!bh&&d<r+12,w:2},storm:{t:0,c:()=>true,w:1.3},buffet:{t:0,c:(d,r)=>d<r+4,w:1.2},flyrun:{t:1,c:(d,r)=>d>r+3,w:1.3},warp:{t:1,c:(d,r)=>d>r+6,w:.9},
  slam:{t:0,c:(d,r)=>d<r+3.2,w:2.5},swipe:{t:0,c:(d,r)=>d<r+3.8,w:3},charge:{t:0,c:(d,r)=>d>r+2,w:2},dash:{t:0,c:(d,r)=>d>r+2,w:1.8},
@@ -4150,6 +4150,7 @@ function startMove(k,tele,quick){
  else if(k==='leap'){b.t=(BD.id==='beast'?.42:.55)*tele}
  else if(k==='howl'){b.t=.9*tele;b.tel=t0('circle',b.r+1.4)}
  else if(k==='brand'){b.t=.8*tele}
+ else if(SIGB[k]){b.t=.85*tele}
  else if(k==='kbell'){b.t=1.15*tele;b.bait=.62*tele;b.tel=t0('cone',b.r+3,1.8)}
  else if(k==='kaxe'){b.t=.85*tele;b.tel=t0('line',.9,13)}
  else if(k==='kguard'){b.t=.35*tele}
@@ -4223,6 +4224,7 @@ function exec(tele){
   b.s='rec';b.t=.85*T.rec;
  }else if(k==='kbolt'){// v0.87 Fenwick: three lightning dashes, re-aimed each time
   b.s='act';b.dir.set(Math.sin(b.face),0,Math.cos(b.face));b.trav=0;b.hitP=false;b.trailT=0;sfx('thunder');flash(b.pos.x,2,b.pos.z,0x9ad8ff,OPTS.rf?3:6,.2);burst(b.pos.x,1.4,b.pos.z,0x9ad8ff,12,4,.4);
+ }else if(SIGB[k]){SIGB[k](b);b.s='rec';b.t=.95*T.rec;
  }else if(k==='brand'){sfx('roar');flash(b.pos.x,3,b.pos.z,0xff3a2a,5,.25);if(!(BRAND&&BRAND.g===G)){burst(P.pos.x,1.2,P.pos.z,0xff3a2a,14,4,.5);brandStart()}b.s='rec';b.t=.45*T.rec;
  }else if(k==='spikes'||k==='geyser'||k==='hands'){
   sfx('crack');let hit=false;for(const q of b.pts){spikeAt(q.x,q.z);if(k==='geyser')pool(q.x,q.z,1.2,2.5);if(!hit&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<b.ptR+.1){hit=true;hurt(k==='geyser'?20:18,q,false)}
@@ -4447,7 +4449,7 @@ function makeChandelier(){const g=new THREE.Group(),iron=M(0x2a2428,{metalness:.
 function upHazards(dt){
  const kind=['chandelier','erupt','hands',null,null,'bolt'][sel.b];
  if(G.ti>0&&kind&&G.t>6&&!P.dead){if(G.hzT==null)G.hzT=4;G.hzT-=dt;if(G.hzT<=0){G.hzT=(G.ti===2?5.5:9)+Math.random()*4;spawnHz(kind)}}
- brandTick(dt);for(let i=hzs.length-1;i>=0;i--){const z=hzs[i];z.t-=dt;const k=1-Math.max(0,z.t)/z.d;for(const f of z.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));for(const o of z.tel.userData.outs)o.material.opacity=.5+.4*Math.sin(G.t*16);
+ brandTick(dt);for(let i=hzs.length-1;i>=0;i--){const z=hzs[i];if(z.wait>0){z.wait-=dt;if(z.wait>0)continue;z.tel.visible=true;if(z.aim){z.tel.position.x=P.pos.x-Math.sin(z.ang)*z.len/2;z.tel.position.z=P.pos.z-Math.cos(z.ang)*z.len/2}}z.t-=dt;const k=1-Math.max(0,z.t)/z.d;for(const f of z.tel.userData.fills){if(z.tel.userData.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}if(z.dark)z.dark.material.opacity=.62*Math.min(1,k*1.4);for(const o of z.tel.userData.outs)o.material.opacity=.5+.4*Math.sin(G.t*16);
   if(z.obj){z.obj.position.y=z.t>.4?11:Math.max(.2,11*(z.t/.4));z.obj.rotation.y+=dt*.6}
   if(z.t<=0){hzExec(z);S.remove(z.tel);z.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});hzs.splice(i,1)}}}
 function spawnHz(kind){
@@ -4459,7 +4461,40 @@ function spawnHz(kind){
  const d=kind==='chandelier'?1.5:1.15;hzs.push({kind,pts,R,tel,obj,t:d,d});
 }
 function hazSpike(x,z,geo,mat,sc){for(let k=0;k<4;k++){const m=new THREE.Mesh(geo,mat);m.position.set(x+(Math.random()-.5)*1.2,0,z+(Math.random()-.5)*1.2);m.scale.set(sc,.01,sc);m.rotation.z=(Math.random()-.5)*.4;m.castShadow=true;S.add(m);fxs.push({m,t:0,d:.9,k:'spike',sy:sc})}}
+// v0.88 boss signature moves (Alonzo: every enemy should fight differently). BOSS_SIG=false brings back v0.87.
+// They use delayed hazards in hzs with their own go(): `wait` keeps one hidden until its turn (aim: re-aimed at the hero when it appears),
+// `dark` is the Warden's closing darkness. Each signature is at most one at a time (MV checks hzs for sig).
+const BOSS_SIG=true,SIGM={warden:'eclipse',colossus:'slagx',wraith:'cross',seraph:'judg',dragon:'thring'};
+function hzLine(ax,az,ang,len,w,d,wait,go,aim){const tel=mkTele('line',w,len);tel.position.x=ax;tel.position.z=az;tel.rotation.y=ang;tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts:[],R:w,tel,t:d,d,wait:wait||0,go,aim,ang,len,w})}
+function hzCirc(pts,R,d,wait,go,col){const tel=mkTele('multi',R,0,pts,col);tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts,R,tel,t:d,d,wait:wait||0,go})}
+function segHit(z,dmg){const ax=z.tel.position.x,az=z.tel.position.z,bx=ax+Math.sin(z.ang)*z.len,bz=az+Math.cos(z.ang)*z.len;if(!P.dead&&P.inv<=0&&segD(P.pos.x,P.pos.z,{ax,az,bx,bz}).d<z.w*.5+.35)hurt(dmg,{x:ax,z:az},true);return[ax,az,bx,bz]}
+const SIGB={
+ eclipse(b){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe
+  let x=P.pos.x,z=P.pos.z;for(let tr=0;tr<12;tr++){const a=Math.random()*PI*2,r=2.5+Math.random()*2;const nx=P.pos.x+Math.cos(a)*r,nz=P.pos.z+Math.sin(a)*r;if(onGround(nx,nz,1)){x=nx;z=nz;break}}
+  const R=2.6,dk=new THREE.Mesh(new THREE.RingGeometry(R,60,64).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x05030a,transparent:true,opacity:0,depthWrite:false,depthTest:false}));dk.position.set(x,.08,z);dk.renderOrder=18;S.add(dk);
+  const lit=glow(0xfff0c8,R*2.4,.5);lit.position.set(x,.3,z);S.add(lit);bellToll(.5);num(b.pos.x,5,b.pos.z,'Eclipse','crit');
+  hzCirc([{x,z}],R,2.6,0,q=>{S.remove(dk);dk.geometry.dispose();dk.material.dispose();S.remove(lit);sfx('boom');flash(x,1,z,0xfff0c8,6,.3);G.shake=Math.max(G.shake,.4);
+   if(!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)>R+.2){burst(P.pos.x,1,P.pos.z,0x2a1a3a,16,4,.6);hurt(22,{x:b.pos.x,z:b.pos.z},true)}},0xfff0c8);
+  hzs[hzs.length-1].dark=dk;hzs[hzs.length-1].lit=lit},
+ slagx(b){// Magma Colossus: three lines of slag pour across the floor, one after another
+  const ang=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)+PI/2,sx=Math.sin(ang),sz=Math.cos(ang),fx=Math.sin(ang-PI/2),fz=Math.cos(ang-PI/2);sfx('roar');
+  for(let i=0;i<3;i++){const o=(i-1)*2.6,cx=P.pos.x+fx*o,cz=P.pos.z+fz*o,L2=18;
+   hzLine(cx-sx*L2/2,cz-sz*L2/2,ang,L2,1.5,1.05,i*.4,z=>{sfx('fire');const [ax,az,bx,bz]=segHit(z,22);for(let j=0;j<=L2;j+=2){const x=ax+(bx-ax)*j/L2,y=az+(bz-az)*j/L2;if(onGround(x,y,0)){pool(x,y,1,3.5);burst(x,.4,y,0xff8a2a,3,3,.5)}}G.shake=Math.max(G.shake,.3)})}},
+ cross(b){// Pale Wraith: ghostly crossings through the hero, each re-aimed as it appears
+  sfx('whisper');for(let i=0;i<3;i++){const ang=Math.random()*PI*2,L2=18;
+   hzLine(P.pos.x-Math.sin(ang)*L2/2,P.pos.z-Math.cos(ang)*L2/2,ang,L2,1.4,.85,i*.6,z=>{sfx('whisper');const [ax,az,bx,bz]=segHit(z,18);for(let j=0;j<=L2;j+=1.5)burst(ax+(bx-ax)*j/L2,1.2,az+(bz-az)*j/L2,0x7ff0e0,2,3,.4)},true)}},
+ judg(b){// Crimson Seraph: pillars of judgment fall in a line from her through the hero and beyond
+  const ang=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z),d0=Math.hypot(P.pos.x-b.pos.x,P.pos.z-b.pos.z);sfx('holy');
+  for(let i=0;i<7;i++){const r=Math.max(2.2,d0-4.5)+i*1.9,x=b.pos.x+Math.sin(ang)*r,z=b.pos.z+Math.cos(ang)*r;if(!onGround(x,z,0))continue;
+   hzCirc([{x,z}],1.5,.75,i*.16,q=>{sfx('boom');flash(x,2,z,0xffe08a,5,.25);shock(x,z,1.6,0xffe08a,.25);burst(x,1,z,0xffe08a,10,5,.5);if(!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<1.6)hurt(20,{x,z},true)},0xffd070)}},
+ thring(b){// Storm Wyrm: lightning rings close in on the hero: outer ring, inner ring, then the centre
+  sfx('thunder');const cx=P.pos.x,cz=P.pos.z;
+  [[5.4,9,0],[3,6,.55],[0,1,1.1]].forEach(([r,n,w])=>{const pts=[],gap=n>1?Math.random()*n|0:-1;for(let i=0;i<n;i++){if(i===gap)continue;const a=i/n*PI*2+w,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(onGround(x,z,0))pts.push({x,z})}if(!pts.length)return;
+   hzCirc(pts,1.5,.9,w,z=>{sfx('thunder');let hit=false;for(const q of z.pts){bolt(q.x,q.z);if(!hit&&!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<1.6){hit=true;hurt(20,q,false)}}G.shake=Math.max(G.shake,.35)})})}
+};
+if(BOSS_SIG)BOSSES.forEach(bd=>{const k=SIGM[bd.id];if(k)bd.moves=bd.moves.concat(k)});
 function hzExec(z){
+ if(z.go){z.go(z);if(z.dark)S.remove(z.dark);if(z.lit)S.remove(z.lit);return}
  let hit=false;
  for(const q of z.pts){
   sfx(z.kind==='erupt'?'explode':z.kind==='hands'?'crack':z.kind==='bolt'?'thunder':'boom');if(z.kind==='chandelier'){flash(q.x,.8,q.z,0xffc060,5);shock(q.x,q.z,z.R+.4,0xffc060,.3);burst(q.x,.5,q.z,0xffc060,14,5,.5);burst(q.x,.3,q.z,0x2a2224,10,5,.6,true,.8,12);decal(q.x,q.z,z.R*.9,0x07050a,6,.6);G.shake=Math.max(G.shake,.5);if(z.obj){z.obj.rotation.z=.25;fxs.push({m:z.obj,t:0,d:4,k:'debris'})}}
