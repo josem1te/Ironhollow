@@ -387,7 +387,7 @@ const CAN_BUZZ=typeof navigator!=='undefined'&&typeof navigator.vibrate==='funct
 const buzz=p=>{if(!CAN_BUZZ||!OPTS.hap)return;try{navigator.vibrate(p)}catch(e){}};
 const isLook=id=>[HELMS,CAPES,PALS].some(L=>L.some(o=>o.id===id));
 const inhHave=o=>!o.inh||SAVE.own.includes(o.id);
-const owned=id=>id==='class'||!PRICE[id]||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
+const owned=id=>id==='class'||(typeof WFORGE!=='undefined'&&WFORGE[id]?SAVE.own.includes(id):!PRICE[id])||SAVE.own.includes(id)||(FREE_LOOK&&isLook(id));
 // weapon upgrades (v0.24, at the Forge): each weapon goes +0 to +5. A level costs embers and needs that many different bosses felled,
 // so power tracks progress instead of grinding the first boss. Damage goes through G.dm, like the Whetstone blessing.
 const UPG={max:5,dmg:.06,cost:[300,600,1000,1500,2200]};
@@ -479,9 +479,12 @@ const WPNS=[
  {id:'i_caspian',inh:'caspian',shape:'rapier',n:"Duelist's rapier",for:['vael'],t:'melee',d:"Caspian's. Light enough to answer before the question ends.",m:{dmg:.75,spd:.68,poise:.55,reach:.8,arc:.5,lunge:1.5},bleed:.5,s:'The fastest thrusts, long and narrow, light poise. Builds a little bleed.',look:{pal:{14:'#3a4058',15:'#8a94b0',16:'#d0d8ec',17:'#ffffff'},trail:[.8,.88,1]}},
  {id:'i_dain',inh:'dain',shape:'lantern',n:'Lantern greatsword',for:['vael'],t:'melee',d:"Dain's. Planted point-down for so long it learned to wait.",m:{dmg:1.12,spd:1.06,poise:1.25,reach:.25,arc:1.1,lunge:1},s:'A heavier, longer greatsword: +12% damage, more reach and poise, a little slower.',look:{pal:{14:'#14161e',15:'#3a3e4e',16:'#8a8a78',17:'#e8d08a'},trail:[1,.82,.45]}},
  {id:'i_elian',inh:'elian',shape:'choir',n:'Choir spear',for:['vael'],t:'melee',d:"Elian's. A crimson feather is still tied below the blade.",m:{dmg:.95,spd:.85,poise:.85,reach:1.3,arc:.6,lunge:1.6},bleed:.8,s:'Spear reach. Every thrust builds bleed, even uninfused.',look:{pal:{14:'#3a3434',15:'#a8a4a0',16:'#e8e4dc',17:'#ff4a5a'},trail:[.9,.15,.22],mist:0x5a0410}},
- {id:'i_fenwick',inh:'fenwick',shape:'curved',n:'Storm blade',for:['vael'],t:'melee',d:"Fenwick's. It never quite stops crackling.",m:{dmg:.95,spd:.9,poise:.9,reach:.1,arc:1.05,lunge:1.15},bleed:.8,bi:'storm',s:'10% faster swings. Every hit gathers storm charge, even uninfused.',look:{pal:{14:'#0c1222',15:'#2a3a6a',16:'#6a9ae0',17:'#d8ecff'},trail:[.45,.65,1]}}];
+ {id:'i_fenwick',inh:'fenwick',shape:'curved',n:'Storm blade',for:['vael'],t:'melee',d:"Fenwick's. It never quite stops crackling.",m:{dmg:.95,spd:.9,poise:.9,reach:.1,arc:1.05,lunge:1.15},bleed:.8,bi:'storm',s:'10% faster swings. Every hit gathers storm charge, even uninfused.',look:{pal:{14:'#0c1222',15:'#2a3a6a',16:'#6a9ae0',17:'#d8ecff'},trail:[.45,.65,1]}},
+  // v0.79 forged weapons (Alonzo's concepts in art/reference/weapons): always listed, owned only once the First Smith forges them (WFORGE: weapon -> the redeemed boss it comes from)
+  {id:'eclipse',shape:'eclipse',n:'Eclipse Edge',for:['vael'],t:'melee',d:'A black sun burns in the guard. The cracks in the blade never quite go dark.',m:{dmg:1,spd:1.05,poise:1.05,reach:.15,arc:1,lunge:1},s:'A greatsword, slightly slower. A charged heavy throws a dark crescent ahead of the swing.',look:{pal:{14:'#0b0712',15:'#2a1d3c',16:'#8a55d0',17:'#d9c4ff'},trail:[.6,.35,1],mist:0x3a1468}}];
+const WFORGE={eclipse:'warden'},EE_WAVE=true;
 const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
-const VAEL_WK=['rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir'],CHOP_WK=['axe','bell','twin'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
+const VAEL_WK=['eclipse','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir'],CHOP_WK=['axe','bell','twin'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses
 const INFS=[{id:'none',n:'Uninfused',col:'#9a9aa8',hex:0xffffff,d:'Your weapon as it was forged. Uses your class element.'},
@@ -2171,8 +2174,11 @@ function smithTick(R,L,dt,tt,hp){const song=MUS.cur&&MUS.cur.key==='forge'&&MUS.
  if(hp){const d=Math.hypot(hp.x-SMI.bw.x,hp.z-SMI.bw.z),nr=Math.max(0,1-d/4.5)*h,a=SPRU.amb.value;a.r*=1+nr*.5;a.g*=1+nr*.24;a.b*=1+nr*.05}
  // quench steam off the blade
  for(const o of SMI.st){if(o.l>=1){o.s.material.opacity=0;continue}if(o.j>0){o.j-=dt;continue}o.l=Math.min(1,o.l+dt/1.8);const y=o.l;o.s.position.copy(SMI.bp).addScaledVector(pr_,(Math.sin(o.ph)*.5)+Math.sin(tt*1.3+o.ph)*.2*y).addScaledVector(pu_,.1+y*1.5);o.s.scale.setScalar(.3+y*1);o.s.material.opacity=.16*Math.sin(PI*y)}}
-function smithTalk(){const D=descS(),br=!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
- SPK={s:SMI,ls:[l],i:0,c:0,smith:1};SMI.talk=1;P.moving=false;J.x=J.y=0;if(SMI.w)P.face=Math.atan2(SMI.w.x-P.pos.x,SMI.w.z-P.pos.z);
+const SMITH_GIVE={eclipse:['Your Warden went dark. I kept what was left of its light.','Here. An edge that remembers the eclipse.']};
+function smithTalk(){const D=descS(),fw=Object.keys(WFORGE).find(w=>(D.boss||{})[WFORGE[w]]&&!SAVE.own.includes(w)),br=!fw&&!!(D.gk||{}).branna&&!D.smB,l=br?'Branna. You dug too deep, girl. Sit.':'Steel remembers. So do I.';if(br){D.smB=1;saveS()}
+ // v0.79: the first talk after a boss is redeemed hands over the weapon forged from it
+ const ls=fw?SMITH_GIVE[fw].slice():[l];if(fw){SAVE.own.push(fw);saveS();toast((WPNS.find(w=>w.id===fw)||{}).n+' added to the Armory',3200)}
+ SPK={s:SMI,ls,i:0,c:0,smith:1};SMI.talk=1;P.moving=false;J.x=J.y=0;if(SMI.w)P.face=Math.atan2(SMI.w.x-P.pos.x,SMI.w.z-P.pos.z);
  $('hprompt').hidden=true;$('stn').textContent='The First Smith';$('std').hidden=true;$('stl').textContent='';$('stalk').hidden=false}
 function paintSpawn(to,from){if(!paintOn()||!PROOM[to])return null;const R=PROOM[to],s=R.sp[from]||R.sp.def,w=pW(R,s[0],s[1]);return {x:w.x,z:w.z,f:s[2]}}
 function paintTick(dt,tt){
@@ -2538,6 +2544,16 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI;
      let pu=3,pv=0;for(let u=5;u<=len;u+=2){const v=cv(u),w=u>len-6?1.6:3.2;S(pu,pv,u,v,w,SR,false);S(pu,pv+1.1,u,v+1.1*(w>2?1:.4),1,[17,17],false);pu=u;pv=v}
      for(const u of [9,17,25])if(u<len)Pt(u,cv(u)-1.8,17);
      setTip(g,at(4,0),at(len,cv(len)));return}
+    if(wk==='eclipse'){// v0.79 Eclipse Edge (Alonzo's concept): spiked black-sun pommel, thorned guard, an eclipse ring at the base of a broad black blade with violet cracks and pale edges
+     const len=(q.slen||34)+2;
+     S(-5,0,2,0,3,LR);for(const u of [-4,-1.5,1])Pt(u,.9,15);
+     blob(g,...at(-7.2,0),2.2,2.2,SR,false);Pt(-7.2,0,14);for(let k=0;k<6;k++){const an=k*PI/3,c=Math.cos(an),s=Math.sin(an);S(-7.2+c*2,s*2,-7.2+c*4,s*4,1,[16,16],false)}
+     S(2.5,-7,2.5,7,2,SR,false);S(2.5,-7,5.5,-9,1.2,SR,false);S(2.5,7,5.5,9,1.2,SR,false);S(1.5,-4,-.5,-6.5,1,SR,false);S(1.5,4,-.5,6.5,1,SR,false);Pt(5.8,-9.3,17);Pt(5.8,9.3,17);
+     Pl([[6,-3.6],[len-7,-3.2],[len+1,0],[len-7,3.2],[6,3.6]],[14,15,15,15]);
+     S(8,-3.2,len-7,-2.8,1,[17,17],false);S(len-7,-2.8,len+1,0,1,[17,17],false);S(8,3.2,len-7,2.8,1,[16,16],false);
+     for(let u=10,k=0;u<len-5;u+=2.5,k++){const v=Math.sin(u*.9+k)*1.6;Pt(u,v,16);if(k%2)Pt(u+1.2,v+(k%4?.8:-.8),16)}
+     blob(g,...at(6,0),3.4,3.4,[16,16],false);blob(g,...at(6,0),2.4,2.4,[14,14],false);Pt(6,-3.4,17);Pt(6,3.4,17);Pt(3.2,0,17);Pt(8.8,0,17);
+     setTip(g,at(6,0),at(len+1,0));return}
    sword()};
   const cape=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,t=P(-5,-19),t2=P(4,-18),bot=Math.min(78,hy+21-cl*7+capeLen());
    const x0=over?hx+9-cl*3:hx+3-cl*5,x1=over?hx-11-cl*14:hx-12-cl*15;
@@ -3649,10 +3665,10 @@ function drawAr(){
  const H=HEROES[sel.h],lk=LOOK[H.id];document.documentElement.style.setProperty('--hero',H.col);
  $('arTabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${arTab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
  const src={class:HEROES.map((h,i)=>({id:i,n:h.n,s:h.role,on:i===sel.h})),wpn:WPNS.filter(w=>w.for.includes(H.id)&&inhHave(w)),inf:INFS,helm:HELMS,cape:CAPES,pal:PALS.filter(inhHave),item:ITEMS}[arTab];
- $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${PRICE[o.id]} embers</small>`:''}</button>`}).join('');
+ $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${WFORGE[o.id]?'Forged by the First Smith':PRICE[o.id]+' embers'}</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p><button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button><button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`:'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p>${WFORGE[o.id]?`<p>The First Smith forges it once ${BOSSES.find(b=>b.id===WFORGE[o.id]).n} is redeemed.</p>`:`<button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button>`}<button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
  {const tr=['wpn','inf','helm','cape','pal'].filter(k=>!owned(lk[k]));let tg=$('arTry');if(!tg){tg=document.createElement('b');tg.id='arTry';$('arStage').appendChild(tg)}tg.hidden=!tr.length;tg.textContent=tr.length?'Trying on: '+tr.map(k=>({wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS}[k]).find(x=>x.id===lk[k]).n).join(', '):''}
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
@@ -3864,7 +3880,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   return}
  if(w==='sword'){sfx(a.kind==='light'&&a.step<3?'swing':'heavy');
   if(a.kind==='skill'){slash2(p.pos.x,p.pos.z,p.face,1,3.4,PI*2,c,.9);meleeHit(3.4,PI,26,15);shock(p.pos.x,p.pos.z,3.4,c,.3);burst(p.pos.x,.8,p.pos.z,c,16,5,.5);decal(p.pos.x,p.pos.z,3,0x3a0610,2.5,.45);burst(p.pos.x,.2,p.pos.z,0x8a7a70,10,4,.8,true,.6,6)}
-  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4)}
+  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(EE_WAVE&&curW().id==='eclipse'){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
   else{const st=a.step,r=st===3?3:2.6;slash2(p.pos.x,p.pos.z,p.face,.9,r+.2,st===3?1.6:2.2,st===3?c:0xb8a8b0,1);meleeHit(r,1.25,[17,19,32][st-1],[6,6,15][st-1]);if(st===3){burst(p.pos.x+fx*2,.2,p.pos.z+fz*2,0x8a7a70,8,3,.7,true,.5,6)}}
   return;
  }
@@ -3898,11 +3914,12 @@ function meleeB(reach,arc,dmg,poise){
  hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);
 }
 function shoot(from,ang,spd,dmg,poise,life,kind,o){
- const g=new THREE.Group(),c=HEROES[sel.h].hex,sc=o.sc||1;
+ const g=new THREE.Group(),c=o.c||HEROES[sel.h].hex,sc=o.sc||1;
+ if(kind==='eclipse'){const a=new THREE.Mesh(new THREE.TorusGeometry(1.5,.16,6,24,PI),new THREE.MeshBasicMaterial({color:0xa070ff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})),k=new THREE.Mesh(new THREE.TorusGeometry(1.32,.1,6,24,PI),new THREE.MeshBasicMaterial({color:0x0c0614,transparent:true,opacity:.9,depthWrite:false}));a.rotation.x=k.rotation.x=PI/2;g.add(a,k,glow(0x8a50ff,1.6,.7))}
  if(kind==='arrow'){g.add(new THREE.Mesh(shaftG,M(0x4a3020)),new THREE.Mesh(headG,new THREE.MeshBasicMaterial({color:c})));const gl=glow(c,.9,.9);gl.position.z=.4;g.add(gl)}
  else if(kind==='knife'){const k=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.4),M(0xc8c8d0,{metalness:.8,roughness:.2}));g.add(k);g.add(glow(0xffffff,.4,.7))}
  else if(kind==='ice'){const cr=new THREE.Mesh(iceG,iceM);cr.scale.set(.8,.8,2.6);g.add(cr);g.add(glow(c,1.3,.8))}
- else{g.add(glow(0xff3a0a,1.9,.9));g.add(glow(0xffa040,1.2,1));g.add(glow(0xffffff,.5,1))}
+ else if(kind!=='eclipse'){g.add(glow(0xff3a0a,1.9,.9));g.add(glow(0xffa040,1.2,1));g.add(glow(0xffffff,.5,1))}
  g.scale.setScalar(sc);g.position.set(from.x,1.1,from.z);g.rotation.y=ang;S.add(g);
  shots.push({m:g,ang,spd,dmg,poise,l:life,pierce:o.pierce,hit:false,home:o.home||0,aoe:o.aoe||0,burn:o.burn||0,c,kind,sc,trail:0});
 }
@@ -3917,6 +3934,7 @@ function upShots(dt){
   p.x+=Math.sin(s.ang)*s.spd*dt;p.z+=Math.cos(s.ang)*s.spd*dt;s.m.rotation.y=s.ang;s.l-=dt;
   s.trail-=dt;
   if(s.kind==='fire'){for(const ch of s.m.children)ch.scale.setScalar(ch.userData.s0||(ch.userData.s0=ch.scale.x));s.m.children.forEach(ch=>ch.scale.multiplyScalar(.85+Math.random()*.3));if(s.trail<=0){s.trail=.03;burst(p.x,p.y,p.z,Math.random()<.5?0xff6a1a:0xffb040,1,.8,.4*s.sc,false,.35,-2);if(Math.random()<.35)smoke(p.x,p.y,p.z,1,0x241a1a,.8*s.sc)}}
+  else if(s.kind==='eclipse'){s.m.scale.setScalar(s.sc*(1+(.5-s.l)*1.1));s.m.children[0].material.opacity=Math.min(.85,s.l*3);if(s.trail<=0){s.trail=.025;burst(p.x+(Math.random()-.5)*2,p.y,p.z+(Math.random()-.5)*2,Math.random()<.5?0x8a50ff:0x1a0c28,1,.4,.4,false,.3,0)}}
   else if(s.kind==='ice'){s.m.children[0].rotation.z+=dt*6;if(s.trail<=0){s.trail=.035;burst(p.x,p.y,p.z,0xcff4ff,1,.4,.5*s.sc,true,.4,0)}}
   else if(s.trail<=0){s.trail=.02;burst(p.x,p.y,p.z,s.c,1,.3,.35*s.sc,false,.22,0);if(s.sc>1&&Math.random()<.6)burst(p.x+(Math.random()-.5)*.5,p.y+(Math.random()-.5)*.5,p.z,0xffffff,1,.5,.3,false,.12,0)}
   let dead=s.l<=0||Math.hypot(p.x,p.z)>60;

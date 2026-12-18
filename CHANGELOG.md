@@ -2,6 +2,22 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — Eclipse Edge (v0.79)
+**Decided**
+- Alonzo sent four weapon concepts (Eclipse Edge, Pale Needle, Slag Cleaver, Widow's Kiss; kept in `art/reference/weapons/`) and said "Start Eclipse Edge". He did not answer Claude's three questions (First Smith forges them from redeemed bosses vs Armory purchase; which boss the Widow's Kiss belongs to; special abilities vs stats only), so v0.79 follows Claude's proposal and stays easy to change. Tagged `pre-eclipse-edge` first (local).
+
+**Changed (gameplay change on one new weapon)**
+- New Vael weapon `eclipse`, "Eclipse Edge", with its own drawing (`wk==='eclipse'` in `weapon()`: spiked black-sun pommel, thorned guard, eclipse ring at the base of a broad black blade with violet cracks and pale edges) and violet blade colours, trail and mist.
+- Stats: greatsword-like, 5% slower swings, +5% poise, a little more reach.
+- Its charged heavy also throws a dark crescent (`shoot(...,'eclipse')`: violet arc with a dark core, 16 u/s for 0.5 s, 22 damage before scaling, pierces). `EE_WAVE=false` turns the crescent off.
+- `WFORGE` (weapon → boss) marks forged weapons. They are always listed in the Armory but locked with "Forged by the First Smith"; there is no price, and Trial fight works. `owned` checks `SAVE.own` for them. The first talk with the First Smith after that boss is redeemed hands it over: two lines (`SMITH_GIVE`), the "added to the Armory" toast, then the Forge panel. Those take priority over the Branna line, which waits until the next talk.
+- The smith's two lines are new story text and need Alonzo's OK.
+
+**Checked**
+- 844×390: Armory shows the sword and the forge note. In a trial fight against the Warden, a charged heavy throws the crescent, which hits for 20. With a faked Warden redemption in the test browser, the smith gives the sword (save restored afterwards).
+- 390×844: Armory and fight show it.
+- No page errors. A clash with an existing `FORGED` flag (sprites loaded) was found and the table renamed `WFORGE`.
+- Not seen on a phone. The concept painting is not yet used as Armory card art.
 ## 2026-12-17 — Bleed numbers in blood (v0.78)
 **Decided**
 - Alonzo on pass 2: "Keep the phase 2 crimson and bleed trails" (on the rules card), and "Make the bleed ones look kinda like blood". Read as the bleed burst's numbers. Souls stay silent when you sit: "Keep them silent" (rules card). Whether ordinary hurt numbers stay red is still open.
