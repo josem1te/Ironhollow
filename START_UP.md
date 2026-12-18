@@ -3,7 +3,7 @@
 Last updated: 2026-12-17 (Exit)
 
 ## Waiting on me (Alonzo)
-- Push `main` to GitHub in GitHub Desktop (29 commits ahead after v0.75). (added 2026-12-17)
+- Push `main` to GitHub in GitHub Desktop: Alonzo pushed up to v0.72b on 2026-12-17; v0.73, v0.74 and v0.75 (3 commits) are still local. (updated 2026-12-17)
 - Play v0.69 with sound on the phone and say what to change: any boss fight into phase 2 and to the end (all six arenas are alive now), the Shrine organ, the Forge's anvil song, and the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 - A Cast gallery painting, so the last room can be painted too. (added 2026-12-17)
