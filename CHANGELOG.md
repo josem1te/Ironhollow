@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-17 — §36 pass 5: hero grounding (v0.75)
+**Decided**
+- Alonzo: "Start pass 5". Tagged `pre-pass-5` first (local, not pushed). The hero already had a contact shadow in painted rooms that stretches away from the nearest fire (v0.60), so the new part is the rim light.
+
+**Changed**
+- In painted rooms the hero's outline facing the nearest fire picks up a warm orange rim: the sprite shader checks whether the pixel one or two steps toward the light is empty and, if so, adds the light (stronger on brighter pixels). Direction comes from the camera axes and flips with the sprite; strength fades in within about 8 units of the fire and flickers with it. Off while kneeling at rest, and zero everywhere outside painted rooms, so fights look exactly as before. `HERO_RIM=false` turns it off.
+- First strength was too faint on Vael's dark armour; raised once.
+
+**Checked**
+- Great Hall by the bonfire (side-by-side crop with the rim on and off) and the Forge at 390×844; a gatekeeper fight shows rim strength 0. No page errors. Not seen on a phone.
 ## 2026-12-17 — §36 pass 4: no more hub rings (v0.74)
 **Decided**
 - Alonzo: "Start pass 4". Tagged `pre-pass-4` first (local, not pushed).

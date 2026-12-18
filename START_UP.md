@@ -3,7 +3,7 @@
 Last updated: 2026-12-17 (Exit)
 
 ## Waiting on me (Alonzo)
-- Push `main` to GitHub in GitHub Desktop (28 commits ahead after v0.74). (added 2026-12-17)
+- Push `main` to GitHub in GitHub Desktop (29 commits ahead after v0.75). (added 2026-12-17)
 - Play v0.69 with sound on the phone and say what to change: any boss fight into phase 2 and to the end (all six arenas are alive now), the Shrine organ, the Forge's anvil song, and the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 - A Cast gallery painting, so the last room can be painted too. (added 2026-12-17)
@@ -16,7 +16,7 @@ Last updated: 2026-12-17 (Exit)
 - Check sound with the iPhone on silent (FIRST-TASKS task 1, only testable on your phone). (added 2026-12-15)
 
 ## Current status
-- Version v0.74 on `main`; the Ironhollow artifact is updated to it. v0.74 (2026-12-17): pass 4 of the §36 list, hub floor rings replaced by warm lights. v0.73 (2026-12-17): pass 8 of Alonzo's §36 list (UI labels). v0.72b (2026-12-17): the First Smith relit to the Forge's furnace light, with a floor shadow. v0.72: a livelier, more arcade First Smith from Alonzo's recording. v0.71: the First Smith in the Forge. v0.70: a heavier, slower Forge song from Alonzo's recording. Before that: v0.67 Armory living layers, v0.68–v0.69 arena pass 1 on all six arenas.
+- Version v0.75 on `main`; the Ironhollow artifact is updated to it. v0.75 (2026-12-17): pass 5 of the §36 list, a warm rim light on the hero from the nearest room fire. v0.74 (2026-12-17): pass 4 of the §36 list, hub floor rings replaced by warm lights. v0.73 (2026-12-17): pass 8 of Alonzo's §36 list (UI labels). v0.72b (2026-12-17): the First Smith relit to the Forge's furnace light, with a floor shadow. v0.72: a livelier, more arcade First Smith from Alonzo's recording. v0.71: the First Smith in the Forge. v0.70: a heavier, slower Forge song from Alonzo's recording. Before that: v0.67 Armory living layers, v0.68–v0.69 arena pass 1 on all six arenas.
 - Arenas: pass 1 (life and fight reactions, no new art) is done for all six. Pass 2 would use Alonzo's painted arena art.
 - Sound: each painted room has its own background sound (v0.64). Music is made in code (v0.65–v0.66): a lofi-feeling hub theme in the Hall and Armory, a cathedral organ in the Shrine, a blacksmith's anvil song in the Forge (sparks on the beat), and a theme per boss that builds in phase 2.
 - Painted, living rooms: Great Hall (solid table and chairs, souls seated round the fire), Armory (glinting racks, glowing dais, ember-lit visors), Shrine (the Watcher angel), Forge (heartbeat furnace, bellows, ghost hammer). The Cast gallery is the last plain 3D room.
