@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 - v1.11 sprites sit at their feet' depth, round-table beacon (Alonzo: "making sure the weapons don't glitch through the floor"; and the review's round-table pointer)
+- Every hero, knight and boss sprite is a flat card facing the camera. Because the fight camera looks down, the card leans back, so its upper half (raised weapons, heads) sat up to about 2 units deeper than its feet. Raised floor stones (up to .15 high in the Molten Deep, Vale and Lantern Street) and anything just behind a character could cut into it. `FOOT_DEPTH` gives the whole card the depth of its feet, nudged .3 toward the camera. Characters still hide behind things in front of their feet, and the hero in front of or behind a boss sorts the same as before. Painted hub rooms (straight-on camera) are unchanged.
+- Checked first: no hero or boss art reaches more than 2 px below the feet, and the swing trails sit on the card, so the cut came from depth, not from the art.
+- `BEACON_ON`: until the Descent map has been opened once (`SAVE.tips.desc`), the round table glows and pulses over the table from anywhere in the hall.
+- Tested in the browser at 844x390 and 390x844: hall beacon on, then off after opening the map; Branna's fight with the hero in front of and behind her; no errors. Not checked on a phone, and Alonzo hasn't confirmed this is the cut he saw.
+- Tag before this pass: `pre-floor-clip`.
+
 ## 2026-12-18 - v1.10 landscape hub and Descent map (from Claude's play review; Alonzo: "Landscape hub and map")
 - Painted rooms in landscape zoom in to fill the screen width, capped so the hero stays under about a quarter of the screen height (`ROOM_BACK`). The Shrine and Forge, which were already closer, keep their framing and get dark side margins.
 - Each painting's left and right edges fade softly into black, so no room ends in a hard cut.
