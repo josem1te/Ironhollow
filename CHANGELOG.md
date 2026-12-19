@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · Correction: garbled characters
+- The v0.89 to v0.95 entries were written by scripts that PowerShell read in the wrong encoding, so some middle dots, multiplication signs and arrows came out garbled. Only those characters were repaired; no wording changed.
+
 ## 2026-12-18 · v0.95 off-hand weapon swap (Alonzo: "Do all of them", second batch)
 - **Armory:** the Weapon tab has a new **Off-hand** block under the forge level. It lists your other owned weapons for that hero (bought, forged or inherited) plus None. Pick one to carry it as your second weapon. It's saved with your look (`LOOK[hero].off`).
 - **Fights:** a **Swap** button (key X) appears only when an off-hand is set. It sits left of Kick in landscape and above Kick in portrait, out of the movement area. A swap switches main and off-hand at once, shows the new weapon's name, and immediately throws a light strike with it. Hits in the next 0.6 s do 30% more (the swap strike). The forge-level damage bonus follows the weapon in hand.
@@ -10,36 +13,36 @@ Append-only. Newest entry on top. Never edit a past entry; correct it with a new
 - `OFF_ON=false` removes it; `SWAP` holds mul 1.3 and win 0.6. Tag `pre-teach` covers v0.94 and v0.95.
 - Tested at 844×390 and 390×844 with no errors: the Armory listed Vael's other weapons and set the Headsman axe as off-hand; in a Warden fight Swap switched greatsword to axe, started a light attack, and a 20 hit did 25 in the swap window against 20 after it; the button showed only with an off-hand set. Swapping between weapon types with different sprites (the crossbow, Wren's daggers) wasn't tried. Not seen on a phone.
 
-## 2026-12-18 Â· v0.94 teaching, fight summary, new sounds (Alonzo: "Do all of them", first batch)
+## 2026-12-18 · v0.94 teaching, fight summary, new sounds (Alonzo: "Do all of them", first batch)
 - **Tutorial:** the Squire prologue now has 7 steps. Two are new: kick him once, then land a perfect parry (or three parries). The Dodge step also says that Dodge while standing still hops you back. The backstep already existed, so nothing new was built for it.
 - **One-time tips:** the first time fury fills, a longer toast explains it. The first time a boss grabs you, a toast says grabs can't be parried and to roll on the red flash. Both are saved in `SAVE.tips`, so they show once per save.
 - **Fight summary:** the end screen adds a line under the stats: damage taken, parries (and how many were perfect), kicks landed, times grabbed and fury used. It's for playtest tuning, so friends can screenshot it.
 - **Sounds:** new synth sounds `kick` (a boot thud), `fury` (rising when the meter fills), `furyGo` (when it fires) and `grab` (a crunch). These replace the reused hit and clang sounds.
-- Tag `pre-teach`. Tested at 844Ã—390 and 390Ã—844 with no errors: the tutorial moved from step 5 to 6 on a kick and from 6 to 7 on a perfect parry; `tipOnce` returned true then false; the summary line showed under the stats in both orientations. The new sounds were not heard, because the test browser has no audio. Not seen on a phone.
+- Tag `pre-teach`. Tested at 844×390 and 390×844 with no errors: the tutorial moved from step 5 to 6 on a kick and from 6 to 7 on a perfect parry; `tipOnce` returned true then false; the summary line showed under the stats in both orientations. The new sounds were not heard, because the test browser has no audio. Not seen on a phone.
 
-## 2026-12-18 Â· v0.93 fury meter, kick pose, grab struggle (gameplay change Alonzo asked for: "All of these")
+## 2026-12-18 · v0.93 fury meter, kick pose, grab struggle (gameplay change Alonzo asked for: "All of these")
 - **Fury meter:** a thin orange bar under stamina. Every hit on the boss adds 3, a parry 18, a perfect parry 30. After 3 s without adding to it, it drains at 12 a second.
 - When full the bar glows and the skill button reads **"fury"**. The next skill fires at once, even on cooldown (the cooldown isn't reset), and for 1.6 s all your hits do 50% more damage. "Fury" pops up with a red-orange burst.
 - **Kick pose:** every hero (Vael with every weapon, Wren, Isolde, Ashka) now has a real kick drawing: the front knee chambers, then the leg snaps straight out while they lean back. It replaces the sword swing pose from v0.90, and the Cast gallery shows it.
 - **Grab struggle:** while a boss holds you, the hero flickers between the two hurt frames instead of standing still.
 - `FURY_ON=false` removes the meter; `FURY` holds the numbers. Tag `pre-fury`.
-- Tested at 844Ã—390 and 390Ã—844 with no errors: all four heroes' sprites build with the new row; 34 hits filled the meter; with the skill on a 5 s cooldown, fury fired it and kept the cooldown; a 20 hit did 28 under fury against 19 without; 1 s idle after the hold drained 50 to 38; a perfect parry added 30. The bar glows and the button reads "fury"; no overlap with the flask pill. The kick pose was only seen small in a fight. Not seen on a phone.
+- Tested at 844×390 and 390×844 with no errors: all four heroes' sprites build with the new row; 34 hits filled the meter; with the skill on a 5 s cooldown, fury fired it and kept the cooldown; a 20 hit did 28 under fury against 19 without; 1 s idle after the hold drained 50 to 38; a perfect parry added 30. The bar glows and the button reads "fury"; no overlap with the flask pill. The kick pose was only seen small in a fight. Not seen on a phone.
 
-## 2026-12-18 Â· v0.92 boss grabs (gameplay change Alonzo asked for: "Build boss grabs")
+## 2026-12-18 · v0.92 boss grabs (gameplay change Alonzo asked for: "Build boss grabs")
 - The **Demon King** and **Magma Colossus** have a grab. A **red glint** and a "!" flash at the boss's chest warn of it, with a slightly longer wind-up than their other moves.
 - The boss lunges up to 2.4 steps. If you're in reach and not rolling, you're **grabbed**: held in front of him, burned twice, then thrown hard. Demon King: 4 + 4 burn, then 26. Colossus: 5 + 5, then 30 (before tier and armour scaling).
 - **A grab can't be parried.** Rolling through it (or being out of reach) is the only answer. Both bosses' fight tips now say so.
 - `GRAB_ON=false` removes it; `GRAB` holds the damage and colours, `dur` 1 s. Tag `pre-grabs`.
-- Tested at 844Ã—390 and 390Ã—844 with no errors: standing still got grabbed (26 lost on the Demon King, 31 on the Colossus after scaling); rolling escaped (0 lost); parrying did not stop it. Glint and "Grabbed" seen on screen. Not seen on a phone.
+- Tested at 844×390 and 390×844 with no errors: standing still got grabbed (26 lost on the Demon King, 31 on the Colossus after scaling); rolling escaped (0 lost); parrying did not stop it. Glint and "Grabbed" seen on screen. Not seen on a phone.
 
-## 2026-12-18 Â· v0.91 perfect parry (gameplay change Alonzo asked for: "Perfect parry")
+## 2026-12-18 · v0.91 perfect parry (gameplay change Alonzo asked for: "Perfect parry")
 - A parry that lands in the first 0.08 s of the parry window is a **perfect parry**: "Perfect parry" text, a bigger gold flash with two gold rings, a longer slow-motion moment and a phone buzz.
 - Rewards: the boss is stunned 1 s longer (3.4 s instead of 2.4), stamina refills completely, and up to 8% of your max health comes back from your rally (the orange part of the health bar). Minions stagger 3 s instead of 2.
 - A normal parry is unchanged, and the riposte (visceral attack) works after both.
 - `PP_ON=false` removes it; `PP` holds win .08, stun 1, heal .08. Tag `pre-perfect-parry`.
-- Tested at 844Ã—390 and 390Ã—844 with no errors: perfect parry on the Warden stunned 3.4 s, refilled stamina 20 â†’ 100 and gave +9 health (rally 30 â†’ 21); a late parry stunned 2.4 s with nothing extra; a perfect parry on a shade staggered it 3 s. The gold rings were not seen moving, since the test pane only draws frames during screenshots. Not seen on a phone.
+- Tested at 844×390 and 390×844 with no errors: perfect parry on the Warden stunned 3.4 s, refilled stamina 20 → 100 and gave +9 health (rally 30 → 21); a late parry stunned 2.4 s with nothing extra; a perfect parry on a shade staggered it 3 s. The gold rings were not seen moving, since the test pane only draws frames during screenshots. Not seen on a phone.
 
-## 2026-12-18 Â· v0.90 kick and ledges (gameplay change Alonzo asked for: "Kick and ledges", from a combat reel he sent)
+## 2026-12-18 · v0.90 kick and ledges (gameplay change Alonzo asked for: "Kick and ledges", from a combat reel he sent)
 - New **Kick** button above Parry (key G). Costs 16 stamina, a short shove in front of you.
 - **Minions** (hounds, shades) fly back hard; kicked off the floor, they fall into the pit ("Fell"). This reuses the existing fall when knockback carries a minion off the ground.
 - **Knights and the Choir** are pushed back 1.6 steps. If that would push them off the floor, they stop at the edge and **teeter**: stunned for 1.8 s ("Teetering"), open to punishment. Bosses never fall.
@@ -47,29 +50,29 @@ Append-only. Newest entry on top. Never edit a past entry; correct it with a new
 - Big bosses only flinch (4 damage, a little poise).
 - The hero's pose reuses the third sword swing frame; there is no kick drawing yet.
 - `KICK_ON=false` removes it; `KICK` holds knockback 24, push 1.6, teeter 1.8. Tag `pre-kick`.
-- Tested at 844Ã—390 and 390Ã—844 with no errors: open-floor push moved the Squire 1.6 (5 damage); at the edge he teetered (stun 1.8); a kick into an En garde stunned instead of countering; a hound kicked at the edge fell. The button doesn't overlap Parry, Wall or Skill. Not seen on a phone.
+- Tested at 844×390 and 390×844 with no errors: open-floor push moved the Squire 1.6 (5 damage); at the edge he teetered (stun 1.8); a kick into an En garde stunned instead of countering; a hound kicked at the edge fell. The button doesn't overlap Parry, Wall or Skill. Not seen on a phone.
 
-## 2026-12-17 Â· v0.89 side bosses and the Oath get signature moves (gameplay change Alonzo asked for: "Yes, do them")
-- **Candle Acolyte Â· Vigil** (`vigil`): six candle flames flare one after another in a ring around you, then a seventh on where you stand (16 each, leaves brief fire).
-- **Toll Collector Â· Chain** (`chainx`): he flings his hammer out along a line on its chain (18) and drags it back along the same line (12). First version did 22 + 16; with chapter scaling a hero who stood in both took 53, so it was trimmed.
-- **Choir of Two Â· Duet** (`duet`): both knights level their spears at you; the two thrusts cross where you stand (20 each). Only one is cast even though the partner mirrors the lead's moves.
+## 2026-12-17 · v0.89 side bosses and the Oath get signature moves (gameplay change Alonzo asked for: "Yes, do them")
+- **Candle Acolyte · Vigil** (`vigil`): six candle flames flare one after another in a ring around you, then a seventh on where you stand (16 each, leaves brief fire).
+- **Toll Collector · Chain** (`chainx`): he flings his hammer out along a line on its chain (18) and drags it back along the same line (12). First version did 22 + 16; with chapter scaling a hero who stood in both took 53, so it was trimmed.
+- **Choir of Two · Duet** (`duet`): both knights level their spears at you; the two thrusts cross where you stand (20 each). Only one is cast even though the partner mirrors the lead's moves.
 - **The Oath Unbroken:** it "fights the way you were taught", so it now also uses Aldric's bell feint, Elian's long thrust, Fenwick's lightning dashes and the Warden's eclipse.
 - The Squire prologue is unchanged (it is the tutorial). Slag Hound, Gravedigger and Kite Knight still have no fight.
 - `SIDE_SIG=false` brings back v0.88. Tag `pre-side-moves`.
-- Tested at 844Ã—390 and 390Ã—844 with no errors: each move ran and hit a hero who stood still (Acolyte 18, Toll 53 before the trim, Choir 24, Oath eclipse 36, bell 39, thrust 39 with the finale's damage boost). Test save restored afterwards. Not seen on a phone.
+- Tested at 844×390 and 390×844 with no errors: each move ran and hit a hero who stood still (Acolyte 18, Toll 53 before the trim, Choir 24, Oath eclipse 36, bell 39, thrust 39 with the finale's damage boost). Test save restored afterwards. Not seen on a phone.
 
-## 2026-12-17 Â· v0.88 signature moves for the other five bosses (gameplay change Alonzo asked for: "Do the bosses")
+## 2026-12-17 · v0.88 signature moves for the other five bosses (gameplay change Alonzo asked for: "Do the bosses")
 - Every main boss now has one attack of its own, built on delayed hazards (`hzs` entries with `go`), at most one at a time:
-- **Hollow Warden Â· Eclipse** (`eclipse`): his bell tolls and darkness closes over the floor for 2.6 s; only one lit circle near you stays safe. Outside it when the eclipse falls: 22.
-- **Magma Colossus Â· Slag lines** (`slagx`): three lines of molten slag pour across the floor one after another, through and either side of you, leaving lava pools (22 each).
-- **Pale Wraith Â· Crossings** (`cross`): three ghostly streaks cross the floor through you, each re-aimed as it appears (18 each). Standing still gets you hit by all three.
-- **Crimson Seraph Â· Judgment** (`judg`): seven pillars of light fall in a line from her through you and beyond, one after another (20).
-- **Storm Wyrm Â· Thunder rings** (`thring`): lightning strikes an outer ring around you, then an inner ring, then the centre (20). Each ring leaves one gap to slip through.
+- **Hollow Warden · Eclipse** (`eclipse`): his bell tolls and darkness closes over the floor for 2.6 s; only one lit circle near you stays safe. Outside it when the eclipse falls: 22.
+- **Magma Colossus · Slag lines** (`slagx`): three lines of molten slag pour across the floor one after another, through and either side of you, leaving lava pools (22 each).
+- **Pale Wraith · Crossings** (`cross`): three ghostly streaks cross the floor through you, each re-aimed as it appears (18 each). Standing still gets you hit by all three.
+- **Crimson Seraph · Judgment** (`judg`): seven pillars of light fall in a line from her through you and beyond, one after another (20).
+- **Storm Wyrm · Thunder rings** (`thring`): lightning strikes an outer ring around you, then an inner ring, then the centre (20). Each ring leaves one gap to slip through.
 - `BOSS_SIG=false` brings back v0.87. Tag `pre-boss-moves`.
-- Tested in each boss fight at 844Ã—390, and the Wyrm at 390Ã—844, with no errors: each move ran, hit a hero who stood still (Warden 17, Colossus 17, Wraith 42 for all three, Seraph 15, Wyrm 15 at Initiate after armour), and cleaned up. Not seen on a phone or in a full real fight; damage and timings are first guesses.
+- Tested in each boss fight at 844×390, and the Wyrm at 390×844, with no errors: each move ran, hit a hero who stood still (Warden 17, Colossus 17, Wraith 42 for all three, Seraph 15, Wyrm 15 at Initiate after armour), and cleaned up. Not seen on a phone or in a full real fight; damage and timings are first guesses.
 - Test-only side effect: the local test browser's save took a Wraith death during testing (not the phone or the artifact).
 
-## 2026-12-17 Â· v0.87 the six knights fight differently (gameplay change Alonzo asked for: "every one of them should get signature moves or at least have different fighting styles")
+## 2026-12-17 · v0.87 the six knights fight differently (gameplay change Alonzo asked for: "every one of them should get signature moves or at least have different fighting styles")
 - Each gatekeeper knight now has a style (speed, how long their combos run, how often they hold a swipe late) and a signature move. Their fight tip describes both.
 - **Aldric:** slower, shorter combos, often holds a swipe late. **Bell feint** (`kbell`): his bell rings and his blade glints early to bait the parry; the real blow lands about half a second later (24).
 - **Branna:** fastest of the early knights, longer combos. **Ember axe** (`kaxe`): a burning axe skips 13 units along the floor, leaving fire (20).
@@ -78,7 +81,7 @@ Append-only. Newest entry on top. Never edit a past entry; correct it with a new
 - **Elian:** shorter combos. **Long thrust** (`kthrust`): a spear thrust about 8 units long, only from range, parryable (24).
 - **Fenwick:** fastest knight. **Lightning dashes** (`kbolt`): three short dashes, re-aimed at you each time (18 each), then a long rest.
 - `KN_STYLE=false` brings back v0.86. Tag `pre-knight-moves`. Numbers above are before chapter scaling.
-- Tested in a knight fight at 844Ã—390 and 390Ã—844 with no errors: each move ran and hit (bell 28, axe 23, flare 16 then a dash, thrust 28, three dashes then a rest, at chapter-1 scaling), and a 40-damage hit into Caspian's guard did 8 and started his counter. Not seen on a phone or in a full real fight; numbers are first guesses.
+- Tested in a knight fight at 844×390 and 390×844 with no errors: each move ran and hit (bell 28, axe 23, flare 16 then a dash, thrust 28, three dashes then a rest, at chapter-1 scaling), and a 40-damage hit into Caspian's guard did 8 and started his counter. Not seen on a phone or in a full real fight; numbers are first guesses.
 - Next: signature moves for the Warden, Colossus, Wraith, Seraph and Storm Wyrm.
 
 ## 2026-12-17 · v0.86 Demon King signature moves (gameplay change Alonzo asked for: "Start with the Demon King")
