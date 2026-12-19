@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 - v1.05 knight statues in the Cast gallery
+- Alonzo: the sheeted figures should uncover as each gatekeeper is beaten.
+- The painting has four sheeted figures (not five, as reported earlier). They are now Aldric, Branna, Caspian and Dain (left to right). The sheets were painted out of a cleaned copy of the room (`cast-gallery-room-clean.webp`); `hub_cast_ks.webp` holds the original sheets, drawn over each statue until that knight is beaten, then slid off with a toast.
+- Each statue is the knight's soul idle frame turned to dark stone (`CSD/CSM/CSL` ramp, stretched per frame). Plaques show the knight's dying line; tapping opens the Cast lineup on their soul.
+- Elian and Fenwick have no place yet (question to Alonzo). `KSTAT_ON=false` removes the knight statues. Tag `pre-knight-statues`.
 ## 2026-12-18 · v1.04 painted Cast gallery (§36 pass 1, from Alonzo's room painting)
 - Alonzo sent the Cast gallery painting (saved as `art/reference/cast-gallery-room-concept.webp`). It is now the room, like the other four painted rooms: `hubpaint.py cast` copies it to `game/hub_cast.webp` and cuts the walk-behind props (the empty plinth in the middle and the two candle stands at the front left).
 - **Statues by save state:** the six painted statues are the six main bosses (left to right: Hollow Warden, Magma Colossus, Pale Wraith, Storm Wyrm, Crimson Seraph, Demon King; knight statues for the human bosses, monster statues for the beasts). Until a boss is beaten, a dust sheet cut from the painting (`hub_cast_sheet.webp`) covers its statue and candles, and its plaque prompt reads "A covered statue / Its plaque is blank". Once beaten, the sheet is gone, its candles flicker, and the plaque gives the boss's name and title. The first visit after a win plays the sheet sliding off with a toast ("The Hollow Warden's statue is uncovered."); seen reveals are kept in `SAVE.cs`.

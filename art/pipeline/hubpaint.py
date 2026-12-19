@@ -82,7 +82,8 @@ ROOMS = {
     }),
     # v1.04: Alonzo's Cast gallery painting. The statues stand against the walls, so the hero only passes behind the
     # empty plinth in the middle and the two candle stands at the front left.
-    'cast': ('cast-gallery-room-concept.webp', {
+    # v1.05: from the cleaned painting (clean_rooms.py cast), with the four dust-sheeted figures painted out
+    'cast': ('cast-gallery-room-clean.webp', {
         'plinth': ([(808,1205),(880,1168),(952,1203),(952,1262),(880,1298),(808,1265)], (880,1255)),
         'stand1': ([(38,1150),(55,1128),(85,1128),(98,1150),(98,1188),(68,1200),(38,1188)], (68,1192)),
         'stand2': ([(115,1195),(140,1170),(175,1172),(186,1200),(186,1245),(150,1262),(115,1245)], (150,1255)),
@@ -141,4 +142,14 @@ if 'cast' in want:
     m = m.filter(ImageFilter.GaussianBlur(1.2))
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.paste(im, (0, 0), m)
     sh.crop((246, 736, 356, 952)).save(os.path.join(GAME, 'hub_cast_sheet.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
+    # v1.05: the four painted sheets themselves, in place, drawn over the cleaned painting until each knight is beaten
+    KS = [[(296,736),(308,742),(316,762),(324,785),(332,830),(339,880),(347,920),(355,944),(300,951),(247,944),(250,915),(255,870),(259,820),(265,785),(275,760),(285,740)],
+          [(560,572),(576,574),(590,600),(602,640),(614,700),(627,750),(632,792),(575,802),(518,794),(520,750),(528,700),(536,640),(546,600)],
+          [(700,498),(713,500),(726,514),(734,545),(740,600),(746,650),(750,700),(752,740),(700,748),(678,743),(678,690),(664,650),(666,600),(672,545),(684,510)],
+          [(1045,733),(1060,735),(1070,760),(1080,800),(1090,850),(1100,900),(1110,946),(1060,957),(1010,950),(1018,900),(1026,850),(1031,800),(1036,760)]]
+    m = Image.new('L', im.size, 0); dk = ImageDraw.Draw(m)
+    for p in KS: dk.polygon(p, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(1.2))
+    ks = Image.new('RGBA', im.size, (0, 0, 0, 0)); ks.paste(im, (0, 0), m)
+    ks.crop((240, 525, 1120, 965)).save(os.path.join(GAME, 'hub_cast_ks.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
 print(json.dumps(out))

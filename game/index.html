@@ -1812,17 +1812,22 @@ const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
 const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
-const CAST_PAINT=true;// v1.04 painted Cast gallery, see CSTAT
-for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp'].concat(CAST_PAINT?['hub_cast.webp','hub_cast_fg.webp','hub_cast_sheet.webp']:[])){const im=new Image();im.src=f}
+const CAST_PAINT=true,KSTAT_ON=true;// v1.05 painted Cast gallery, see CSTAT
+for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp'].concat(CAST_PAINT?['hub_cast.webp','hub_cast_fg.webp','hub_cast_sheet.webp','hub_cast_ks.webp']:[])){const im=new Image();im.src=f}
 const STOOL_MAP=true,SIT_ZOOM=.16;
-// v1.04 painted Cast gallery (Alonzo's painting). Each of the six painted statues is one main boss. Until that boss is
+// v1.05 painted Cast gallery (Alonzo's painting). Each of the six painted statues is one main boss. Until that boss is
 // beaten a dust sheet (cut from the painting: hub_cast_sheet.webp) covers the statue and its candles; once beaten the
 // sheet is gone, its candles burn and its plaque (the prompt) names it and opens the Cast lineup on it. The state is
 // read from the save while the hero is in the room, so nothing is repainted. The empty plinth in the middle opens the
 // lineup as before. The five sheeted figures in the painting stay as they are. CAST_PAINT=false brings back the built room.
 const CSTAT=[{b:'warden',r:[40,775,180,1085],f:[110,1085],p:[240,1135],li:7},{b:'colossus',r:[320,595,520,900],f:[420,900],p:[450,1000],li:8},
  {b:'wraith',r:[722,575,862,835],f:[792,835],p:[760,900],li:-1},{b:'dragon',r:[850,590,1040,900],f:[945,900],p:[930,990],li:9},
- {b:'seraph',r:[1090,770,1240,1045],f:[1165,1045],p:[1150,1115],li:10},{b:'beast',r:[1212,720,1360,1112],f:[1286,1112],p:[1270,1195],li:11}];
+ {b:'seraph',r:[1090,770,1240,1045],f:[1165,1045],p:[1150,1115],li:10},{b:'beast',r:[1212,720,1360,1112],f:[1286,1112],p:[1270,1195],li:11}].concat(KSTAT_ON?[
+ // v1.05: the four painted dust-sheeted figures are gatekeepers, in chapter order (the painting has four, Elian and Fenwick have no place yet).
+ // The room is the cleaned painting with those sheets painted out (clean_rooms.py cast); hub_cast_ks.webp draws them back in place until the
+ // knight is beaten, then a stone statue made from the knight's painted soul (soul_<id>.png, idle frame) stands there.
+ {k:'aldric',r:[246,732,358,954],f:[300,950],p:[330,1065],li:-1},{k:'branna',r:[516,570,634,804],f:[575,800],p:[580,925],li:-1},
+ {k:'caspian',r:[662,496,754,750],f:[712,745],p:[690,885],li:-1},{k:'dain',r:[1008,731,1112,959],f:[1060,955],p:[1080,1075],li:-1}]:[]);
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1550,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
@@ -1973,7 +1978,7 @@ const LIVE={
    dust:30,dustR:[250,1100,950,1450],dustC:[1,.85,.65],
    armory:{gl:[{i:13,f:[300,1180],r:2.6},{i:14,f:[220,1250],r:2.4},{i:15,f:[980,1030],r:2.4},{i:16,f:[900,1290],r:2},{i:17,f:[520,1000],r:2.2},{i:18,f:[860,990],r:2.2}],
     rune:{i:19,f:[690,1170]},visor:[[365,767,990],[490,723,930],[610,676,890],[771,670,890],[864,754,900]]}},
-  // v1.04 Cast gallery: banners sway, the stained glass breathes, sconce and stand candles flicker, incense from the
+  // v1.05 Cast gallery: banners sway, the stained glass breathes, sconce and stand candles flicker, incense from the
   // burner by the door. The statue candles (lights 7-11) burn only once their statue is uncovered (castTick).
   cast:{
    sway:[[25,640,95,800,7,1,0,0],[262,488,330,720,8,.9,1.7,0],[615,290,672,545,7,1.1,3.1,0],[708,290,775,545,7,.95,4.4,0],[1048,478,1108,722,8,1.05,.9,0],[1252,598,1312,770,7,.9,2.5,0],
@@ -2161,25 +2166,39 @@ function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.
  // a far bell, now and then
  LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;bellToll(.16)}}
 // v0.67 the Armory's life: glints on the racks, the dais circle, ember light behind the empty visors
-function castBuild(R,L){const C=L.cast,tx=new THREE.TextureLoader().load('hub_cast_sheet.webp'),q=R.g.children[0].quaternion;C.t=0;
- C.s=CSTAT.map((s,i)=>{const [x0,y0,x1,y1]=s.r,w=(x1-x0)*1.08,h=(y1-y0)*1.04,cx=(x0+x1)/2,cy=y1+4-h/2,
-  m=new THREE.Mesh(new THREE.PlaneGeometry(w/R.k,h/R.k),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,fog:false,color:0xd8d0cc}));m.quaternion.copy(q);
-  const f=pW(R,s.f[0],s.f[1]);m.position.set(f.x,0,f.z).addScaledVector(pr_,(cx-s.f[0])/R.k).addScaledVector(pu_,(s.f[1]-cy)/R.k);m.renderOrder=1;R.g.add(m);
-  return {m,p0:m.position.clone(),H:h/R.k,on:null,rv:-1}})}
+function castBuild(R,L){const C=L.cast,ld=new THREE.TextureLoader(),tx=ld.load('hub_cast_sheet.webp'),kt=KSTAT_ON?ld.load('hub_cast_ks.webp'):null,q=R.g.children[0].quaternion;C.t=0;
+ const place=(m,cx,cy,f)=>{const w=pW(R,f[0],f[1]);m.quaternion.copy(q);m.position.set(w.x,0,w.z).addScaledVector(pr_,(cx-f[0])/R.k).addScaledVector(pu_,(f[1]-cy)/R.k);m.renderOrder=1;R.g.add(m)};
+ C.s=CSTAT.map((s,i)=>{const [x0,y0,x1,y1]=s.r;let m,h;
+  if(s.k){// the painted sheet, cut from the original painting in place
+   const t=kt.clone();t.needsUpdate=true;t.repeat.set((x1-x0)/880,(y1-y0)/440);t.offset.set((x0-240)/880,1-(y1-525)/440);h=y1-y0;
+   m=new THREE.Mesh(new THREE.PlaneGeometry((x1-x0)/R.k,h/R.k),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}));place(m,(x0+x1)/2,(y0+y1)/2,s.f)}
+  else{const w=(x1-x0)*1.08;h=(y1-y0)*1.04;m=new THREE.Mesh(new THREE.PlaneGeometry(w/R.k,h/R.k),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,fog:false,color:0xd8d0cc}));place(m,(x0+x1)/2,y1+4-h/2,s.f)}
+  const S={m,p0:m.position.clone(),H:h/R.k,on:null,rv:-1,st:null};
+  if(s.k){const im=new Image();im.onload=()=>{const [FW,FH,ax,ay]=SOULDEF[s.k],c=document.createElement('canvas');c.width=FW;c.height=FH;const x=c.getContext('2d');x.drawImage(im,0,0,FW,FH,0,0,FW,FH);
+    // stone: the soul's idle frame in grey stone, solid (no ghost glow), lit a little warmer from below like the painted statues
+    const d=x.getImageData(0,0,FW,FH),p=d.data,hs=new Array(64).fill(0);let n=0;for(let j=0;j<p.length;j+=4)if(p[j+3]>=120){hs[Math.min(63,(p[j]*.3+p[j+1]*.59+p[j+2]*.11)/4|0)]++;n++}const pc=q=>{let c=0;for(let b=0;b<64;b++){c+=hs[b];if(c>=n*q)return b*4/255}return 1},lo=pc(.04),hi=Math.max(lo+.05,pc(.97));for(let j=0;j<p.length;j+=4){if(p[j+3]<120){p[j+3]=0;continue}const v=Math.pow(Math.max(0,Math.min(1,((p[j]*.3+p[j+1]*.59+p[j+2]*.11)/255-lo)/(hi-lo))),1.6),c=v<.5?[0,1,2].map(e=>CSD[e]+(CSM[e]-CSD[e])*v*2):[0,1,2].map(e=>CSM[e]+(CSL[e]-CSM[e])*(v-.5)*2);p[j]=c[0];p[j+1]=c[1];p[j+2]=c[2];p[j+3]=255}x.putImageData(d,0,0);
+    const sc=(s.f[1]-y0)*.96/ay,st=new THREE.Mesh(new THREE.PlaneGeometry(FW*sc/R.k,FH*sc/R.k),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));
+    place(st,s.f[0]+(FW/2-ax)*sc,s.f[1]-4+(FH/2-ay)*sc,s.f);st.renderOrder=.9;st.visible=!!S.on;S.st=st};im.src='soul_'+s.k+'.png'}
+  return S})}
+// stone ramp for the knight statues (dark, mid, light), stretched over each soul frame's own range so the painted detail survives
+const CSD=[16,14,16],CSM=[64,57,52],CSL=[122,104,86];
+const castOn=(C,s)=>s.k?!!(C.gk&&C.gk[s.k]):!!(C.fs&&C.fs[s.b]);
+function castName(s){if(!s.k)return BOSSES.find(x=>x.id===s.b).n;const g=GKS.find(o=>o.id===s.k);return 'Ser '+(g?g.n:s.k[0].toUpperCase()+s.k.slice(1))}
 function castTick(R,L,dt,tt,hp){const C=L.cast,U=L.U;if(!C.s)return;C.t-=dt;
- if(C.t<=0){C.t=1;C.fs=felledSet();if(!C.rt)C.rt=RTG.filter(o=>o.paint&&o.room==='cast'&&o.id==='statue')}
- CSTAT.forEach((s,i)=>{const S=C.s[i],on=!!C.fs[s.b],bd=BOSSES.find(x=>x.id===s.b);
-  if(S.on===null){S.on=on;if(on&&!(SAVE.cs&&SAVE.cs[s.b]))S.rv=0;else{S.m.visible=!on}}
+ if(C.t<=0){C.t=1;C.fs=felledSet();C.gk=descS().gk||{};if(!C.rt)C.rt=RTG.filter(o=>o.paint&&o.room==='cast'&&o.id==='statue')}
+ CSTAT.forEach((s,i)=>{const S=C.s[i],on=castOn(C,s),nm=castName(s);
+  if(S.on===null){S.on=on;if(on&&!(SAVE.cs&&SAVE.cs[s.k||s.b]))S.rv=0;else{S.m.visible=!on}}
   else if(on&&!S.on){S.on=on;S.rv=0}else if(!on&&S.on){S.on=on;S.rv=-1;S.m.visible=true;S.m.material.opacity=1;S.m.scale.y=1;S.m.position.copy(S.p0)}
-  // the sheet slides off and fades the first time the hero sees a statue whose boss is beaten
-  if(S.rv>=0){if(S.rv===0){sfx('whisper');toast(bd.n+"'s statue is uncovered.",2600);(SAVE.cs||(SAVE.cs={}))[s.b]=1;saveS()}S.rv+=dt;const k=Math.min(1,S.rv/1.8),e=k*k;
+  if(S.st)S.st.visible=on;
+  // the sheet slides off and fades the first time the hero sees a statue whose boss or knight is beaten
+  if(S.rv>=0){if(S.rv===0){sfx('whisper');toast(nm+"'s statue is uncovered.",2600);(SAVE.cs||(SAVE.cs={}))[s.k||s.b]=1;saveS()}S.rv+=dt;const k=Math.min(1,S.rv/1.8),e=k*k;
    S.m.visible=k<1;S.m.material.opacity=1-e;S.m.scale.y=1-.55*e;S.m.position.copy(S.p0).addScaledVector(pu_,-S.H*.55*e/2);if(k>=1)S.rv=-1}
   const lit=on&&S.rv<0?1:on?Math.min(1,S.rv/1.8):0;if(s.li>=0&&U.lp.value[s.li])U.lp.value[s.li].w=L.lb[s.li]*lit;
-  const r=C.rt&&C.rt[i];if(r){const ti=STORY.title&&STORY.title[s.b];r.n=on?bd.n:'A covered statue';r.s=on?(ti?ti+' \u00b7 view in the lineup':'View in the Cast lineup'):'Its plaque is blank'}})}
-// a statue's plaque opens the Cast lineup on that boss; a covered one only says what uncovers it
-function castStatue(i){const s=CSTAT[i];if(!felledSet()[s.b]){toast('A dust sheet covers it. Beat this boss to uncover the statue.',2600);sfx('whisper');return}
- const bi=BOSSES.findIndex(x=>x.id===s.b);leaveHub();openCast();castMode='bosses';$('castMode').textContent='Heroes';$('castBoss').hidden=false;$('castP2').hidden=false;$('castTurn').hidden=false;castB=bi;castBT=0;castBI=0;setArena(castArena(castB))}
-function armoryTick(R,L,dt,tt,hp){const A=L.armory,SW=L.U.swp.value,dd=w=>hp?Math.hypot(hp.x-w.x,hp.z-w.z):99;
+  const r=C.rt&&C.rt[i];if(r){if(s.k){const dl=STORY.dying&&STORY.dying[s.k];r.n=on?nm:'A covered statue';r.s=on?(dl?'\u201c'+dl+'\u201d':'View in the Cast lineup'):'Its plaque is blank'}
+   else{const ti=STORY.title&&STORY.title[s.b];r.n=on?nm:'A covered statue';r.s=on?(ti?ti+' \u00b7 view in the lineup':'View in the Cast lineup'):'Its plaque is blank'}}})}
+// a statue's plaque opens the Cast lineup on that boss (or that knight's soul); a covered one only says what uncovers it
+function castStatue(i){const s=CSTAT[i],C={fs:felledSet(),gk:descS().gk||{}};if(!castOn(C,s)){toast(s.k?'A dust sheet covers it. Beat this knight in the Descent to uncover the statue.':'A dust sheet covers it. Beat this boss to uncover the statue.',2600);sfx('whisper');return}
+ const bi=s.k?castList().findIndex(x=>x.id==='soul_'+s.k):BOSSES.findIndex(x=>x.id===s.b);if(bi<0)return;leaveHub();openCast();castMode='bosses';$('castMode').textContent='Heroes';$('castBoss').hidden=false;$('castP2').hidden=false;$('castTurn').hidden=false;castB=bi;castBT=0;castBI=0;setArena(castArena(castB))}function armoryTick(R,L,dt,tt,hp){const A=L.armory,SW=L.U.swp.value,dd=w=>hp?Math.hypot(hp.x-w.x,hp.z-w.z):99;
  if(!A.vs){A.gl.forEach(g=>{g.W=pW(R,g.f[0],g.f[1]);g.t=-1;g.cd=0});A.rw=pW(R,A.rune.f[0],A.rune.f[1]);A.rn=0;A.idle=4;A.wt=0;
   A.vs=A.visor.map(([u,v,fv])=>{const s=glow(0xff5a2a,.16,0);s.position.copy(pAt(R,u,v,fv));s.renderOrder=4;R.g.add(s);return {s,w:pW(R,u,fv),n:0,ph:Math.random()*9}})}
  const go=(g,k)=>{g.t=0;g.k=k;g.cd=6;sfx('shing',k)};
