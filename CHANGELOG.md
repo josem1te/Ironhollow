@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v0.95 off-hand weapon swap (Alonzo: "Do all of them", second batch)
+- **Armory:** the Weapon tab has a new **Off-hand** block under the forge level. It lists your other owned weapons for that hero (bought, forged or inherited) plus None. Pick one to carry it as your second weapon. It's saved with your look (`LOOK[hero].off`).
+- **Fights:** a **Swap** button (key X) appears only when an off-hand is set. It sits left of Kick in landscape and above Kick in portrait, out of the movement area. A swap switches main and off-hand at once, shows the new weapon's name, and immediately throws a light strike with it. Hits in the next 0.6 s do 30% more (the swap strike). The forge-level damage bonus follows the weapon in hand.
+- The swap is kept after the fight: the weapon in hand stays your main weapon.
+- The fight summary counts swaps.
+- `OFF_ON=false` removes it; `SWAP` holds mul 1.3 and win 0.6. Tag `pre-teach` covers v0.94 and v0.95.
+- Tested at 844×390 and 390×844 with no errors: the Armory listed Vael's other weapons and set the Headsman axe as off-hand; in a Warden fight Swap switched greatsword to axe, started a light attack, and a 20 hit did 25 in the swap window against 20 after it; the button showed only with an off-hand set. Swapping between weapon types with different sprites (the crossbow, Wren's daggers) wasn't tried. Not seen on a phone.
+
 ## 2026-12-18 Â· v0.94 teaching, fight summary, new sounds (Alonzo: "Do all of them", first batch)
 - **Tutorial:** the Squire prologue now has 7 steps. Two are new: kick him once, then land a perfect parry (or three parries). The Dodge step also says that Dodge while standing still hops you back. The backstep already existed, so nothing new was built for it.
 - **One-time tips:** the first time fury fills, a longer toast explains it. The first time a boss grabs you, a toast says grabs can't be parried and to roll on the red flash. Both are saved in `SAVE.tips`, so they show once per save.

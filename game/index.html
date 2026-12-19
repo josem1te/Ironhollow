@@ -97,12 +97,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #bS span,#bS small{position:relative}
 #bB{width:62px;height:62px;right:100px;bottom:84px}
 #bK{width:50px;height:50px;right:188px;bottom:148px;font-size:12px}
+#bW{width:50px;height:50px;right:244px;bottom:148px;font-size:12px;border-color:#e8d6b0}#bW[hidden]{display:none}@media (orientation:portrait){#bW{right:188px;bottom:206px}}.offr{display:flex;flex-wrap:wrap;gap:6px}.offr .btn{padding:6px 10px;font-size:12px;min-height:0;flex:0 0 auto}
 .act.no{opacity:.45}
 </style>
 <div id="ctl">
   <div id="pad"></div><div id="base"><div id="knob"></div></div><div id="hint">Drag here to move · hold Attack to charge</div>
   <div id="hhint">Drag here to walk</div>
-  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bK">Kick</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
+  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bW" hidden>Swap</button><button class="act" id="bK">Kick</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
 </div>
 <!-- hub (v0.23): walkable courtyard; stations open the existing panels -->
 <div id="hubui" hidden>
@@ -3740,7 +3741,7 @@ function drawAr(){
  $('arList').innerHTML=src.map(o=>{const on=arTab==='class'?o.on:lk[arTab]===o.id,lock=arTab!=='class'&&arTab!=='item'&&!owned(o.id);const sw=arTab==='inf'?`<i style="background:${o.col}"></i>`:arTab==='pal'?`<i style="background:${o.sw}"></i>`:arTab==='item'?`<i style="background:${o.col}"></i>`:'';return `<button class="li ${on?'on':''} ${lock?'lk':''}" data-v="${o.id}">${sw}${o.n}${arTab==='wpn'&&wLvl(o.id)?` <b class="wl">+${wLvl(o.id)}</b>`:''}${o.s?`<small>${o.s}</small>`:arTab==='item'?`<small>Carry ${o.c}</small>`:lock?`<small>${WFORGE[o.id]?'Forged by the First Smith':PRICE[o.id]+' embers'}</small>`:''}</button>`}).join('');
  let top='';
  if(arTab==='class')top=`<h2>${H.n}</h2><div class="rl">${H.role} · ${ELN[H.el]} damage</div><p><em>${LORE[H.id]}</em></p><p>${H.d} <b>${H.sk}:</b> ${H.skd}.</p>`;
- else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`${arTab==='wpn'&&WCARD[o.id]?`<img class="wcard${owned(o.id)?'':' lk'}" src="${WCARD[o.id]}" alt="${o.n} concept art" data-n="${o.n}">`:''}<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o)+upgHTML(o):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o):'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p>${WFORGE[o.id]?`<p>The First Smith forges it once ${BOSSES.find(b=>b.id===WFORGE[o.id]).n} is redeemed.</p>`:`<button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button>`}<button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
+ else{const arr={wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS,item:ITEMS}[arTab],o=arr.find(x=>x.id===lk[arTab]);top=`${arTab==='wpn'&&WCARD[o.id]?`<img class="wcard${owned(o.id)?'':' lk'}" src="${WCARD[o.id]}" alt="${o.n} concept art" data-n="${o.n}">`:''}<h2>${o.n}</h2><div class="rl">${{wpn:'Weapon',inf:'Infusion',helm:'Head',cape:'Cape',pal:'Colors',item:'Quick item'}[arTab]} · worn by ${H.n}</div><p><em>${o.d}</em></p>${arTab==='item'?`<p>Carry ${o.c} per fight. Use it with the Item button or the F key.</p>`:(owned(o.id)?(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o)+upgHTML(o)+offHTML(H,lk):arTab==='inf'?(o.id==='none'?'':'<p>Build-up shows as a colored bar under the boss poise bar.</p>'):o.perk?`<p>Inherited. While worn: ${o.perk}</p>`:'<p>Cosmetic. It changes your look, not your stats.</p>'):(arTab==='wpn'?`<p>${o.s}</p>`+learnHTML(o):'')+`<p>Locked. You are trying it on. You have ${SAVE.echo} embers.</p>${WFORGE[o.id]?`<p>The First Smith forges it once ${BOSSES.find(b=>b.id===WFORGE[o.id]).n} is redeemed.</p>`:`<button class="btn pri unl" id="unl" data-id="${o.id}" ${SAVE.echo<PRICE[o.id]?'disabled style="opacity:.5"':''}>Unlock for ${PRICE[o.id]} embers</button>`}<button class="btn unl" id="trial">Trial fight</button><p class="tnote">A trial fight lets you use it against ${BOSSES[sel.b].n} on ${TIERS[0].n}. Nothing is earned or lost.</p>`)}`}
  {const tr=['wpn','inf','helm','cape','pal'].filter(k=>!owned(lk[k]));let tg=$('arTry');if(!tg){tg=document.createElement('b');tg.id='arTry';$('arStage').appendChild(tg)}tg.hidden=!tr.length;tg.textContent=tr.length?'Trying on: '+tr.map(k=>({wpn:WPNS,inf:INFS,helm:HELMS,cape:CAPES,pal:PALS}[k]).find(x=>x.id===lk[k]).n).join(', '):''}
  const st=[['Toughness',H.stats[0],H.hp],['Speed',H.stats[1],H.spd.toFixed(1)],['Range',H.stats[2],H.stats[2]>3?'Far':'Close']];
  $('arInfo').innerHTML=top+`<h3>Attributes</h3><div class="sts">${st.map(([l,v,b])=>`<span>${l}</span><div><i style="width:${v*20}%"></i></div><b>${b}</b>`).join('')}<span>Flasks</span><div><i style="width:60%"></i></div><b>3</b><span>Skill cooldown</span><div><i style="width:${100-H.cd*6}%"></i></div><b>${H.cd}s</b></div>
@@ -3778,6 +3779,7 @@ $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
 $('quit').addEventListener('click',toMenu);
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
+$('arInfo').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;const lk=LOOK[HEROES[sel.h].id];if(b.dataset.off)lk.off=b.dataset.off;else delete lk.off;saveLook();sfx('echo');drawAr()});
 $('est').addEventListener('click',e=>{const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
 $('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='fin'&&FOE){descFight(6,'fin');return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
@@ -3789,7 +3791,7 @@ const live=()=>G&&G.run&&!G.over;
 function press(k){if(G&&G.intro>0){endIntro();return}if(!live())return;if(k==='atk'){if(!P.hold){P.hold=true;P.chg=0;P.full=false}return}G.q=k;G.qt=G.t}
 function release(k){if(k!=='atk'||!P||!P.hold)return;P.hold=false;if(!live())return;G.q=P.chg>=CHG?'heavy':'atk';G.qt=G.t;P.chg=0}
 const KICK_ON=true,KICK={kb:24,push:1.6,teeter:1.8};
-const KEYS={KeyG:'kick',KeyJ:'atk',Space:'atk',KeyK:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',KeyQ:'skill',KeyE:'build',KeyL:'parry',KeyR:'flask',KeyF:'item'};
+const KEYS={KeyX:'swap',KeyG:'kick',KeyJ:'atk',Space:'atk',KeyK:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',KeyQ:'skill',KeyE:'build',KeyL:'parry',KeyR:'flask',KeyF:'item'};
 addEventListener('keydown',e=>{if(e.repeat)return;K[e.code]=1;const a=KEYS[e.code];if(a){press(a);if(e.code==='Space')e.preventDefault()}});
 addEventListener('keyup',e=>{K[e.code]=0;if(KEYS[e.code]==='atk')release('atk')});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;release('atk')});
@@ -3798,7 +3800,7 @@ pad.addEventListener('pointerdown',e=>{J.id=e.pointerId;J.ox=e.clientX;J.oy=e.cl
 pad.addEventListener('pointermove',e=>{if(e.pointerId!==J.id)return;let dx=e.clientX-J.ox,dy=e.clientY-J.oy;const L=Math.hypot(dx,dy),Mx=55;if(L>Mx){dx*=Mx/L;dy*=Mx/L}J.x=dx/Mx;J.y=dy/Mx;knob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`});
 const padUp=e=>{if(e.pointerId!==J.id)return;J.id=null;J.x=J.y=0;base.style.display='none'};
 pad.addEventListener('pointerup',padUp);pad.addEventListener('pointercancel',padUp);
-[['bK','kick'],['bA','atk'],['bD','dodge'],['bS','skill'],['bP','parry'],['bB','build'],['flask','flask'],['itm','item']].forEach(([id,k])=>{const el=$(id);
+[['bW','swap'],['bK','kick'],['bA','atk'],['bD','dodge'],['bS','skill'],['bP','parry'],['bB','build'],['flask','flask'],['itm','item']].forEach(([id,k])=>{const el=$(id);
  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('down');press(k)});
  const up=()=>{el.classList.remove('down');release(k)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 
@@ -3911,6 +3913,7 @@ function upPlayer(dt){
   if(q==='dodge'&&p.st>0){let dx,dz,back=ml<.2;if(back){dx=-Math.sin(p.face);dz=-Math.cos(p.face)}else{const l=Math.hypot(wx,wz);dx=wx/l;dz=wz/l;p.face=Math.atan2(dx,dz)}p.dodge={t:0,dx,dz,back};p.inv=Math.max(p.inv,.34);p.atk=null;p.hold=false;useSt(26);sfx('dodge');burst(p.pos.x,.15,p.pos.z,0x8a7a70,7,2.2,.7,true,.45,4)}
   else if(q==='atk'&&canVisceral()){visceral()}
   else if(q==='atk'&&p.st>0)startAtk('light',ml,wx,wz);
+  else if(q==='swap'&&OFF_ON)swapW(ml,wx,wz);
   else if(q==='kick'&&KICK_ON&&p.st>0){p.atk={kind:'kick',t:0,dur:.45,hits:[.16]};p.hold=false;useSt(16);if(!gone()&&dist(B.pos,p.pos)<B.r+4)aimBoss();else if(ml>.2)p.face=Math.atan2(wx,wz)}
   else if(q==='parry'&&p.st>0){p.parry={t:0};p.atk=null;p.hold=false;useSt(12);if(!gone())aimBoss();sfx('parryWhiff')}
   else if(q==='heavy'&&p.st>0)startAtk('heavy',ml,wx,wz);
@@ -4060,10 +4063,20 @@ function burnBoss(t){if(BD.resist==='fire')return;B.burn=Math.max(B.burn,t)}
 // When full the skill button reads "fury": the next skill fires at once, even on cooldown, and your hits do FURY.mul damage for FURY.win s.
 const FURY_ON=true,FURY={hit:3,parry:18,perfect:12,hold:3,drain:12,mul:1.5,win:1.6};
 function furyAdd(n){if(!FURY_ON||!G||G.over||G.t<(G.furyT||0))return;G.fg=G.t;if(G.fready)return;G.fury=Math.min(100,(G.fury||0)+n);if(G.fury>=100){G.fready=1;const ft=tipOnce('fury');toast(ft?'Fury full! Your skill now fires at once, even on cooldown, and your hits do 50% more for a moment.':'Fury ready: use your skill',ft?4200:1300);sfx('fury');flash(P.pos.x,1.4,P.pos.z,0xff5a1a,4,.25)}}
+// v0.95 off-hand weapon (Alonzo: "Do all of them"): a second owned weapon per hero, picked in the Armory. In a fight the Swap button (key X)
+// switches main and off-hand and strikes at once with the new weapon; that swap strike does SWAP.mul damage. OFF_ON=false removes it.
+const OFF_ON=true,SWAP={mul:1.3,win:.6};
+const offOk=h=>{const lk=LOOK[h.id],o=lk.off;return OFF_ON&&!!o&&o!==lk.wpn&&owned(o)&&WPNS.some(w=>w.id===o&&w.for.includes(h.id))};
+function offHTML(H,lk){if(!OFF_ON)return '';const ws=WPNS.filter(w=>w.for.includes(H.id)&&owned(w.id)&&w.id!==lk.wpn);if(!ws.length)return '<div class="upg"><h3>Off-hand</h3><p>Own a second weapon to carry it as your off-hand.</p></div>';const cur=offOk(H)?lk.off:'';
+ return `<div class="upg"><h3>Off-hand</h3><p>Carry a second weapon. In a fight, Swap switches to it and strikes at once.</p><div class="drow offr">${['',...ws.map(w=>w.id)].map(id=>`<button class="btn${id===cur?' pri':''}" data-off="${id}">${id?WPNS.find(w=>w.id===id).n:'None'}</button>`).join('')}</div></div>`}
+function swapW(ml,wx,wz){const h=HEROES[sel.h],lk=LOOK[h.id];if(!offOk(h))return;const o=lk.wpn;lk.wpn=lk.off;lk.off=o;saveLook();
+ if(!G.pur){const nl=wLvl(lk.wpn);G.dm=G.dm/(1+UPG.dmg*(G.wl||0))*(1+UPG.dmg*nl);G.wl=nl}
+ G.swaps=(G.swaps||0)+1;G.swT=G.t+SWAP.win;const W=WPNS.find(w=>w.id===lk.wpn);num(P.pos.x,3,P.pos.z,W.n,'crit');sfx('swing');sfx('clang',.3);flash(P.pos.x,1.3,P.pos.z,0xe8d6b0,3,.2);burst(P.pos.x,1.2,P.pos.z,0xe8d6b0,12,4,.4);
+ if(P.st>0)startAtk('light',ml,wx,wz)}
 function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(B.dead)return;if(B.s==='act'&&B.atk==='kguard'){B.gHit=1;dmg*=.2}
  const stun=B.s==='stun',mul=el&&el===BD.weak?1.3:el&&el===BD.resist?.6:1;
- dmg=Math.round(dmg*mul*(G.t<(G.furyT||0)?FURY.mul:1)*(stun?1.6:1)*(B.fb>0?1.2:1)*(.9+Math.random()*.2));BHIT.k=Math.max(BHIT.k,heavy?1:.45);BHIT.x=B.pos.x-P.pos.x;BHIT.z=B.pos.z-P.pos.z;
+ dmg=Math.round(dmg*mul*(G.t<(G.furyT||0)?FURY.mul:1)*(G.t<(G.swT||0)?SWAP.mul:1)*(stun?1.6:1)*(B.fb>0?1.2:1)*(.9+Math.random()*.2));BHIT.k=Math.max(BHIT.k,heavy?1:.45);BHIT.x=B.pos.x-P.pos.x;BHIT.z=B.pos.z-P.pos.z;
  if(el!=='')dmg=Math.round(dmg*(G.dm||1));B.hp-=dmg;B.flash=.12;B.since=0;furyAdd(FURY.hit);sfx(heavy?'hitBig':'hit');if(P.rally>0&&!P.dead){const hv=Math.min(P.rally,Math.max(1,Math.round(dmg*.5*(G.rlm||1))),P.max-P.hp);if(hv>0){P.rally-=hv;P.hp+=hv;num(P.pos.x,2.7,P.pos.z,'+'+hv,'heal')}}G.stop=Math.max(G.stop,heavy?.09:.045);G.shake=Math.max(G.shake,heavy?.32:.16);
  flash(x,1.6,z,stun?0xffe066:c,heavy?3.4:2);if(heavy)slow(.1);burst(x,1.6,z,stun?0xffe066:c,heavy?14:7,5,.55);num(x,2.8,z,dmg,NUMS.blood?'blood big':stun?'crit':NUMS.on&&heavy?'crit big':mul>1?'weak':'');
  if(B.hp<=0&&tutHold())B.hp=1;
@@ -4725,7 +4738,7 @@ function showEnd(won){
  $('dyl').classList.remove('on');const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'Hollowed';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
- $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`+`<div class="tune" style="grid-column:1/-1;flex-basis:100%;width:100%;font:12px Inter,sans-serif;color:#b8b0a8;margin-top:4px">Damage taken ${G.dtk} &middot; Parries ${G.par} (${G.ppf||0} perfect) &middot; Kicks ${G.kicks||0} &middot; Grabbed ${G.grabs||0} &middot; Fury ${G.fu||0}</div>`;
+ $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`+`<div class="tune" style="grid-column:1/-1;flex-basis:100%;width:100%;font:12px Inter,sans-serif;color:#b8b0a8;margin-top:4px">Damage taken ${G.dtk} &middot; Parries ${G.par} (${G.ppf||0} perfect) &middot; Kicks ${G.kicks||0} &middot; Swaps ${G.swaps||0} &middot; Grabbed ${G.grabs||0} &middot; Fury ${G.fu||0}</div>`;
  if(won&&G.drop){const d=G.drop,W=WPNS.find(w=>w.id===d.w),A=id=>WABIL.find(a=>a.id===id);$('est').innerHTML+=`<div class="drop"><small>Dropped</small><b>${W.n}</b><p>Carries <em>${A(d.ab).n}</em>: ${A(d.ab).d}</p>`+(d.had?`<p>Yours carries <em>${A(d.cur).n}</em>. Keep one.</p><div class="drow"><button class="btn" data-drop="keep">Keep ${A(d.cur).n}</button><button class="btn pri" data-drop="take">Take ${A(d.ab).n}</button></div>`:'<p>Added to the Armory.</p>')+'</div>'}
  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
  {let ln='';if(!won&&!(FOE&&FOE.k==='squire')){const fr=FOE?fragHas(descS()):[],pool=STORY.death.concat(fr.map(f=>f[3].split('. ')[0]+'.'));ln=pool[Math.floor(Math.random()*pool.length)]}$('eline').textContent=ln}
@@ -5085,13 +5098,13 @@ function updateCam(dt,tt){
 }
 
 let lagB=1,lagP=1;
-const el={pfu:$('pfu'),fbar:$('fbar'),ic:$('ic'),it:$('itm'),prl:$('prl'),bhp:$('bhp'),blag:$('blag'),bpo:$('bpo'),php:$('php'),plag:$('plag'),pst:$('pst'),wc:$('wc'),bB:$('bB'),bS:$('bS'),sc:$('sc'),fl:$('flask'),fc:$('fc')};
+const el={bW:$('bW'),pfu:$('pfu'),fbar:$('fbar'),ic:$('ic'),it:$('itm'),prl:$('prl'),bhp:$('bhp'),blag:$('blag'),bpo:$('bpo'),php:$('php'),plag:$('plag'),pst:$('pst'),wc:$('wc'),bB:$('bB'),bS:$('bS'),sc:$('sc'),fl:$('flask'),fc:$('fc')};
 function hud(dt){
  if(!G||!G.run)return;$('cue').classList.toggle('on',!!(live()&&!(P.atk&&P.atk.kind==='visceral')&&vTarget()));$('ech').textContent=SAVE.echo+' embers';$('runt').textContent=RUN?`Run ${RUN.i+1}/6 · ${fmt(RUN.tt+(G.over?0:G.t))}`:'';
  const bh=B.hp/B.max,ph=P.hp/P.max;
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';{const w=$('bhp2w'),on=!!(DUO&&DUO.alive);if(w.style.display!==(on?'':'none'))w.style.display=on?'':'none';if(on)$('bhp2').style.width=DUO.o.hp/DUO.o.max*100+'%'}el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
- el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';if(FURY_ON){el.pfu.style.width=(G.fury||0)+'%';el.fbar.classList.toggle('on',!!G.fready)}else el.fbar.hidden=true;
+ el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';el.bW.hidden=!offOk(HEROES[sel.h]);if(FURY_ON){el.pfu.style.width=(G.fury||0)+'%';el.fbar.classList.toggle('on',!!G.fready)}else el.fbar.hidden=true;
  el.wc.textContent=walls.length+' of 3 up';el.bB.classList.toggle('no',P.st<22);
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=FURY_ON&&G.fready?'fury':P.cd>0?Math.ceil(P.cd)+'s':'ready';
  el.fc.textContent='Flask '+P.flasks;el.fl.classList.toggle('no',P.flasks<1);{const it=ITEMS.find(x=>x.id===LOOK[HEROES[sel.h].id].item);el.ic.textContent=it.n+' '+P.ic;el.it.classList.toggle('no',P.ic<1);el.it.style.setProperty('--ic',it.col)}
