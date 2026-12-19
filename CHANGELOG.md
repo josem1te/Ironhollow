@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## Note — 2026-12-19: the game is live on GitHub Pages
+- Alonzo turned on Pages (main / root, repo public). https://josem1te.github.io/Ironhollow/ forwards to game/, which serves v1.14 with its manifest, icons and sw.js (Pages deploy of 863af98 succeeded).
+- Checked in the in-app browser: the forward works, the manifest and icons load, the Pause button is there. That browser refuses service workers on any site, so the offline cache and installing still need a phone check.
+- Saves are per site: the artifact, the Pages site and (on iPhone) the home-screen app each keep their own save.
+
 ## v1.14 — 2026-12-19: pause, and installing to the home screen
 - Alonzo picked "Install and pause" from the mobile-game list.
 - `PAUSE_ON`: the fight's Quit button is now Pause. The pause menu (Resume, Sound, Full screen where the browser allows it, Leave the fight) freezes the fight and suspends all audio, so the music waits too. Locking the phone, switching apps or a call pauses on its own (`visibilitychange`/`pagehide`), and coming back leaves it paused until Resume. P or Escape pause on a keyboard. Hub sound also goes quiet while the page is hidden.
