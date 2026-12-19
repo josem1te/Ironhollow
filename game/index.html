@@ -97,7 +97,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #bS span,#bS small{position:relative}
 #bB{width:62px;height:62px;right:100px;bottom:84px}
 #bK{width:50px;height:50px;right:188px;bottom:148px;font-size:12px}
-#bW{width:50px;height:50px;right:244px;bottom:148px;font-size:12px;border-color:#e8d6b0}#bW[hidden]{display:none}@media (orientation:portrait){#bW{right:188px;bottom:206px}}.offr{display:flex;flex-wrap:wrap;gap:6px}.offr .btn{padding:6px 10px;font-size:12px;min-height:0;flex:0 0 auto}
+#bW{width:50px;height:50px;right:244px;bottom:148px;font-size:12px;border-color:#e8d6b0}#bW[hidden]{display:none}.tuthide{visibility:hidden!important;pointer-events:none}.tutnew{animation:tutnew .8s ease-out 3}@keyframes tutnew{0%{box-shadow:0 0 0 0 rgba(255,214,120,.9)}100%{box-shadow:0 0 0 14px rgba(255,214,120,0)}}@media (orientation:portrait){#bW{right:188px;bottom:206px}}.offr{display:flex;flex-wrap:wrap;gap:6px}.offr .btn{padding:6px 10px;font-size:12px;min-height:0;flex:0 0 auto}
 .act.no{opacity:.45}
 </style>
 <div id="ctl">
@@ -3744,7 +3744,7 @@ function start(ti){
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
  if(FOE&&FOE.k!=='boss'){const c=FOE.ch;B.hp=B.max=Math.round(B.max*(1+DTUNE.hp*c));G.fdm=1+DTUNE.dmg*c;if(BD.spd)B.spd*=BD.spd}
- TUT=FOE&&FOE.k==='squire'?{i:0,hits:0,mv:0,par:false,fl:false,hp:B.hp,x:P.pos.x,z:P.pos.z,txt:''}:null;if(TUT){B.tele*=1.35;G.pwm*=1.6}
+ TUT=FOE&&FOE.k==='squire'?{i:0,hits:0,mv:0,par:false,fl:false,hp:B.hp,x:P.pos.x,z:P.pos.z,txt:''}:null;if(TUT){B.tele*=1.35;G.pwm*=1.6;tutBtns(TUT)}else tutBtnsOff()
  duoStart();
  G.pur=PUR.on&&!RUN&&!(FOE&&!descDone());
  if(!G.pur){{const wl=wLvl(LOOK[HEROES[sel.h].id].wpn);G.dm*=1+UPG.dmg*wl;G.wl=wl}
@@ -4049,11 +4049,14 @@ function upPlayer(dt){
   if(a.t>=a.dur){p.atk=null;if(a.kind!=='build')p.combo=.5}}
  else if(ml>.05){const sp=h.spd*(p.hold?.45:1);vx=wx*sp;vz=wz*sp;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
  if(p.hold&&wtype('heavy')!=='sword'&&!p.dodge)aimBoss();
+ if(EDGE_GUARD&&p.dodge&&onGround(p.pos.x,p.pos.z,0)&&!onGround(p.pos.x+vx*dt,p.pos.z+vz*dt,.15)){vx=0;vz=0}
  p.pos.x+=vx*dt;p.pos.z+=vz*dt;p.moving=ml>.05&&!p.dodge&&!p.atk;
  {const nx=p.pos.x+p.kb.x*dt,nz=p.pos.z+p.kb.z*dt;if(onGround(nx,nz,.4)){p.pos.x=nx;p.pos.z=nz}else p.kb.set(0,0,0);p.kb.multiplyScalar(Math.exp(-8*dt))}
  {const px=p.pos.x,pz=p.pos.z,was=onGround(px,pz,0);collide(p.pos,.5,true);if(was&&!onGround(p.pos.x,p.pos.z,.2)){p.pos.x=px;p.pos.z=pz}}
  if(onGround(p.pos.x,p.pos.z,.6)){p.sx=p.pos.x;p.sz=p.pos.z}
- if(!p.dead&&!onGround(p.pos.x,p.pos.z,0)){p.fell=1;p.fy=0;p.atk=null;p.dodge=null;lose();return}
+ if(!p.dead&&!onGround(p.pos.x,p.pos.z,0)&&FALL_SOFT&&p.sx!=null&&p.hp>p.max*FALL_SOFT+1){const d=Math.round(p.max*FALL_SOFT);p.hp-=d;G.dtk=(G.dtk||0)+d;p.pos.x=p.sx;p.pos.z=p.sz;p.atk=null;p.dodge=null;p.kb.set(0,0,0);p.inv=Math.max(p.inv,1);
+   num(p.pos.x,2.6,p.pos.z,'-'+d,'hurt');num(p.pos.x,3.4,p.pos.z,'Fell','crit');flash(p.pos.x,1,p.pos.z,0xc8c0ff,4,.25);burst(p.pos.x,.4,p.pos.z,0x8a7a70,14,3,.5);sfx('hurt');G.shake=Math.max(G.shake,.35);buzz(60)}
+  if(!p.dead&&!onGround(p.pos.x,p.pos.z,0)){p.fell=1;p.fy=0;p.atk=null;p.dodge=null;lose();return}
  if(p.dodge||(p.atk&&p.atk.kind!=='build')||p.drink)p.sd=.6;else{p.sd-=dt;if(p.sd<=0)p.st=Math.min(100,p.st+42*dt*(G.stm||1))}
 }
 function startAtk(kind,ml,wx,wz){
@@ -4308,7 +4311,7 @@ function brandTick(dt){if(!BRAND)return;const br=BRAND;if(br.g!==G||!G||!G.run||
  else{const k=1-Math.max(0,br.t)/.9;for(const f of br.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));br.m.position.set(br.x,.06,br.z);br.gl.position.set(br.x,1.2+k,br.z)}
  if(br.t<=0){const x=br.x,z=br.z;sfx('boom');shock(x,z,2.4,0xff3a2a,.35);flash(x,1,z,0xff3a2a,7,.3);burst(x,.6,z,0xff4a2a,26,7,.6);G.shake=Math.max(G.shake,.5);
   if(P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<2.6){HITK=BRAND.dm&&BRAND.dm<28?'e_brand':'brand';hurt(BRAND.dm||28,{x,z},true)}brandClear()}}
-function pick(d,tele){if(B.twin&&DUO&&DUO.alive&&!DUO.o.dead&&DUO.o.s!=='stun'&&Math.random()<.9){B.t=.45;return}
+function pick(d,tele){if(TUT_CALM&&TUT&&TUT.i<2){B.t=.5;return}if(B.twin&&DUO&&DUO.alive&&!DUO.o.dead&&DUO.o.s!=='stun'&&Math.random()<.9){B.t=.45;return}
  if(TUT&&TUT.i===3&&d<B.r+5){startMove('swipe',tele);B.t*=1.8;B.wt=B.t;B.glint=1;return}
  const T=G.T,b=B,opts=[];b.chained=false;b.rend=0;b.rc=0;
  const bh=Math.abs(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)))>1.7;if(b.avT>0)b.avT--;
@@ -4960,6 +4963,13 @@ let FORGED=false,BHIT={k:0,x:0,z:1},BCUR=null;
 const MOUTH_PX={x:228,y:160};// the Wyrm's mouth in its 300x284 frames, read from the breath rows of wyrm.png
 // ---------- the Descent (v0.43): map, travel, end-of-fight paths, knight gatekeeper sprite
 // ---------- the Squire prologue (v0.45): guided first fight. Steps advance on what the player actually does.
+// v1.07 first minutes (Alonzo: fix what the play review found). TUT_CALM: the squire doesn't attack before the dodge lesson.
+// EDGE_GUARD: a roll stops at an edge instead of carrying the hero off. FALL_SOFT: walking or being knocked off costs that share of max health
+// and puts the hero back at the last safe spot (P.sx/sz), unless it would kill. TUT_BTNS: the prologue shows each button when its step comes.
+const TUT_CALM=true,EDGE_GUARD=true,FALL_SOFT=.3,TUT_BTNS=true,TBTN=[['bA',1],['bD',2],['bP',3],['bK',4],['bS',99],['bB',99],['bW',99],['itm',99]];
+function tutBtns(T){if(!TUT_BTNS)return;for(const [id,s] of TBTN){const e=$(id);if(!e)continue;const h=T.i<s;if(e.classList.contains('tuthide')&&!h){e.classList.add('tutnew');setTimeout(()=>e.classList.remove('tutnew'),2400)}e.classList.toggle('tuthide',h)}
+ const fl=$('flask'),fh=!T.fl&&!(P.flasks>0&&P.hp<P.max*.7)&&T.i<6;if(fl){if(fl.classList.contains('tuthide')&&!fh){fl.classList.add('tutnew');setTimeout(()=>fl.classList.remove('tutnew'),2400)}fl.classList.toggle('tuthide',fh)}}
+function tutBtnsOff(){for(const [id] of TBTN.concat([['flask']])){const e=$(id);if(e)e.classList.remove('tuthide','tutnew')}}
 let TUT=null;const tutHold=()=>!!(FOE&&FOE.k==='squire'&&TUT&&!TUT.par);
 const TUTS=['Drag on the left of the screen to move.','Tap Attack to strike. Land three hits.','Tap Dodge to roll through his swing. You can’t be hurt mid-roll. Standing still, Dodge hops you back instead.','Watch his blade. When it glints white, tap Parry.','Tap Kick to shove him. Foes kicked into a pit fall; knights teeter at the edge.','Parry the instant the glint shows for a perfect parry: a longer stun, stamina and health back. Try for one (or parry three times).','He’s breaking. Finish it.'];
 function tipOnce(k){const s=SAVE.tips||(SAVE.tips={});if(s[k])return false;s[k]=1;saveS();return true}
@@ -4973,7 +4983,8 @@ function tutTick(dt){const T=TUT;if(G.intro>0||G.over){if(G.over)$('tut').classL
  if(B.glint&&B.s==='wind'&&!B.gl2&&B.t<.5){B.gl2=1;const x=B.pos.x+Math.sin(B.face)*.9,z=B.pos.z+Math.cos(B.face)*.9;flash(x,2.3,z,0xffffff,6,.3);burst(x,2.3,z,0xffffff,12,3,.35);sfx('parry')}
  if(B.s!=='wind'&&B.s!=='act'){B.glint=0;B.gl2=0}
  if(!T.fl&&P.drink)T.fl=true;
- if(!T.fl&&P.flasks>0&&P.hp<P.max*.7)tutSay('You’re hurt. Tap Flask to drink and heal.');else tutSay(TUTS[T.i],T.i)}
+ tutBtns(T);
+  if(!T.fl&&P.flasks>0&&P.hp<P.max*.7)tutSay('You’re hurt. Tap Flask to drink and heal.');else tutSay(TUTS[T.i],T.i)}
 // v0.99 knight sprites matched to Alonzo's gatekeeper paintings: each knight gets its own head, back pieces, cape,
 // inherited weapon and colours (armour 2-5, cape 6-9, trim 10-13, weapon 14-17). KSPR_ON=false brings back the shared recoloured Vael.
 const KSPR_ON=true,KSPR={aldric:{cape:'class',a:['#121216','#24242c','#3c3c48','#646474'],c:['#0a0a0e','#16161c','#24242c','#34343e'],t:['#3a2a10','#7a5a20','#c09a40','#ecd080']},

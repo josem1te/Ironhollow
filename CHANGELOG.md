@@ -1,6 +1,11 @@
 # Ironhollow — Changelog
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
+## 2026-12-18 - v1.07 first minutes (from Claude's play review; Alonzo: "Let's do it")
+- Tutorial: the Squire holds back until the Dodge step (`TUT_CALM`; `pick` waits while `TUT.i<2`). Seen in the review: idle at step 1 he hit seven times and the run ended "Not yet" after 24 s.
+- Tutorial buttons: only Attack shows at first; Dodge, Parry and Kick appear at their steps with a gold pulse; Skill, Raise wall, Swap and the item pill wait until the end; the flask shows once health is under 70% (`TUT_BTNS`, `TBTN`, `tutBtns`, `tutBtnsOff`). Other fights show every button.
+- Edges: a dodge that would leave the floor stops at the edge (`EDGE_GUARD`). Walking or being knocked off costs 30% of max health and returns the hero to the last safe spot with "Fell" (`FALL_SOFT`, 0 = old instant death); a fall with less health than that still ends the fight.
+- Tested at 844x390 and 390x844, no errors. Tag `pre-first-minutes`. Not seen on a phone.
 
 ## 2026-12-18 - v1.06 Elian and Fenwick statues
 - Alonzo left the placement to Claude. Two new plinths, copies of the empty middle plinth (`hub_cast_pl.webp`, cut from `hub_cast_fg.webp` id 32), stand in the front row either side of it: Elian at painting px 470,1460, Fenwick at 1110,1385. Each has a collider and a plaque prompt behind it (the front is the room's edge).
