@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## Note — 2026-12-19: v1.13 confirmed on phone
+- Alonzo checked on a phone: weapons are no longer cut off at the frame edge.
+
 ## v1.13 — 2026-12-19: weapons no longer cut off at the frame edge
 - Alonzo's screenshot showed a weapon head chopped flat under Vael's feet in the hall, even after v1.11. Cause: hero frames were 96x80, and heavy swings, chops and rolls drew past the frame edges (up to 29 px below the feet, 15 above, 5 left, 9 right), so those pixels were dropped.
 - `FRAME_ROOM`: hero frames are now 120x128 (18 px more above, 30 below, 12 each side). Drawing coordinates are unchanged; put/smear/streak shift into the bigger grid.
