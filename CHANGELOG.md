@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 Â· v0.90 kick and ledges (gameplay change Alonzo asked for: "Kick and ledges", from a combat reel he sent)
+- New **Kick** button above Parry (key G). Costs 16 stamina, a short shove in front of you.
+- **Minions** (hounds, shades) fly back hard; kicked off the floor, they fall into the pit ("Fell"). This reuses the existing fall when knockback carries a minion off the ground.
+- **Knights and the Choir** are pushed back 1.6 steps. If that would push them off the floor, they stop at the edge and **teeter**: stunned for 1.8 s ("Teetering"), open to punishment. Bosses never fall.
+- **Caspian's En garde** is broken by a kick ("Guard broken"): a 1.3 s stun instead of his counter.
+- Big bosses only flinch (4 damage, a little poise).
+- The hero's pose reuses the third sword swing frame; there is no kick drawing yet.
+- `KICK_ON=false` removes it; `KICK` holds knockback 24, push 1.6, teeter 1.8. Tag `pre-kick`.
+- Tested at 844Ã—390 and 390Ã—844 with no errors: open-floor push moved the Squire 1.6 (5 damage); at the edge he teetered (stun 1.8); a kick into an En garde stunned instead of countering; a hound kicked at the edge fell. The button doesn't overlap Parry, Wall or Skill. Not seen on a phone.
+
 ## 2026-12-17 Â· v0.89 side bosses and the Oath get signature moves (gameplay change Alonzo asked for: "Yes, do them")
 - **Candle Acolyte Â· Vigil** (`vigil`): six candle flames flare one after another in a ring around you, then a seventh on where you stand (16 each, leaves brief fire).
 - **Toll Collector Â· Chain** (`chainx`): he flings his hammer out along a line on its chain (18) and drags it back along the same line (12). First version did 22 + 16; with chapter scaling a hero who stood in both took 53, so it was trimmed.

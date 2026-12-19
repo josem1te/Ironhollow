@@ -95,12 +95,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #bS::before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.65) calc(var(--p,0)*1turn),transparent 0);pointer-events:none}
 #bS span,#bS small{position:relative}
 #bB{width:62px;height:62px;right:100px;bottom:84px}
+#bK{width:50px;height:50px;right:188px;bottom:148px;font-size:12px}
 .act.no{opacity:.45}
 </style>
 <div id="ctl">
   <div id="pad"></div><div id="base"><div id="knob"></div></div><div id="hint">Drag here to move · hold Attack to charge</div>
   <div id="hhint">Drag here to walk</div>
-  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
+  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bK">Kick</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
 </div>
 <!-- hub (v0.23): walkable courtyard; stations open the existing panels -->
 <div id="hubui" hidden>
@@ -3453,6 +3454,7 @@ function spriteFrame(V,p,h,run,dt,tt){
  if(a){const k=a.t/a.dur;
   if(a.kind==='light'){const h0=a.hits0||.15;let st=a.step;if(!st||HEROES[sel.h].w!=='sword'){if(V.lastA!==a){V.lastA=a;V.ss=(V.ss||0)%3+1}st=V.ss}return['s'+st,a.t<h0*.75?0:a.t<h0+.14?1:2]}
   if(a.kind==='throw')return['s1',a.t<.12?0:1];
+  if(a.kind==='kick')return['s3',a.t<.14?0:1];
   if(a.kind==='build')return['heavy',2];
   const hit=(a.hits0||.18)/a.dur;return['heavy',k<hit*.9?0:k<hit+.25?1:2]}
  if(p.hurt>0)return['hurt',p.hurt>.15?0:1];
@@ -3777,7 +3779,8 @@ function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classLis
 const live=()=>G&&G.run&&!G.over;
 function press(k){if(G&&G.intro>0){endIntro();return}if(!live())return;if(k==='atk'){if(!P.hold){P.hold=true;P.chg=0;P.full=false}return}G.q=k;G.qt=G.t}
 function release(k){if(k!=='atk'||!P||!P.hold)return;P.hold=false;if(!live())return;G.q=P.chg>=CHG?'heavy':'atk';G.qt=G.t;P.chg=0}
-const KEYS={KeyJ:'atk',Space:'atk',KeyK:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',KeyQ:'skill',KeyE:'build',KeyL:'parry',KeyR:'flask',KeyF:'item'};
+const KICK_ON=true,KICK={kb:24,push:1.6,teeter:1.8};
+const KEYS={KeyG:'kick',KeyJ:'atk',Space:'atk',KeyK:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',KeyQ:'skill',KeyE:'build',KeyL:'parry',KeyR:'flask',KeyF:'item'};
 addEventListener('keydown',e=>{if(e.repeat)return;K[e.code]=1;const a=KEYS[e.code];if(a){press(a);if(e.code==='Space')e.preventDefault()}});
 addEventListener('keyup',e=>{K[e.code]=0;if(KEYS[e.code]==='atk')release('atk')});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;release('atk')});
@@ -3786,7 +3789,7 @@ pad.addEventListener('pointerdown',e=>{J.id=e.pointerId;J.ox=e.clientX;J.oy=e.cl
 pad.addEventListener('pointermove',e=>{if(e.pointerId!==J.id)return;let dx=e.clientX-J.ox,dy=e.clientY-J.oy;const L=Math.hypot(dx,dy),Mx=55;if(L>Mx){dx*=Mx/L;dy*=Mx/L}J.x=dx/Mx;J.y=dy/Mx;knob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`});
 const padUp=e=>{if(e.pointerId!==J.id)return;J.id=null;J.x=J.y=0;base.style.display='none'};
 pad.addEventListener('pointerup',padUp);pad.addEventListener('pointercancel',padUp);
-[['bA','atk'],['bD','dodge'],['bS','skill'],['bP','parry'],['bB','build'],['flask','flask'],['itm','item']].forEach(([id,k])=>{const el=$(id);
+[['bK','kick'],['bA','atk'],['bD','dodge'],['bS','skill'],['bP','parry'],['bB','build'],['flask','flask'],['itm','item']].forEach(([id,k])=>{const el=$(id);
  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('down');press(k)});
  const up=()=>{el.classList.remove('down');release(k)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 
@@ -3893,6 +3896,7 @@ function upPlayer(dt){
   if(q==='dodge'&&p.st>0){let dx,dz,back=ml<.2;if(back){dx=-Math.sin(p.face);dz=-Math.cos(p.face)}else{const l=Math.hypot(wx,wz);dx=wx/l;dz=wz/l;p.face=Math.atan2(dx,dz)}p.dodge={t:0,dx,dz,back};p.inv=Math.max(p.inv,.34);p.atk=null;p.hold=false;useSt(26);sfx('dodge');burst(p.pos.x,.15,p.pos.z,0x8a7a70,7,2.2,.7,true,.45,4)}
   else if(q==='atk'&&canVisceral()){visceral()}
   else if(q==='atk'&&p.st>0)startAtk('light',ml,wx,wz);
+  else if(q==='kick'&&KICK_ON&&p.st>0){p.atk={kind:'kick',t:0,dur:.45,hits:[.16]};p.hold=false;useSt(16);if(!gone()&&dist(B.pos,p.pos)<B.r+4)aimBoss();else if(ml>.2)p.face=Math.atan2(wx,wz)}
   else if(q==='parry'&&p.st>0){p.parry={t:0};p.atk=null;p.hold=false;useSt(12);if(!gone())aimBoss();sfx('parryWhiff')}
   else if(q==='heavy'&&p.st>0)startAtk('heavy',ml,wx,wz);
   else if(q==='skill'){if(p.cd<=0)startAtk('skill',ml,wx,wz);else toast(h.sk+' ready in '+Math.ceil(p.cd)+'s',900)}
@@ -3936,6 +3940,18 @@ function resolve(a){
 const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,el=heroEl(),xb=w==='bow'&&LOOK[h.id].wpn==='xbow',fx=Math.sin(p.face),fz=Math.cos(p.face);
  if(a.kind==='visceral'){const tg=a.tg,tp=tg===B?B.pos:tg.pos;sfx('visceral');buzz([30,40,30]);G.shake=.8;slow(.35);flash(tp.x,1.6,tp.z,0xff2a2a,7,.3);burst(tp.x,1.6,tp.z,0x9a0a14,34,7,.6,true,.9,14);burst(tp.x,1.6,tp.z,0xff3a3a,16,5,.5);decal(tp.x+fx*.8,tp.z+fz*.8,2.2,0x4a0408,8,.8);decal(tp.x+fx*2,tp.z+fz*2,1.4,0x4a0408,8,.7,p.face-PI/2);
   if(tg===B||(DUO&&DUO.alive&&tg===DUO.o)){const sw=tg!==B;if(sw)duoX();try{const d=Math.round((70+B.max*.06)*G.dm);B.s='stun';B.t=.9;B.stunType='';hitBoss(d,0,tp.x,tp.z,0xff3a3a,true,'');num(tp.x,5.4,tp.z,'Visceral','crit big')}finally{if(sw)duoX()}}else{hitMin(tg,999,fx*12,fz*12);num(tg.pos.x,2.4,tg.pos.z,'Visceral','crit big')}
+  return}
+ if(a.kind==='kick'){// v0.90 kick (Alonzo: "Kick and ledges"): a short, strong shove. Minions fly back and fall if shoved off the floor; knights are pushed back,
+  // and a knight shoved toward an edge teeters (long stun). It breaks Caspian's guard. Bosses only flinch. KICK_ON=false removes it.
+  sfx('heavy');sfx('clang',.25);const kx=p.pos.x+fx*1.1,kz=p.pos.z+fz*1.1;burst(kx,.4,kz,0x9a8270,8,4,.5,true,.5,4);shock(kx,kz,1.1,0xe8d6b0,.18);G.shake=Math.max(G.shake,.18);
+  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-p.pos.x,mz=q.pos.z-p.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(mx,mz)))<=1.1){hitMin(q,6,mx/md*KICK.kb,mz/md*KICK.kb);q.s='stag';q.t=.7}}
+  if(!B.dead&&!gone()){const bx=B.pos.x-p.pos.x,bz=B.pos.z-p.pos.z,bd=Math.hypot(bx,bz)||.01;
+   if(bd-B.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(bx,bz)))<=1.1){const ux=bx/bd,uz=bz/bd;
+    if(B.s==='act'&&B.atk==='kguard'){B.s='stun';B.stunType='';B.t=1.3;B.gHit=0;sfx('crack');num(B.pos.x,4.4,B.pos.z,'Guard broken','crit big');hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
+    else if(BD.kit||BD.spr||BD.duo){const nx=B.pos.x+ux*KICK.push,nz=B.pos.z+uz*KICK.push;
+     if(!onGround(nx,nz,B.r*.45)&&B.s!=='stun'){killTele();B.s='stun';B.stunType='';B.t=KICK.teeter;num(B.pos.x,4.4,B.pos.z,'Teetering','crit big');burst(nx,.3,nz,0x9a8270,12,3,.8,true,.6,8);hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
+     else{B.pos.x=nx;B.pos.z=nz;hitBoss(5,14,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
+    else hitBoss(4,10,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
   return}
  if(a.kind==='throw'){const tp=new THREE.Vector3(p.pos.x+fx*.5,1.3,p.pos.z+fz*.5);
   if(a.it==='knives'){for(let k=0;k<2;k++)shoot(tp,p.face+(k-.5)*.08,30,6,10,.6,'knife',{})}
@@ -4918,9 +4934,9 @@ function animModels(dt,tt){
  if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
-  if(h.id==='wren'&&(WPNS.find(x=>x.id===LOOK.wren.wpn)||{}).dag&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw')))row=DAGROW[row];
+  if(h.id==='wren'&&(WPNS.find(x=>x.id===LOOK.wren.wpn)||{}).dag&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw'||p.atk.kind==='kick')))row=DAGROW[row];
   if(h.id==='vael'&&(VWK=wkOf(LOOK.vael.wpn),VAEL_WK.includes(VWK))&&V.rowI[VWK+'_'+row]!=null)row=VWK+'_'+row;
-  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&p.atk.kind==='throw'),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
+  setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&(p.atk.kind==='throw'||p.atk.kind==='kick')),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}
  V3.g.visible=false;
  if(!V){const cs=SPR.vael.sh;cs.visible=!p.fell&&!(run&&p.dead&&false);cs.position.set(hm.g.position.x,.035,hm.g.position.z);const air=Math.max(0,(useV3?V3.m.position.y:hm.m.position.y)-.98);const k=Math.max(.5,1-air*.6)*(UI==='armory'?.85:1);cs.scale.set(1.25*k,1,.75*k*1.1)}
