@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.15 — 2026-12-19: save codes
+- Alonzo picked save codes next. Each place the game runs (artifact, Pages site, home-screen app) keeps its own save, and nothing moved progress between them.
+- `SAVE_CODE`: Settings → Your save. Copy save code bundles every `ih<n>-` storage key (progress, settings, looks, best times) into one code (`IH1.` + compressed JSON in URL-safe base64; about 300 characters for a small save). Load a save code checks a pasted code and shows what it holds (embers, chapter, knights, bosses, when it was saved) before Replace my progress swaps this device's keys and restarts.
+- Copying tries the clipboard, then the older copy command, then leaves the code selected for copying by hand.
+- Checked in the browser at 390x844 and 844x390: a save with 750 embers, two knights and one boss was copied, the device wiped, the code loaded back; after the restart all of it (and the sound setting) was there. A broken code is refused with a message. No errors. Not checked on a phone or between the artifact and the Pages site. Tag before: `pre-save-codes`.
 ## Note — 2026-12-19: installed app confirmed on phone
 - Alonzo added the Pages site to his home screen and it works, including offline (the v1.14 install and offline cache are confirmed on a real phone).
 
