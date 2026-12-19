@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v1.01 feedback pass (Alonzo: "Do all of them, one after another")
+- Fight tip: in landscape the tip now sits on the left under the flasks instead of under the boss bar, so it no longer covers the knight at the far side. It is smaller and fades half a second after your first attack, dodge or parry. Toggle `TIPSIDE`.
+- Boss reveal: after a knight falls (not in trials), the boss below stirs with its omen sound and is named in its colour over a dark backdrop, for example "The Hollow Warden waits beyond the fog. Eclipse Cathedral", before the end card. Toggle `REVEAL_ON`.
+- Death recap: every hit on the hero is now named. When you die, the end card says what killed you and what hurt you most, for example "Killed by Long thrust (44 damage). It did 88 over 2 hits this fight." Falls into the abyss or lava keep their own message. Toggle `RECAP_ON`.
+- Test log: every fight's result is kept in the save (the last 80). A "Copy test log" button on every end card copies a short summary to paste in a message: per boss, fights won and lost, best time, what killed you, and the boss's health left; then the last 8 fights. Toggle `TLOG_ON`.
+- Omen journal: the first time you see a knight's echo of a boss move, a toast says it's noted, and the journal gets an "Omens seen" section with how to beat the real move. Toggle `OMJ_ON`.
+- Tag `pre-feedback-pass` (the v1.00 build).
+- Tested at 844×390 and 390×844 with no errors: the tip clears Elian; Aldric's and Branna's reveals led into their end cards; a death showed the recap; the test log built; the journal showed Branna's omen. Not seen on a phone; the copy button was not tried on a real phone's clipboard.
 ## 2026-12-18 · v1.00 knight omens (Alonzo: "their arenas should feel like a build up for the main bosses")
 - The knights already had their own signature moves (v0.87). New: each knight's fight now builds toward the main boss that waits below it.
 - When a knight drops below 60% health, the boss below stirs: its sound plays, a flash and shockwave in its colour, and a line:

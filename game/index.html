@@ -201,7 +201,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #red p{margin:0;font:15px Inter,sans-serif;color:#e8e0d4}
 #red em{display:block;margin-top:12px;font:12px Inter,sans-serif;color:#a8a098;font-style:normal;opacity:.8}
 #stamp.on{opacity:1}#stamp.red{color:var(--blood);text-shadow:0 0 30px rgba(255,40,60,.6)}
-#cue{position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:3;font:700 16px Cinzel,serif;color:var(--gold);text-shadow:0 2px 6px #000;pointer-events:none;opacity:0;transition:opacity .2s}#cue.on{opacity:1}#dyl{position:fixed;left:50%;top:27%;transform:translateX(-50%);width:min(620px,90vw);text-align:center;z-index:4;pointer-events:none;font:italic 600 clamp(17px,3vw,24px) Cinzel,serif;color:#e8e0d0;text-shadow:0 2px 10px #000;opacity:0;transition:opacity 1.2s}#dyl.on{opacity:1}
+#cue{position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:3;font:700 16px Cinzel,serif;color:var(--gold);text-shadow:0 2px 6px #000;pointer-events:none;opacity:0;transition:opacity .2s}#cue.on{opacity:1}#dyl{position:fixed;left:50%;top:27%;transform:translateX(-50%);width:min(620px,90vw);text-align:center;z-index:4;pointer-events:none;font:italic 600 clamp(17px,3vw,24px) Cinzel,serif;color:#e8e0d0;text-shadow:0 2px 10px #000;opacity:0;transition:opacity 1.2s}#dyl.rv{background:radial-gradient(ellipse at center,rgba(6,4,8,.82) 30%,transparent 72%);padding:22px 12px}#dyl small{display:block;font:600 .55em Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:8px}#dyl.on{opacity:1}
 .boons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px;text-align:left}
 .boon{background:rgba(32,22,36,.95);border:2px solid rgba(232,194,90,.35);border-radius:12px;padding:14px}.boon:hover{border-color:var(--gold)}.boon h2{font-size:19px;color:var(--gold)}.boon p{margin:6px 0 0;font-size:14px;color:var(--dim)}
 .unl{margin-top:12px;width:100%}#trial{margin-top:8px}.tnote{font-size:12px;opacity:.7;margin-top:6px}
@@ -262,6 +262,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
  #toast.tip{top:calc(62px + env(safe-area-inset-top));bottom:auto}
  /* v0.73: kept between the health/flask column on the left and the Quit button, so it never covers either */
  #toast.tip{left:calc(262px + env(safe-area-inset-left));right:calc(78px + env(safe-area-inset-right));transform:none;width:fit-content;max-width:420px;margin:0 auto}
+  /* v1.01: the fight tip sits on the left under the flasks, clear of the boss at the far side of the arena (TIPSIDE) */
+  #toast.tip.side{left:calc(14px + env(safe-area-inset-left));right:auto;top:calc(188px + env(safe-area-inset-top));max-width:236px;margin:0;font-size:12px;text-align:left;padding:8px 11px}
  /* slimmer boss bar so tall and flying bosses have more headroom */
  .boss{max-width:min(46vw,460px);margin-bottom:4px}.boss b{font-size:13px}.boss .bar{height:7px!important;margin-top:3px}
  #hint{display:none}
@@ -3816,10 +3818,10 @@ $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 $('quit').addEventListener('click',toMenu);
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;const lk=LOOK[HEROES[sel.h].id];if(b.dataset.off)lk.off=b.dataset.off;else delete lk.off;saveLook();sfx('echo');drawAr()});
-$('est').addEventListener('click',e=>{const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
+$('est').addEventListener('click',e=>{if(e.target.closest('[data-tlog]')){tlogCopy();return}const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
 $('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='fin'&&FOE){descFight(6,'fin');return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
-let tT;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
+let tT;const TIPSIDE=true;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.toggle('side',!!tip&&TIPSIDE);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
 
 // ---------- input
@@ -4122,9 +4124,21 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(G.T.p2&&!B.p2&&!DUO&&B.hp<=B.max/2&&!gone())phase2();
   if(OMEN_ON&&OMEN[BD.id]&&!B.omen&&B.hp<=B.max*.6&&!B.dead&&!gone())omenStart();
 }
+// v1.01 death recap and test log (Alonzo: "Do all of them"): every hit on the hero is named (HITK is set by hazards, orbs, minions
+// and grabs just before they hurt; otherwise the boss's current move). RECAP_ON shows what killed you; TLOG_ON keeps a log friends can copy.
+let HITK='';const RECAP_ON=true,TLOG_ON=true,HITN={slam:'Ground slam',swipe:'Swing',charge:'Charge',spikes:'Crystal spikes',leap:'Leap',orbs:'Orbs',ring:'Shockwave ring',geyser:'Lava geyser',fireballs:'Fireballs',burrow:'Burrow',dash:'Lunge',hands:'Grasping hands',souls:'Soul orbs',blink:'Blink strike',summon:'Shades',howl:'Hounds',nova:'Nova',swords:'Light swords',fly:'Dive',avatar:'Avatar',bite:'Bite',tail:'Tail sweep',breath:'Breath',storm:'Lightning',buffet:'Wing buffet',flyrun:'Strafing run',warp:'Warp',eclipse:'Eclipse',slagx:'Slag lines',cross:'Crossings',judg:'Judgment',thring:'Thunder rings',grab:'Grab',brand:'Hellbrand',rend:'Rending combo',rendx:'Rending combo',kbell:'Bell feint',kaxe:'Ember axe',kguard:'En garde counter',kflare:'Lantern flare',kthrust:'Long thrust',kbolt:'Lightning dashes',vigil:'Candle vigil',chainx:'Chain hammer',duet:'Duet',minion:'A minion',chandelier:'Falling chandelier',erupt:'Eruption',bolt:'Lightning bolt',fire:'Fire',hit:'A hit'};
+function hitName(k){if(!k)return 'A hit';if(k.startsWith('e_'))return 'Echo of the '+hitName(k.slice(2)).toLowerCase();return HITN[k]||k[0].toUpperCase()+k.slice(1)}
+function recapHTML(){if(!RECAP_ON||!G.lastHit||P.fell)return '';const H=G.hits||{},top=Object.keys(H).sort((a,b)=>H[b].d-H[a].d)[0],L=G.lastHit;
+ return `<div class="tune recap" style="grid-column:1/-1;flex-basis:100%;width:100%;font:13px Inter,sans-serif;color:#f0b0a8;margin-top:6px">Killed by <span style="font-weight:700;color:#ffd8d0">${hitName(L.k)}</span> (${L.d} damage).`+(top&&top!==L.k?` Hurt most by ${hitName(top)}: ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''}.`:top?` It did ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''} this fight.`:'')+'</div>'}
+function tlogAdd(won){if(!TLOG_ON||!G||G.tlg)return;G.tlg=1;const L=SAVE.tlog||(SAVE.tlog=[]),H=G.hits||{};L.push({b:BD.n.replace('The ',''),h:HEROES[sel.h].n,w:won?1:0,t:Math.round(G.t),ti:G.T.n,k:won?'':P.fell?'fell':hitName(G.lastHit&&G.lastHit.k),tr:G.trial?1:0,hp:Math.round(B.hp/B.max*100)});if(L.length>80)L.splice(0,L.length-80);saveS()}
+function tlogText(){const L=SAVE.tlog||[],by={};for(const r of L){const o=by[r.b]||(by[r.b]={n:0,w:0,best:0,k:{},hp:[]});o.n++;if(r.w){o.w++;if(!o.best||r.t<o.best)o.best=r.t}else{o.k[r.k]=(o.k[r.k]||0)+1;o.hp.push(r.hp)}}
+ const lines=[`Ironhollow test log: ${L.length} fights`];for(const b in by){const o=by[b],ks=Object.keys(o.k).sort((x,y)=>o.k[y]-o.k[x]);lines.push(`${b}: ${o.n} fights, ${o.w} won, ${o.n-o.w} lost`+(o.best?`, best ${fmt(o.best)}`:'')+(ks.length?`. Deaths: `+ks.map(k=>k+' '+o.k[k]).join(', ')+`. Boss health left when you died: ${o.hp.join('%, ')}%`:''))}
+ lines.push('Last fights: '+L.slice(-8).map(r=>`${r.b} (${r.h}, ${r.ti}) ${r.w?'won in '+fmt(r.t):'lost to '+r.k}`).join('; '));return lines.join('\n')}
+function tlogCopy(){const tx=tlogText(),ok=()=>toast('Test log copied. Paste it in a message.',2600);try{navigator.clipboard.writeText(tx).then(ok,()=>window.prompt('Copy your test log:',tx))}catch(e){window.prompt('Copy your test log:',tx)}}
 function hurt(n,from,big){
  const p=P;if(p.dead)return;const dmg=Math.round(n*G.T.dmg*(G.fdm||1)*(BD.dmgM||1)*(B.p2?1.1:1)*(p.ward>0?.5:1));
- sfx('hurt');buzz(big?45:25);p.hk=1;p.hp-=dmg;G.dtk+=dmg;p.rally=Math.min(p.max,(p.rally||0)+dmg);p.rt=0;p.hurt=.3;p.inv=Math.max(p.inv,.5);G.stop=.07;G.shake=Math.max(G.shake,big?.6:.4);
+ {const hk=HITK||(p.grab?'grab':B&&B.atk)||'hit';HITK='';G.lastHit={k:hk,d:dmg};const H=G.hits||(G.hits={}),e=H[hk]||(H[hk]={d:0,n:0});e.d+=dmg;e.n++}
+  sfx('hurt');buzz(big?45:25);p.hk=1;p.hp-=dmg;G.dtk+=dmg;p.rally=Math.min(p.max,(p.rally||0)+dmg);p.rt=0;p.hurt=.3;p.inv=Math.max(p.inv,.5);G.stop=.07;G.shake=Math.max(G.shake,big?.6:.4);
  const dx=p.pos.x-from.x,dz=p.pos.z-from.z,l=Math.hypot(dx,dz)||1,k=big?14:8;p.kb.set(dx/l*k,0,dz/l*k);p.atk=null;p.drink=null;p.hold=false;
  burst(p.pos.x,1.2,p.pos.z,0xff4058,10,4,.6);flash(p.pos.x,1.2,p.pos.z,0xff4058,2.6);slow(big?.12:.06);num(p.pos.x,2.4,p.pos.z,'-'+dmg,'hurt');flashV();
  if(p.hp<=0){p.hp=0;lose()}
@@ -4217,7 +4231,7 @@ function brandTick(dt){if(!BRAND)return;const br=BRAND;if(br.g!==G||!G||!G.run||
   if(br.t<=.9){br.x=P.pos.x;br.z=P.pos.z;br.tel=mkTele('circle',2.4);br.tel.position.x=br.x;br.tel.position.z=br.z;sfx('crack')}}
  else{const k=1-Math.max(0,br.t)/.9;for(const f of br.tel.userData.fills)f.scale.set(Math.max(.01,k),1,Math.max(.01,k));br.m.position.set(br.x,.06,br.z);br.gl.position.set(br.x,1.2+k,br.z)}
  if(br.t<=0){const x=br.x,z=br.z;sfx('boom');shock(x,z,2.4,0xff3a2a,.35);flash(x,1,z,0xff3a2a,7,.3);burst(x,.6,z,0xff4a2a,26,7,.6);G.shake=Math.max(G.shake,.5);
-  if(P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<2.6)hurt(BRAND.dm||28,{x,z},true);brandClear()}}
+  if(P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<2.6){HITK=BRAND.dm&&BRAND.dm<28?'e_brand':'brand';hurt(BRAND.dm||28,{x,z},true)}brandClear()}}
 function pick(d,tele){if(B.twin&&DUO&&DUO.alive&&!DUO.o.dead&&DUO.o.s!=='stun'&&Math.random()<.9){B.t=.45;return}
  if(TUT&&TUT.i===3&&d<B.r+5){startMove('swipe',tele);B.t*=1.8;B.wt=B.t;B.glint=1;return}
  const T=G.T,b=B,opts=[];b.chained=false;b.rend=0;b.rc=0;
@@ -4445,10 +4459,10 @@ function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.posi
  p.x+=Math.sin(o.a)*o.spd*dt;p.z+=Math.cos(o.a)*o.spd*dt;o.l-=dt;o.m.children[0].rotation.x+=dt*6;
  let dead=o.l<=0||Math.hypot(p.x,p.z)>60;
  if(!dead)for(const w of walls)if(w.rise>=.5&&segD(p.x,p.z,w).d<WT+.3){dmgWall(w,1);dead=true;burst(p.x,1.4,p.z,0xffffff,6,3,.5);break}
- if(!dead&&P.inv<=0&&Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<.85){hurt(o.dmg,p,false);dead=true}
+ if(!dead&&P.inv<=0&&Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<.85){HITK='orbs';hurt(o.dmg,p,false);dead=true}
  if(dead){S.remove(o.m);orbs.splice(i,1)}}}
 function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.5*B.spd*dt;r.m.scale.set(r.r,1.2,r.r);
- if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;hurt(20,{x:r.x,z:r.z},false)}
+ if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;HITK='ring';hurt(20,{x:r.x,z:r.z},false)}
  if(r.r>(r.max||32)){S.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}}
 function upPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.l-=dt;const k=Math.min(1,q.l/.5);q.m.children[0].material.opacity=(q.o0||.9)*k;q.m.children[1].material.opacity=((q.o1||.45)+.15*Math.sin(q.l*9))*k;
  if(q.fl)for(const f of q.fl){const u=f.userData,c=((q.L-q.l)*u.v+u.p)%1;f.position.y=.2+c*1.5;f.material.opacity=k*Math.min(1,(1-c)*1.6);const s=u.s*(1-c*.55)*(1+.18*Math.sin(q.l*17+u.p));f.scale.set(s*.75,s*1.5,1)}
@@ -4502,7 +4516,7 @@ function upMinions(dt,tt){
   if(q.s==='chase'){q.face=lerpAng(q.face,toP,1-Math.exp(-6*dt));if(d>(hd?2.6:1.7)){q.pos.x+=Math.sin(q.face)*q.spd*dt;q.pos.z+=Math.cos(q.face)*q.spd*dt;mv=1}else if(q.t<=0&&!P.dead){q.s='wind';q.t=.5*tele+.1;q.wt=q.t}}
   else if(q.s==='wind'){q.face=lerpAng(q.face,toP,1-Math.exp(-10*dt));if(q.t<=0){q.s='atk';q.t=hd?.3:.2;q.hit=false;if(!hd)slash(q.pos.x,q.pos.z,q.face,.3,2.1,1.8,0x7ff0e0,1.1)}}
   else if(q.s==='atk'){if(hd){q.pos.x+=Math.sin(q.face)*11*dt;q.pos.z+=Math.cos(q.face)*11*dt;mv=1}
-   if(!q.hit&&P.inv<=0&&!P.dead){const ax=P.pos.x-q.pos.x,az=P.pos.z-q.pos.z,ad=Math.hypot(ax,az);if(hd?ad<q.r+.75:(ad<2.3&&Math.abs(angDiff(q.face,Math.atan2(ax,az)))<.9)){q.hit=true;if(!tryParry(q.pos,q))hurt(q.dmg,q.pos,false)}}
+   if(!q.hit&&P.inv<=0&&!P.dead){const ax=P.pos.x-q.pos.x,az=P.pos.z-q.pos.z,ad=Math.hypot(ax,az);if(hd?ad<q.r+.75:(ad<2.3&&Math.abs(angDiff(q.face,Math.atan2(ax,az)))<.9)){q.hit=true;if(!tryParry(q.pos,q)){HITK='minion';hurt(q.dmg,q.pos,false)}}}
    if(q.t<=0){q.s='rec';q.t=.7+Math.random()*.5}}
   else if(q.t<=0){q.s='chase';q.parried=0;q.t=.3+Math.random()*.7}
   q.pos.x+=q.kb.x*dt;q.pos.z+=q.kb.z*dt;const kbl=q.kb.length();q.kb.multiplyScalar(Math.exp(-7*dt));
@@ -4540,7 +4554,7 @@ function upHazards(dt){
  if(G.ti>0&&kind&&G.t>6&&!P.dead){if(G.hzT==null)G.hzT=4;G.hzT-=dt;if(G.hzT<=0){G.hzT=(G.ti===2?5.5:9)+Math.random()*4;spawnHz(kind)}}
  brandTick(dt);for(let i=hzs.length-1;i>=0;i--){const z=hzs[i];if(z.wait>0){z.wait-=dt;if(z.wait>0)continue;z.tel.visible=true;if(z.aim){z.tel.position.x=P.pos.x-Math.sin(z.ang)*z.len/2;z.tel.position.z=P.pos.z-Math.cos(z.ang)*z.len/2}}z.t-=dt;const k=1-Math.max(0,z.t)/z.d;for(const f of z.tel.userData.fills){if(z.tel.userData.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}if(z.dark)z.dark.material.opacity=.62*Math.min(1,k*1.4);for(const o of z.tel.userData.outs)o.material.opacity=.5+.4*Math.sin(G.t*16);
   if(z.obj){z.obj.position.y=z.t>.4?11:Math.max(.2,11*(z.t/.4));z.obj.rotation.y+=dt*.6}
-  if(z.t<=0){hzExec(z);S.remove(z.tel);z.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});hzs.splice(i,1)}}}
+  if(z.t<=0){HITK=z.nm||z.kind||'';hzExec(z);HITK='';S.remove(z.tel);z.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});hzs.splice(i,1)}}}
 function spawnHz(kind){
  const pts=[],R=kind==='chandelier'?2.4:kind==='erupt'?1.6:1.4,n=kind==='erupt'?3:kind==='hands'?2:1;
  for(let i=0;i<n;i++){const a=Math.random()*PI*2,r=i?1.8+Math.random()*2.5:Math.random()*1.2,x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;if(onGround(x,z,0))pts.push({x,z})}
@@ -4554,8 +4568,8 @@ function hazSpike(x,z,geo,mat,sc){for(let k=0;k<4;k++){const m=new THREE.Mesh(ge
 // They use delayed hazards in hzs with their own go(): `wait` keeps one hidden until its turn (aim: re-aimed at the hero when it appears),
 // `dark` is the Warden's closing darkness. Each signature is at most one at a time (MV checks hzs for sig).
 const BOSS_SIG=true,SIGM={warden:'eclipse',colossus:'slagx',wraith:'cross',seraph:'judg',dragon:'thring'};
-function hzLine(ax,az,ang,len,w,d,wait,go,aim){const tel=mkTele('line',w,len);tel.position.x=ax;tel.position.z=az;tel.rotation.y=ang;tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts:[],R:w,tel,t:d,d,wait:wait||0,go,aim,ang,len,w})}
-function hzCirc(pts,R,d,wait,go,col){const tel=mkTele('multi',R,0,pts,col);tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts,R,tel,t:d,d,wait:wait||0,go})}
+function hzLine(ax,az,ang,len,w,d,wait,go,aim){const tel=mkTele('line',w,len);tel.position.x=ax;tel.position.z=az;tel.rotation.y=ang;tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,nm:B&&B.atk,pts:[],R:w,tel,t:d,d,wait:wait||0,go,aim,ang,len,w})}
+function hzCirc(pts,R,d,wait,go,col){const tel=mkTele('multi',R,0,pts,col);tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,nm:B&&B.atk,pts,R,tel,t:d,d,wait:wait||0,go})}
 function segHit(z,dmg){const ax=z.tel.position.x,az=z.tel.position.z,bx=ax+Math.sin(z.ang)*z.len,bz=az+Math.cos(z.ang)*z.len;if(!P.dead&&P.inv<=0&&segD(P.pos.x,P.pos.z,{ax,az,bx,bz}).d<z.w*.5+.35)hurt(dmg,{x:ax,z:az},true);return[ax,az,bx,bz]}
 // v0.92 boss grabs (Alonzo: "Build boss grabs"): a red glint warns of a grab that can't be parried, only rolled. The boss lunges;
 // if it catches you, you're held and burned, then thrown hard. Demon King and Magma Colossus. GRAB_ON=false removes it.
@@ -4568,7 +4582,7 @@ function grabTick(dt){const p=P,b=B,gr=p.grab;if(b.dead||p.dead||gone()){p.grab=
  gr.t+=dt;p.pos.x=b.pos.x+Math.sin(b.face)*(b.r+.4);p.pos.z=b.pos.z+Math.cos(b.face)*(b.r+.4);p.face=b.face+PI;p.atk=null;p.dodge=null;p.parry=null;p.hold=false;p.drink=null;G.q=null;p.hurt=.3;p.inv=1;p.kb.set(0,0,0);b.s='rec';b.t=Math.max(b.t,.5);
  if(Math.random()<.5)burst(p.pos.x,1.2,p.pos.z,gr.g.c,2,2,.4);
  if(gr.n<2&&gr.t>=.3+gr.n*.3){gr.n++;scorch(gr.g.tk);flash(p.pos.x,1.4,p.pos.z,gr.g.c,3,.15);G.shake=Math.max(G.shake,.25)}
- if(gr.t>=GRAB.dur){p.grab=null;p.inv=0;const c=gr.g.c;flash(p.pos.x,1.4,p.pos.z,c,7,.35);shock(p.pos.x,p.pos.z,2.6,c,.3);burst(p.pos.x,1.2,p.pos.z,c,30,8,.6);hurt(gr.g.d,b.pos,true);b.t=1.1;return false}
+ if(gr.t>=GRAB.dur){p.grab=null;p.inv=0;const c=gr.g.c;flash(p.pos.x,1.4,p.pos.z,c,7,.35);shock(p.pos.x,p.pos.z,2.6,c,.3);burst(p.pos.x,1.2,p.pos.z,c,30,8,.6);HITK='grab';hurt(gr.g.d,b.pos,true);b.t=1.1;return false}
  return true}
 const SIGB={grab:b=>grabExec(b),
  eclipse(b,e){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe (e: Aldric's lesser echo, v1.00)
@@ -4608,8 +4622,8 @@ const SIGB={grab:b=>grabExec(b),
  ,
  // v1.00 omens (Alonzo: "their arenas should feel like a build up for the main bosses"): wounded below 60%, each knight feels the boss below stir
  // and starts using a lesser echo of that boss's signature: fewer waves, longer warning, less damage. OMEN_ON=false removes it.
- e_eclipse:b=>SIGB.eclipse(b,1),e_slagx:b=>SIGB.slagx(b,1),e_cross:b=>SIGB.cross(b,1),e_judg:b=>SIGB.judg(b,1),e_thring:b=>SIGB.thring(b,1),
- e_brand(b){sfx('roar');flash(b.pos.x,3,b.pos.z,0xff3a2a,4,.25);if(!(BRAND&&BRAND.g===G)){burst(P.pos.x,1.2,P.pos.z,0xff3a2a,10,4,.5);brandStart();BRAND.t=BRAND.d=3.6;BRAND.dm=11}}
+ e_eclipse:b=>{omenSeen();SIGB.eclipse(b,1)},e_slagx:b=>{omenSeen();SIGB.slagx(b,1)},e_cross:b=>{omenSeen();SIGB.cross(b,1)},e_judg:b=>{omenSeen();SIGB.judg(b,1)},e_thring:b=>{omenSeen();SIGB.thring(b,1)},
+ e_brand(b){omenSeen();sfx('roar');flash(b.pos.x,3,b.pos.z,0xff3a2a,4,.25);if(!(BRAND&&BRAND.g===G)){burst(P.pos.x,1.2,P.pos.z,0xff3a2a,10,4,.5);brandStart();BRAND.t=BRAND.d=3.6;BRAND.dm=11}}
 };
 const OMEN_ON=true,OMEN={aldric:{m:'e_eclipse',s:()=>bellToll(.6),c:0xfff0c8,l:'Below, a bell answers his.'},
  branna:{m:'e_slagx',s:()=>sfx('roar'),c:0xff8a2a,l:'The floor cracks. Something vast is burning below.'},
@@ -4617,6 +4631,9 @@ const OMEN_ON=true,OMEN={aldric:{m:'e_eclipse',s:()=>bellToll(.6),c:0xfff0c8,l:'
  dain:{m:'e_brand',s:()=>sfx('roar'),c:0xe0302a,l:'Somewhere down the street, a king roars for his hounds.'},
  elian:{m:'e_judg',s:()=>sfx('holy'),c:0xe8c25a,l:'Light gathers overhead. Someone above is watching.'},
  fenwick:{m:'e_thring',s:()=>sfx('thunder'),c:0xff4a5a,l:'Thunder rolls under the stones.'}};
+// v1.01 the journal keeps each omen you've seen, with how to beat the real move (OMJ_ON)
+const OMJ_ON=true,OMJ={aldric:['warden','The Warden’s eclipse','Darkness closes over the floor. Get into the lit circle before it falls.'],branna:['colossus','The Colossus’s slag lines','Slag pours across the floor through you and to each side. Step across the lines, not along them.'],caspian:['wraith','The Wraith’s crossings','Ghost streaks cross where you stand, aimed again each time. Keep moving.'],dain:['beast','The Demon King’s brand','He marks you. Parry any of his attacks to break it, or step out of the circle before it bursts.'],elian:['seraph','The Seraph’s judgment','Pillars fall in a line from her through you. Step sideways out of the line.'],fenwick:['dragon','The Wyrm’s thunder rings','Rings of lightning close in. Each ring leaves one gap: slip through it.']};
+function omenSeen(){if(!OMJ_ON||!OMJ[BD.id])return;const D=descS(),O=D.omen||(D.omen={});if(O[BD.id])return;O[BD.id]=1;saveS();setTimeout(()=>{if(G&&!G.over)toast('Noted in your journal: '+OMJ[BD.id][1].toLowerCase().replace(/^the /,'the '),2600)},1500)}
 function omenStart(){const b=B,o=OMEN[BD.id];b.omen=true;o.s();buzz(200);G.shake=Math.max(G.shake,.6);slow(.2);flash(b.pos.x,3,b.pos.z,o.c,7,.5);shock(b.pos.x,b.pos.z,6,o.c,.5);burst(b.pos.x,3,b.pos.z,o.c,24,6,.8);toast(o.l,3200)}
 if(OMEN_ON)GKS.forEach(g=>{const o=OMEN[g.id];if(o){g.moves=g.moves.concat(o.m);g.tip+=' Wounded, the knight calls on what waits below.'}});
 if(BOSS_SIG)BOSSES.forEach(bd=>{const k=SIGM[bd.id];if(k)bd.moves=bd.moves.concat(k)});
@@ -4774,8 +4791,11 @@ function win(){
     if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}if(FOE&&(FOE.k==='gk'||FOE.k==='fin')&&STORY.dying[BD.id]){const d=$('dyl');d.textContent='“'+STORY.dying[BD.id]+'”';d.classList.add('on');setTimeout(()=>d.classList.remove('on'),2600)}else stampOn(BD.n.replace('The ','')+' felled',false);
  const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!G.trial&&(!best[k]||G.t<best[k])){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
  if(FOE&&FOE.k==='fin'&&!G.trial)G.ending=fragTruth(descS())?'bell':'night';
-  setTimeout(()=>G.ending?endingScene(G.ending):G.redeem?redeemScene():showEnd(true),FOE&&(FOE.k==='gk'||FOE.k==='fin')?3300:1300);
+  setTimeout(()=>G.ending?endingScene(G.ending):G.redeem?redeemScene():REVEAL_ON&&FOE&&FOE.k==='gk'&&!G.trial?bossReveal():showEnd(true),FOE&&(FOE.k==='gk'||FOE.k==='fin')?3300:1300);
 }
+// v1.01 boss reveal: after a knight falls, the boss beyond the fog stirs and is named before the end card. REVEAL_ON=false removes it.
+const REVEAL_ON=true;function bossReveal(){const c=CH[FOE.ch].boss,o=OMEN[BD.id],d=$('dyl');if(o)o.s();buzz([0,40,200]);G.shake=Math.max(G.shake,.5);
+ d.innerHTML=`<span style="color:${c.col}">${c.n} waits beyond the fog.</span><small>${c.arena}</small>`;$('toast').classList.remove('on');d.classList.add('on','rv');setTimeout(()=>{d.classList.remove('on','rv');showEnd(true)},2900)}
 function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('on');$('ctl').classList.remove('on');const nb=BOSSES[RUN.order[RUN.i+1]];
  $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} embers. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
@@ -4784,13 +4804,15 @@ function lose(){if(G.over)return;G.over=true;if(FOE&&FOE.k==='squire'){descS().s
  if(G.trial||(FOE&&FOE.k==='squire')){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
  stampOn(FOE&&FOE.k==='squire'?'Not yet':P.fell?'You fell':'Hollowed',true);setTimeout(()=>showEnd(false),1800)}
 function showEnd(won){
- if(!G||!G.run)return;
+ if(!G||!G.run)return;tlogAdd(won);
  $('dyl').classList.remove('on');const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'Hollowed';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
  $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`+`<div class="tune" style="grid-column:1/-1;flex-basis:100%;width:100%;font:12px Inter,sans-serif;color:#b8b0a8;margin-top:4px">Damage taken ${G.dtk} &middot; Parries ${G.par} (${G.ppf||0} perfect) &middot; Kicks ${G.kicks||0} &middot; Swaps ${G.swaps||0} &middot; Grabbed ${G.grabs||0} &middot; Fury ${G.fu||0}</div>`;
  if(won&&G.drop){const d=G.drop,W=WPNS.find(w=>w.id===d.w),A=id=>WABIL.find(a=>a.id===id);$('est').innerHTML+=`<div class="drop"><small>Dropped</small><b>${W.n}</b><p>Carries <em>${A(d.ab).n}</em>: ${A(d.ab).d}</p>`+(d.had?`<p>Yours carries <em>${A(d.cur).n}</em>. Keep one.</p><div class="drow"><button class="btn" data-drop="keep">Keep ${A(d.cur).n}</button><button class="btn pri" data-drop="take">Take ${A(d.ab).n}</button></div>`:'<p>Added to the Armory.</p>')+'</div>'}
- if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
+ if(!won)$('est').innerHTML+=recapHTML();
+  if(TLOG_ON)$('est').innerHTML+='<div style="grid-column:1/-1;flex-basis:100%;width:100%;margin-top:4px"><button class="btn" data-tlog="1" style="font-size:12px;padding:5px 12px">Copy test log</button></div>';
+  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
  {let ln='';if(!won&&!(FOE&&FOE.k==='squire')){const fr=FOE?fragHas(descS()):[],pool=STORY.death.concat(fr.map(f=>f[3].split('. ')[0]+'.'));ln=pool[Math.floor(Math.random()*pool.length)]}$('eline').textContent=ln}
   if(RUN&&won&&RUN.i<5){e.hidden=true;showRest();return}
  if(RUN){$('eh').textContent=won?(RUN.hard?'Hard pilgrimage complete':'Pilgrimage complete'):$('eh').textContent;
@@ -4897,6 +4919,7 @@ function drawJournal(){const D=descS(),h=[];$('dTitle').textContent=JBOOK?'The o
  for(const [id,src,n,tx] of STORY.frag){const got=D.frags[id],where=src==='squire'?'the prologue':((SIDES.find(s=>s.id===src)||{}).n||'').replace('The ','')+'’s side path';h.push(got?`<div class="jf"><b>${n}</b><p>${tx}</p></div>`:`<div class="jf no"><b>???</b><p>Lost somewhere on ${where}.</p></div>`)}
  if(fragTruth(D))h.push(`<div class="jf tr"><b>The truth about the King</b><p>${STORY.truth}</p></div>`);
  const kn=GKS.filter(g=>D.gk[g.id]);if(kn.length){h.push('<h3 class="jh">The fallen knights</h3>');for(const g of kn)h.push(`<div class="jf${GPORT[g.id]?' hp':''}" style="--c:${g.col}">${GPORT[g.id]?`<img class="jport" src="${GPORT[g.id]}" alt="">`:''}<b>Ser ${g.n} ${STORY.epi[g.id]}</b><p>“${STORY.dying[g.id]}”</p></div>`)}
+ {const om=OMJ_ON&&D.omen?GKS.filter(g=>D.omen[g.id]):[];if(om.length){h.push('<h3 class="jh">Omens seen</h3>');for(const g of om){const [bid,n,tx]=OMJ[g.id],bb=BOSSES.find(b=>b.id===bid);h.push(`<div class="jf" style="--c:${bb.col}"><b>${n}</b><p>Seen in Ser ${g.n}'s fight. ${tx}</p></div>`)}}}
  const bs=BOSSES.filter(b=>D.boss[b.id]);if(bs.length){h.push('<h3 class="jh">The redeemed</h3>');for(const b of bs)h.push(`<div class="jf" style="--c:${b.col}"><b>${b.n}, ${STORY.title[b.id]}</b><p>${BLORE[b.id]||''}</p></div>`)}
  $('dBody').innerHTML=h.join('')}
 function drawDesc(){if(JOUR)return drawJournal();$('dTitle').textContent='The Descent';const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]),kn=GKS.filter(g=>D.gk[g.id]);$('dech').textContent=SAVE.echo+' embers';
@@ -5118,7 +5141,7 @@ function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,
 function bossArrow(){const el=$('barrow');
  // HUD: the boss bar turns see-through while the boss's head is under it; the boss tip leaves on the first attack, dodge or parry
  $('hud').classList.toggle('bunder',!!(G&&G.run&&!G.over&&!(G.intro>0)&&G.headY>camTop()-.04));
- if(G&&G.tipAt&&performance.now()-G.tipAt>1200&&(P.atk||P.dodge||P.parry)){G.tipAt=0;const t=$('toast');if(t.classList.contains('tip'))t.classList.remove('on')}if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under)){el.style.display='none';return}
+ if(G&&G.tipAt&&performance.now()-G.tipAt>(TIPSIDE?500:1200)&&(P.atk||P.dodge||P.parry)){G.tipAt=0;const t=$('toast');if(t.classList.contains('tip'))t.classList.remove('on')}if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under)){el.style.display='none';return}
  const bs=curBossSpr(),by=bs?bs.sp.position.y:0,bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,v=_pv.set(B.pos.x,by+bh*.5,B.pos.z).project(cam);let x=v.x,y=v.y;if(v.z>1){x=-x;y=-y}
  if(Math.abs(x)<1.02&&Math.abs(y)<1.02&&v.z<=1){el.style.display='none';return}
  const k=Math.max(Math.abs(x)/.86,Math.abs(y)/.8),px=(x/k*.5+.5)*innerWidth,py=(-y/k*.5+.5)*innerHeight;
