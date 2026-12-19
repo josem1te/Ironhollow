@@ -182,6 +182,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .pilh{flex-basis:100%;font-size:13px;color:var(--dim);margin:10px 0 2px}#pil .btn small{font-size:11px;opacity:.85}#pil .btn[disabled]{opacity:.4}
 #intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16vh;pointer-events:auto;background:linear-gradient(transparent 55%,rgba(0,0,0,.65))}
 #intro[hidden]{display:none}
+#iport{position:absolute;left:2vw;bottom:0;height:94vh;max-width:46vw;object-fit:contain;object-position:left bottom;opacity:0;transform:translateX(-24px);transition:opacity .9s,transform 1.4s;pointer-events:none;filter:drop-shadow(0 0 24px rgba(0,0,0,.9))}#intro.on #iport{opacity:.96;transform:none}#intro.hp{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62) 55%,rgba(0,0,0,.85))}@media (orientation:portrait){#iport{left:50%;top:7vh;bottom:auto;height:52vh;max-width:92vw;object-position:center top;transform:translate(-50%,-16px)}#intro.on #iport{transform:translate(-50%,0)}}.jf .jport{float:left;height:86px;width:76px;object-fit:contain;object-position:center bottom;margin:-2px 12px 2px -4px;filter:drop-shadow(0 0 8px rgba(0,0,0,.8))}.jf.hp::after{content:"";display:block;clear:both}
 #intro h2{font-size:clamp(34px,7vw,64px);color:var(--ink);text-shadow:0 0 30px rgba(0,0,0,.9);opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s}
 #intro p{font:600 14px Inter;color:var(--gold);opacity:0;transition:opacity .8s .4s;margin:8px 0 0}
 #intro.on h2{opacity:1;transform:scale(1)}#intro.on p{opacity:1}#intro #ititle{font:700 clamp(15px,2.6vw,20px) Cinzel,serif;color:var(--ink);letter-spacing:.06em;margin-top:2px}
@@ -358,7 +359,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div class="arBody"><div class="arList" id="arList"></div><div class="arStage" id="arStage"><span>Drag to rotate</span></div><div class="arInfo" id="arInfo"></div></div>
 </div>
 <div class="ov" id="rest" hidden><div class="in" style="text-align:center;max-width:760px"><h1 style="color:var(--gold)">Rest</h1><p class="sub" id="rs" style="margin:8px auto 0"></p><div class="boons" id="boons"></div></div></div>
-<div id="intro" hidden><h2 id="iname"></h2><p id="ititle"></p><p id="iarena"></p><p id="ilore" style="max-width:520px;margin:6px auto 0;font-style:italic;opacity:.8;font-size:14px;padding:0 16px"></p><small>Tap to skip</small></div><div id="red" hidden><div class="rt"><small id="rdn"></small><h2>Redeemed</h2><p id="rds"></p><em>Tap to continue</em></div></div><div id="endg" hidden><div class="eg"><p id="egp"></p><h2 id="egt"></h2><em id="egh">Tap to continue</em></div></div><div id="rfade"></div><div id="stamp"></div><div id="cue">Riposte · attack now</div><div id="dyl"></div>
+<div id="intro" hidden><img id="iport" alt="" hidden><h2 id="iname"></h2><p id="ititle"></p><p id="iarena"></p><p id="ilore" style="max-width:520px;margin:6px auto 0;font-style:italic;opacity:.8;font-size:14px;padding:0 16px"></p><small>Tap to skip</small></div><div id="red" hidden><div class="rt"><small id="rdn"></small><h2>Redeemed</h2><p id="rds"></p><em>Tap to continue</em></div></div><div id="endg" hidden><div class="eg"><p id="egp"></p><h2 id="egt"></h2><em id="egh">Tap to continue</em></div></div><div id="rfade"></div><div id="stamp"></div><div id="cue">Riposte · attack now</div><div id="dyl"></div>
 <div class="ov" id="end" hidden><div class="in"><h1 id="eh">You died</h1><p class="sub" id="es" style="margin:8px auto 0"></p><p id="eline" style="margin:8px auto 0;max-width:520px;font:italic 15px Cinzel,serif;color:#d8d0c0;opacity:.85"></p><div class="stats" id="est"></div><div class="row" id="erow"></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
@@ -522,6 +523,8 @@ const WPNS=[
 // v0.83 Armory card art: Alonzo's concept paintings, shown in the weapon panel; tap to see it full screen
 // v0.85 combat readability (§36 pass 2): attack warnings are the only strong red on the fight floor. Warden sigil carved dark, Warden/Molten/Sanctum light less saturated, a red hero ring and Vael's red default slash go pale gold. READ_FL=false brings back v0.84.
 const READ_FL=true,READ_GOLD=0xe8d6b0;
+// v0.97 gatekeeper portraits (Alonzo's concepts): shown on the fight intro and in the journal. Caspian has none until his concept is redone. GPORT_ON=false removes them.
+const GPORT_ON=true,GPORT=GPORT_ON?{aldric:'gport_aldric.webp',branna:'gport_branna.webp',dain:'gport_dain.webp',elian:'gport_elian.webp',fenwick:'gport_fenwick.webp'}:{};
 const WCARD_ON=true,WCARD=WCARD_ON?{eclipse:'wcard_eclipse.webp',needle:'wcard_needle.webp',cleaver:'wcard_cleaver.webp',widow:'wcard_widow.webp'}:{};
 document.addEventListener('click',e=>{const w=document.getElementById('wbig');if(w){w.remove();e.stopPropagation();return}const c=e.target.closest&&e.target.closest('.wcard');if(!c)return;e.stopPropagation();const d=document.createElement('div');d.id='wbig';d.innerHTML='<img src="'+c.getAttribute('src')+'" alt=""><b>'+c.dataset.n+'</b><small>Tap to close</small>';document.body.appendChild(d)},true);
 const WFORGE={eclipse:'warden',needle:'wraith',cleaver:'colossus',widow:'beast'},EE_WAVE=true;
@@ -3647,7 +3650,7 @@ function start(ti){
  if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
  G.trial=!!TRIAL&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
- {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'')}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
@@ -4836,7 +4839,7 @@ const DAIS_ON=true;function daisLine(){const h=HEROES[sel.h],lk=LOOK[h.id],W=WPN
 function drawJournal(){const D=descS(),h=[];$('dTitle').textContent=JBOOK?'The open book':'The Descent';h.push((JBOOK?'':'<button class="btn" id="jBack">‹ The Descent</button>')+'<h3 class="jh">Memory fragments</h3>');
  for(const [id,src,n,tx] of STORY.frag){const got=D.frags[id],where=src==='squire'?'the prologue':((SIDES.find(s=>s.id===src)||{}).n||'').replace('The ','')+'’s side path';h.push(got?`<div class="jf"><b>${n}</b><p>${tx}</p></div>`:`<div class="jf no"><b>???</b><p>Lost somewhere on ${where}.</p></div>`)}
  if(fragTruth(D))h.push(`<div class="jf tr"><b>The truth about the King</b><p>${STORY.truth}</p></div>`);
- const kn=GKS.filter(g=>D.gk[g.id]);if(kn.length){h.push('<h3 class="jh">The fallen knights</h3>');for(const g of kn)h.push(`<div class="jf" style="--c:${g.col}"><b>Ser ${g.n} ${STORY.epi[g.id]}</b><p>“${STORY.dying[g.id]}”</p></div>`)}
+ const kn=GKS.filter(g=>D.gk[g.id]);if(kn.length){h.push('<h3 class="jh">The fallen knights</h3>');for(const g of kn)h.push(`<div class="jf${GPORT[g.id]?' hp':''}" style="--c:${g.col}">${GPORT[g.id]?`<img class="jport" src="${GPORT[g.id]}" alt="">`:''}<b>Ser ${g.n} ${STORY.epi[g.id]}</b><p>“${STORY.dying[g.id]}”</p></div>`)}
  const bs=BOSSES.filter(b=>D.boss[b.id]);if(bs.length){h.push('<h3 class="jh">The redeemed</h3>');for(const b of bs)h.push(`<div class="jf" style="--c:${b.col}"><b>${b.n}, ${STORY.title[b.id]}</b><p>${BLORE[b.id]||''}</p></div>`)}
  $('dBody').innerHTML=h.join('')}
 function drawDesc(){if(JOUR)return drawJournal();$('dTitle').textContent='The Descent';const D=descS(),ti=D.ti??1,sv=BOSSES.filter(b=>D.boss[b.id]),kn=GKS.filter(g=>D.gk[g.id]);$('dech').textContent=SAVE.echo+' embers';

@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v0.97 gatekeeper portraits (Alonzo: "Do the portraits first, Caspian was a mistake")
+- Alonzo's gatekeeper concepts are stored in `art/reference/gatekeepers/`: Aldric, Branna, Caspian, Dain, Elian, Fenwick, the Gravedigger, the Kite Knight and Slag Hound Alpha.
+- **Fight intro:** a gatekeeper fight's intro card now shows the knight's painting (left side in landscape, above the name in portrait) over a dimmed scene.
+- **Journal:** each fallen knight's entry shows a small portrait.
+- The portraits are cut out from the black background and shrunk to 720 px tall (`game/gport_*.webp`, 57 to 85 KB each).
+- **Caspian has no portrait.** Alonzo confirmed his armoured concept reading as a woman was a mistake; his fight and journal entry stay as before until a corrected concept arrives.
+- `GPORT_ON=false` removes the portraits. Tag `pre-portraits` (the v0.96 build).
+- Tested at 844×390 and 390×844 with no errors: portraits showed on the Aldric, Branna, Dain, Elian and Fenwick intros, none on Caspian's, and in the journal for the knights fought. Not seen on a phone.
+- Noted, not changed: the in-game knight sprites are still the generic drawn armour, so they look nothing like these paintings. The side-boss concepts (Gravedigger, Kite Knight, Slag Hound) aren't shown anywhere yet.
+
 ## 2026-12-18 · v0.96 polish pass 7b: Shrine book and Armory dais (Alonzo: "Do all of them")
 - **Shrine:** the open book on the altar is a new station, "The open book". Standing at it and tapping the prompt opens your memory fragments (the journal from the Descent) straight away, titled "The open book" and without the jump to the Descent map.
 - **Armory:** standing at the dais, the prompt now previews what the current hero carries instead of "Class, weapons and gear", for example "Vael: Ruin greatsword · off-hand Headsman axe", plus forge level and the weapon's ability when it has them. `DAIS_ON=false` brings back the plain label.
