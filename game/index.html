@@ -270,7 +270,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
  .sheetIn{max-height:96vh;border-radius:16px;margin:auto}#sheet{align-items:center}
 }
 #end .in{text-align:center;max-width:540px}
-#end h1{font-size:clamp(44px,11vw,72px)}
+#end h1{font-size:clamp(44px,11vw,72px)}@media (orientation:landscape) and (max-height:540px){#end.fit{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}#end.fit .in{display:flex;flex-direction:column;align-items:center;margin:auto;max-width:640px}#end.fit h1{font-size:38px;line-height:1}#end.fit #es{font-size:13px;margin-top:4px!important}#end.fit #eline{font-size:13px;margin-top:4px!important}#end.fit #erow{order:3;margin-top:10px}#end.fit #est{order:4;margin:10px 0 0;gap:6px 16px;font-size:12px}#end.fit #est b{font-size:17px}#end.fit .drop{order:-1}}
 #end.lost h1{color:var(--blood)}#end.won h1{color:var(--gold)}
 .stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:16px 0 22px;font-size:14px;color:var(--dim)}
 .stats b{display:block;font-size:24px;color:var(--ink);font-family:Silkscreen,Inter,monospace;font-weight:400}
@@ -4882,9 +4882,10 @@ function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red 
 function lose(){if(G.over)return;G.over=true;if(FOE&&FOE.k==='squire'){descS().squire.seen=1;saveS()}P.dead=true;killTele();duoTel();sfx('die');
  if(G.trial||(FOE&&FOE.k==='squire')){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
  stampOn(FOE&&FOE.k==='squire'?'Not yet':P.fell?'You fell':'Hollowed',true);setTimeout(()=>showEnd(false),1800)}
+const END_FIT=true;// v1.07b: in short landscape the end screen shrinks and puts its buttons above the stats; false = old layout
 function showEnd(won){
  if(!G||!G.run)return;tlogAdd(won);
- $('dyl').classList.remove('on');const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
+ $('dyl').classList.remove('on');const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost')+(END_FIT?' fit':'');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'Hollowed';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
  $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`+`<div class="tune" style="grid-column:1/-1;flex-basis:100%;width:100%;font:12px Inter,sans-serif;color:#b8b0a8;margin-top:4px">Damage taken ${G.dtk} &middot; Parries ${G.par} (${G.ppf||0} perfect) &middot; Kicks ${G.kicks||0} &middot; Swaps ${G.swaps||0} &middot; Grabbed ${G.grabs||0} &middot; Fury ${G.fu||0}</div>`;

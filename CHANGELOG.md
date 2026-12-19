@@ -1,6 +1,10 @@
 # Ironhollow — Changelog
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
+
+## 2026-12-18 - v1.08 death screen fits in landscape (from Claude's play review; Alonzo: "Death screen fit")
+- On short landscape screens (max-height 540px) the end screen gets the class `fit`: smaller title and text, the buttons move above the stats, and the content starts below the boss bar. Measured at 844x390: before, the content was 517px tall and the return button sat below the fold; now it fits in 390 with the button at 198-248px. Portrait is unchanged (fits at 390x844).
+- `END_FIT=false` brings back the old layout. Tag `pre-end-fit`. Not seen on a phone.
 ## 2026-12-18 - v1.07 first minutes (from Claude's play review; Alonzo: "Let's do it")
 - Tutorial: the Squire holds back until the Dodge step (`TUT_CALM`; `pick` waits while `TUT.i<2`). Seen in the review: idle at step 1 he hit seven times and the run ended "Not yet" after 24 s.
 - Tutorial buttons: only Attack shows at first; Dodge, Parry and Kick appear at their steps with a gold pulse; Skill, Raise wall, Swap and the item pill wait until the end; the flask shows once health is under 70% (`TUT_BTNS`, `TBTN`, `tutBtns`, `tutBtnsOff`). Other fights show every button.
