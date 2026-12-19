@@ -1812,8 +1812,8 @@ const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
 const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
-const CAST_PAINT=true,KSTAT_ON=true;// v1.06 painted Cast gallery, see CSTAT
-for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp'].concat(CAST_PAINT?['hub_cast.webp','hub_cast_fg.webp','hub_cast_sheet.webp','hub_cast_ks.webp','hub_cast_pl.webp']:[])){const im=new Image();im.src=f}
+const CAST_PAINT=true,KSTAT_ON=true,LAZY_ART=true;// LAZY_ART: v1.09, see artImg// v1.06 painted Cast gallery, see CSTAT
+for(const f of ['hub_hall.webp','hub_hall_fg.webp'].concat(LAZY_ART?[]:['hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp'].concat(CAST_PAINT?['hub_cast.webp','hub_cast_fg.webp','hub_cast_sheet.webp','hub_cast_ks.webp','hub_cast_pl.webp']:[]))){const im=new Image();im.src=f}
 const STOOL_MAP=true,SIT_ZOOM=.16;
 // v1.06 painted Cast gallery (Alonzo's painting). Each of the six painted statues is one main boss. Until that boss is
 // beaten a dust sheet (cut from the painting: hub_cast_sheet.webp) covers the statue and its candles; once beaten the
@@ -2317,7 +2317,7 @@ function paintTick(dt,tt){
  bedTick(v?ROOMS.cur:null);
  skyM.visible=!v;paintG.visible=v;if(UI==='hub')hubG.visible=!v;
  if(!v){liveOff();return}
- for(const k in PROOM){paintBuild(k);PROOM[k].g.visible=PROOM[k]===R}
+ for(const k in PROOM){if(!LAZY_ART||PAINT.bgOK||PROOM[k]===R)paintBuild(k);if(PROOM[k].g)PROOM[k].g.visible=PROOM[k]===R}
  if(PAINT.cur!==R){PAINT.cur=R;PAINT.snap=1;if(R.fire){const f=pW(R,R.fire[0],R.fire[1]);PAINT.fire.x=f.x;PAINT.fire.z=f.z}}
  S.fog.near=1e3;S.fog.far=2e3;SPRU.amb.value.setRGB(R.amb[0],R.amb[1],R.amb[2]);SPRU.rimCol.value.set(R.rim);SPRU.rimMix.value=.35;
  // after a fight or a settings switch the hero may still stand in another room's coordinates: put him at this room's spawn
@@ -3337,8 +3337,12 @@ for(const [id,ax] of [['choirw',130],['choirr',119]])ART_BOSS[id]={p1:{rows:{idl
 // v0.48 knight souls (hub NPCs, Cast lineup for approval): one sheet each from art/pipeline/souls.py; idle and talk loops, front only.
 const SOULDEF={aldric:[144,173,81,165],branna:[138,170,71,162],caspian:[127,168,78,156],dain:[138,172,88,164],elian:[144,202,76,191],fenwick:[172,172,87,164]};for(const k in SOULDEF){const [FW,FH,ax,ay]=SOULDEF[k];ART_BOSS['soul_'+k]={p1:{rows:{idle:[0,8],talk:[8,8]},R:2},FW,FH,C:8,ax,ay,file:'soul_'+k,mini:1,ghost:1,wsc:.44,arch:{},fx:[.8,.88,1]}}
 const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3},{id:'choirw',n:'Choir of Two',r:.5,arena:4,pair:'choirr'},...['aldric','branna','caspian','dain','elian','fenwick'].map((k,i)=>({id:'soul_'+k,n:'Ser '+k[0].toUpperCase()+k.slice(1)+', redeemed',r:.5,arena:i,soul:1}))];
-const ARTIMG={};for(const id in ART_BOSS)for(const p of (ART_BOSS[id].mini?['']:['','2'])){const im=new Image();im.src=ART_BOSS[id].file+p+'.png';ARTIMG[id+p]=im}
-const artReady=id=>!ART_BOSS[id]||(ARTIMG[id].complete&&ARTIMG[id].naturalWidth>0&&(ART_BOSS[id].mini||ARTIMG[id+'2'].complete&&ARTIMG[id+'2'].naturalWidth>0));
+// v1.09 LAZY_ART: boss sheets load when first asked for (artImg), not all at startup; the forge waits only for heroes,
+// start() waits behind the forge overlay for the fight's own sheets (artGate), and the rest load in the background in the hub.
+// LAZY_ART=false brings back loading everything up front.
+const ARTIMG={},artImg=k=>{if(!ARTIMG[k]){const id=ART_BOSS[k]?k:k.slice(0,-1),im=new Image();im.src=ART_BOSS[id].file+(id===k?'':'2')+'.png';ARTIMG[k]=im}return ARTIMG[k]};
+if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(id+'2')}
+const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2'))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
@@ -3737,8 +3741,13 @@ function clearWorld(){
  for(const z of hzs){S.remove(z.tel);if(z.obj)S.remove(z.obj);if(z.dark)S.remove(z.dark);if(z.lit)S.remove(z.lit)}hzs=[];for(const q of mins)S.remove(q.o.g);mins=[];for(const q of bombs)S.remove(q.m);bombs=[];if(typeof doomMesh!=='undefined')doomMesh.visible=false;$('doomv').style.boxShadow='';
  walls=[];orbs=[];rings=[];fxs=[];shots=[];parts=[];nums=[];pools=[];meteors=[];
 }
+function artNeed(){const L=[castList()[sel.b].id];if(FOE&&FOE.bd){if(FOE.bd.spr)L.push(FOE.bd.spr);if(FOE.bd.duo)L.push(FOE.bd.duo)}return L.filter(id=>ART_BOSS[id])}
+let ARTW=0;function artGate(ti){if(!LAZY_ART)return false;const L=artNeed();if(L.every(artReady))return false;if(ARTW)return true;ARTW=1;
+ const fo=$('forge');fo.hidden=false;fo.classList.remove('done');fbi.style.width='60%';fgl.textContent='Forging '+castList()[sel.b].n.replace('The ','');
+ const w=()=>{if(L.every(artReady)){for(const id of L)for(const p2 of [0,1])getBSpr(0,p2,id);ARTW=0;fo.classList.add('done');setTimeout(()=>fo.hidden=true,300);start(ti);return}setTimeout(w,80)};w();return true}
 function start(ti){
  if(RUN||TRIAL)FOE=null;
+ if(artGate(ti))return;
  if(UI==='hub'){leaveHub();UI='menu'}
  clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
@@ -4828,7 +4837,7 @@ const soulInChair=ci=>!!(SOULP&&SEATS.paint&&paintCurR()===PROOM.hall&&SOULP.som
 function soulFade(A){const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),h=A.ay/A.FH,fb=1-h;
  for(let y=0;y<128;y++){const v=1-(y%64+.5)/64,a=Math.max(0,Math.min(1,(v-(fb+SOUL_FB[0]*h))/(SOUL_FB[1]*h)));g.fillStyle=`rgb(${a*255|0},${a*255|0},${a*255|0})`;g.fillRect(0,y,1,1)}
  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t}
-function buildSouls(){SOULP=SOULS6.map((k,i)=>{const A=ART_BOSS['soul_'+k],tex=new THREE.Texture(ARTIMG['soul_'+k]);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/8,1/2);
+function buildSouls(){SOULP=SOULS6.map((k,i)=>{const A=ART_BOSS['soul_'+k],tex=new THREE.Texture(artImg('soul_'+k));tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/8,1/2);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5,depthWrite:true}));sp.scale.set(A.FW*.04*A.wsc,A.FH*.04*A.wsc,1);sp.visible=false;S.add(sp);
   const col=new THREE.Color(GKS[i].col).getHex(),gl=glow(0xbcd4ff,2.6,.22);gl.visible=false;S.add(gl);
   const mk=new THREE.Group(),st=new THREE.Mesh(new THREE.BoxGeometry(.56,.22,.44),M(0x2c2a28)),cd=new THREE.Mesh(new THREE.CylinderGeometry(.07,.085,.34,8),M(0xd6ccb4));st.position.y=.11;cd.position.y=.39;mk.add(st,cd);
@@ -4849,7 +4858,7 @@ function inhTake(c){const k=SPK.s.k,o=c==='w'?WPNS.find(x=>x.inh===k):PALS.find(
 function talkEnd(){if(!SPK)return;SPK.s.talk=0;SPK=null;$('stalk').hidden=true;hubNear=null}
 function talkTick(dt){if(!SPK||SPK.ch)return;const l=SPK.ls[SPK.i];if(SPK.c<l.length){SPK.c=Math.min(l.length,SPK.c+dt*42);$('stl').textContent=l.slice(0,Math.floor(SPK.c))}$('sth').textContent=SPK.c<l.length?'':SPK.i<SPK.ls.length-1?'Tap to continue':'Tap to close'}
 $('stalk').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-inh]');if(b){if(SPK&&SPK.ch)inhTake(b.dataset.inh);return}talkNext()});
-function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!SOULS6.every(k=>{const im=ARTIMG['soul_'+k];return im&&im.complete&&im.naturalWidth}))return;buildSouls()}
+function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!SOULS6.every(k=>{const im=artImg('soul_'+k);return im&&im.complete&&im.naturalWidth}))return;buildSouls()}
  const mode=paintOn()?'paint':HUBART.mode==='hall'?'hall':'court',D=descS(),gk=D.gk,ss=D.ss||(D.ss={});_cr.setFromMatrixColumn(cam.matrixWorld,0);
  if(mode==='paint')paintSeats();for(const s of SOULP){const q=SEATS[mode][s.i],has=on&&!!gk[s.k];s.x=q.x;s.z=q.z;s.on=has;s.mk.position.set(q.x,0,q.z);s.mk.visible=on;s.fl.visible=has;s.sp.visible=s.gl.visible=has;if(!has)continue;
   if(!ss[s.k]){ss[s.k]=1;saveS();s.arr=1;s.a=0;sfx('holy',.5);toast('The Ashkeeper: “'+(STORY.ash[s.k]||'')+'”',6000)}
@@ -4915,7 +4924,7 @@ const BSPR={},BSU={flash:{value:0},tint:{value:new THREE.Color(0,0,0)}};
 // the Seraph and Wyrm into pale ghosts. HIT_TINT=false brings back the old white mix.
 const HIT_TINT=true,HITF_GLSL=HIT_TINT?'{vec3 c2=cc+tint;diffuseColor.rgb=c2*(1.+vec3(.7,.55,.35)*flash)+vec3(.03,.016,.004)*flash;}':'diffuseColor.rgb=mix(cc+tint,vec3(1.),flash);';
 function getBSpr(i,p2,idOv){const id=idOv||castList()[i].id;if(ART_BOSS[id]&&ART_BOSS[id].mini)p2=false;const skey=id+(p2?'2':'');if(BSPR[skey])return BSPR[skey];
- if(ART_BOSS[id]){const A=ART_BOSS[id],M=A[p2?'p2':'p1'],img=ARTIMG[skey],tex=new THREE.Texture(img);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/A.C,1/M.R);
+ if(ART_BOSS[id]){const A=ART_BOSS[id],M=A[p2?'p2':'p1'],img=artImg(skey),tex=new THREE.Texture(img);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/A.C,1/M.R);
   const order=Object.keys(M.rows),b={ghost:A.ghost,FW:A.FW,FH:A.FH,ax:A.ax,ay:A.ay,arch:A.arch,fx:A.fx,wsc:A.wsc||1,order,rows:Object.fromEntries(order.map(k=>[k,new Array(M.rows[k][1])]))};
   const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5}),key=new THREE.Vector3(9,9,9),U=A.ownU?{flash:{value:0},tint:{value:new THREE.Color(0,0,0)}}:BSU;if(A.ghost)mat.opacity=.86;
   mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;'+HITF_GLSL+'}')};
@@ -5297,8 +5306,9 @@ function loop(now){
 resetActors(0);if(HUB.on)enterHub();
 // forge every sprite sheet up front (one boss per tick so the bar can paint), then warm the shaders once
 (function forge(){const steps=['Heroes',...BOSSES.map(b=>b.n.replace('The ','')),'Tempering'];let i=0;
- const tick=()=>{if(i===0){for(const k in SPR)try{R.initTexture&&R.initTexture(SPR[k].tex)}catch(e){}}else if(i<=BOSSES.length){if(!artReady(BOSSES[i-1].id)){setTimeout(tick,80);return}getBSpr(i-1)}
-  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);if(HUB.on&&DESC.on&&!sqSeen())setTimeout(()=>{if(UI==='hub'&&!(G&&G.run&&!G.over))descFight(0,'squire')},700);let j=0;const bg=()=>{if(j>=castList().length)return;if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}getBSpr(j++,1);setTimeout(bg,700)};setTimeout(bg,2500);return}
+ const tick=()=>{if(i===0){for(const k in SPR)try{R.initTexture&&R.initTexture(SPR[k].tex)}catch(e){}}else if(i<=BOSSES.length){if(LAZY_ART){i=BOSSES.length+1;setTimeout(tick,0);return}if(!artReady(BOSSES[i-1].id)){setTimeout(tick,80);return}getBSpr(i-1)}
+  else{const vis=[];for(const k in BSPR){vis.push(BSPR[k].sp);BSPR[k].sp.visible=true}for(const k in SPR){vis.push(SPR[k].sp);SPR[k].sp.visible=true}try{R.compile(S,cam)}catch(e){}vis.forEach(v=>v.visible=false);FORGED=true;$('forge').classList.add('done');setTimeout(()=>$('forge').hidden=true,450);if(HUB.on&&DESC.on&&!sqSeen())setTimeout(()=>{if(UI==='hub'&&!(G&&G.run&&!G.over))descFight(0,'squire')},700);let j=0;const ord=castList().map((c,n)=>n),ch=Math.min(5,(typeof descS==='function'&&descS().ti)||0);if(LAZY_ART){ord.splice(ord.indexOf(ch),1);ord.unshift(ch)}
+   const bg=()=>{if(j>=ord.length){PAINT.bgOK=1;return}if((UI!=='menu'&&UI!=='hub')||(G&&G.run)){setTimeout(bg,1500);return}const n=ord[j],c=castList()[n],ids=[c.id].concat(c.pair?[c.pair]:[]);if(LAZY_ART&&!ids.every(artReady)){setTimeout(bg,250);return}j++;for(const id of ids){getBSpr(0,0,id);getBSpr(0,1,id)}if(j===2)PAINT.bgOK=1;setTimeout(bg,LAZY_ART?300:700)};setTimeout(bg,LAZY_ART?600:2500);return}
   i++;$('fbi').style.width=(i/steps.length*100)+'%';$('fgl').textContent=steps[Math.min(i,steps.length-1)];setTimeout(tick,30)};
  setTimeout(tick,60)})();
 requestAnimationFrame(loop);

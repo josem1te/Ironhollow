@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 - v1.09 smaller first load (from Claude's play review; Alonzo: "Load size")
+- Before: every boss sheet (both phases), every hub room painting and the angel loaded before the forge finished, about 20 MB fetched in the review. Now (`LAZY_ART`): the forge waits only for the heroes and the Great Hall painting. Measured on a fresh save: about 0.9 MB of art and the forge done in about 1 s.
+- Boss sheets load when first asked for (`artImg`). `start()` calls `artGate`: if the fight's own sheets (`artNeed`: the chapter boss plus a side boss's `spr`/`duo`) aren't loaded, the forge overlay shows "Forging <boss>" until they are, the sheets are built, and the fight starts. Sheets are still never built mid-fight.
+- In the hub a background loader fetches the rest one at a time, the current chapter's boss first, pausing during fights. Painted rooms other than the one you're in build once it has started (`PAINT.bgOK`); a room you walk into first is built on entry.
+- Tested at 844x390 and 390x844, no errors: the prologue starts on its own; a chapter 4 fight showed "Forging Demon King" and then started; the Forge and Shrine draw after the door fade. Not measured on a phone or a slow connection: there a first visit to a boss or room may show the overlay or a dark room for a moment.
+- `LAZY_ART=false` brings back loading everything up front. Tag `pre-load-size`.
+
 ## 2026-12-18 - v1.08 death screen fits in landscape (from Claude's play review; Alonzo: "Death screen fit")
 - On short landscape screens (max-height 540px) the end screen gets the class `fit`: smaller title and text, the buttons move above the stats, and the content starts below the boss bar. Measured at 844x390: before, the content was 517px tall and the return button sat below the fold; now it fits in 390 with the button at 198-248px. Portrait is unchanged (fits at 390x844).
 - `END_FIT=false` brings back the old layout. Tag `pre-end-fit`. Not seen on a phone.
