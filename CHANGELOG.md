@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 Â· v0.93 fury meter, kick pose, grab struggle (gameplay change Alonzo asked for: "All of these")
+- **Fury meter:** a thin orange bar under stamina. Every hit on the boss adds 3, a parry 18, a perfect parry 30. After 3 s without adding to it, it drains at 12 a second.
+- When full the bar glows and the skill button reads **"fury"**. The next skill fires at once, even on cooldown (the cooldown isn't reset), and for 1.6 s all your hits do 50% more damage. "Fury" pops up with a red-orange burst.
+- **Kick pose:** every hero (Vael with every weapon, Wren, Isolde, Ashka) now has a real kick drawing: the front knee chambers, then the leg snaps straight out while they lean back. It replaces the sword swing pose from v0.90, and the Cast gallery shows it.
+- **Grab struggle:** while a boss holds you, the hero flickers between the two hurt frames instead of standing still.
+- `FURY_ON=false` removes the meter; `FURY` holds the numbers. Tag `pre-fury`.
+- Tested at 844Ã—390 and 390Ã—844 with no errors: all four heroes' sprites build with the new row; 34 hits filled the meter; with the skill on a 5 s cooldown, fury fired it and kept the cooldown; a 20 hit did 28 under fury against 19 without; 1 s idle after the hold drained 50 to 38; a perfect parry added 30. The bar glows and the button reads "fury"; no overlap with the flask pill. The kick pose was only seen small in a fight. Not seen on a phone.
+
 ## 2026-12-18 Â· v0.92 boss grabs (gameplay change Alonzo asked for: "Build boss grabs")
 - The **Demon King** and **Magma Colossus** have a grab. A **red glint** and a "!" flash at the boss's chest warn of it, with a slightly longer wind-up than their other moves.
 - The boss lunges up to 2.4 steps. If you're in reach and not rolling, you're **grabbed**: held in front of him, burned twice, then thrown hard. Demon King: 4 + 4 burn, then 26. Colossus: 5 + 5, then 30 (before tier and armour scaling).
