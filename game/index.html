@@ -1320,7 +1320,73 @@ function buildStormGothic(g,ai,L){
  LV.ext=(L,dt,tt)=>{L.wind=2.4*(1-.6*L.dd);L.twin.color.setHex(0x2a3a5a).multiplyScalar(1+4*LF);L.sb.material.opacity=.4*L.dd;const ro=.6*(1-.85*L.dd);for(const a of amb)if(a.arena===5&&a.kind==='rain')a.s.material.opacity=ro};
  addAmb(g,ai,60,()=>glow(0x9ab0c8,.18,.6,true),'rain',46);addAmb(g,ai,16,()=>glow(0x6a6a7a,7,.16,true),'fog',50);
  K.done()}
-function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
+// v1.16 SKY_ON: the finale's own arena. The approved story fights the Oath in the Eclipse Cathedral (the Long Night ending: "the cathedral is silent"),
+// so this is the cathedral's broken nave torn loose and adrift above a sea of cloud under the eclipse, with the bell tower of the Last Bell ending
+// standing on its own rock across the gap. ARENAS[6], built on a copy of the cathedral's layout (same floor, pits, bridges): rendering only.
+// Rubble drifts up past the rim, ruin islands bob in the distance, bells sway in the far arches, and when the Oath falls the eclipse slides away
+// and dawn breaks over the clouds. arI() picks it for FOE.k==='fin'; false = the finale stays in the cathedral.
+const SKY_ON=true;function arI(){return SKY_ON&&ARENAS[6]&&typeof FOE!=='undefined'&&FOE&&FOE.k==='fin'?6:sel.b}
+function buildSky(g,ai,L){
+ platform(g,{side:0x3a383c,under:0x262228,f:[0x464446,0x464446,0x464446],plain:1,notiles:1},L);L.pitMat.color.setHex(0x14121a);// the pits look down through the floor to the cloud sea
+ const stone=M(0x6a6664,{roughness:1}),K=gothKit(g,L,7717,{stone,stoneD:M(0x524c4a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ const LV=liveKit(g,{dc:0x9a9088,p2c:0xff4a3a,dawn:0xffe8c8,dh:9,dy:3,wind:1.8});
+ K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x3e3c3e:k<.3?0x52504e:0x4a4848).multiplyScalar(.95+rnd()*.08)},3.75);
+ K.cracks(new THREE.MeshBasicMaterial({color:0x2e2a28}),46);
+ // the eclipse sigil, carved dark: a black sun in a ring with twelve short rays (grooves only: nothing bright on this floor)
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x464446,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const groove=new THREE.MeshBasicMaterial({color:0x242226}),ring=(r0,r1)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),groove);o.position.y=-.019;g.add(o)};
+ ring(3.3,3.42);ring(1.55,1.66);ring(1.12,1.2);// grooves only: a solid dark disc here read as a pit
+ const gl=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),groove,14);for(let i=0;i<12;i++){const a=i/12*PI*2;K.put(gl,Math.cos(a)*2.3,-.018,Math.sin(a)*2.3,.9,1,.09,-a)}
+ // the nave arcade on the far half (broken stumps on the near half), bells hung in every other arch
+ const H=12,mids=K.arcade(20,H);mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
+ const bronze=M(0x6a5232,{roughness:.55,metalness:.35}),bellG=new THREE.LatheGeometry([[0,0],[.62,0],[.6,.12],[.5,.4],[.4,.9],[.36,1.2],[.2,1.32],[0,1.34]].map(p=>new THREE.Vector2(p[0],p[1])),18).translate(0,-1.34,0),chainM=M(0x2a2624,{roughness:.8});
+ mids.forEach(([x,z,ry],k)=>{if(k%2)return;const pv=new THREE.Group();pv.position.set(x,H-2.9,z);pv.rotation.order='YXZ';pv.rotation.y=ry;g.add(pv);
+  mesh(new THREE.CylinderGeometry(.05,.05,1.6,5),chainM,0,-.8,0,pv);const b=mesh(bellG,bronze,0,-1.6,0,pv);b.castShadow=true;LV.swing.push(pv)});
+ {const pg=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-2.4);s.lineTo(.2,-1.9);s.lineTo(0,-2.8);s.lineTo(-.25,-2.1);s.lineTo(-.5,-2.6);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})(),pm=M(0x2a2018,{roughness:1,side:THREE.DoubleSide,emissive:0x0a0602});
+  mids.far.forEach(([x,z],k)=>{if(k%2===0)return;const r=Math.hypot(x,z),ix=-x/r,iz=-z/r,b=new THREE.Mesh(pg,pm);b.position.set(x+ix*.5,H-.6,z+iz*.5);b.rotation.order='YXZ';b.rotation.y=Math.atan2(ix,iz);b.scale.set(1,1.3,1);g.add(b);LV.ban.push(b)})}
+ K.sideStumps();
+ // braziers at the outer edge of each side platform (visual only; never on the walking line)
+ const iron=M(0x2a2624,{roughness:.8});L.c.slice(1).forEach(([cx,cz,r])=>{const a=Math.atan2(cz,cx),x=cx+Math.cos(a)*(r-.7),z=cz+Math.sin(a)*(r-.7);
+  mesh(new THREE.CylinderGeometry(.08,.14,1.3,6),iron,x,.65,z,g);mesh(new THREE.CylinderGeometry(.42,.22,.32,8),iron,x,1.42,z,g);
+  const fl=glow(0xffb060,1.5,.85);fl.position.set(x,1.85,z);g.add(fl);LV.br.push({f:fl,s:1.5,o:.85,c:0xffb060})});
+ // the bell tower across the gap, on its own rock; its great bell hangs in the belfry
+ const dark=M(0x26222a,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*46,tz=Math.sin(fa)*46,tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
+ mesh(jitter(new THREE.ConeGeometry(9,22,9,3),1.6,99),M(0x2a2428,{roughness:1}),0,-13,0,tw).rotation.x=PI;mesh(new THREE.CylinderGeometry(8.5,9,2,9),dark,0,-1.2,0,tw);
+ mesh(new THREE.BoxGeometry(7,30,7),dark,0,15,0,tw);mesh(new THREE.BoxGeometry(8,1.2,8),dark,0,30.6,0,tw);
+ for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]])mesh(new THREE.BoxGeometry(1.3,34,1.3),dark,sx*3.7,17,sz*3.7,tw);
+ mesh(new THREE.ConeGeometry(5.4,14,4).rotateY(PI/4),dark,0,38.2,0,tw);
+ {const hole=new THREE.MeshBasicMaterial({color:0x0c0a10});for(let s=0;s<4;s++){const p=new THREE.Group();p.rotation.y=s*PI/2;tw.add(p);nos(mesh(new THREE.PlaneGeometry(3.2,6),hole,0,25,3.52,p));const t=nos(mesh(new THREE.PlaneGeometry(2.27,2.27),hole,0,28,3.52,p));t.rotation.z=PI/4}
+  const bb=mesh(bellG,bronze,0,27.4,0,tw);bb.scale.setScalar(2.4);
+  nos(mesh(new THREE.PlaneGeometry(2.2,4),hole,0,2,3.52,tw))}// the closed tower door, facing the arena
+ // ruin islands bobbing in the distance (kept off the near side, where they would sit under the camera)
+ LV.isl=[];for(let i=0;i<9;i++){const a=fa+(i-4)*.42+(rnd()-.5)*.15,r=58+rnd()*40;if(Math.abs(i-4)<1)continue;const s=2.5+rnd()*4,ig=new THREE.Group();ig.position.set(Math.cos(a)*r,-4+rnd()*12,Math.sin(a)*r);g.add(ig);
+  mesh(jitter(new THREE.ConeGeometry(s,s*2.6,7,2),.6,99),M(0x2e282c,{roughness:1}),0,-s*1.3,0,ig).rotation.x=PI;mesh(new THREE.CylinderGeometry(s,s*.96,.6,7),dark,0,-.3,0,ig);
+  for(let k=0;k<2+Math.floor(rnd()*2);k++){const q=rnd()*PI*2,d=rnd()*s*.6,h=1.5+rnd()*5;mesh(new THREE.CylinderGeometry(.35,.42,h,6),dark,Math.cos(q)*d,h/2,Math.sin(q)*d,ig)}
+  LV.isl.push({g:ig,y:ig.position.y,p:rnd()*9,v:.15+rnd()*.2})}
+ // the cloud sea: lit tops under a dark floor that the fog swallows
+ {const sea=new THREE.Mesh(new THREE.PlaneGeometry(420,420).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x2a2030}));sea.position.y=-20;g.add(sea);
+  const cm=new THREE.MeshLambertMaterial({color:0x6a6472,emissive:0x16121a,flatShading:true}),cl=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),cm,150);cl.frustumCulled=false;cl.count=0;g.add(cl);
+  const D=new THREE.Object3D();for(let i=0;i<150;i++){const a=rnd()*PI*2,r=22+rnd()*120,sc=5+rnd()*9;D.position.set(Math.cos(a)*r,-12-rnd()*7,Math.sin(a)*r);D.rotation.set(0,rnd()*3,0);D.scale.set(sc*1.8,sc*.55,sc*1.3);D.updateMatrix();cl.setMatrixAt(cl.count++,D.matrix)}cl.instanceMatrix.needsUpdate=true;LV.clM=cm;
+  LV.glints=[];for(let i=0;i<14;i++){const a=fa+(rnd()-.5)*2.6,r=45+rnd()*70,s=glow(0xe8b070,26+rnd()*20,.14);s.material.fog=false;s.position.set(Math.cos(a)*r,-9,Math.sin(a)*r);g.add(s);LV.glints.push(s)}}
+ // the eclipse: a black sun with a gold corona beyond the tower (no fog, so it stays sharp)
+ {const ea=fa+.38,ed=150,ex=Math.cos(ea)*ed,ez=Math.sin(ea)*ed,ey=52;
+  const c2=glow(0xe8b060,96,.22);c2.material.fog=false;c2.position.set(ex*1.02,ey*1.02,ez*1.02);g.add(c2);
+  const c1=glow(0xffd890,44,.6);c1.material.fog=false;c1.position.set(ex*1.01,ey*1.01,ez*1.01);g.add(c1);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(10,48),new THREE.MeshBasicMaterial({color:0x020104,fog:false,transparent:true}));disc.position.set(ex,ey,ez);disc.lookAt(0,4,0);g.add(disc);
+  LV.ecl={disc,c1,c2,x:ex,y:ey,z:ez}}
+ // rubble drifting up past the rim, out of the clouds and on into the sky
+ {const rk=new THREE.InstancedMesh(dod(1),M(0x5a5452,{roughness:1}),44);rk.frustumCulled=false;g.add(rk);LV.rk=rk;LV.rks=[];
+  for(let i=0;i<44;i++){let a,r,x,z,n=0;do{a=rnd()*PI*2;r=R0+2+rnd()*22;x=Math.cos(a)*r;z=Math.sin(a)*r}while(!K.clear(x,z,2.5)&&++n<20);LV.rks.push({x,z,y:-16+rnd()*30,v:.25+rnd()*.5,s:.25+rnd()*.7,rx:rnd()*3,ry:rnd()*3,w:(rnd()-.5)*.8})}}
+ const sky0=[new THREE.Color(0x06050c),new THREE.Color(0x4a3424),new THREE.Color(0x2c2232)],skyD=[new THREE.Color(0x2a3e62),new THREE.Color(0xffc890),new THREE.Color(0xd8a49a)],fog0=new THREE.Color(0x2c2232),fogD=new THREE.Color(0x9a7a78),D=new THREE.Object3D(),cc=new THREE.Color();
+ LV.ext=(L,dt,tt)=>{const dd=L.dd,p2=L.p2;
+  for(const q of L.rks){q.y+=q.v*dt*(1+.6*p2);if(q.y>16)q.y=-17;D.position.set(q.x+Math.sin(tt*.2+q.rx)*.6,q.y,q.z+Math.cos(tt*.17+q.ry)*.6);D.rotation.set(q.rx+tt*q.w,q.ry+tt*q.w*.7,0);D.scale.setScalar(q.s);D.updateMatrix();L.rk.setMatrixAt(L.rks.indexOf(q),D.matrix)}L.rk.instanceMatrix.needsUpdate=true;
+  for(const i of L.isl)i.g.position.y=i.y+Math.sin(tt*i.v+i.p)*1.2;
+  const e=L.ecl,sl=dd*dd;e.disc.position.set(e.x+sl*26,e.y-sl*6,e.z);e.disc.material.opacity=1-.85*dd;
+  e.c1.material.color.setHex(0xffd890).lerp(cc.setHex(0xff6a4a),p2*.7).lerp(cc.setHex(0xfff4e0),dd);e.c1.material.opacity=.6+.25*Math.sin(tt*.5)*(1-dd)+.4*dd;e.c1.scale.setScalar(44*(1+.6*dd));e.c2.material.opacity=.22+.3*dd;
+  skyU.top.value.copy(sky0[0]).lerp(skyD[0],dd);skyU.mid.value.copy(sky0[1]).lerp(skyD[1],dd);skyU.low.value.copy(sky0[2]).lerp(skyD[2],dd);S.fog.color.copy(fog0).lerp(fogD,dd);
+  L.clM.emissive.setHex(0x16121a).lerp(cc.setHex(0x6a4038),dd);for(const s of L.glints)s.material.opacity=(.14+.04*Math.sin(tt*.3+s.position.x))*(1+2.2*dd)};
+ addAmb(g,ai,26,()=>glow(0xe8c890,.2,.55),'rise',30);addAmb(g,ai,12,()=>glow(0xb0a0a8,9,.12,true),'fog',60);
+ K.done()}function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
 function buildMolten(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x2a2222,0x322828,0x3a2e2c],inlay:0xc8501a,inlayE:0x8a2a00,pit:0xff5a0a},L);
  const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);
@@ -1411,6 +1477,7 @@ const ARENAS=[
  {sky:[0x14161c,0x5a5c66,0x101216],fog:0x3a3c44,fn:30,ff:92,hemi:[0xc8d0e0,0x18181c,.6],sun:[0xd8e0ff,.7],rock:0x7a7a7c,rim:0x8ab4ff,build:buildStorm,build2:buildStormGothic,
   L:{c:[[0,0,18],[-29,-4,6]],b:[[-17,-2,-23.5,-3.5,3]],h:[[11,-9,2],[-10,10,1.8]]}}];
 if(READ_FL)for(const [i,v] of [[0,{hemi:[0x9c949c,0x140c10,.6],sun:[0xffd8c8,.8],rim:0xb0989e}],[1,{hemi:[0xd8b8a8,0x2a0a04,.55],sun:[0xffcca8,.75]}],[4,{hemi:[0xe8d2c0,0x2a1008,.6],sun:[0xffd8bc,.85]}]])Object.assign(ARENAS[i],v);
+if(SKY_ON)ARENAS.push({sky:[0x06050c,0x4a3424,0x2c2232],fog:0x2c2232,fn:46,ff:150,hemi:[0xa8a4b4,0x1a1620,.5],sun:[0xffe2c0,.62],rock:0x5a5654,rim:0xe8c25a,build:buildSky,L:JSON.parse(JSON.stringify(ARENAS[0].L))});// v1.16 the finale's sky arena (index 6, after the six chapter arenas)
 ARENAS.forEach((a,i)=>{a.g=new THREE.Group();a.solids=[];if(a.build2){a.gC=new THREE.Group();a.gG=new THREE.Group();a.g.add(a.gC,a.gG);a.build(a.gC,i,a.L,a);a.pmC=a.L.pm;a.build2(a.gG,i,a.L,a);a.pmG=a.L.pm}else a.build(a.g,i,a.L,a);a.g.visible=false;S.add(a.g)});applyArenaArt();
 const room=new THREE.Group();room.visible=false;S.add(room);
 {const fl=new THREE.Mesh(new THREE.CircleGeometry(3.2,40).rotateX(-PI/2),M(0x2a2428,{roughness:1,flatShading:false}));fl.receiveShadow=true;room.add(fl);
@@ -1420,7 +1487,7 @@ const room=new THREE.Group();room.visible=false;S.add(room);
  const rim=new THREE.PointLight(0xc03a3a,1.6,9,2);rim.position.set(-2.2,2.6,-2.4);room.add(rim);const rim2=new THREE.PointLight(0x5a7ad8,.9,9,2);rim2.position.set(2.4,1.5,-2);room.add(rim2);
  for(let i=0;i<16;i++){const f=glow(0x8a8090,4,.1,true);f.position.set((Math.random()-.5)*12,Math.random()*1.6,-2-Math.random()*5);room.add(f)}
  for(let i=0;i<12;i++){const f=glow(0xff6a3a,.2,.9);f.position.set((Math.random()-.5)*6,.3+Math.random()*3,-1-Math.random()*3);f.userData.p=Math.random()*9;room.add(f)}}
-function showroom(on){room.visible=on;if(on){ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x0a080c);skyU.mid.value.set(0x1c1218);skyU.low.value.set(0x08060a);S.fog.color.set(0x0c0a0e);S.fog.near=8;S.fog.far=26;hemi.color.set(0xb0a0b8);hemi.groundColor.set(0x100810);hemi.intensity=.35;sun.intensity=.25}else setArena(sel.b)}
+function showroom(on){room.visible=on;if(on){ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x0a080c);skyU.mid.value.set(0x1c1218);skyU.low.value.set(0x08060a);S.fog.color.set(0x0c0a0e);S.fog.near=8;S.fog.far=26;hemi.color.set(0xb0a0b8);hemi.groundColor.set(0x100810);hemi.intensity=.35;sun.intensity=.25}else setArena(arI())}
 
 // ---------- hub (v0.23): a ruined courtyard around a bonfire. Walk to a station to open its panel.
 // Placeholder names until the lore bible: Forge (armory), Boss gate (single fight), Shrine (pilgrimage; levels come here next).
@@ -3736,7 +3803,7 @@ let G=null,P,B,H,BD,BMod,walls=[],orbs=[],rings=[],fxs=[],parts=[],nums=[],shots
 const K={},J={id:null,x:0,y:0,ox:0,oy:0};
 
 function resetActors(ti){
- const T=TIERS[ti],h=HEROES[sel.h];H=HM[sel.h];BD=FOE&&FOE.bd||BOSSES[sel.b];BMod=BM[sel.b];setArena(sel.b);
+ const T=TIERS[ti],h=HEROES[sel.h];H=HM[sel.h];BD=FOE&&FOE.bd||BOSSES[sel.b];BMod=BM[sel.b];setArena(arI());
  HM.forEach(x=>{x.g.visible=false;x.m.rotation.set(0,0,0);x.m.position.y=.9;x.m.scale.set(1,1,1)});BM.forEach(x=>x.g.visible=false);BMod.g.visible=true;
  P={pos:new THREE.Vector3(0,0,6),face:PI,hp:h.hp,max:h.hp,st:100,sd:0,atk:null,step:0,combo:0,dodge:null,inv:0,hurt:0,kb:new THREE.Vector3(),moving:false,dead:false,hold:false,chg:0,cd:0,flasks:3,drink:null,full:false,ic:(ITEMS.find(x=>x.id===LOOK[h.id].item)||ITEMS[0]).c,ward:0};
  if(LAY&&LAY.h0)LAY.h.forEach((q,k)=>{q[2]=LAY.h0[k];LAY.pm[k].scale.set(q[2],1,q[2])});doomMesh.visible=false;
@@ -4064,7 +4131,7 @@ function build(){
   if(walls.some(w=>Math.hypot(w.x-x,w.z-z)<1.4))continue;
   if(walls.length>=3)breakWall(walls[0]);
   const px=Math.cos(f),pz=-Math.sin(f);// along the wall
-  const mat=M(ARENAS[sel.b].rock,{roughness:1}),g=new THREE.Group();
+  const mat=M(ARENAS[arI()].rock,{roughness:1}),g=new THREE.Group();
   for(let i=0;i<3;i++){const c=new THREE.Mesh(chunkG[i],mat);c.position.x=(i-1)*1.08;c.scale.y=.85+Math.random()*.3;c.rotation.z=(i-1)*-.06;c.rotation.y=(Math.random()-.5)*.2;c.castShadow=c.receiveShadow=true;g.add(c)}
   g.position.set(x,-2.6,z);g.rotation.y=f;S.add(g);
   walls.push({x,z,m:g,mat,hp:3,rise:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6,nx:fx,nz:fz});
@@ -4822,7 +4889,7 @@ function hzExec(z){
 const LIVE_ARENA=true,_cA=new THREE.Color(),_cB=new THREE.Color();
 function liveKit(g,o){const L=Object.assign({br:[],win:[],ban:[],swing:[],cand:[],mote:[],dust:[],arch:[],dh:6,dy:4,sp:1.2,p2l:.5,wind:1,p2:0,dd:0,jolt:0,fl:0,t:-9},o);
  for(let k=0;k<28;k++){const d=glow(o.dc||0x8a7c78,o.add?.22:.5,0,!o.add);d.visible=false;g.add(d);L.dust.push({s:d,l:0})}g.userData.live=L;return L}
-function liveArena(){for(const a of ARENAS)if(a.gG&&a.g.visible&&a.gG.visible)return a.gG.userData.live||null;return null}
+function liveArena(){for(const a of ARENAS){if(a.gG&&a.g.visible&&a.gG.visible)return a.gG.userData.live||null;if(!a.gG&&a.g.visible&&a.g.userData.live)return a.g.userData.live}return null}
 function arenaLive(dt,tt){if(!LIVE_ARENA)return;const L=liveArena();if(!L)return;
  const fight=G&&G.run,tp=fight&&B&&B.p2&&!B.dead?1:0,td=fight&&B&&B.dead?1:0;
  if(tt-L.t>1){L.p2=tp;L.dd=td;L.jolt=L.fl=0}L.t=tt;// a fresh visit starts settled, not fading back from the last fight
@@ -4847,7 +4914,7 @@ function arenaJolt(x,z,R){if(!LIVE_ARENA)return;const L=liveArena();if(!L)return
  L.jolt=Math.max(L.jolt,k);L.fl=1;for(const c of L.cand)if(Math.random()<.7*k)c.g=Math.max(c.g,.5+Math.random()*.5);
  if(L.arch.length)for(let n=0;n<Math.round(8+10*k);n++){const d=L.dust.find(q=>q.l<=0);if(!d)break;const [ax,az]=L.arch[Math.floor(Math.random()*L.arch.length)];d.s.visible=true;d.s.position.set(ax+(Math.random()-.5)*2*L.sp,L.dh+Math.random()*L.dy,az+(Math.random()-.5)*L.sp);d.vx=(Math.random()-.5)*.4;d.vz=(Math.random()-.5)*.4;d.vy=L.add?.6+Math.random():-.5-Math.random();d.l=d.m=1.6+Math.random()*1.2}
  setTimeout(()=>sfx('crumble',.5+.4*k),220)}
-function upAmb(dt,tt){arenaLive(dt,tt);const ai=sel.b,SL=ARENAS[5].gG&&ARENAS[5].gG.userData.live;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18*(1+2.5*(SL?SL.p2:0))*(1-.9*(SL?SL.dd:0))){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*(OPTS.rf?.3:.85)}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
+function upAmb(dt,tt){arenaLive(dt,tt);const ai=arI(),SL=ARENAS[5].gG&&ARENAS[5].gG.userData.live;if(ai===5&&room&&!room.visible&&!hubG.visible){if(Math.random()<dt*.18*(1+2.5*(SL?SL.p2:0))*(1-.9*(SL?SL.dd:0))){LF=1;if(G&&G.run)sfx('thunder',.5)}}if(LF>0){LF=Math.max(0,LF-dt*3);hemi.intensity=ARENAS[ai].hemi[2]+LF*(OPTS.rf?.3:.85)}for(const a of amb){if(a.arena!==ai)continue;const s=a.s;
  if(a.kind==='rise'){s.position.y+=dt*(.8+a.p*.1);s.position.x=a.x+Math.sin(tt+a.p)*.4;if(s.position.y>6){s.position.y=0;a.x=(Math.random()-.5)*28}}
  else if(a.kind==='rain'){s.position.y-=dt*14;s.position.x=a.x;if(s.position.y<0){s.position.y=8;a.x=(Math.random()-.5)*44}}
  else if(a.kind==='ash'){s.position.y-=dt*(.5+a.p*.05);s.position.x=a.x+Math.sin(tt*.7+a.p)*.6;if(s.position.y<0){s.position.y=6;a.x=(Math.random()-.5)*44}}

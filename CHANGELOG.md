@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-19 — v1.16 the finale's sky arena (tag pre-sky-arena)
+- Alonzo sent a reel of a floating-ruin arena ("I like the in the sky arena vibe") and said "Build it" to Claude's proposal. Only the idea is taken (fan art of another game's boss fight: no golden door, carved circle or orange look).
+- The Oath is now fought in ARENAS[6] (uildSky): the Eclipse Cathedral's broken nave torn loose above a cloud sea during the eclipse. Same layout copied from the cathedral (floor, pits, bridges, colliders), so the fight is unchanged.
+- Dark grey flagstones, a dark carved eclipse sigil (grooves only), the nave arcade with bronze bells swaying in the far arches and banners, braziers on the side platforms, the bell tower on its own rock across the gap with its great bell and closed door, nine ruin islands bobbing, an instanced cloud sea with gold glints, a black sun with a gold corona, and 44 rubble pieces drifting up past the rim.
+- Phase 2: corona and braziers turn crimson, rubble rises faster. When the Oath falls the eclipse slides off the sun, the corona whitens and sky, fog and clouds turn to dawn.
+- First pass had a yellow-gold floor and a solid dark disc in the sigil that read as a pit; darkened the floor and made the sigil grooves only.
+- SKY_ON=false keeps the finale in the cathedral. rI() replaces sel.b in esetActors, showroom, upAmb and the wall colour.
+- Checked in the browser at 844x390 and 390x844: intro, phase 2 and dawn, no errors. Not seen on a phone.
 ## v1.15 — 2026-12-19: save codes
 - Alonzo picked save codes next. Each place the game runs (artifact, Pages site, home-screen app) keeps its own save, and nothing moved progress between them.
 - `SAVE_CODE`: Settings → Your save. Copy save code bundles every `ih<n>-` storage key (progress, settings, looks, best times) into one code (`IH1.` + compressed JSON in URL-safe base64; about 300 characters for a small save). Load a save code checks a pasted code and shows what it holds (embers, chapter, knights, bosses, when it was saved) before Replace my progress swaps this device's keys and restarts.
