@@ -2,6 +2,10 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 - v1.06 Elian and Fenwick statues
+- Alonzo left the placement to Claude. Two new plinths, copies of the empty middle plinth (`hub_cast_pl.webp`, cut from `hub_cast_fg.webp` id 32), stand in the front row either side of it: Elian at painting px 470,1460, Fenwick at 1110,1385. Each has a collider and a plaque prompt behind it (the front is the room's edge).
+- They use the boss dust sheet until the knight is beaten, then the stone statue. Both draw with depth write and alpha test so the hero sorts behind them.
+- Knight stone darkened (`CSL` 104,88,74). Tag `pre-six-statues`.
 ## 2026-12-18 - v1.05 knight statues in the Cast gallery
 - Alonzo: the sheeted figures should uncover as each gatekeeper is beaten.
 - The painting has four sheeted figures (not five, as reported earlier). They are now Aldric, Branna, Caspian and Dain (left to right). The sheets were painted out of a cleaned copy of the room (`cast-gallery-room-clean.webp`); `hub_cast_ks.webp` holds the original sheets, drawn over each statue until that knight is beaten, then slid off with a toast.
