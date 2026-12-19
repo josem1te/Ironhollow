@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v0.96 polish pass 7b: Shrine book and Armory dais (Alonzo: "Do all of them")
+- **Shrine:** the open book on the altar is a new station, "The open book". Standing at it and tapping the prompt opens your memory fragments (the journal from the Descent) straight away, titled "The open book" and without the jump to the Descent map.
+- **Armory:** standing at the dais, the prompt now previews what the current hero carries instead of "Class, weapons and gear", for example "Vael: Ruin greatsword · off-hand Headsman axe", plus forge level and the weapon's ability when it has them. `DAIS_ON=false` brings back the plain label.
+- Tag `pre-pass-7b` (the v0.95 build).
+- Tested at 844×390 and 390×844 with no errors: the book prompt showed at the altar and opened the journal; the dais prompt showed the loadout and fit in portrait. Not seen on a phone.
+- Still blocked, needing Alonzo: fights for the Slag Hound, Gravedigger and Kite Knight need sprite sheets like the Candle Acolyte's; pass 1 needs the Cast gallery room painting; pass 3 needs a clip of what is hard to read.
+
 ## 2026-12-18 · Correction: garbled characters
 - The v0.89 to v0.95 entries were written by scripts that PowerShell read in the wrong encoding, so some middle dots, multiplication signs and arrows came out garbled. Only those characters were repaired; no wording changed.
 
