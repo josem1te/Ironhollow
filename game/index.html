@@ -1812,8 +1812,17 @@ const PSN=.5,PCS=Math.sqrt(.75),PR2=Math.SQRT1_2;
 const pr_=new THREE.Vector3(PR2,0,-PR2),pu_=new THREE.Vector3(-PSN*PR2,PCS,-PSN*PR2),pd_=new THREE.Vector3(-PCS*PR2,-PSN,-PCS*PR2),_pT=new THREE.Vector3(),_pV=new THREE.Vector3();
 const pcam=new THREE.OrthographicCamera(-1,1,1,-1,.1,320);
 const paintG=new THREE.Group();paintG.visible=false;S.add(paintG);
-for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp']){const im=new Image();im.src=f}
+const CAST_PAINT=true;// v1.04 painted Cast gallery, see CSTAT
+for(const f of ['hub_hall.webp','hub_hall_fg.webp','hub_shrine.webp','hub_shrine_fg.webp','hub_forge.webp','hub_forge_fg.webp','angel.webp'].concat(CAST_PAINT?['hub_cast.webp','hub_cast_fg.webp','hub_cast_sheet.webp']:[])){const im=new Image();im.src=f}
 const STOOL_MAP=true,SIT_ZOOM=.16;
+// v1.04 painted Cast gallery (Alonzo's painting). Each of the six painted statues is one main boss. Until that boss is
+// beaten a dust sheet (cut from the painting: hub_cast_sheet.webp) covers the statue and its candles; once beaten the
+// sheet is gone, its candles burn and its plaque (the prompt) names it and opens the Cast lineup on it. The state is
+// read from the save while the hero is in the room, so nothing is repainted. The empty plinth in the middle opens the
+// lineup as before. The five sheeted figures in the painting stay as they are. CAST_PAINT=false brings back the built room.
+const CSTAT=[{b:'warden',r:[40,775,180,1085],f:[110,1085],p:[240,1135],li:7},{b:'colossus',r:[320,595,520,900],f:[420,900],p:[450,1000],li:8},
+ {b:'wraith',r:[722,575,862,835],f:[792,835],p:[760,900],li:-1},{b:'dragon',r:[850,590,1040,900],f:[945,900],p:[930,990],li:9},
+ {b:'seraph',r:[1090,770,1240,1045],f:[1165,1045],p:[1150,1115],li:10},{b:'beast',r:[1212,720,1360,1112],f:[1286,1112],p:[1270,1195],li:11}];
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1550,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
@@ -1854,7 +1863,16 @@ const PROOM={
   st:[{id:'armory',n:'Armory',s:'Class, weapons and gear',p:[640,1232],css:'#d8b878'}],
   doors:[{to:'hall',p:[238,1300]}],
   sp:{def:[330,1262,PI]},
-  fx:[[688,508,.5,0xffd080],[620,1000,.4,0xffd080],[775,1075,.4,0xffd080],[1105,850,.45,0xffd080],[1297,945,.45,0xffd080],[828,1362,.6,0xffa050],[1000,470,.6,0xffd080]]}};
+  fx:[[688,508,.5,0xffd080],[620,1000,.4,0xffd080],[775,1075,.4,0xffd080],[1105,850,.45,0xffd080],[1297,945,.45,0xffd080],[828,1362,.6,0xffa050],[1000,470,.6,0xffd080]]},
+  cast:{n:'Cast gallery',img:'hub_cast',W:1376,H:1856,k:95,C:[690,1180],ox:200,oz:130,top:300,bot:1640,amb:[.95,.84,.84],rim:0xffa060,
+   walk:[[215,1115],[330,1045],[445,985],[560,905],[690,865],[800,895],[905,965],[1035,1030],[1150,1095],[1262,1170],[1330,1215],[1250,1265],[1000,1400],[700,1560],[420,1430],[205,1325],[200,1270],[205,1170]],
+   sol:[[880,1240,.8],[150,1225,.35],[68,1170,.3]],
+   occ:[{n:'stand1',r:[38,1128,98,1200],f:[68,1192],id:16},{n:'plinth',r:[808,1168,952,1298],f:[880,1255],id:32},{n:'stand2',r:[115,1170,186,1262],f:[150,1255],id:48}],
+   st:[{id:'cast',n:'The empty plinth',s:'Cast lineup: heroes and bosses',p:[880,1322],css:'#c8c0d0'}].concat(CSTAT.map((s,i)=>({id:'statue',ci:i,n:'A covered statue',s:'Its plaque is blank',p:s.p,css:'#c8c0d0'}))),
+   doors:[{to:'hall',p:[1185,1290]}],
+   sp:{def:[1100,1285,-PI/2]},
+   fx:[[120,790,.4,0xffd080],[775,585,.4,0xffd080],[628,590,.4,0xffd080],[1235,812,.4,0xffd080],[68,1140,.45,0xffb060],[150,1185,.45,0xffb060],[660,690,.35,0xffd080],[668,815,.35,0xffd080]]}};
+if(!CAST_PAINT)delete PROOM.cast;
 function pW(R,u,v){const a=(u-R.C[0])/R.k,b=(v-R.C[1])/(R.k*PSN);return {x:R.ox+(a+b)*PR2,z:R.oz+(b-a)*PR2}}
 function pS(R,x,z){const lx=x-R.ox,lz=z-R.oz;return [R.C[0]+R.k*(lx-lz)*PR2,R.C[1]+R.k*PSN*(lx+lz)*PR2]}
 function pScr(R,u,v,dz,out){return out.set(R.ox,0,R.oz).addScaledVector(pr_,(u-R.C[0])/R.k).addScaledVector(pu_,(R.C[1]-v)/R.k).addScaledVector(pd_,dz)}
@@ -1954,7 +1972,21 @@ const LIVE={
    fires:[[623,1040,4],[775,1110,5],[830,1400,6]],crk:1.5,
    dust:30,dustR:[250,1100,950,1450],dustC:[1,.85,.65],
    armory:{gl:[{i:13,f:[300,1180],r:2.6},{i:14,f:[220,1250],r:2.4},{i:15,f:[980,1030],r:2.4},{i:16,f:[900,1290],r:2},{i:17,f:[520,1000],r:2.2},{i:18,f:[860,990],r:2.2}],
-    rune:{i:19,f:[690,1170]},visor:[[365,767,990],[490,723,930],[610,676,890],[771,670,890],[864,754,900]]}}};
+    rune:{i:19,f:[690,1170]},visor:[[365,767,990],[490,723,930],[610,676,890],[771,670,890],[864,754,900]]}},
+  // v1.04 Cast gallery: banners sway, the stained glass breathes, sconce and stand candles flicker, incense from the
+  // burner by the door. The statue candles (lights 7-11) burn only once their statue is uncovered (castTick).
+  cast:{
+   sway:[[25,640,95,800,7,1,0,0],[262,488,330,720,8,.9,1.7,0],[615,290,672,545,7,1.1,3.1,0],[708,290,775,545,7,.95,4.4,0],[1048,478,1108,722,8,1.05,.9,0],[1252,598,1312,770,7,.9,2.5,0],
+    [355,450,412,640,.22,.05,0,3],[543,370,602,585,.2,.05,2,3],[968,468,1032,690,.22,.05,4,3],
+    [108,778,140,800,1.5,9,0,2],[765,570,800,592,1.5,9,1,2],[618,575,645,600,1.5,9,2,2],[1222,800,1250,822,1.5,9,3,2],[50,1130,90,1160,1.5,9,.5,2],[130,1170,175,1205,1.5,9,1.5,2]],
+   lights:[[125,795,90,.4,1,.7,.35,0,125,795],[782,585,90,.4,1,.7,.35,0,782,585],[630,590,80,.35,1,.7,.35,0,630,590],[1236,812,90,.4,1,.7,.35,0,1236,812],
+    [68,1150,110,.45,1,.7,.35,1,68,1190],[152,1195,120,.45,1,.7,.35,1,150,1250],[668,815,80,.35,1,.7,.35,0,668,815],
+    [140,1045,130,.45,1,.7,.35,0,140,1045],[465,865,130,.45,1,.7,.35,0,465,865],[880,865,120,.45,1,.7,.35,0,880,865],[1128,1012,120,.45,1,.7,.35,0,1128,1012],[1260,1085,130,.45,1,.7,.35,0,1260,1085]],
+   emit:[{u:690,v:1525,fv:1545,sp:.15,rate:1}],
+   smoke:[{u:690,v:1520,fv:1545,c:0x8a8480,n:5,sp:6,h:2.2,o:.12}],
+   fires:[[68,1190,4],[150,1250,5]],crk:.4,
+   dust:34,dustR:[200,1300,880,1520],dustC:[1,.78,.62],
+   cast:{}}};
 // world point that the camera sees at pixel (u,v) and stands above the floor point under (u,fv)
 function pAt(R,u,v,fv,out){const w=pW(R,u,fv);return (out||new THREE.Vector3()).set(w.x,(fv-v)/(R.k*PCS),w.z)}
 function paintMat(R,tex,o){o=o||{};const V4=n=>Array.from({length:n},()=>new THREE.Vector4()),B=o.U||{t:{value:0},sz:{value:new THREE.Vector2(R.W,R.H)},sw:{value:V4(20)},swp:{value:V4(20)},lp:{value:V4(20)},lc:{value:V4(20)},la:{value:new Array(20).fill(0)},dr:{value:V4(2)},dg:{value:V4(2)}},m=!!o.mask;
@@ -2007,7 +2039,7 @@ function liveBuild(R,k){const L=LIVE[k];if(!L||(k==='armory'&&!LIVE_ARM))return;
   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:st,color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.renderOrder=-4;m.frustumCulled=false;g.add(m);return {m,o,ph:i*2.1}});
  // war table: a light on the map for every redeemed chapter, the current one pulses
  const T=L.table;L.tm=!T?[]:CH.map((c,i)=>{const a=-PI*.92+i*(PI*1.84/5),u=T.u+T.rx*Math.cos(a),v=T.v+T.ry*Math.sin(a)*.9,s=glow(0xffc060,.42,0);s.position.copy(pAt(R,u,v,v+(T.fv-T.v)));s.renderOrder=4;g.add(s);return s});
- L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));if(L.ash)L.ashW=pW(R,L.ash.u,L.ash.fv);if(L.angel)angelBuild(R,L);if(L.forge){L.forge.w=pW(R,L.forge.anvil[2],L.forge.anvil[3]);if(SMITH_ON&&!SMI.m)smithBuild(R,L)}
+ L.fw=L.fires.map(([u,v,li])=>({w:pW(R,u,v),li}));if(L.ash)L.ashW=pW(R,L.ash.u,L.ash.fv);if(L.cast)castBuild(R,L);if(L.angel)angelBuild(R,L);if(L.forge){L.forge.w=pW(R,L.forge.anvil[2],L.forge.anvil[3]);if(SMITH_ON&&!SMI.m)smithBuild(R,L)}
  if(!LV.bub)LV.bub=$('murm')}
 const MURM={aldric:['Quiet tonight. I keep listening for the bell.','Branna. Does the fire sound softer to you?'],
  branna:['This fire lets you go. The forge never did.','Forty days without the sun. I stopped counting the cold ones.'],
@@ -2035,7 +2067,7 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;const U=L.U;U.t.value=tt;
  L.lights.forEach((l,i)=>{let a=0;if(L.lw[i]&&hp){const d=Math.hypot(hp.x-L.lw[i].x,hp.z-L.lw[i].z);a=Math.max(0,1-d/(L.lights[i][10]||1.4))}U.la.value[i]+=(a-U.la.value[i])*Math.min(1,dt*4)});
  (L.doors||[]).forEach((d,i)=>{let o=0;if(!d.rt)d.rt=RTG.find(q=>q.paint&&q.room===ROOMS.cur&&q.to===d.to);if(d.rt&&hp){const dd=Math.hypot(hp.x-d.rt.px,hp.z-d.rt.pz);o=Math.max(0,Math.min(1,(2.6-dd)/2))}if(ROOMS.busy&&d.o>.3)o=1;const was=d.o;d.o+=(o-d.o)*Math.min(1,dt*5);if(was<.18&&d.o>=.18&&tt-(LV.creak[d.to]||-9)>1.6){LV.creak[d.to]=tt;sfx('creak',.9)}U.dg.value[i].x=d.o});
  // Ashkeeper: stirs the hearth now and then (spark burst, light swell), hums when the hero is near
- if(L.angel)angelTick(R,L,dt,tt,hp);if(L.forge)forgeTick(R,L,dt,tt,hp);if(L.armory)armoryTick(R,L,dt,tt,hp);if(L.shards)shardTick(R,L,dt,tt,hp);
+ if(L.angel)angelTick(R,L,dt,tt,hp);if(L.forge)forgeTick(R,L,dt,tt,hp);if(L.armory)armoryTick(R,L,dt,tt,hp);if(L.cast)castTick(R,L,dt,tt,hp);if(L.shards)shardTick(R,L,dt,tt,hp);
   if(L.ash){LV.stirT-=dt;const A=L.ash;if(LV.stirT<=0){LV.stirT=13+Math.random()*12;LV.stir=1;L.eacc[A.emit]+=22;const d=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):9;sfx('stir',Math.max(.25,1-d/14))}
  if(LV.stir>0)LV.stir=Math.max(0,LV.stir-dt*.8);U.lp.value[A.fire].w=L.lb[A.fire]*(1+LV.stir*1.4);{const ad=hp?Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z):99;LV.ashN=(LV.ashN||0)+(Math.max(0,1-(ad-1)/2.5)-(LV.ashN||0))*Math.min(1,dt*2)}U.lp.value[A.light].w=L.lb[A.light]*(1+LV.stir*1.8+.25*Math.sin(tt*1.7)+LV.ashN*1.3);
  LV.humT-=dt;if(LV.humT<=0&&hp){LV.humT=9+Math.random()*7;if(Math.hypot(hp.x-L.ashW.x,hp.z-L.ashW.z)<4)sfx('hum',.9)}}
@@ -2129,6 +2161,24 @@ function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.
  // a far bell, now and then
  LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;bellToll(.16)}}
 // v0.67 the Armory's life: glints on the racks, the dais circle, ember light behind the empty visors
+function castBuild(R,L){const C=L.cast,tx=new THREE.TextureLoader().load('hub_cast_sheet.webp'),q=R.g.children[0].quaternion;C.t=0;
+ C.s=CSTAT.map((s,i)=>{const [x0,y0,x1,y1]=s.r,w=(x1-x0)*1.08,h=(y1-y0)*1.04,cx=(x0+x1)/2,cy=y1+4-h/2,
+  m=new THREE.Mesh(new THREE.PlaneGeometry(w/R.k,h/R.k),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,fog:false,color:0xd8d0cc}));m.quaternion.copy(q);
+  const f=pW(R,s.f[0],s.f[1]);m.position.set(f.x,0,f.z).addScaledVector(pr_,(cx-s.f[0])/R.k).addScaledVector(pu_,(s.f[1]-cy)/R.k);m.renderOrder=1;R.g.add(m);
+  return {m,p0:m.position.clone(),H:h/R.k,on:null,rv:-1}})}
+function castTick(R,L,dt,tt,hp){const C=L.cast,U=L.U;if(!C.s)return;C.t-=dt;
+ if(C.t<=0){C.t=1;C.fs=felledSet();if(!C.rt)C.rt=RTG.filter(o=>o.paint&&o.room==='cast'&&o.id==='statue')}
+ CSTAT.forEach((s,i)=>{const S=C.s[i],on=!!C.fs[s.b],bd=BOSSES.find(x=>x.id===s.b);
+  if(S.on===null){S.on=on;if(on&&!(SAVE.cs&&SAVE.cs[s.b]))S.rv=0;else{S.m.visible=!on}}
+  else if(on&&!S.on){S.on=on;S.rv=0}else if(!on&&S.on){S.on=on;S.rv=-1;S.m.visible=true;S.m.material.opacity=1;S.m.scale.y=1;S.m.position.copy(S.p0)}
+  // the sheet slides off and fades the first time the hero sees a statue whose boss is beaten
+  if(S.rv>=0){if(S.rv===0){sfx('whisper');toast(bd.n+"'s statue is uncovered.",2600);(SAVE.cs||(SAVE.cs={}))[s.b]=1;saveS()}S.rv+=dt;const k=Math.min(1,S.rv/1.8),e=k*k;
+   S.m.visible=k<1;S.m.material.opacity=1-e;S.m.scale.y=1-.55*e;S.m.position.copy(S.p0).addScaledVector(pu_,-S.H*.55*e/2);if(k>=1)S.rv=-1}
+  const lit=on&&S.rv<0?1:on?Math.min(1,S.rv/1.8):0;if(s.li>=0&&U.lp.value[s.li])U.lp.value[s.li].w=L.lb[s.li]*lit;
+  const r=C.rt&&C.rt[i];if(r){const ti=STORY.title&&STORY.title[s.b];r.n=on?bd.n:'A covered statue';r.s=on?(ti?ti+' \u00b7 view in the lineup':'View in the Cast lineup'):'Its plaque is blank'}})}
+// a statue's plaque opens the Cast lineup on that boss; a covered one only says what uncovers it
+function castStatue(i){const s=CSTAT[i];if(!felledSet()[s.b]){toast('A dust sheet covers it. Beat this boss to uncover the statue.',2600);sfx('whisper');return}
+ const bi=BOSSES.findIndex(x=>x.id===s.b);leaveHub();openCast();castMode='bosses';$('castMode').textContent='Heroes';$('castBoss').hidden=false;$('castP2').hidden=false;$('castTurn').hidden=false;castB=bi;castBT=0;castBI=0;setArena(castArena(castB))}
 function armoryTick(R,L,dt,tt,hp){const A=L.armory,SW=L.U.swp.value,dd=w=>hp?Math.hypot(hp.x-w.x,hp.z-w.z):99;
  if(!A.vs){A.gl.forEach(g=>{g.W=pW(R,g.f[0],g.f[1]);g.t=-1;g.cd=0});A.rw=pW(R,A.rune.f[0],A.rune.f[1]);A.rn=0;A.idle=4;A.wt=0;
   A.vs=A.visor.map(([u,v,fv])=>{const s=glow(0xff5a2a,.16,0);s.position.copy(pAt(R,u,v,fv));s.renderOrder=4;R.g.add(s);return {s,w:pW(R,u,fv),n:0,ph:Math.random()*9}})}
@@ -3733,7 +3783,7 @@ $('shBody').addEventListener('click',e=>{
  if(a.includes(id))a=a.filter(x=>x!==id);else if(a.length<slotsN())a.push(id);else{toast('All slots are full. Tap an equipped ability to remove it.',2000);return}
  SAVE.ab=a;saveS();sfx('echo',.6);drawShrine()});
 $('hquick').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)useStation(b.dataset.st)});
-function hubUse(){if(!hubNear)return;if(hubNear.id==='rest'){restStart();return}if(hubNear.id==='sit'){sitStart(hubNear.ci);return}if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else if(hubNear.to)goRoom(hubNear.to);else if(hubNear.id==='forge'&&SMI.m&&paintCurR()===PROOM.forge)smithTalk();else useStation(hubNear.id)}
+function hubUse(){if(!hubNear)return;if(hubNear.id==='rest'){restStart();return}if(hubNear.id==='sit'){sitStart(hubNear.ci);return}if(hubNear.id==='statue'){castStatue(hubNear.ci);return}if(hubNear.soul){const s=SOULP.find(o=>o.tg===hubNear);if(s)soulTalk(s)}else if(hubNear.to)goRoom(hubNear.to);else if(hubNear.id==='forge'&&SMI.m&&paintCurR()===PROOM.forge)smithTalk();else useStation(hubNear.id)}
 $('hprompt').addEventListener('click',hubUse);
 $('hset').addEventListener('click',()=>{$('sheet').hidden=false});
 addEventListener('keydown',e=>{if(UI!=='hub'||e.repeat)return;if(SPK){if(['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();talkNext()}else if(e.code==='Escape')talkEnd();return}if(hubPanel){if(e.code==='Escape')closeHubPanel();return}if(hubNear&&['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();hubUse()}});

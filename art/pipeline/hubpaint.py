@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REF = os.path.join(ROOT, 'art', 'reference')
 GAME = os.path.join(ROOT, 'game')
 
-IDS = {'hall', 'shrine', 'forge'}
+IDS = {'hall', 'shrine', 'forge', 'cast'}
 
 
 
@@ -80,7 +80,13 @@ ROOMS = {
         'bucket': ([(398,995),(440,978),(484,995),(484,1062),(440,1078),(398,1062)], (441,1072)),
         'bench': ([(1018,880),(1060,818),(1376,846),(1376,1162),(1298,1166),(1036,1104)], (1190,1150)),
     }),
-    'armory': ('armory-room-concept.webp', {
+    # v1.04: Alonzo's Cast gallery painting. The statues stand against the walls, so the hero only passes behind the
+    # empty plinth in the middle and the two candle stands at the front left.
+    'cast': ('cast-gallery-room-concept.webp', {
+        'plinth': ([(808,1205),(880,1168),(952,1203),(952,1262),(880,1298),(808,1265)], (880,1255)),
+        'stand1': ([(38,1150),(55,1128),(85,1128),(98,1150),(98,1188),(68,1200),(38,1188)], (68,1192)),
+        'stand2': ([(115,1195),(140,1170),(175,1172),(186,1200),(186,1245),(150,1262),(115,1245)], (150,1255)),
+    }),    'armory': ('armory-room-concept.webp', {
         'mirror': ([(625,860),(650,800),(700,795),(760,800),(790,860),(790,1130),(745,1150),(640,1130),(625,1060)], (705,1105)),
         'rack': ([(870,1250),(890,1210),(940,1195),(975,1150),(1010,1160),(1025,1200),(1010,1390),(960,1412),(890,1408),(865,1370)], (940,1395)),
         'brazier': ([(790,1350),(830,1335),(865,1350),(865,1432),(790,1432)], (828,1420)),
@@ -126,4 +132,13 @@ for room, (src, occ) in ROOMS.items():
     else:
         fg.save(os.path.join(GAME, 'hub_%s_fg.webp' % room), 'WEBP', quality=90, alpha_quality=100, method=6)
     out[room] = rects
+# v1.04: the dust sheet that covers a statue until its boss is beaten, cut from the sheet on the left wall
+if 'cast' in want:
+    im = Image.open(os.path.join(REF, 'cast-gallery-room-concept.webp')).convert('RGBA')
+    poly = [(296,740),(306,745),(314,762),(322,785),(330,830),(337,880),(345,920),(352,942),(300,948),(250,942),(253,915),(258,870),(262,820),(268,785),(277,760),(287,744)]
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+    from PIL import ImageFilter
+    m = m.filter(ImageFilter.GaussianBlur(1.2))
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.paste(im, (0, 0), m)
+    sh.crop((246, 736, 356, 952)).save(os.path.join(GAME, 'hub_cast_sheet.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
 print(json.dumps(out))

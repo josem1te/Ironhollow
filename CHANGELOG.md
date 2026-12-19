@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v1.04 painted Cast gallery (§36 pass 1, from Alonzo's room painting)
+- Alonzo sent the Cast gallery painting (saved as `art/reference/cast-gallery-room-concept.webp`). It is now the room, like the other four painted rooms: `hubpaint.py cast` copies it to `game/hub_cast.webp` and cuts the walk-behind props (the empty plinth in the middle and the two candle stands at the front left).
+- **Statues by save state:** the six painted statues are the six main bosses (left to right: Hollow Warden, Magma Colossus, Pale Wraith, Storm Wyrm, Crimson Seraph, Demon King; knight statues for the human bosses, monster statues for the beasts). Until a boss is beaten, a dust sheet cut from the painting (`hub_cast_sheet.webp`) covers its statue and candles, and its plaque prompt reads "A covered statue / Its plaque is blank". Once beaten, the sheet is gone, its candles flicker, and the plaque gives the boss's name and title. The first visit after a win plays the sheet sliding off with a toast ("The Hollow Warden's statue is uncovered."); seen reveals are kept in `SAVE.cs`.
+- **Lineup:** each uncovered statue opens the Cast lineup on that boss; a covered one says what uncovers it. The empty plinth opens the lineup as before. Back returns to the gallery.
+- **Walking:** a walk outline in front of the wall plinths, colliders for the empty plinth and the candle stands; the exit to the Great Hall is the broken corner at the front right.
+- **Living layers:** banners sway, three stained-glass windows breathe, sconce and stand candles flicker, incense rises from the burner by the door, dust motes.
+- **Compromises:** the five sheeted figures in the painting stay as they are (still to come). Statues are only for the six main bosses; gatekeepers, side bosses and the Oath have none yet. Portrait eyes and breathing sheets are left for §31 as the spec said. Toggle `CAST_PAINT`.
+- Tested at 844×390 and 390×844 with no errors: covered and uncovered statues, a fresh uncovering, plaques, the lineup opening on the Warden and coming back, walls and the plinth holding the hero, the exit inside the walk area. Not seen on a phone.
 ## 2026-12-18 · v1.03 boss bar shows the role (Alonzo: "Yes, make that change")
 - The boss bar used to read "Aldric · Knight", where Knight was the difficulty but read like a title. It now shows the foe's role: "Aldric · Gatekeeper", "The Candle Acolyte · Side path", "The Squire · Prologue". Main bosses and the Oath show just their name. The difficulty stays on the end card. Toggle `BNAME_ROLE`.
 - Tested at 844×390 with no errors: all four labels checked.
