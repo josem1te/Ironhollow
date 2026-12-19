@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v0.98 Caspian's corrected portrait (Alonzo: "Here's updated")
+- Alonzo sent a corrected Caspian concept: short white hair, a cracked white half-mask with cyan eyes, white plate with a lily at the shoulder, and a long glowing rapier. It replaces the old file at `art/reference/gatekeepers/caspian-gatekeeper-concept.webp` (the old one stays in git history).
+- Caspian now has a portrait on his fight intro and in the journal, like the other five knights (`game/gport_caspian.webp`, 71 KB).
+- Tag `pre-caspian` (the v0.97 build).
+- Tested at 844×390 and 390×844 with no errors: the portrait showed on Caspian's intro in both. Not seen on a phone.
+
 ## 2026-12-18 · v0.97 gatekeeper portraits (Alonzo: "Do the portraits first, Caspian was a mistake")
 - Alonzo's gatekeeper concepts are stored in `art/reference/gatekeepers/`: Aldric, Branna, Caspian, Dain, Elian, Fenwick, the Gravedigger, the Kite Knight and Slag Hound Alpha.
 - **Fight intro:** a gatekeeper fight's intro card now shows the knight's painting (left side in landscape, above the name in portrait) over a dimmed scene.

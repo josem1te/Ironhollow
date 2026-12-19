@@ -523,8 +523,8 @@ const WPNS=[
 // v0.83 Armory card art: Alonzo's concept paintings, shown in the weapon panel; tap to see it full screen
 // v0.85 combat readability (§36 pass 2): attack warnings are the only strong red on the fight floor. Warden sigil carved dark, Warden/Molten/Sanctum light less saturated, a red hero ring and Vael's red default slash go pale gold. READ_FL=false brings back v0.84.
 const READ_FL=true,READ_GOLD=0xe8d6b0;
-// v0.97 gatekeeper portraits (Alonzo's concepts): shown on the fight intro and in the journal. Caspian has none until his concept is redone. GPORT_ON=false removes them.
-const GPORT_ON=true,GPORT=GPORT_ON?{aldric:'gport_aldric.webp',branna:'gport_branna.webp',dain:'gport_dain.webp',elian:'gport_elian.webp',fenwick:'gport_fenwick.webp'}:{};
+// v0.97 gatekeeper portraits (Alonzo's concepts): shown on the fight intro and in the journal. Caspian's corrected concept added in v0.98. GPORT_ON=false removes them.
+const GPORT_ON=true,GPORT=GPORT_ON?{aldric:'gport_aldric.webp',branna:'gport_branna.webp',caspian:'gport_caspian.webp',dain:'gport_dain.webp',elian:'gport_elian.webp',fenwick:'gport_fenwick.webp'}:{};
 const WCARD_ON=true,WCARD=WCARD_ON?{eclipse:'wcard_eclipse.webp',needle:'wcard_needle.webp',cleaver:'wcard_cleaver.webp',widow:'wcard_widow.webp'}:{};
 document.addEventListener('click',e=>{const w=document.getElementById('wbig');if(w){w.remove();e.stopPropagation();return}const c=e.target.closest&&e.target.closest('.wcard');if(!c)return;e.stopPropagation();const d=document.createElement('div');d.id='wbig';d.innerHTML='<img src="'+c.getAttribute('src')+'" alt=""><b>'+c.dataset.n+'</b><small>Tap to close</small>';document.body.appendChild(d)},true);
 const WFORGE={eclipse:'warden',needle:'wraith',cleaver:'colossus',widow:'beast'},EE_WAVE=true;
