@@ -3,7 +3,7 @@
 Last updated: 2026-12-17 (Exit)
 
 ## Waiting on me (Alonzo)
-- Push `main` to GitHub in GitHub Desktop: Alonzo pushed up to v0.72b on 2026-12-17; GitHub has everything up to the v0.82 smith-lines note; GitHub has everything up to v1.10 (pushed 2026-12-18); GitHub has v1.11; the v1.11 phone-confirmation note, v1.12, v1.13 and v1.14 are still local. Installing needs the game hosted as its own site (GitHub Pages), not yet set up. (updated 2026-12-17)
+- Push `main` to GitHub in GitHub Desktop: Alonzo pushed up to v0.72b on 2026-12-17; GitHub has everything up to the v0.82 smith-lines note; GitHub has everything up to v1.10 (pushed 2026-12-18); GitHub has v1.11; the v1.11 phone-confirmation note, v1.12, v1.13 and v1.14 are still local. Installing needs the game hosted as its own site: GitHub Pages from `main` / root, at https://josem1te.github.io/Ironhollow/ (the root index.html forwards to game/). Alonzo is turning it on in the repo settings (2026-12-19). (updated 2026-12-17)
 - Play v0.69 with sound on the phone and say what to change: any boss fight into phase 2 and to the end (all six arenas are alive now), the Shrine organ, the Forge's anvil song, and the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 - Concept art for the Slag Hound, Gravedigger and Kite Knight side bosses (needed for 3 of the 7 memory fragments and the Last Bell ending). (added 2026-12-16)
