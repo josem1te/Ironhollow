@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-19 - v1.12 new saves start with 0 embers (from Claude's play review; Alonzo: "Start at 0")
+- `START_EMB` (0) replaces the 500 embers a brand-new save started with. Saves that already exist keep their embers. `START_EMB=500` brings back the old start.
+- Tested in the browser: a new save shows 0 embers, a save holding 750 still shows 750, no errors. Not checked on a phone.
+- This was the last item from Claude's play review.
+
+
 ## 2026-12-19 - note: v1.11 weapon cut confirmed fixed
 - Alonzo checked v1.11 on his phone: "It's fixed". The weapons no longer cut into the floor.
 

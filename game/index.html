@@ -383,7 +383,8 @@ const BOSSES=[
  {id:'dragon',n:'The Storm Wyrm',arena:'Stormcrown Ruins',col:'#ff4a5a',r:2.4,hpM:1.6,weak:'frost',resist:'storm',d:'An ancient storm dragon. Sweeping breath, red lightning, tail sweeps and strafing flights.',moves:['bite','tail','breath','storm','buffet','flyrun','warp'],tip:'Raise an earth wall and hide behind it: walls block his breath. Never stand behind him.'}];
 const BOONS=[{id:'dmg',n:'Whetstone',d:'+15% damage.'},{id:'hp',n:'Heart of iron',d:'+20 max health.'},{id:'flask',n:'Spare flask',d:'+1 flask each fight.'},{id:'st',n:'Second wind',d:'Stamina recovers 25% faster.'},{id:'cd',n:'Quickened rite',d:'Skill cooldown 25% shorter.'},{id:'rally',n:'Bloodlust',d:'Rally regains 50% more health.'},{id:'parry',n:'Steady hand',d:'Parry window 40% wider.'},{id:'item',n:'Deep pockets',d:'+2 quick items each fight.'}];
 const PRICE={rend:800,fangs:800,axe:700,spear:700,xbow:900,fire:500,bleed:500,frost:500,storm:500,crown:600,tricorn:800,beak:700,horned:900,hood:400,tatter:300,coat:700,royal:900,none:0,blood:400,bone:300,midnight:500,gilded:800,ash:200,moss:300};
-let SAVE={echo:500,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
+const START_EMB=0;// v1.12: embers a brand-new save starts with (Alonzo: start at 0); 500 = the old start. Saves that already exist keep theirs
+let SAVE={echo:START_EMB,lost:null,own:[],up:{},felled:{},lvl:0,ab:[]},RUN=null;const MODE={ui:'menu'};
 try{const sv=JSON.parse(localStorage.getItem('ih7-save')||'null');if(sv)SAVE=Object.assign(SAVE,sv)}catch(e){}
 const saveS=()=>{try{localStorage.setItem('ih7-save',JSON.stringify(SAVE))}catch(e){}};
 // v0.29 FREE_LOOK: while true, every helm, cape and colour is free to wear (Alonzo is still choosing styles);
