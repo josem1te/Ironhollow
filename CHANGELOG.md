@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## Note — 2026-12-19: installed app confirmed on phone
+- Alonzo added the Pages site to his home screen and it works, including offline (the v1.14 install and offline cache are confirmed on a real phone).
+
 ## Note — 2026-12-19: the game is live on GitHub Pages
 - Alonzo turned on Pages (main / root, repo public). https://josem1te.github.io/Ironhollow/ forwards to game/, which serves v1.14 with its manifest, icons and sw.js (Pages deploy of 863af98 succeeded).
 - Checked in the in-app browser: the forward works, the manifest and icons load, the Pause button is there. That browser refuses service workers on any site, so the offline cache and installing still need a phone check.
