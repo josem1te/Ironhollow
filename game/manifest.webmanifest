@@ -1,0 +1,16 @@
+{
+  "name": "Ironhollow",
+  "short_name": "Ironhollow",
+  "description": "A dark-fantasy boss rush through the ruins of a fallen kingdom.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#080608",
+  "theme_color": "#080608",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

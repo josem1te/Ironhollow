@@ -75,9 +75,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div class="boss"><b id="bname">The Hollow Warden</b><div class="bar" style="height:12px"><i class="lag" id="blag"></i><i id="bhp"></i></div><div class="bar" id="bhp2w" style="height:5px;margin-top:2px;display:none"><i id="bhp2" style="background:#c8283a"></i></div><div class="bar poise"><i id="bpo"></i></div><div class="bar poise" id="bstw" style="height:3px"><i id="bst"></i></div></div>
   <div class="me"><div class="bar"><i class="lag" id="plag"></i><i id="php"></i><i id="prl" style="background:#ff9a3a;opacity:.85;width:0"></i></div><div class="bar"><i id="pst"></i></div><div class="bar fury" id="fbar"><i id="pfu"></i></div></div>
   <div id="pills"><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
-  <button id="quit">Quit</button><div id="ech"></div><div id="runt"></div>
+  <button id="quit">Pause</button><div id="ech"></div><div id="runt"></div>
 </div>
-<div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
+<div id="pau" hidden><div class="pin"><h2>Paused</h2><p id="pauS">The fight waits for you.</p><button class="btn pri" id="pRes">Resume</button><button class="btn" id="pSnd">Sound: on</button><button class="btn" id="pFs" hidden>Full screen: off</button><button class="btn" id="pQuit">Leave the fight</button></div></div><div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
 
 <style>
 #ctl{display:none}#ctl.on{display:block}#ctl{transition:opacity .35s}#ctl.intro{opacity:0;pointer-events:none}#ctl.intro *{pointer-events:none}
@@ -238,6 +238,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #fadeX{position:fixed;inset:0;z-index:4;background:#0b080c;opacity:0;pointer-events:none;transition:opacity .16s}#fadeX.on{opacity:1}
 #sheet{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,4,8,.55);animation:fadein .2s}
 #sheet[hidden]{display:none}
+#pau{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(6,4,8,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadein .15s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#pau[hidden]{display:none}
+#pau .pin{display:flex;flex-direction:column;gap:10px;width:min(300px,86vw);text-align:center}#pau h2{font-family:Cinzel,serif;font-size:34px;margin:0}#pau p{margin:0 0 6px;opacity:.75;font-size:14px}#pau .btn{min-height:46px}
 .sheetIn{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:#151018;border:1px solid rgba(255,255,255,.14);border-radius:16px 16px 0 0;padding:16px calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));animation:slideup .3s cubic-bezier(.2,.8,.2,1)}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 @keyframes slideup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -309,7 +311,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -3791,7 +3793,7 @@ function start(ti){
 const BNAME_ROLE=true;
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(G.tip)toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){pauseOff(1);if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
@@ -3912,7 +3914,39 @@ const newRun=(t,hard)=>({tier:t,hard:!!hard,i:0,order:[0,1,2,3,4,5],boons:{dmg:0
 $('pil').addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(!b||b.disabled)return;RUN=newRun(+b.dataset.run,b.dataset.hard==='1');sel.b=0;start(RUN.tier)});
 $('boons').addEventListener('click',e=>{const b=e.target.closest('[data-boon]');if(!b||!RUN)return;RUN.boons[b.dataset.boon]++;RUN.i++;sel.b=RUN.order[RUN.i];sfx('echo');start(RUN.tier)});
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)start(+b.dataset.t)});
-$('quit').addEventListener('click',toMenu);
+// v1.14 PAUSE_ON: the fight button is Pause, not Quit. The pause menu stops the fight, its timers and all sound (the audio clock is suspended, so the music waits too);
+// leaving the app, locking the phone or a call pauses on its own (visibilitychange). Sound also goes quiet in the hub whenever the page is hidden. false = the old Quit button
+const PAUSE_ON=true,PZ={on:false};
+function fsOk(){const d=document.documentElement;return !!(d.requestFullscreen||d.webkitRequestFullscreen)&&!appMode()}
+function appMode(){try{return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function fsIs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsToggle(){const d=document.documentElement;try{const r=fsIs()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>toast('Full screen isn\'t allowed here.',2500))}catch(e){toast('Full screen isn\'t allowed here.',2500)}}
+function pzUI(){$('pSnd').textContent='Sound: '+(SND.on?'on':'off');const fo=fsOk();$('pFs').hidden=!fo;$('fsbtn').hidden=!fo;const l='Full screen: '+(fsIs()?'on':'off');$('pFs').textContent=l;$('fsbtn').textContent=l}
+function pauseOn(auto){if(!PAUSE_ON||PZ.on||!(G&&G.run&&!G.over))return;PZ.on=true;G.paused=true;for(const k in K)K[k]=0;try{release('atk')}catch(e){}J.id=null;J.x=J.y=0;base.style.display='none';
+ if(SND.ctx&&SND.ctx.state==='running')SND.ctx.suspend().catch(()=>{});$('pauS').textContent=auto?'You stepped away. The fight waits for you.':'The fight waits for you.';pzUI();$('pau').hidden=false}
+function pauseOff(quiet){if(!PZ.on)return;PZ.on=false;if(G)G.paused=false;$('pau').hidden=true;last=performance.now();if(SND.ctx&&!document.hidden)SND.ctx.resume().catch(()=>{})}
+$('quit').addEventListener('click',()=>{if(PAUSE_ON&&G&&G.run&&!G.over)pauseOn();else toMenu()});
+$('pRes').addEventListener('click',()=>pauseOff());
+$('pQuit').addEventListener('click',()=>{pauseOff(1);toMenu()});
+$('pSnd').addEventListener('click',()=>{$('sndbtn').click();pzUI();if(SND.ctx&&SND.ctx.state==='running'&&PZ.on)SND.ctx.suspend().catch(()=>{})});
+$('pFs').addEventListener('click',()=>{fsToggle();setTimeout(pzUI,300)});$('fsbtn').addEventListener('click',()=>{fsToggle();setTimeout(pzUI,300)});
+document.addEventListener('fullscreenchange',pzUI);document.addEventListener('webkitfullscreenchange',pzUI);
+const pzHide=()=>{if(document.hidden){pauseOn(1);if(SND.ctx&&SND.ctx.state==='running')SND.ctx.suspend().catch(()=>{})}else if(SND.ctx&&!PZ.on)SND.ctx.resume().catch(()=>{})};
+document.addEventListener('visibilitychange',pzHide);addEventListener('pagehide',()=>{pauseOn(1);if(SND.ctx)SND.ctx.suspend().catch(()=>{})});
+addEventListener('keydown',e=>{if(!PAUSE_ON||!(G&&G.run&&!G.over))return;if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();PZ.on?pauseOff():pauseOn()}});
+if(!PAUSE_ON)$('quit').textContent='Quit';
+// v1.14 INSTALL_ON: where the game is its own site (not inside the claude.ai frame, which refuses service workers), add the app manifest,
+// the home-screen icon and the offline cache (sw.js). Settings shows Install app when the browser offers it, or how to add it on an iPhone. false = a plain web page
+const INSTALL_ON=true;let INST=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SITE=window.top===window&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+if(INSTALL_ON&&SITE){const ad=(n,a)=>{const e=document.createElement(n);for(const k in a)e.setAttribute(k,a[k]);document.head.appendChild(e)};
+ ad('link',{rel:'manifest',href:'manifest.webmanifest'});ad('link',{rel:'apple-touch-icon',href:'icon-180.png'});ad('meta',{name:'theme-color',content:'#080608'});
+ ad('meta',{name:'apple-mobile-web-app-capable',content:'yes'});ad('meta',{name:'mobile-web-app-capable',content:'yes'});ad('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'});ad('meta',{name:'apple-mobile-web-app-title',content:'Ironhollow'});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function instUI(){$('instbtn').hidden=!(INSTALL_ON&&SITE&&!appMode()&&(INST||IOS))}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;instUI()});addEventListener('appinstalled',()=>{INST=null;instUI();toast('Ironhollow is on your home screen.',3000)});
+$('instbtn').addEventListener('click',()=>{if(INST){INST.prompt();INST.userChoice.finally(()=>{INST=null;instUI()})}else toast('On iPhone: tap Share, then Add to Home Screen.',5000)});
+instUI();pzUI();
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;const lk=LOOK[HEROES[sel.h].id];if(b.dataset.off)lk.off=b.dataset.off;else delete lk.off;saveLook();sfx('echo');drawAr()});
 $('est').addEventListener('click',e=>{if(e.target.closest('[data-tlog]')){tlogCopy();return}const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
@@ -5310,9 +5344,9 @@ function loop(now){
  requestAnimationFrame(loop);
  const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
- if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
+ if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);duoTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);hud(dt);
+ if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
 resetActors(0);if(HUB.on)enterHub();

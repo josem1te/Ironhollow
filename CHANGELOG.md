@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.14 — 2026-12-19: pause, and installing to the home screen
+- Alonzo picked "Install and pause" from the mobile-game list.
+- `PAUSE_ON`: the fight's Quit button is now Pause. The pause menu (Resume, Sound, Full screen where the browser allows it, Leave the fight) freezes the fight and suspends all audio, so the music waits too. Locking the phone, switching apps or a call pauses on its own (`visibilitychange`/`pagehide`), and coming back leaves it paused until Resume. P or Escape pause on a keyboard. Hub sound also goes quiet while the page is hidden.
+- `INSTALL_ON`: new files `game/manifest.webmanifest`, `game/sw.js` (offline cache: the page network-first, everything else cache-first with a background refresh) and `game/icon-192/512/180.png` (the Eclipse Edge in an ember ring). They're only used when the game is its own site (GitHub Pages or similar); the claude.ai artifact frame refuses service workers, so the artifact stays a plain page. Settings gains Install app (Android, when the browser offers it; on iPhone it explains Share → Add to Home Screen) and Full screen.
+- Checked in the browser at 844x390 and 390x844, no errors: pause freezes the fight clock and suspends audio; Resume restarts both; a simulated app switch auto-pauses; Leave the fight returns to the hall. The manifest and icons load and sw.js parses. Not checked: the offline cache itself (the in-app browser refuses service workers), installing on a phone. Tag before: `pre-install-pause`.
 ## Note — 2026-12-19: v1.13 confirmed on phone
 - Alonzo checked on a phone: weapons are no longer cut off at the frame edge.
 
