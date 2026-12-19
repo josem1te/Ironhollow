@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v0.99 knight sprites matched to the paintings (Alonzo: "Redraw the knight sprites to match the paintings")
+- The six gatekeeper knights no longer share one recoloured hero sprite. Each has its own head, colours and weapon taken from Alonzo's concept paintings:
+  - Aldric: dark plate with brass trim, a great helm with candles on top, a bell on his back, and his bell sword.
+  - Branna: soot-black plate with glowing lava cracks, a round cap with an orange goggle lens, a braid down her back, twin axes.
+  - Caspian: white plate, swept white hair, a cracked white half-mask with cyan eyes, a high collar, his rapier.
+  - Dain: a dark hood with red eyes, his lantern weapon.
+  - Elian: silver helm with the visor raised, a broken gold halo, red feathers, an ivory cape, the choir spear.
+  - Fenwick: navy plate, a grilled great helm with a crest spike and a pale plume, his curved storm blade.
+- Fixed along the way: knights always drew the default sword frames in play, even when they had their own weapon; they now swing their own weapon.
+- The Squire and the Oath keep their old look. Toggle `KSPR_ON` (false brings back the old shared sprite). Tag `pre-knight-sprites` (the v0.98 build).
+- Tested at 844×390 and 390×844 with no errors: all six built, Aldric's and Fenwick's fights checked up close, Branna's fight ran. Not seen on a phone; small details may need adjusting once seen in play.
 ## 2026-12-18 · v0.98 Caspian's corrected portrait (Alonzo: "Here's updated")
 - Alonzo sent a corrected Caspian concept: short white hair, a cracked white half-mask with cyan eyes, white plate with a lily at the shoulder, and a long glowing rapier. It replaces the old file at `art/reference/gatekeepers/caspian-gatekeeper-concept.webp` (the old one stays in git history).
 - Caspian now has a portrait on his fight intro and in the journal, like the other five knights (`game/gport_caspian.webp`, 71 KB).

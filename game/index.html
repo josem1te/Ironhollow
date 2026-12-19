@@ -2424,9 +2424,16 @@ const HGC={crown:{m:['#121016','#24222a','#3c3a44','#5e5c68'],s:['#160e0a','#362
  tricorn:{m:['#120c08','#2a1c12','#46301e','#6e4c30'],s:['#121218','#24242c','#3a3a44','#5a5a66'],x:'#c8b890'},
  beak:{m:['#2a2218','#5a4a36','#8e7a5a','#c8b48a'],s:['#0e0c10','#1c1820','#2c2632','#3e3646'],x:'#d84a3a'},
  horned:{m:['#16181e','#30343e','#5a6070','#9aa2b2'],s:['#2a2418','#6a5e48','#b0a280','#e8dcc0'],x:'#ff6a4a'},
- hood:{m:['#120e0a','#261e16','#3e3224','#5e4c38'],s:['#060506','#0e0c0e','#161216','#201a1e'],x:'#e8d8a0'}},
+ hood:{m:['#120e0a','#261e16','#3e3224','#5e4c38'],s:['#060506','#0e0c0e','#161216','#201a1e'],x:'#e8d8a0'},
+  // v0.99 knight heads from Alonzo's gatekeeper paintings (m helm/mask, s second part, x eye glow, f extra ramp in the fur slots)
+  kn_aldric:{m:['#101014','#22222a','#3a3a46','#5e5e6e'],s:['#3a2408','#7a5418','#c0903a','#f0d07a'],x:'#ffd070',f:['#6a5a3a','#c8b48a','#f4e8c8','#ffb840']},
+  kn_branna:{m:['#0c0a0a','#1e1a1a','#322c2a','#4c4440'],s:['#3a0a04','#8a2a08','#e0601a','#ffb040'],x:'#ffc060',f:['#1a1210','#3a2a24','#5a4236','#7a5a48']},
+  kn_caspian:{m:['#6a6c74','#a8aab2','#dcdee4','#ffffff'],s:['#2e3a46','#566676','#8a9cae','#c4d2de'],x:'#5ef0e0',f:['#1a2a2a','#2a4a4a','#6ad0c8','#c8fff6']},
+  kn_dain:{m:['#0c0808','#1a1010','#2a1c1c','#3e2a2a'],s:['#040304','#0a0708','#120c0e','#1a1214'],x:'#ff3020'},
+  kn_elian:{m:['#2a2a32','#5a5a66','#9a9aa8','#d8d8e2'],s:['#5a3a08','#a07a18','#e0b840','#fff0a0'],x:'#2a0a0a',f:['#4a0408','#8a0a14','#d01c28','#ff6070']},
+  kn_fenwick:{m:['#0a0e1c','#1a2644','#34507e','#6a8cc0'],s:['#4a5878','#8090b4','#c0cce4','#f4f8ff'],x:'#bfe0ff'}}
  FURC=['#5a544c','#9a9488','#d0c8ba','#f4eee4'];
-function cosPAL(pal,cos){const p=pal.slice();while(p.length<26)p.push('#000000');const h=HGC[cos&&cos.helm]||HGC.crown;return p.slice(0,26).concat(h.m,h.s,[h.x],FURC)}
+function cosPAL(pal,cos){const p=pal.slice();while(p.length<26)p.push('#000000');const h=HGC[cos&&cos.helm]||HGC.crown;return p.slice(0,26).concat(h.m,h.s,[h.x],h.f||FURC)}
 const cosOf=id=>{const l=LOOK[id];return {helm:l.helm,cape:l.cape}},cosKey=c=>c?c.helm+'|'+c.cape:'class|class';
 const hexS=(c,k,w)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k+(255-v*k)*(w||0))));return '#'+[(c>>16)&255,(c>>8)&255,c&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
 function cosOver(id){const p=PALS.find(x=>x.id===LOOK[id].pal);if(!p||p.id==='class'||p.a==null)return null;const o={};
@@ -2479,7 +2486,32 @@ const HM_=[26,27,28,29],HS_=[30,31,32,33];
 function headgear(g,P,back){const {blob,seg,poly,put}=K_,k=COS.helm;
  const hood=(r,open)=>{poly(g,[P(-7,-22),P(-6,-30),P(0,-34),P(6,-31),P(9,-24),P(8,-18),P(-6,-17)],r);poly(g,[P(-6,-29),P(-11,-26),P(-6,-24)],r);
   if(!back&&open){poly(g,[P(3.5,-28),P(8,-26),P(8,-20.5),P(4,-19.5)],[1,1,1,2],false)}else if(back)seg(g,...P(-3,-31),...P(2,-20),1,[r[1],r[1]],false)};
- if(k==='hood'){hood(HM_,true);if(!back){put(g,...P(6,-24.5),34);put(g,...P(7,-24.5),34)}seg(g,...P(-5,-19),...P(7,-19),1.4,[27,28],false)}
+ if(k==='kn_aldric'){// bell on the back, great helm, candles burning on the crown
+   const bell=(cx,cy,s)=>{poly(g,[P(cx-2.5*s,cy-6*s),P(cx+2.5*s,cy-6*s),P(cx+3.6*s,cy-1*s),P(cx+5*s,cy+3*s),P(cx-5*s,cy+3*s),P(cx-3.6*s,cy-1*s)],HS_);seg(g,...P(cx-5.4*s,cy+3*s),...P(cx+5.4*s,cy+3*s),1.6,[31,32,33],false);put(g,...P(cx,cy+4.2*s),30);put(g,...P(cx,cy+3.4*s),27)};
+   if(!back){bell(-10,-30,1);seg(g,...P(-7,-34),...P(-1,-30),1,[27,28],false)}
+   poly(g,[P(-5,-32),P(7,-32),P(8,-20),P(-5,-19)],HM_);
+   if(!back){seg(g,...P(2.5,-26),...P(8.2,-26),1.4,[1,1],false);put(g,...P(4.5,-26),34);put(g,...P(6.5,-26),34);seg(g,...P(6.6,-31),...P(6.6,-20.5),1,[31,32],false)}else bell(1,-29,1.05);
+   for(const [x,h] of [[-3.5,3],[-1,4.5],[1.5,2.5],[4,3.5]]){seg(g,...P(x,-32),...P(x,-32-h),2,[36,37,37],false);put(g,...P(x+1,-32.5),37);put(g,...P(x,-33.2-h),38);put(g,...P(x,-34.2-h),34)}}
+  else if(k==='kn_branna'){// braid down the back, round iron cap, one glowing goggle, lava seams
+   if(!back){seg(g,...P(-5,-24),...P(-9,-14),3,[36,37,38],false);seg(g,...P(-9,-14),...P(-11,-6),2.4,[36,37,38],false);for(const y of [-20,-16,-12,-8])put(g,...P(-7.6+(y+20)*-.25,y),35);put(g,...P(-11,-5),33);put(g,...P(-12,-4),32)}
+   blob(g,...P(1,-26.5),6.6,6.2,HM_);poly(g,[P(-4,-23),P(7.5,-23),P(7.2,-19),P(-3,-18.5)],HM_);seg(g,...P(-5.5,-27),...P(4,-27.5),1.2,[26,26],false);
+   for(const [x,y] of [[-2,-30],[0,-28.5],[2,-24],[-1,-20.5]])put(g,...P(x,y),32);
+   if(!back){blob(g,...P(5.6,-26.6),2.7,2.5,[30,31,32,33],false);put(g,...P(6,-27),34);put(g,...P(5,-26),34)}else seg(g,...P(0,-24),...P(-1,-12),3,[36,37,38],false)}
+  else if(k==='kn_caspian'){// short swept white hair, a cracked half-mask with a cyan eye, high collar
+   blob(g,...P(0,-27),6.6,6.4,HS_);poly(g,[P(-5,-29),P(-11,-27),P(-6,-23.5)],HS_);poly(g,[P(-3,-31.5),P(-9,-33.5),P(-2,-33.5)],HS_);seg(g,...P(-1,-33),...P(4,-35),1.6,HS_,false);seg(g,...P(2,-32.5),...P(7,-33),1.4,HS_,false);
+   if(!back){poly(g,[P(1.5,-32),P(7,-30.5),P(8.6,-25.5),P(7.4,-21.5),P(2.5,-22)],HM_);seg(g,...P(4,-31.5),...P(5,-27.5),1,[27,27],false);seg(g,...P(5,-27.5),...P(3.5,-24),1,[27,27],false);put(g,...P(6.2,-26.4),34);put(g,...P(7.2,-26.4),34);put(g,...P(6.7,-25.6),37);seg(g,...P(3,-20.5),...P(6,-20.5),1,[27,28],false)}
+   seg(g,...P(-4,-19),...P(6,-19.5),2.2,[3,4,5],false)}
+  else if(k==='kn_elian'){// open-faced silver helm with a raised visor, gold broken halo, red feathers
+   blob(g,...P(1,-25.5),6.6,6.6,HM_);
+   if(!back){poly(g,[P(3.5,-26.5),P(8.2,-26),P(8,-21),P(4,-20.5)],[1,1,1,2],false);put(g,...P(6.5,-22.5),38);put(g,...P(6,-25),34);poly(g,[P(1,-32),P(8,-30),P(8.6,-27.4),P(2.5,-28.5)],HM_)}
+   seg(g,...P(1,-32.5),...P(1,-20),1,[29,29],false);
+   for(let a=0;a<6.28;a+=.22){if(a>2.4&&a<3.2)continue;const x=-1+7.5*Math.cos(a),y=-38+2.4*Math.sin(a);put(g,...P(x,y),a<1.2||a>5?33:32);if(a>3.6&&a<5.6)put(g,...P(x,y+1),31)}
+   for(const [x,y] of [[-11,-30],[10,-34],[-8,-18],[12,-24]]){put(g,...P(x,y),37);put(g,...P(x+1,y+1),36)}}
+  else if(k==='kn_fenwick'){// navy great helm with a grilled visor, a crest spike and a long plume sweeping back
+   poly(g,[P(-1,-32),P(-6,-38.5),P(-14,-37),P(-19,-31),P(-13,-31.5),P(-6,-30)],HS_);seg(g,...P(-4,-34),...P(-17,-27),2,HS_,false);
+   poly(g,[P(-5,-31),P(6,-32),P(8.5,-27),P(8,-20),P(-5,-19)],HM_);seg(g,...P(5,-32),...P(7.5,-37.5),1.6,[28,29],false);put(g,...P(7.6,-38),29);
+   if(!back){for(const y of [-27.5,-25.5,-23.5])seg(g,...P(4,y),...P(8.3,y),.9,[1,1],false);put(g,...P(7,-25.5),34);seg(g,...P(3.4,-31),...P(3.4,-20.5),1,[28,29],false)}}
+  else if(k==='hood'||k==='kn_dain'){hood(HM_,true);if(!back){put(g,...P(6,-24.5),34);put(g,...P(7,-24.5),34)}seg(g,...P(-5,-19),...P(7,-19),1.4,[27,28],false)}
  else if(k==='crown'){blob(g,...P(1,-25),7,7,HM_);if(!back){poly(g,[P(4,-28),P(8.2,-27),P(8.2,-21),P(4.5,-20)],[1,1,1,2],false);put(g,...P(6.5,-25),34)}
   for(let x=-5;x<=7;x+=2)put(g,...P(x,-22+(x%4?0:1)),28);
   const sp=[[-5,4],[-2,6],[1,4],[4,6],[7,4]];for(const [x,h] of sp){seg(g,...P(x,-30),...P(x+(x<1?-1:1),-30-h),1.4,HS_,false);put(g,...P(x+(x<1?-1:1),-30-h),33)}
@@ -4830,8 +4862,19 @@ function tutTick(dt){const T=TUT;if(G.intro>0||G.over){if(G.over)$('tut').classL
  if(B.s!=='wind'&&B.s!=='act'){B.glint=0;B.gl2=0}
  if(!T.fl&&P.drink)T.fl=true;
  if(!T.fl&&P.flasks>0&&P.hp<P.max*.7)tutSay('You’re hurt. Tap Flask to drink and heal.');else tutSay(TUTS[T.i],T.i)}
-function descFight(ch,k){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:null;
- if(bd&&bd.kit){if(!GKV){GKV=mkSpr('vael');GKV.trail.visible=false}if(GKV.pid!==bd.id){sprPaint(GKV,bd.kit);GKV.pid=bd.id}}
+// v0.99 knight sprites matched to Alonzo's gatekeeper paintings: each knight gets its own head, back pieces, cape,
+// inherited weapon and colours (armour 2-5, cape 6-9, trim 10-13, weapon 14-17). KSPR_ON=false brings back the shared recoloured Vael.
+const KSPR_ON=true,KSPR={aldric:{cape:'class',a:['#121216','#24242c','#3c3c48','#646474'],c:['#0a0a0e','#16161c','#24242c','#34343e'],t:['#3a2a10','#7a5a20','#c09a40','#ecd080']},
+ branna:{cape:'tatter',a:['#0c0a0a','#1c1616','#2e2626','#463a38'],c:['#0a0808','#161212','#221c1c','#302828'],t:['#5a1404','#b03a0c','#ff7a1a','#ffc060']},
+ caspian:{cape:'tatter',a:['#4e525c','#9298a4','#ccd0d8','#f0f2f6'],c:['#3a3c42','#7c7e86','#bcbec6','#e6e8ec'],t:['#2a4a50','#5a9aa0','#9ee0e0','#e8ffff']},
+ dain:{cape:'tatter',a:['#0e0a0a','#1e1414','#302222','#4a3434'],c:['#0c0808','#1a1010','#2a1a1a','#3e2626'],t:['#3a0606','#701010','#b02020','#e04040']},
+ elian:{cape:'tatter',a:['#141418','#2a2a32','#4a4a56','#7a7a88'],c:['#5a4a3a','#a89a86','#dcd2c0','#f4ecdc'],t:['#5a0a10','#a01822','#e0b040','#ffe080']},
+ fenwick:{cape:'tatter',a:['#0a0e1c','#18223c','#2c3e66','#4e6a9e'],c:['#080c18','#121a30','#1e2a48','#2e3e66'],t:['#2a3448','#5a6a8a','#a8b8d0','#e8f0ff']}},GKVS={};
+function kSpr(bd){const K=KSPR_ON&&KSPR[bd.id],key=K?bd.id:'_';if(GKV&&GKV.pid===bd.id)return;if(GKV){GKV.sp.visible=GKV.sh.visible=false}
+ let V=GKVS[key];if(!V){V=GKVS[key]=mkSpr('vael',K?{helm:'kn_'+bd.id,cape:K.cape}:null);V.trail.visible=false;V.slotK=''}
+ let over=bd.kit;if(K){const W=WPNS.find(w=>w.inh===bd.id),o=Object.assign({},bd.kit);K.a.forEach((c,i)=>o[2+i]=c);K.c.forEach((c,i)=>o[6+i]=c);K.t.forEach((c,i)=>o[10+i]=c);if(W&&W.look)Object.assign(o,W.look.pal);over=o;if(W)wpnSlot(V,W.shape)}
+ sprPaint(V,over);V.pid=bd.id;GKV=V}function descFight(ch,k){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:null;
+ if(bd&&bd.kit)kSpr(bd);
  if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=k==='fin'?0:ch;save();if(k==='squire'||k==='fin'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
 let JOUR=false,JBOOK=false;
 // v0.96 Armory dais: standing at it previews what the current hero carries. DAIS_ON=false brings back the plain label.
@@ -4882,7 +4925,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='act'){row=sw;fi=b.air||A==='kguard'?0:1}
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
- setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82)}
+ if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82)}
 function bossSprite(dt,tt,run){const bm=BMod,b=B;if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
