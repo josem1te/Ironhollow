@@ -3870,12 +3870,17 @@ function breakWall(w){const i=walls.indexOf(w);if(i<0)return;S.remove(w.m);w.mat
 function dmgWall(w,n){w.hp-=n;if(w.hp<=0)breakWall(w);else{w.mat.color.multiplyScalar(.78);w.m.children.forEach((c,i)=>{if(i===w.hp)c.scale.y*=.6})}}
 
 // ---------- player
+const PP_ON=true,PP={win:.08,stun:1,heal:.08};
 function parryWin(){return(G.ti===0?.3:G.ti===1?.24:.19)*(G.pwm||1)}
 function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.parry.t;if(t<.03||t>.03+parryWin())return false;
  const sx=src.x-p.pos.x,sz=src.z-p.pos.z;if(Math.abs(angDiff(p.face,Math.atan2(sx,sz)))>1.6)return false;
- p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
- if(q){q.s='stag';q.t=2;q.parried=1;num(q.pos.x,2,q.pos.z,'Parried','crit')}
- else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,'Parried','crit big')}
+ const pf=PP_ON&&t<=.03+PP.win;p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
+ if(pf){// v0.91 perfect parry (Alonzo: "Perfect parry"): parrying in the first PP.win seconds of the window. A big gold ring, a longer stun,
+  // full stamina back and part of your lost (rally) health back. PP_ON=false removes it.
+  G.ppf=(G.ppf||0)+1;sfx('clang',.6);sfx('crack',.35);slow(.45);G.shake=Math.max(G.shake,.6);buzz([20,30,40]);p.st=100;flash(fx,1.3,fz,0xffd040,8,.35);shock(fx,fz,3.4,0xffd040,.35);shock(fx,fz,2.2,0xfff4c0,.25);burst(fx,1.3,fz,0xffd040,30,9,.5);
+  const hv=Math.min(p.rally||0,Math.round(p.max*PP.heal),p.max-p.hp);if(hv>0){p.rally-=hv;p.hp+=hv;num(p.pos.x,2.7,p.pos.z,'+'+hv,'heal')}}
+ if(q){q.s='stag';q.t=pf?3:2;q.parried=1;num(q.pos.x,2,q.pos.z,pf?'Perfect parry':'Parried','crit')}
+ else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=pf?2.4+PP.stun:2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,pf?'Perfect parry':'Parried','crit big')}
  return true}
 function vTarget(){const p=P;for(const q of mins)if(!q.dead&&q.parried&&q.s==='stag'&&dist(q.pos,p.pos)<q.r+2.2)return q;if(!B.dead&&!gone()&&B.s==='stun'&&B.stunType==='parried'&&dist(B.pos,p.pos)<B.r+2.6)return B;if(DUO&&DUO.alive){const o=DUO.o;if(!o.dead&&!(o.air||o.under||o.fly)&&o.s==='stun'&&o.stunType==='parried'&&dist(o.pos,p.pos)<o.r+2.6)return o}return null}
 function canVisceral(){return !!vTarget()}

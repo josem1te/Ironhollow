@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 Â· v0.91 perfect parry (gameplay change Alonzo asked for: "Perfect parry")
+- A parry that lands in the first 0.08 s of the parry window is a **perfect parry**: "Perfect parry" text, a bigger gold flash with two gold rings, a longer slow-motion moment and a phone buzz.
+- Rewards: the boss is stunned 1 s longer (3.4 s instead of 2.4), stamina refills completely, and up to 8% of your max health comes back from your rally (the orange part of the health bar). Minions stagger 3 s instead of 2.
+- A normal parry is unchanged, and the riposte (visceral attack) works after both.
+- `PP_ON=false` removes it; `PP` holds win .08, stun 1, heal .08. Tag `pre-perfect-parry`.
+- Tested at 844Ã—390 and 390Ã—844 with no errors: perfect parry on the Warden stunned 3.4 s, refilled stamina 20 â†’ 100 and gave +9 health (rally 30 â†’ 21); a late parry stunned 2.4 s with nothing extra; a perfect parry on a shade staggered it 3 s. The gold rings were not seen moving, since the test pane only draws frames during screenshots. Not seen on a phone.
+
 ## 2026-12-18 Â· v0.90 kick and ledges (gameplay change Alonzo asked for: "Kick and ledges", from a combat reel he sent)
 - New **Kick** button above Parry (key G). Costs 16 stamina, a short shove in front of you.
 - **Minions** (hounds, shades) fly back hard; kicked off the floor, they fall into the pit ("Fell"). This reuses the existing fall when knockback carries a minion off the ground.
