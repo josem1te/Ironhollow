@@ -3895,6 +3895,7 @@ function upPlayer(dt){
  p.rt=(p.rt||0)+dt;if(p.hp/p.max<.3&&!p.dead){p.hb=(p.hb||0)-dt;if(p.hb<=0){p.hb=.9;sfx('heart')}}if(p.ward>0){p.ward-=dt;if(Math.random()<.3)burst(p.pos.x,.4+Math.random()*1.4,p.pos.z,0xc8a0ff,1,.8,.35,false,.4,-1)}if(p.rt>1.4&&p.rally>0)p.rally=Math.max(0,p.rally-dt*12);p.inv=Math.max(0,p.inv-dt);p.combo=Math.max(0,p.combo-dt);p.hurt=Math.max(0,p.hurt-dt);p.cd=Math.max(0,p.cd-dt);
  if(p.hold&&!p.dodge){p.chg+=dt;p.sw=(p.sw||0)-dt;if(p.sw<=0&&p.chg>.1){p.sw=.025;const a=Math.random()*PI*2,m=glow(h.hex,.35,1);m.position.set(p.pos.x+Math.cos(a)*1.5,.4+Math.random()*1.4,p.pos.z+Math.sin(a)*1.5);S.add(m);parts.push({m,vx:-Math.cos(a)*5,vy:0,vz:-Math.sin(a)*5,l:.28,L:.28,g:0,s0:.35})}if(p.chg>=CHG&&!p.full){p.full=true;flash(p.pos.x,1,p.pos.z,h.hex,3);shock(p.pos.x,p.pos.z,1.4,h.hex,.2);burst(p.pos.x,1,p.pos.z,h.hex,10,3,.5)}}
  if(G.q&&G.t-G.qt>.3)G.q=null;
+ if(p.grab&&grabTick(dt))return;
  if(p.parry){p.parry.t+=dt;if(p.parry.t>=.75)p.parry=null}
  const busy=p.dodge||p.drink||(p.parry&&p.parry.t<.65)||(p.atk&&p.atk.t<p.atk.dur-.12);
  if(G.q&&!busy){const q=G.q;G.q=null;
@@ -4067,13 +4068,15 @@ function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*
 
 // ---------- boss AI
 const DK_MOVES=true;
-const MV={vigil:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.4},chainx:{t:0,c:(d,r)=>d<r+11&&!hzs.some(z=>z.sig),w:1.4},duet:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
+const MV={grab:{t:0,c:(d,r)=>d<r+3.5&&!P.grab,w:1.3},vigil:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.4},chainx:{t:0,c:(d,r)=>d<r+11&&!hzs.some(z=>z.sig),w:1.4},duet:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
  nova:{t:0,c:(d,r)=>d<r+3.6,w:2},swords:{t:0,c:()=>true,w:1.3},fly:{t:0,c:(d,r)=>d>r+1,w:1.3},avatar:{t:1,p2:1,c:()=>!(B.avT>0),w:1.4},
  bite:{t:0,c:(d,r,bh)=>!bh&&d<r+3.6,w:3},tail:{t:0,c:(d,r,bh)=>bh&&d<r+4.6,w:6},breath:{t:0,c:(d,r,bh)=>!bh&&d<r+12,w:2},storm:{t:0,c:()=>true,w:1.3},buffet:{t:0,c:(d,r)=>d<r+4,w:1.2},flyrun:{t:1,c:(d,r)=>d>r+3,w:1.3},warp:{t:1,c:(d,r)=>d>r+6,w:.9},
  slam:{t:0,c:(d,r)=>d<r+3.2,w:2.5},swipe:{t:0,c:(d,r)=>d<r+3.8,w:3},charge:{t:0,c:(d,r)=>d>r+2,w:2},dash:{t:0,c:(d,r)=>d>r+2,w:1.8},
  spikes:{t:0,c:(d,r)=>d>r+1,w:1.5},geyser:{t:0,c:(d,r)=>d>r+1,w:1.5},hands:{t:0,c:(d,r)=>d>r+1,w:1.4},
  leap:{t:1,c:(d,r)=>d>r+3,w:1.6},orbs:{t:1,c:(d,r)=>d>r+2.5,w:1.6},fireballs:{t:1,c:(d,r)=>d>r+2.5,w:1.6},souls:{t:0,c:(d,r)=>d>r+2,w:1.3},
  ring:{t:2,p2:1,c:()=>true,w:1.6},howl:{t:0,c:()=>!(B.frenzy>0),w:.9},summon:{t:1,c:()=>mins.filter(q=>!q.dead).length<2,w:1.3},blink:{t:1,c:(d,r)=>d>r+1.5,w:1.5},burrow:{t:0,c:(d,r)=>d>r+1.5,w:1.5}};
+const GRAB_ON=true,GRAB={beast:{tk:4,d:26,c:0xff5a1a},colossus:{tk:5,d:30,c:0xff8a2a},dur:1};
+if(GRAB_ON){for(const id of ['beast','colossus']){const bb=BOSSES.find(b=>b.id===id);bb.moves.push('grab');bb.tip+=" A red flash means a grab: you can't parry it, so roll away."}}
 if(DK_MOVES){const bk=BOSSES.find(b=>b.id==='beast');bk.moves.push('brand','rend');bk.tip+=' Parry him to break his brand, and wait out the last blow of his combo.'}
 // ---------- Choir of Two (v0.46): two knights in one fight. The game keeps one boss in B/BD/BMod; the partner lives in DUO.o
 // and runs through the same code by swapping in (duoX). The lead starts an attack, the partner answers with the same one
@@ -4171,7 +4174,7 @@ function startMove(k,tele,quick){
  else if(k==='leap'){b.t=(BD.id==='beast'?.42:.55)*tele}
  else if(k==='howl'){b.t=.9*tele;b.tel=t0('circle',b.r+1.4)}
  else if(k==='brand'){b.t=.8*tele}
- else if(SIGB[k]){b.t=.85*tele}
+ else if(SIGB[k]){b.t=(k==='grab'?1.05:.85)*tele;if(k==='grab')grabGlint(b)}
  else if(k==='kbell'){b.t=1.15*tele;b.bait=.62*tele;b.tel=t0('cone',b.r+3,1.8)}
  else if(k==='kaxe'){b.t=.85*tele;b.tel=t0('line',.9,13)}
  else if(k==='kguard'){b.t=.35*tele}
@@ -4489,7 +4492,20 @@ const BOSS_SIG=true,SIGM={warden:'eclipse',colossus:'slagx',wraith:'cross',serap
 function hzLine(ax,az,ang,len,w,d,wait,go,aim){const tel=mkTele('line',w,len);tel.position.x=ax;tel.position.z=az;tel.rotation.y=ang;tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts:[],R:w,tel,t:d,d,wait:wait||0,go,aim,ang,len,w})}
 function hzCirc(pts,R,d,wait,go,col){const tel=mkTele('multi',R,0,pts,col);tel.visible=!wait;S.add(tel);hzs.push({kind:'fn',sig:1,pts,R,tel,t:d,d,wait:wait||0,go})}
 function segHit(z,dmg){const ax=z.tel.position.x,az=z.tel.position.z,bx=ax+Math.sin(z.ang)*z.len,bz=az+Math.cos(z.ang)*z.len;if(!P.dead&&P.inv<=0&&segD(P.pos.x,P.pos.z,{ax,az,bx,bz}).d<z.w*.5+.35)hurt(dmg,{x:ax,z:az},true);return[ax,az,bx,bz]}
-const SIGB={
+// v0.92 boss grabs (Alonzo: "Build boss grabs"): a red glint warns of a grab that can't be parried, only rolled. The boss lunges;
+// if it catches you, you're held and burned, then thrown hard. Demon King and Magma Colossus. GRAB_ON=false removes it.
+function grabGlint(b){const c=0xff1010,hx=b.pos.x+Math.sin(b.face)*b.r*.6,hz=b.pos.z+Math.cos(b.face)*b.r*.6;flash(hx,3,hz,c,6.5,.5);flash(hx,3,hz,0xffffff,2.5,.2);burst(hx,3,hz,c,14,4,.4);sfx('crack',.5);num(b.pos.x,5.2,b.pos.z,'!','crit big')}
+function grabExec(b){const g=GRAB[BD.id]||GRAB.beast,dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,d=Math.hypot(dx,dz)||.01;b.face=Math.atan2(dx,dz);
+ const step=Math.max(0,Math.min(2.4,d-b.r-.6));b.pos.x+=dx/d*step;b.pos.z+=dz/d*step;sfx('heavy');burst(b.pos.x,.3,b.pos.z,0x8a7a70,10,4,.6,true,.5,6);
+ const ex=P.pos.x-b.pos.x,ez=P.pos.z-b.pos.z,ed=Math.hypot(ex,ez);
+ if(!P.dead&&P.inv<=0&&ed<b.r+1.5){P.grab={t:0,n:0,g};sfx('clang',.4);G.shake=Math.max(G.shake,.5);slow(.25);num(P.pos.x,2.6,P.pos.z,'Grabbed','hurt')}}
+function grabTick(dt){const p=P,b=B,gr=p.grab;if(b.dead||p.dead||gone()){p.grab=null;return false}
+ gr.t+=dt;p.pos.x=b.pos.x+Math.sin(b.face)*(b.r+.4);p.pos.z=b.pos.z+Math.cos(b.face)*(b.r+.4);p.face=b.face+PI;p.atk=null;p.dodge=null;p.parry=null;p.hold=false;p.drink=null;G.q=null;p.hurt=.3;p.inv=1;p.kb.set(0,0,0);b.s='rec';b.t=Math.max(b.t,.5);
+ if(Math.random()<.5)burst(p.pos.x,1.2,p.pos.z,gr.g.c,2,2,.4);
+ if(gr.n<2&&gr.t>=.3+gr.n*.3){gr.n++;scorch(gr.g.tk);flash(p.pos.x,1.4,p.pos.z,gr.g.c,3,.15);G.shake=Math.max(G.shake,.25)}
+ if(gr.t>=GRAB.dur){p.grab=null;p.inv=0;const c=gr.g.c;flash(p.pos.x,1.4,p.pos.z,c,7,.35);shock(p.pos.x,p.pos.z,2.6,c,.3);burst(p.pos.x,1.2,p.pos.z,c,30,8,.6);hurt(gr.g.d,b.pos,true);b.t=1.1;return false}
+ return true}
+const SIGB={grab:b=>grabExec(b),
  eclipse(b){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe
   let x=P.pos.x,z=P.pos.z;for(let tr=0;tr<12;tr++){const a=Math.random()*PI*2,r=2.5+Math.random()*2;const nx=P.pos.x+Math.cos(a)*r,nz=P.pos.z+Math.sin(a)*r;if(onGround(nx,nz,1)){x=nx;z=nz;break}}
   const R=2.6,dk=new THREE.Mesh(new THREE.RingGeometry(R,60,64).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x05030a,transparent:true,opacity:0,depthWrite:false,depthTest:false}));dk.position.set(x,.08,z);dk.renderOrder=18;S.add(dk);

@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 Â· v0.92 boss grabs (gameplay change Alonzo asked for: "Build boss grabs")
+- The **Demon King** and **Magma Colossus** have a grab. A **red glint** and a "!" flash at the boss's chest warn of it, with a slightly longer wind-up than their other moves.
+- The boss lunges up to 2.4 steps. If you're in reach and not rolling, you're **grabbed**: held in front of him, burned twice, then thrown hard. Demon King: 4 + 4 burn, then 26. Colossus: 5 + 5, then 30 (before tier and armour scaling).
+- **A grab can't be parried.** Rolling through it (or being out of reach) is the only answer. Both bosses' fight tips now say so.
+- `GRAB_ON=false` removes it; `GRAB` holds the damage and colours, `dur` 1 s. Tag `pre-grabs`.
+- Tested at 844Ã—390 and 390Ã—844 with no errors: standing still got grabbed (26 lost on the Demon King, 31 on the Colossus after scaling); rolling escaped (0 lost); parrying did not stop it. Glint and "Grabbed" seen on screen. Not seen on a phone.
+
 ## 2026-12-18 Â· v0.91 perfect parry (gameplay change Alonzo asked for: "Perfect parry")
 - A parry that lands in the first 0.08 s of the parry window is a **perfect parry**: "Perfect parry" text, a bigger gold flash with two gold rings, a longer slow-motion moment and a phone buzz.
 - Rewards: the boss is stunned 1 s longer (3.4 s instead of 2.4), stamina refills completely, and up to 8% of your max health comes back from your rally (the orange part of the health bar). Minions stagger 3 s instead of 2.
