@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.13 — 2026-12-19: weapons no longer cut off at the frame edge
+- Alonzo's screenshot showed a weapon head chopped flat under Vael's feet in the hall, even after v1.11. Cause: hero frames were 96x80, and heavy swings, chops and rolls drew past the frame edges (up to 29 px below the feet, 15 above, 5 left, 9 right), so those pixels were dropped.
+- `FRAME_ROOM`: hero frames are now 120x128 (18 px more above, 30 below, 12 each side). Drawing coordinates are unchanged; put/smear/streak shift into the bigger grid.
+- Sheets lay two frame rows side by side (`FR_K`), so Vael's sheet is 1440x2560 and stays under the 4096 limit some phones have.
+- Checked: every hero and all Vael weapons measured inside the frame; hall and Aldric's fight with the Slag Cleaver at 844x390 and 390x844, no errors. Not checked on a phone. Tag before: `pre-frame-room`.
 ## 2026-12-19 - v1.12 new saves start with 0 embers (from Claude's play review; Alonzo: "Start at 0")
 - `START_EMB` (0) replaces the 500 embers a brand-new save started with. Saves that already exist keep their embers. `START_EMB=500` brings back the old start.
 - Tested in the browser: a new save shows 0 embers, a save holding 750 still shows 750, no errors. Not checked on a phone.
