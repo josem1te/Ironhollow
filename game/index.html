@@ -3687,11 +3687,13 @@ function start(ti){
  {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
- $('bname').textContent=BD.n+' · '+G.T.n;$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
+ {const rl=BNAME_ROLE?({gk:'Gatekeeper',side:'Side path',squire:'Prologue'})[FOE&&FOE.k]:G.T.n;$('bname').textContent=BD.n+(rl?' · '+rl:'')}$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
  $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on','intro');
  G.tip=BD.tip;
 }
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
+// v1.03 the boss bar shows the foe's role (Gatekeeper, Side path, Prologue) instead of the difficulty; main bosses and the Oath show just their name. BNAME_ROLE=false brings back the difficulty.
+const BNAME_ROLE=true;
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(G.tip)toast(G.tip,5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
 function toMenu(){if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}

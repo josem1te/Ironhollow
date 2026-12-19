@@ -2,6 +2,10 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v1.03 boss bar shows the role (Alonzo: "Yes, make that change")
+- The boss bar used to read "Aldric · Knight", where Knight was the difficulty but read like a title. It now shows the foe's role: "Aldric · Gatekeeper", "The Candle Acolyte · Side path", "The Squire · Prologue". Main bosses and the Oath show just their name. The difficulty stays on the end card. Toggle `BNAME_ROLE`.
+- Tested at 844×390 with no errors: all four labels checked.
+
 ## 2026-12-18 · v1.02 death flash fix (from Alonzo's phone recording of the Aldric fight)
 - Bug: the killing blow's white hit flash stayed on a boss's body after death, because the boss update that fades it stops when the boss dies. Aldric lay on the floor as a bright white shape through his dying line and the boss reveal. The flash now keeps fading after death, for knights and the main bosses alike.
 - Checked in the browser: after a killing blow the flash fades to 0 and the death frames show Aldric's dark armour and brass. Not yet seen on a phone.
