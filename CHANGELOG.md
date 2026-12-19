@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 - v1.10 landscape hub and Descent map (from Claude's play review; Alonzo: "Landscape hub and map")
+- Painted rooms in landscape zoom in to fill the screen width, capped so the hero stays under about a quarter of the screen height (`ROOM_BACK`). The Shrine and Forge, which were already closer, keep their framing and get dark side margins.
+- Each painting's left and right edges fade softly into black, so no room ends in a hard cut.
+- The Descent map in short landscape lays chapters out three across with a solid background and a header that stays at the top while scrolling (`DESC_LAND`). It is 478 px tall instead of 1,081. Portrait is unchanged.
+- The Back button no longer overlaps the map title (a gap between them in the header).
+- Tested in the browser at 844x390 and 390x844: hall, Shrine, Armory, Descent map, Journal and back; no errors. Not checked on a phone.
+- Tag before this pass: `pre-land-hub`.
+
 ## 2026-12-18 - v1.09 smaller first load (from Claude's play review; Alonzo: "Load size")
 - Before: every boss sheet (both phases), every hub room painting and the angel loaded before the forge finished, about 20 MB fetched in the review. Now (`LAZY_ART`): the forge waits only for the heroes and the Great Hall painting. Measured on a fresh save: about 0.9 MB of art and the forge done in about 1 s.
 - Boss sheets load when first asked for (`artImg`). `start()` calls `artGate`: if the fight's own sheets (`artNeed`: the chapter boss plus a side boss's `spr`/`duo`) aren't loaded, the forge overlay shows "Forging <boss>" until they are, the sheets are built, and the fight starts. Sheets are still never built mid-fight.
