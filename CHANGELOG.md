@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 Â· v0.94 teaching, fight summary, new sounds (Alonzo: "Do all of them", first batch)
+- **Tutorial:** the Squire prologue now has 7 steps. Two are new: kick him once, then land a perfect parry (or three parries). The Dodge step also says that Dodge while standing still hops you back. The backstep already existed, so nothing new was built for it.
+- **One-time tips:** the first time fury fills, a longer toast explains it. The first time a boss grabs you, a toast says grabs can't be parried and to roll on the red flash. Both are saved in `SAVE.tips`, so they show once per save.
+- **Fight summary:** the end screen adds a line under the stats: damage taken, parries (and how many were perfect), kicks landed, times grabbed and fury used. It's for playtest tuning, so friends can screenshot it.
+- **Sounds:** new synth sounds `kick` (a boot thud), `fury` (rising when the meter fills), `furyGo` (when it fires) and `grab` (a crunch). These replace the reused hit and clang sounds.
+- Tag `pre-teach`. Tested at 844Ã—390 and 390Ã—844 with no errors: the tutorial moved from step 5 to 6 on a kick and from 6 to 7 on a perfect parry; `tipOnce` returned true then false; the summary line showed under the stats in both orientations. The new sounds were not heard, because the test browser has no audio. Not seen on a phone.
+
 ## 2026-12-18 Â· v0.93 fury meter, kick pose, grab struggle (gameplay change Alonzo asked for: "All of these")
 - **Fury meter:** a thin orange bar under stamina. Every hit on the boss adds 3, a parry 18, a perfect parry 30. After 3 s without adding to it, it drains at 12 a second.
 - When full the bar glows and the skill button reads **"fury"**. The next skill fires at once, even on cooldown (the cooldown isn't reset), and for 1.6 s all your hits do 50% more damage. "Fury" pops up with a red-orange burst.

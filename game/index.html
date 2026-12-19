@@ -602,6 +602,11 @@ function tn(t0,dur,o){const c=SND.ctx;const s=c.createOscillator();s.type=o.type
 const sfxLast={};
 function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;const t=c.currentTime;if(sfxLast[n]&&t-sfxLast[n]<.03)return;sfxLast[n]=t;v=v||1;
  switch(n){
+  // v0.94 sounds for the new moves: a boot thud, fury rising and firing, a crunching grab
+  case 'kick':tn(t,.2,{f:120,f2:42,g:.5*v});nz(t,.13,{type:'lowpass',f:900,f2:180,g:.45*v,brown:1});nz(t+.01,.05,{type:'highpass',f:2200,g:.12*v});break;
+  case 'fury':tn(t,.9,{f:90,f2:230,type:'sawtooth',lp:900,g:.12*v,a:.25,vib:7,vd:10});nz(t,.9,{f:400,f2:1600,q:2,g:.2*v,a:.35});tn(t+.3,.8,{f:180,f2:340,type:'square',lp:1200,g:.05*v,a:.2});break;
+  case 'furyGo':nz(t,.4,{type:'lowpass',f:2600,f2:280,g:.45*v,brown:1});tn(t,.45,{f:230,f2:75,type:'sawtooth',lp:1500,g:.16*v});break;
+  case 'grab':nz(t,.28,{f:1200,f2:280,q:3,g:.38*v});for(let i=0;i<4;i++)nz(t+i*.045,.03,{type:'highpass',f:1500+Math.random()*1500,g:.25*v});tn(t,.32,{f:85,f2:48,g:.32*v});break;
  case 'creak':tn(t,.7,{f:150,f2:118,type:'sawtooth',lp:700,g:.07*v,vib:9,vd:6});nz(t,.65,{f:520,f2:380,q:9,g:.12*v});break;
  case 'crackle':for(let i=0;i<3;i++)if(Math.random()<.7)nz(t+Math.random()*.12,.025+Math.random()*.03,{type:'highpass',f:1800+Math.random()*2500,g:.22*v});break;
  case 'stir':nz(t,.6,{type:'lowpass',f:300,f2:1600,g:.25*v});for(let i=0;i<6;i++)nz(t+.1+Math.random()*.4,.03,{type:'highpass',f:2600,g:.2*v});break;
@@ -3910,7 +3915,7 @@ function upPlayer(dt){
   else if(q==='parry'&&p.st>0){p.parry={t:0};p.atk=null;p.hold=false;useSt(12);if(!gone())aimBoss();sfx('parryWhiff')}
   else if(q==='heavy'&&p.st>0)startAtk('heavy',ml,wx,wz);
    else if(q==='skill'){const fr=FURY_ON&&G.fready;if(p.cd<=0||fr){if(fr){// v0.93 fury: a full meter fires the skill now, even on cooldown, and it hits harder for FURY.win seconds
-     G.fready=0;G.fury=0;G.furyT=G.t+FURY.win;num(p.pos.x,3,p.pos.z,'Fury','crit big');sfx('crack',.4);flash(p.pos.x,1.4,p.pos.z,0xff3a1a,6,.3);shock(p.pos.x,p.pos.z,2.6,0xff6a2a,.3);burst(p.pos.x,1.2,p.pos.z,0xff6a2a,22,6,.5);const keep=p.cd;startAtk('skill',ml,wx,wz);if(keep>0)p.cd=keep}
+     G.fready=0;G.fury=0;G.fu=(G.fu||0)+1;G.furyT=G.t+FURY.win;num(p.pos.x,3,p.pos.z,'Fury','crit big');sfx('furyGo');flash(p.pos.x,1.4,p.pos.z,0xff3a1a,6,.3);shock(p.pos.x,p.pos.z,2.6,0xff6a2a,.3);burst(p.pos.x,1.2,p.pos.z,0xff6a2a,22,6,.5);const keep=p.cd;startAtk('skill',ml,wx,wz);if(keep>0)p.cd=keep}
      else startAtk('skill',ml,wx,wz)}else toast(h.sk+' ready in '+Math.ceil(p.cd)+'s',900)}
   else if(q==='build'){if(ml>.2)p.face=Math.atan2(wx,wz);build()}
   else if(q==='flask'){if(p.flasks>0&&p.hp<p.max){p.flasks--;sfx('flask');p.drink={t:0,done:false};p.atk=null}}
@@ -3955,10 +3960,10 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   return}
  if(a.kind==='kick'){// v0.90 kick (Alonzo: "Kick and ledges"): a short, strong shove. Minions fly back and fall if shoved off the floor; knights are pushed back,
   // and a knight shoved toward an edge teeters (long stun). It breaks Caspian's guard. Bosses only flinch. KICK_ON=false removes it.
-  sfx('heavy');sfx('clang',.25);const kx=p.pos.x+fx*1.1,kz=p.pos.z+fz*1.1;burst(kx,.4,kz,0x9a8270,8,4,.5,true,.5,4);shock(kx,kz,1.1,0xe8d6b0,.18);G.shake=Math.max(G.shake,.18);
-  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-p.pos.x,mz=q.pos.z-p.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(mx,mz)))<=1.1){hitMin(q,6,mx/md*KICK.kb,mz/md*KICK.kb);q.s='stag';q.t=.7}}
+  sfx('kick');const kx=p.pos.x+fx*1.1,kz=p.pos.z+fz*1.1;burst(kx,.4,kz,0x9a8270,8,4,.5,true,.5,4);shock(kx,kz,1.1,0xe8d6b0,.18);G.shake=Math.max(G.shake,.18);
+  for(const q of mins){if(q.dead)continue;const mx=q.pos.x-p.pos.x,mz=q.pos.z-p.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(mx,mz)))<=1.1){G.kicks=(G.kicks||0)+1;hitMin(q,6,mx/md*KICK.kb,mz/md*KICK.kb);q.s='stag';q.t=.7}}
   if(!B.dead&&!gone()){const bx=B.pos.x-p.pos.x,bz=B.pos.z-p.pos.z,bd=Math.hypot(bx,bz)||.01;
-   if(bd-B.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(bx,bz)))<=1.1){const ux=bx/bd,uz=bz/bd;
+   if(bd-B.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(bx,bz)))<=1.1){const ux=bx/bd,uz=bz/bd;G.kicks=(G.kicks||0)+1;
     if(B.s==='act'&&B.atk==='kguard'){B.s='stun';B.stunType='';B.t=1.3;B.gHit=0;sfx('crack');num(B.pos.x,4.4,B.pos.z,'Guard broken','crit big');hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
     else if(BD.kit||BD.spr||BD.duo){const nx=B.pos.x+ux*KICK.push,nz=B.pos.z+uz*KICK.push;
      if(!onGround(nx,nz,B.r*.45)&&B.s!=='stun'){killTele();B.s='stun';B.stunType='';B.t=KICK.teeter;num(B.pos.x,4.4,B.pos.z,'Teetering','crit big');burst(nx,.3,nz,0x9a8270,12,3,.8,true,.6,8);hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
@@ -4054,7 +4059,7 @@ function burnBoss(t){if(BD.resist==='fire')return;B.burn=Math.max(B.burn,t)}
 // v0.93 fury meter (Alonzo: "All of these"): fills while you stay aggressive (hits, parries, perfect parries), drains when you hang back.
 // When full the skill button reads "fury": the next skill fires at once, even on cooldown, and your hits do FURY.mul damage for FURY.win s.
 const FURY_ON=true,FURY={hit:3,parry:18,perfect:12,hold:3,drain:12,mul:1.5,win:1.6};
-function furyAdd(n){if(!FURY_ON||!G||G.over||G.t<(G.furyT||0))return;G.fg=G.t;if(G.fready)return;G.fury=Math.min(100,(G.fury||0)+n);if(G.fury>=100){G.fready=1;toast('Fury ready: use your skill',1300);sfx('clang',.35);flash(P.pos.x,1.4,P.pos.z,0xff5a1a,4,.25)}}
+function furyAdd(n){if(!FURY_ON||!G||G.over||G.t<(G.furyT||0))return;G.fg=G.t;if(G.fready)return;G.fury=Math.min(100,(G.fury||0)+n);if(G.fury>=100){G.fready=1;const ft=tipOnce('fury');toast(ft?'Fury full! Your skill now fires at once, even on cooldown, and your hits do 50% more for a moment.':'Fury ready: use your skill',ft?4200:1300);sfx('fury');flash(P.pos.x,1.4,P.pos.z,0xff5a1a,4,.25)}}
 function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(B.dead)return;if(B.s==='act'&&B.atk==='kguard'){B.gHit=1;dmg*=.2}
  const stun=B.s==='stun',mul=el&&el===BD.weak?1.3:el&&el===BD.resist?.6:1;
@@ -4508,7 +4513,7 @@ function grabGlint(b){const c=0xff1010,hx=b.pos.x+Math.sin(b.face)*b.r*.6,hz=b.p
 function grabExec(b){const g=GRAB[BD.id]||GRAB.beast,dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,d=Math.hypot(dx,dz)||.01;b.face=Math.atan2(dx,dz);
  const step=Math.max(0,Math.min(2.4,d-b.r-.6));b.pos.x+=dx/d*step;b.pos.z+=dz/d*step;sfx('heavy');burst(b.pos.x,.3,b.pos.z,0x8a7a70,10,4,.6,true,.5,6);
  const ex=P.pos.x-b.pos.x,ez=P.pos.z-b.pos.z,ed=Math.hypot(ex,ez);
- if(!P.dead&&P.inv<=0&&ed<b.r+1.5){P.grab={t:0,n:0,g};sfx('clang',.4);G.shake=Math.max(G.shake,.5);slow(.25);num(P.pos.x,2.6,P.pos.z,'Grabbed','hurt')}}
+ if(!P.dead&&P.inv<=0&&ed<b.r+1.5){P.grab={t:0,n:0,g};G.grabs=(G.grabs||0)+1;sfx('grab');if(tipOnce('grab'))toast('Grabbed! Grabs can’t be parried. When a boss flashes red, roll away.',4200);G.shake=Math.max(G.shake,.5);slow(.25);num(P.pos.x,2.6,P.pos.z,'Grabbed','hurt')}}
 function grabTick(dt){const p=P,b=B,gr=p.grab;if(b.dead||p.dead||gone()){p.grab=null;return false}
  gr.t+=dt;p.pos.x=b.pos.x+Math.sin(b.face)*(b.r+.4);p.pos.z=b.pos.z+Math.cos(b.face)*(b.r+.4);p.face=b.face+PI;p.atk=null;p.dodge=null;p.parry=null;p.hold=false;p.drink=null;G.q=null;p.hurt=.3;p.inv=1;p.kb.set(0,0,0);b.s='rec';b.t=Math.max(b.t,.5);
  if(Math.random()<.5)burst(p.pos.x,1.2,p.pos.z,gr.g.c,2,2,.4);
@@ -4720,7 +4725,7 @@ function showEnd(won){
  $('dyl').classList.remove('on');const e=$('end');e.hidden=false;e.className='ov '+(won?'won':'lost');
  $('eh').textContent=won?BD.n.replace('The ','')+' felled':'Hollowed';if(!won&&P.fell)$('eh').textContent='You fell';
  $('es').textContent=won?`${HEROES[sel.h].n} cleared ${BD.arena} on ${G.T.n}.`:(P.fell?(sel.b===1?'The lava took you. ':'The abyss took you. '):'')+`${BD.n} had ${Math.ceil(B.hp/B.max*100)}% health left.`;
- $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`;
+ $('est').innerHTML=(won&&G.gs!=null?`<div class="grd"><b class="gl g${grL(G.gs)}">${grL(G.gs)}</b>${G.gNew?'New best grade':'Grade'}</div>`:'')+(won?`<div><b>+${G.earn}</b>Embers</div>`:'')+`<div><b>${fmt(G.t)}</b>Time</div><div><b>${won?Math.ceil(P.hp):Math.round((1-B.hp/B.max)*100)+'%'}</b>${won?'Health left':'Damage dealt'}</div><div><b>${G.stuns}</b>Wall stuns</div><div><b>${3-P.flasks}</b>Flasks used</div>`+`<div class="tune" style="grid-column:1/-1;flex-basis:100%;width:100%;font:12px Inter,sans-serif;color:#b8b0a8;margin-top:4px">Damage taken ${G.dtk} &middot; Parries ${G.par} (${G.ppf||0} perfect) &middot; Kicks ${G.kicks||0} &middot; Grabbed ${G.grabs||0} &middot; Fury ${G.fu||0}</div>`;
  if(won&&G.drop){const d=G.drop,W=WPNS.find(w=>w.id===d.w),A=id=>WABIL.find(a=>a.id===id);$('est').innerHTML+=`<div class="drop"><small>Dropped</small><b>${W.n}</b><p>Carries <em>${A(d.ab).n}</em>: ${A(d.ab).d}</p>`+(d.had?`<p>Yours carries <em>${A(d.cur).n}</em>. Keep one.</p><div class="drow"><button class="btn" data-drop="keep">Keep ${A(d.cur).n}</button><button class="btn pri" data-drop="take">Take ${A(d.ab).n}</button></div>`:'<p>Added to the Armory.</p>')+'</div>'}
  if(!won)$('es').textContent+=G.dropped?` You dropped ${G.dropped} embers where you fell. Return to ${BD.arena} and touch your bloodstain to get them back.`:(G.lostOld?' Your old bloodstain is gone, and the embers with it.':'');
  {let ln='';if(!won&&!(FOE&&FOE.k==='squire')){const fr=FOE?fragHas(descS()):[],pool=STORY.death.concat(fr.map(f=>f[3].split('. ')[0]+'.'));ln=pool[Math.floor(Math.random()*pool.length)]}$('eline').textContent=ln}
@@ -4795,12 +4800,13 @@ const MOUTH_PX={x:228,y:160};// the Wyrm's mouth in its 300x284 frames, read fro
 // ---------- the Descent (v0.43): map, travel, end-of-fight paths, knight gatekeeper sprite
 // ---------- the Squire prologue (v0.45): guided first fight. Steps advance on what the player actually does.
 let TUT=null;const tutHold=()=>!!(FOE&&FOE.k==='squire'&&TUT&&!TUT.par);
-const TUTS=['Drag on the left of the screen to move.','Tap Attack to strike. Land three hits.','Tap Dodge to roll through his swing. You can’t be hurt mid-roll.','Watch his blade. When it glints white, tap Parry.','He’s breaking. Finish it.'];
+const TUTS=['Drag on the left of the screen to move.','Tap Attack to strike. Land three hits.','Tap Dodge to roll through his swing. You can’t be hurt mid-roll. Standing still, Dodge hops you back instead.','Watch his blade. When it glints white, tap Parry.','Tap Kick to shove him. Foes kicked into a pit fall; knights teeter at the edge.','Parry the instant the glint shows for a perfect parry: a longer stun, stamina and health back. Try for one (or parry three times).','He’s breaking. Finish it.'];
+function tipOnce(k){const s=SAVE.tips||(SAVE.tips={});if(s[k])return false;s[k]=1;saveS();return true}
 function tutSay(m,step){if(TUT.txt===m)return;TUT.txt=m;const e=$('tut');e.innerHTML=(step!=null?`<small>${step+1} of ${TUTS.length}</small>`:'<small>Flask</small>')+m;e.classList.add('on')}
 function tutTick(dt){const T=TUT;if(G.intro>0||G.over){if(G.over)$('tut').classList.remove('on');return}
  if(B.hp<T.hp){T.hits++;T.hp=B.hp}else T.hp=B.hp;
  if(T.i===0){if(P.moving)T.mv+=Math.hypot(P.pos.x-T.x,P.pos.z-T.z);if(T.mv>4)T.i=1}
- else if(T.i===1&&T.hits>=3)T.i=2;else if(T.i===2&&P.dodge)T.i=3;else if(T.i===3&&G.par>=1){T.par=true;T.i=4}
+ else if(T.i===1&&T.hits>=3)T.i=2;else if(T.i===2&&P.dodge)T.i=3;else if(T.i===3&&G.par>=1){T.par=true;T.i=4}else if(T.i===4&&(G.kicks||0)>=1)T.i=5;else if(T.i===5&&((G.ppf||0)>=1||G.par>=3))T.i=6
  T.x=P.pos.x;T.z=P.pos.z;
  // the glint: a white flash on the blade just before a parry-lesson swing lands
  if(B.glint&&B.s==='wind'&&!B.gl2&&B.t<.5){B.gl2=1;const x=B.pos.x+Math.sin(B.face)*.9,z=B.pos.z+Math.cos(B.face)*.9;flash(x,2.3,z,0xffffff,6,.3);burst(x,2.3,z,0xffffff,12,3,.35);sfx('parry')}
