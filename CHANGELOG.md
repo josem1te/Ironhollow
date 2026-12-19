@@ -2,6 +2,18 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-18 · v1.00 knight omens (Alonzo: "their arenas should feel like a build up for the main bosses")
+- The knights already had their own signature moves (v0.87). New: each knight's fight now builds toward the main boss that waits below it.
+- When a knight drops below 60% health, the boss below stirs: its sound plays, a flash and shockwave in its colour, and a line:
+  - Aldric (Hollow Warden): "Below, a bell answers his."
+  - Branna (Magma Colossus): "The floor cracks. Something vast is burning below."
+  - Caspian (Pale Wraith): "The dead start whispering his name, and yours."
+  - Dain (Demon King): "Somewhere down the street, a king roars for his hounds."
+  - Elian (Crimson Seraph): "Light gathers overhead. Someone above is watching."
+  - Fenwick (Storm Wyrm): "Thunder rolls under the stones."
+- From then on the knight also uses a lesser echo of that boss's signature, so you learn it before the real fight: Aldric a wider, slower eclipse; Branna one slag line; Caspian one crossing; Dain a slower hellbrand; Elian four judgment pillars; Fenwick two thunder rings. Echoes hit for about 10 to 15 against 15 to 22 for the bosses.
+- Each knight's tip adds "Wounded, the knight calls on what waits below." Toggle `OMEN_ON`. Tag `pre-omens` (the v0.99 build).
+- Tested at 844×390 and 390×844 with no errors: the omen fired for Aldric and Dain, all six echoes ran and cleaned up. Not seen on a phone; the lines are mine and need Alonzo's OK.
 ## 2026-12-18 · v0.99 knight sprites matched to the paintings (Alonzo: "Redraw the knight sprites to match the paintings")
 - The six gatekeeper knights no longer share one recoloured hero sprite. Each has its own head, colours and weapon taken from Alonzo's concept paintings:
   - Aldric: dark plate with brass trim, a great helm with candles on top, a bell on his back, and his bell sword.
