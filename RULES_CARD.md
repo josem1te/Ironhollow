@@ -30,6 +30,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - The six knight omen lines (v1.00) are approved as written (Alonzo, 2026-12-18: "Perfect").
 - The boss bar shows the foe's role, not the difficulty (Alonzo, 2026-12-18).
 - The Hollow Warden's 3D design is `art/reference/voxel/warden-3d-model-source.webp` (spire crown, pillar fist, eclipse core); the voxel Warden concept is style only (2026-12-20).
+- The Oath Unbroken's 3D design is `art/reference/voxel/vael-voxel-concept.webp`, in black and gold (Alonzo, 2026-12-20). Brief: `docs/OATH-3D-DESIGN.md`.
 - Souls stay silent when the hero sits by the fire; v0.61's "no new dialogue" stands: "Keep them silent" (2026-12-17).
 - The First Smith is the Forgemaster's teacher (added to the lore bible), and his Branna line plays once her gatekeeper is beaten: "yes to all 3 questions" (2026-12-17).
 - Currency is "embers" ("Rename to embers", 2026-12-16).

@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-20 - Decision: the Oath Unbroken goes 3D
+- Alonzo chose the crowned dark knight voxel concept (`vael-voxel-concept.webp`) as the Oath, black and gold. Brief with Meshy notes and clip list: `docs/OATH-3D-DESIGN.md`. Nothing in the game changed; waiting on his model.
+
 ## 2026-12-20 - v1.22d confirmed on phone
 - Alonzo: the Warden's intro "Looks right".
 
