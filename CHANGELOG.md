@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.22 - 2026-12-20 - The Warden is drawn as real 3D
+- Alonzo found the baked Warden "2D af" and chose real 3D. `exportLive` in `art/pipeline/warden3d_bake.html` writes `game/warden3d.bin` (575 KB): the mesh merged to 10.6k vertices in its rest pose with the region colours, the 44-bone skeleton, the eclipse core and bell placements, and the seven used clips sampled at 30 fps.
+- In game (`W3L`): `w3lLoad` reads it (the forge overlay waits for it through `artReady`), `w3lBuild` makes a skinned mesh with an inverted-hull outline in the fight scene, so he goes through the pixel pass, is lit by the arena, casts a shadow and turns freely. `w3lPick` maps each sprite row and the boss's state (wind-up progress, act, recovery, walk phase, death time) to a clip and time; `w3lApply` samples it and blends clip changes over .14 s. His sprite still runs (camera framing, hero silhouette) with its material hidden. Hit flash, stun and burn tints go to the emissive; phase 2 turns the core red and adds a red pulse. Also drawn in the Cast lineup (turns all eight ways).
+- `W3L.sc` 1.4 (7 units tall), `lit` 1.35 colour lift. `W3L.on=false` brings back the v1.21 baked sprites. Rendering only: moves, timings and hitboxes unchanged.
+- Tested at 844x390 and 390x844: fight, Cast lineup turning, phase 2, hit flash, death; no errors. Not seen on a phone. The intro camera is a very close shot of him (it was with the sprites too). Tag before: pre-warden-live.
+
 ## v1.21 - 2026-12-20 - The Warden is Alonzo's 3D model
 - Alonzo made the Warden in Meshy from the chosen design (art/models/warden-mesh.fbx, 20.5k triangles), rigged it (Mixamo-named bones) and animated it (art/models/warden-anim.fbx, 12 clips). `art/pipeline/warden3d_bake.html` (served by `art/pipeline/bake_server.py`) colours it by region (iron, stone right arm and crown, red tabard), adds the eclipse core and the bell on Spine2, turns each clip to face forward, pins the hips, and bakes every row from three angles into `game/warden3d.png` and `warden3d2.png` (phase 2: red core and rim), 1x frames 104x120, same layout as the code golem.
 - Rows: idle Combat_Stance, move Walking, slam Attack, swipe Axe_Spin_Attack, charge Running, cast Chest_Pound_Taunt, leap Attack (no jump clip yet), stagger and death falling_down (no hit-reaction clip yet).

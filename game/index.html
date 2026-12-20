@@ -3466,7 +3466,59 @@ const W3M=(()=>{const rows={};let n=0;for(const [v] of W3D.views)for(const [r,c]
 // art/pipeline/warden3d_bake.html (game/warden3d.png, warden3d2.png; same rows and views as W3M, 1x frames). false = the code golem.
 const W3D_MODEL=true,W3MM=Object.assign({},W3M,{FW:W3D.px,FH:W3D.ph,ax:W3D.px/2,ay:W3D.feet,wsc:2.5,file:'warden3d',w3d:0,sfStep:1});
 const w3dMeta=()=>W3D_MODEL?W3MM:W3M;
-function w3dUse(on){W3D.on=on;Object.assign(ART_BOSS.warden,on?w3dMeta():Object.assign({w3d:0,sfStep:0},W3P));for(const k of ['warden','warden2']){if(BSPR[k]){S.remove(BSPR[k].sp);BSPR[k].mat.dispose();BSPR[k].tex.dispose();delete BSPR[k]}delete ARTIMG[k]}}
+function w3lLoad(){if(W3L.st)return;W3L.st=1;fetch('warden3d.bin').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(buf=>{
+ const dv=new DataView(buf),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),al=x=>(x+3)&~3;let o=al(4+hl);
+ const take=(T,n)=>{o=al(o);const a=new T(buf,o,n);o+=n*T.BYTES_PER_ELEMENT;return a},nv=H.nv,nb=H.bones.length;
+ const D={H,pos:take(Float32Array,nv*3),col:take(Uint8Array,nv*4),si:take(Uint8Array,nv*4),sw:take(Uint8Array,nv*4),idx:take(H.big?Uint32Array:Uint16Array,H.ni),Q:[],HP:[],ci:{}};
+ W3L.dur={};H.clips.forEach((c,i)=>{const q=take(Int16Array,c.nf*nb*4),F=new Float32Array(q.length);for(let k=0;k<q.length;k+=4){let x=q[k],y=q[k+1],z=q[k+2],w=q[k+3];const l=Math.hypot(x,y,z,w)||1;F[k]=x/l;F[k+1]=y/l;F[k+2]=z/l;F[k+3]=w/l}
+  D.Q.push(F);D.HP.push(Float32Array.from(take(Float32Array,c.nf*3)));D.ci[c.n]=i;W3L.dur[c.n]=c.d});
+ W3L.data=D;w3lBuild();W3L.ready=true}).catch(e=>{console.warn('warden3d.bin',e);W3L.on=false;W3L.ready=true})}
+function w3lBuild(){const D=W3L.data,H=D.H,nv=H.nv,nb=H.bones.length,g=new THREE.BufferGeometry(),c3=new Uint8Array(nv*3);for(let i=0;i<nv;i++)for(let k=0;k<3;k++)c3[i*3+k]=Math.min(255,D.col[i*4+k]*W3L.lit)
+ g.setAttribute('position',new THREE.BufferAttribute(D.pos,3));g.setAttribute('color',new THREE.BufferAttribute(c3,3,true));g.setAttribute('skinIndex',new THREE.BufferAttribute(D.si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(D.sw,4,true));
+ g.setIndex(new THREE.BufferAttribute(D.idx,1));g.computeVertexNormals();
+ const pg=new THREE.Group(),rg=new THREE.Group();rg.matrixAutoUpdate=false;rg.matrix.fromArray(H.rootM);pg.add(rg);
+ const bones=H.bones.map(d=>{const b=new THREE.Bone();b.name=d.n;b.position.fromArray(d.lp);b.quaternion.fromArray(d.lq);b.scale.fromArray(d.ls);return b});
+ H.bones.forEach((d,i)=>(d.p>=0?bones[d.p]:rg).add(bones[i]));
+ const sk=new THREE.Skeleton(bones,H.inv.map(a=>new THREE.Matrix4().fromArray(a))),I=new THREE.Matrix4();
+ const mat=new THREE.MeshLambertMaterial({vertexColors:true}),m=new THREE.SkinnedMesh(g,mat);m.bind(sk,I);m.frustumCulled=false;m.castShadow=true;pg.add(m);
+ const om=new THREE.MeshBasicMaterial({color:0x140c16,side:THREE.BackSide});om.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normalize(objectNormal)*'+W3L.out.toFixed(3)+';')};
+ const ol=new THREE.SkinnedMesh(g,om);ol.bind(sk,I);ol.frustumCulled=false;pg.add(ol);
+ // the eclipse core and the bell (not in Meshy's mesh), on the bone they were placed on in the bake
+ const rr=H.rr,part=(o,d)=>{o.position.fromArray(d.p);o.quaternion.fromArray(d.q);o.scale.fromArray(d.s);bones[d.b].add(o);return o};
+ const core=new THREE.Group(),disc=new THREE.Mesh(new THREE.CylinderGeometry(rr*.85,rr*.85,rr*.15,16),new THREE.MeshBasicMaterial({color:0x07060a}));disc.rotation.x=PI/2;core.add(disc);
+ const ring=new THREE.MeshBasicMaterial({color:0xffa24a});core.add(new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ring));part(core,H.core);
+ const bell=new THREE.Group();bell.add(new THREE.Mesh(new THREE.CylinderGeometry(rr*.4,rr*.85,rr*1.3,8),new THREE.MeshLambertMaterial({color:0x8c6a36})));part(bell,H.bell);
+ pg.visible=false;S.add(pg);Object.assign(W3L,{g:pg,mat,om,ring,bones,hip:bones[H.hip],tq:new Float32Array(nb*4),now:new Float32Array(nb*4),from:new Float32Array(nb*4),nh:new Float32Array(3),fh:new Float32Array(3)})}
+const w3lLive=()=>W3L.on&&W3D.on&&W3D_MODEL&&W3L.ready&&!!W3L.g;
+// row -> clip phases: [clip, wind-up, act, recovery] as fractions of the clip, so a move plays on without jumps
+const W3R={slam:['Attack',[.08,.36],[.36,.62],[.62,.85]],swipe:['Axe_Spin_Attack',[.05,.32],[.32,.7],[.7,.9]],cast:['Chest_Pound_Taunt',[.04,.25],[.25,.62],[.62,.8]],
+ leap:['Attack',[.1,.34],[.34,.66],[.66,.85]],charge:['Running',[0,.25],[0,1],[0,.25]]};
+function w3lPick(V,b,row,fi,run,tt){const n=(V.b.rows[row]||[0]).length,fr=n>1?Math.min(1,fi/(n-1)):0,du=W3L.dur,L=c=>[c,tt%du[c]],C=(c,a,z,f)=>[c,(a+(z-a)*Math.max(0,Math.min(1,f)))*du[c]];
+ if(row==='idle')return L('Combat_Stance');
+ if(row==='move')return run?C('Walking',0,1,((V.mph||0)%6)/6):L('Walking');
+ if(row==='death')return C('falling_down',.25,.95,run?(V.dtd||0)/1.7:fr);
+ if(row==='stagger')return C('falling_down',.06,.16,.5+.5*Math.sin(tt*5));
+ if(row==='a_charge')return L('Running');
+ const m=/^([wa])_(\w+)$/.exec(row);if(!m)return L('Combat_Stance');
+ const R=W3R[m[2]]||W3R.cast;let ph,f;
+ if(m[1]==='w'){ph=R[1];f=run&&b.s==='wind'&&b.wt?1-Math.max(0,b.t)/b.wt:fr}
+ else if(run&&b.s==='rec'){ph=R[3];f=(V.recT||0)/.45}
+ else{ph=R[2];f=run&&b.s==='act'?(V.recT||0)/.4:fr}
+ return C(R[0],ph[0],ph[1],f)}
+function w3lApply(c,t,dt){const D=W3L.data,ci=D.ci[c],cl=D.H.clips[ci],nb=W3L.bones.length,Q=D.Q[ci],HP=D.HP[ci],T=W3L.tq;
+ const f=Math.max(0,Math.min(cl.nf-1.001,t*30)),f0=f|0,u=f-f0;
+ for(let b=0;b<nb;b++)THREE.Quaternion.slerpFlat(T,b*4,Q,(f0*nb+b)*4,Q,((f0+1)*nb+b)*4,u);
+ if(c!==W3L.cur){if(W3L.cur){W3L.from.set(W3L.now);W3L.fh.set(W3L.nh);W3L.bw=0;W3L.y0=W3L.yaw}else W3L.bw=1;W3L.cur=c}
+ W3L.bw=Math.min(1,W3L.bw+dt/W3L.blend);const w=W3L.bw*W3L.bw*(3-2*W3L.bw);
+ for(let b=0;b<nb;b++){THREE.Quaternion.slerpFlat(W3L.now,b*4,W3L.from,b*4,T,b*4,w);W3L.bones[b].quaternion.fromArray(W3L.now,b*4)}
+ for(let k=0;k<3;k++){const v=HP[f0*3+k]*(1-u)+HP[f0*3+3+k]*u;W3L.nh[k]=W3L.fh[k]*(1-w)+v*w}W3L.hip.position.fromArray(W3L.nh);
+ W3L.yaw=lerpAng(W3L.y0,cl.yaw,w)}
+// called for the Warden's sprite each frame (fights and the Cast lineup): poses and places the model, hides the sprite's drawing
+function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;
+ const [c,t]=w3lPick(V,b,row,fi,run,tt);w3lApply(c,t,dt);
+ g.position.set(V.sp.position.x,y,V.sp.position.z);g.rotation.y=(V.vf==null?0:V.vf)+W3L.yaw;g.scale.setScalar(W3L.sc*(cast?1:(G&&G.T?G.T.sc:1)));
+ g.visible=V.sp.visible;const op=V.mat.opacity;W3L.mat.transparent=W3L.om.transparent=op<.99;W3L.mat.opacity=W3L.om.opacity=op;
+ const pp=p2?.05+.03*Math.sin(tt*3):0;W3L.mat.emissive.setRGB((tc?tc.r:0)+fl*.5+pp,(tc?tc.g:0)+fl*.38,(tc?tc.b:0)+fl*.28);W3L.ring.color.set(p2?0xff3a1a:0xffa24a)}function w3dUse(on){W3D.on=on;Object.assign(ART_BOSS.warden,on?w3dMeta():Object.assign({w3d:0,sfStep:0},W3P));for(const k of ['warden','warden2']){if(BSPR[k]){S.remove(BSPR[k].sp);BSPR[k].mat.dispose();BSPR[k].tex.dispose();delete BSPR[k]}delete ARTIMG[k]}}
 // the golem: a skeleton of pivots (J) holding jittered stone blocks; pose(J,o) sets the joints from a few numbers
 // v1.20 tint (Alonzo: "Tint the golem while I make the model"): the stand-in now wears the Warden design's colours and key shapes
 // (art/reference/voxel/warden-3d-model-source.webp): blackened iron with gold trim, his right arm cracked stone ending in a pillar fist,
@@ -3575,7 +3627,12 @@ const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'T
 // LAZY_ART=false brings back loading everything up front.
 const ARTIMG={},artImg=k=>{if(!ARTIMG[k]){const id=ART_BOSS[k]?k:k.slice(0,-1);if(ART_BOSS[id].w3d)return ARTIMG[k]=w3dBake(id!==k);const im=new Image();im.src=ART_BOSS[id].file+(id===k?'':'2')+'.png';ARTIMG[k]=im}return ARTIMG[k]};
 if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(id+'2')}
-const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2'))));
+// v1.22 live 3D Warden (Alonzo chose real 3D over baked sprites): game/warden3d.bin (written by art/pipeline/warden3d_bake.html,
+// exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
+// the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
+// its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
+const W3L={on:true,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
+function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
@@ -5363,7 +5420,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
  if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82)}
-function bossSprite(dt,tt,run){const bm=BMod,b=B;if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
+function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);if(!(DUO&&DUO.rend))BCUR=V;
@@ -5385,6 +5442,7 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;if(!(DUO&&DUO.rend)){for(const 
  // hit flash and status tints mirror the 3D emissive feedback
  const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';const U=V.U||BSU;U.flash.value=HIT_TINT?(run&&b.flash>.04?(b.flash-.04)/.08:0):(run&&b.flash>0?.65:0);
  const tc=U.tint.value;if(ice)tc.setRGB(.05,.18,.3);else if(stun)tc.setRGB(.12+.08*Math.sin(tt*10),.1+.06*Math.sin(tt*10),0);else if(run&&b.burn>0)tc.setRGB(.16+.08*Math.sin(tt*14),.06,0);else if(run&&b.fb>0)tc.setRGB(0,.08,.16);else if(run&&b.s==='wind')tc.setRGB(...V.b.fx.map(x=>x*.07*(.5+.5*Math.sin(tt*16))));else tc.setRGB(0,0,0);
+ if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);
  // shed feathers on the Seraph's silent dive
  if(run&&V.id==='seraph'&&V.row==='dive'&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);
 }
@@ -5405,6 +5463,7 @@ function castBoss(V,dt,tt){castBT+=dt;const rows=V.b.order.filter(k=>!/[BS]$/.te
  if(!castTurn&&castBT>(loop?3:n*per+1.2)){castBT=0;castBI++}
  V.sp.scale.set(V.b.FW*.04*(V.b.wsc||1),V.b.FH*.04*(V.b.wsc||1),1);V.sp.position.set(0,/flap|hover|glide|dive|flare/.test(row)&&!/seraph/.test(V.id)?1.6:0,.6);let tm=1;if(castTurn){const ang=Math.floor(castBT/1.1)*PI/4;tm=bFace(V,ang,dt,true)}else{V.flip=false;V.back=V.side=false;V.turnT=0;V.vf=null}
  const fi=loop?Math.floor(castBT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castBT-.3)/per));bSetFrame(V,row,fi,V.flip);V.sp.scale.x*=tm;V.mat.opacity=V.b.ghost?.86:1;V.sp.visible=true;BSU.flash.value=0;BSU.tint.value.setRGB(0,0,0);
+ if(V.id==='warden')w3lDraw(V,null,row,loop?0:Math.min(n-1,Math.max(0,castBT-.3)/per),false,dt,tt,V.sp.position.y,castP2,0,null,true);
  bContact.visible=true;bContact.position.set(0,.03,.6);const CBk=castList()[castB],mini=castB>=BOSSES.length,solo=!!(ART_BOSS[CBk.id]&&ART_BOSS[CBk.id].mini);$('castP2').hidden=solo;
   if(CBk.pair){const o=.8,W=getBSpr(castB,castP2,CBk.pair);V.sp.position.x-=o;V.sp.position.z+=o;W.back=V.back;W.side=V.side;bSetFrame(W,row,fi,V.flip);W.sp.scale.copy(V.sp.scale);W.sp.position.set(V.sp.position.x+2*o,V.sp.position.y,V.sp.position.z-2*o);W.mat.opacity=1;W.sp.visible=true}bContact.scale.setScalar(CBk.r*(V.sp.position.y>0?.6:1));
  $('castLbl').textContent=CBk.n.replace('The ','')+(CBk.soul?' (soul)':mini?' (mini-boss)'+(castP2&&!solo?' · enraged':''):castP2?' (phase 2)':'')+' · '+(castTurn?'turning, '+['front','front-right','right','back-right','back','back-left','left','front-left'][Math.floor(castBT/1.1)%8]:(ROWN[row]||row));if(castBI%V.b.order.length===0&&castBT<.05&&V.id===CBk.id&&BLORE[CBk.id])toast(BLORE[CBk.id],3000)}
