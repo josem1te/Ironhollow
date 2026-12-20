@@ -5,6 +5,8 @@ The finale boss as a live 3D model, through the same pipeline as the Hollow Ward
 ## Decision (2026-12-20)
 Alonzo chose **art/reference/voxel/vael-voxel-concept.webp** as the Oath's design (the crowned dark knight with the sword and torn red cape), coloured **black and gold**, as the story says ("the King's black and gold"). Earlier this image was set aside as "too Vael-like" for the Warden; for the Oath the likeness is the point: Vael's own vow, crowned and turned against him.
 
+**Gold versions (2026-12-20):** `oath-gold-front-concept.webp` (smooth render, hands resting on the planted sword) and `oath-gold-back-concept.webp` (voxel, sword held at his right side) are the colour and detail target. The front pose can't be rigged as it is (the planted sword joins his hands and legs into one shape), so the Meshy source needs the back view's sword pose seen from the front.
+
 ## Who he is (from the lore bible and `STORY`)
 **The Oath Unbroken / What Vael Swore · Finale.** Not a person: the vow Vael made to the King, given a body. He fights like a knight because Vael does. Dying line: "We meant it. Didn't we?" Fought in the sky arena (v1.16), with the falling floor in phase 2 (v1.17).
 
