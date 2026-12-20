@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.21 - 2026-12-20 - The Warden is Alonzo's 3D model
+- Alonzo made the Warden in Meshy from the chosen design (art/models/warden-mesh.fbx, 20.5k triangles), rigged it (Mixamo-named bones) and animated it (art/models/warden-anim.fbx, 12 clips). `art/pipeline/warden3d_bake.html` (served by `art/pipeline/bake_server.py`) colours it by region (iron, stone right arm and crown, red tabard), adds the eclipse core and the bell on Spine2, turns each clip to face forward, pins the hips, and bakes every row from three angles into `game/warden3d.png` and `warden3d2.png` (phase 2: red core and rim), 1x frames 104x120, same layout as the code golem.
+- Rows: idle Combat_Stance, move Walking, slam Attack, swipe Axe_Spin_Attack, charge Running, cast Chest_Pound_Taunt, leap Attack (no jump clip yet), stagger and death falling_down (no hit-reaction clip yet).
+- In game `W3D_MODEL` (true) points the Warden at these sheets (`W3MM`, `wsc` 2.5, about 2.5x the hero); false = the code golem. A sheet can set `sfStep`: the model's is 1, so the retro look adds scanlines but no 2x2 averaging (the sheet is already pixel-sized). Settings: "Warden: 3D model / painted". Rendering only.
+- Tested at 844x390 and 390x844: intro, fight, phase-2 sheet loads; no errors. Not seen on a phone. Meshy free output is CC BY 4.0: credit Meshy if it ships. Tag before: pre-warden-model.
+
 ## v1.20 - 2026-12-20 - Warden stand-in in the design's colours
 - Alonzo: "Tint the golem while I make the model". The code-built Warden now follows art/reference/voxel/warden-3d-model-source.webp: blackened iron with gold trim, his right arm cracked stone ending in a pillar fist, a crown of broken spires, a gold visor slit, an eclipse core (black disc, gold ring; red in phase 2, with red cracks) in a split chest, a wine-red tabard front and back, a bronze bell on his back.
 - Rendering only. `W3D_TINT=false` brings back the v1.19 grey golem (`w3dGolemOld`).

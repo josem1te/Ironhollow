@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Warden 3D bake</title>
+<!-- v1.21: bakes art/models/warden-anim.fbx (Alonzo's Meshy model, rigged, Mixamo-named bones) into the game's Warden sheets
+     game/warden3d.png and game/warden3d2.png (phase 2). Run art/pipeline/bake_server.py, open this page, press Bake.
+     Same layout as the in-game block-golem bake (W3D): every row from three angles ('' front three-quarter, S side, B back),
+     10 columns, frames W3D.px x W3D.ph at 1x. The model is untextured, so it is coloured by region here, and the eclipse core
+     and the bell (not in the model) are added on the Spine2 bone. -->
+<style>body{margin:0;background:#2a2a33;color:#ddd;font:12px monospace}#ui{padding:6px}canvas.out{image-rendering:pixelated;background:#3a3a46;max-width:100%}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.149.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.149.0/examples/jsm/"}}</script>
+</head><body><div id="ui"><button id="bake">Bake</button> <span id="o">loading…</span></div><div id="out"></div>
+<script type="module">
+import * as THREE from 'three';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const o=document.getElementById('o'),out=document.getElementById('out');
+// must match W3D in game/index.html
+const W3D={px:104,ph:120,el:.73,pxu:.05,feet:100,views:[['',.62],['S',1.22],['B',2.5]],
+ rows:[['idle',6],['move',6],['w_slam',3],['a_slam',3],['w_swipe',3],['a_swipe',3],['w_charge',3],['a_charge',3],['w_cast',3],['a_cast',3],['w_leap',3],['a_leap',3],['stagger',2],['death',4]]};
+// row -> clip and the part of it to sample [from,to] as fractions of its length (loop rows sample [0,1) evenly)
+const MAP={idle:['Combat_Stance',0,1,1],move:['Walking',0,1,1],
+ w_slam:['Attack',.08,.3],a_slam:['Attack',.4,.62],w_swipe:['Axe_Spin_Attack',.05,.3],a_swipe:['Axe_Spin_Attack',.38,.7],
+ w_charge:['Running',0,.3],a_charge:['Running',0,1,1],w_cast:['Chest_Pound_Taunt',.04,.22],a_cast:['Chest_Pound_Taunt',.3,.62],
+ w_leap:['Attack',.12,.32],a_leap:['Attack',.42,.66],stagger:['falling_down',.06,.16],death:['falling_down',.25,.95]};
+const HGT=5.0;   // world height of the model (feet to crown) at rest
+const COL={iron:[.23,.23,.28],ironL:[.42,.36,.24],stone:[.56,.54,.58],stoneD:[.4,.38,.42],cloth:[.48,.12,.15]};
+const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setSize(W3D.px,W3D.ph,false);
+let M,mixer,clips={},core,ring,ringMat;
+window.B={THREE,R};
+new FBXLoader().load('../models/warden-anim.fbx',m=>{
+ M=m;const mesh=[];m.traverse(c=>{if(c.isSkinnedMesh)mesh.push(c)});const sk=mesh[0];
+ m.updateMatrixWorld(true);
+ // rest bounds in world space
+ const g=sk.geometry,P=g.attributes.position,v=new THREE.Vector3(),box=new THREE.Box3();
+ for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(sk.matrixWorld);box.expandByPoint(v)}
+ const s=HGT/(box.max.y-box.min.y);m.scale.multiplyScalar(s);m.updateMatrixWorld(true);
+ box.makeEmpty();const W=[];for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(sk.matrixWorld);box.expandByPoint(v);W.push(v.clone())}
+ const ct=box.getCenter(new THREE.Vector3());m.position.x-=ct.x;m.position.z-=ct.z;m.position.y-=box.min.y;m.updateMatrixWorld(true);
+ W.forEach(p=>{p.x-=ct.x;p.z-=ct.z;p.y-=box.min.y});
+ const sz=box.getSize(new THREE.Vector3());
+ // region colours from the dominant bone and rest position
+ const bones=sk.skeleton.bones.map(b=>b.name.replace('mixamorig','')),SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,C=new Float32Array(P.count*3);
+ const zs=W.map(p=>p.z).sort((a,b)=>a-b),zf=zs[Math.floor(zs.length*.9)],zb=zs[Math.floor(zs.length*.1)];
+ const cnt={};
+ for(let i=0;i<P.count;i++){let bi=0,bw=-1;for(let k=0;k<4;k++){const w=SW.array[i*4+k];if(w>bw){bw=w;bi=SI.array[i*4+k]}}
+  const bn=bones[bi],p=W[i],h=p.y/sz.y,ax=Math.abs(p.x)/(sz.x/2);let c=COL.iron;
+  if(/^Right(Arm|ForeArm|Hand)/.test(bn))c=(i%7<2)?COL.stoneD:COL.stone;
+  else if(/^RightShoulder/.test(bn)&&p.x<0)c=COL.stone;
+  else if(/^(Head|HeadTop|headfront)/.test(bn)&&(h>.86||ax>.16))c=COL.stone;
+  else if(h>.06&&h<.5&&ax<.15&&(p.z>zf*.6||p.z<zb*.75)&&!/Foot|Toe|(Left|Right)Leg$/.test(bn))c=COL.cloth;
+  else if(h>.5&&h<.82&&p.y%0.6<.07)c=COL.ironL;
+  cnt[c===COL.iron?'iron':c===COL.cloth?'cloth':c===COL.ironL?'ironL':'stone']=(cnt[c===COL.iron?'iron':c===COL.cloth?'cloth':c===COL.ironL?'ironL':'stone']||0)+1;
+  C[i*3]=c[0];C[i*3+1]=c[1];C[i*3+2]=c[2]}
+ g.setAttribute('color',new THREE.BufferAttribute(C,3));
+ sk.material=new THREE.MeshLambertMaterial({vertexColors:true});
+ // eclipse core and bell on Spine2, placed on the chest front and back surfaces at that height
+ const sp=sk.skeleton.bones.find(b=>/Spine2$/.test(b.name)),spW=new THREE.Vector3();sp.getWorldPosition(spW);
+ let zF=-1e9,zB=1e9;W.forEach(p=>{if(Math.abs(p.x)<sz.x*.05&&Math.abs(p.y-spW.y)<sz.y*.04){zF=Math.max(zF,p.z);zB=Math.min(zB,p.z)}});
+ const rr=sz.y*.065;
+ core=new THREE.Group();const disc=new THREE.Mesh(new THREE.CylinderGeometry(rr*.85,rr*.85,rr*.15,16),new THREE.MeshBasicMaterial({color:0x07060a}));disc.rotation.x=Math.PI/2;core.add(disc);
+ ringMat=new THREE.MeshBasicMaterial({color:0xffa24a});ring=new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ringMat);core.add(ring);
+ const cw=new THREE.Vector3(0,spW.y,zF+rr*.1);const bell=new THREE.Group();
+ const bz=new THREE.Mesh(new THREE.CylinderGeometry(rr*.4,rr*.85,rr*1.3,8),new THREE.MeshLambertMaterial({color:0x8c6a36}));bell.add(bz);
+ const bw=new THREE.Vector3(0,spW.y+sz.y*.02,zB-rr*.6);
+ m.add(core);m.add(bell);core.position.copy(cw);bell.position.copy(bw);m.updateMatrixWorld(true);
+ sp.attach(core);sp.attach(bell);
+ // clips: keep the hips in place (no root drift), so every frame stays centred
+ m.animations.forEach(a=>{clips[a.name]=a;a.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const x0=t.values[0],z0=t.values[2];for(let i=0;i<t.values.length;i+=3){t.values[i]=x0;t.values[i+2]=z0}}})});
+ mixer=new THREE.AnimationMixer(m);const hips=sk.skeleton.bones.find(b=>/Hips$/.test(b.name)),yawOf=()=>{m.updateMatrixWorld(true);const q=new THREE.Quaternion();hips.getWorldQuaternion(q);const f=new THREE.Vector3(0,0,1).applyQuaternion(q);return Math.atan2(f.x,f.z)};const y0=yawOf();
+ for(const a of m.animations){mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:y0-yawOf()}}mixer.stopAllAction();
+ window.B.m=m;window.B.info={scale:s,size:[sz.x,sz.y,sz.z].map(x=>+x.toFixed(2)),cnt,clips:Object.keys(clips),zF,zB,spY:spW.y};
+ o.textContent='ready '+JSON.stringify(window.B.info);
+},null,e=>{o.textContent='ERR '+e});
+function scene(p2){const S=new THREE.Scene();S.add(M);S.add(new THREE.HemisphereLight(0xc4c2cc,0x221c24,.85));
+ const key=new THREE.DirectionalLight(0xffe8d8,1.15);key.position.set(-4,7,6);S.add(key);const rim=new THREE.DirectionalLight(p2?0xff4030:0xff6a5a,p2?.75:.45);rim.position.set(5,3,-6);S.add(rim);
+ ringMat.color.set(p2?0xff3a1a:0xffa24a);return S}
+function cam(ang){const u=W3D.pxu,N=W3D.px,NH=W3D.ph,oc=new THREE.OrthographicCamera(-N/2*u,N/2*u,W3D.feet*u,-(NH-W3D.feet)*u,.1,60);
+ oc.position.set(Math.sin(ang)*Math.cos(W3D.el)*20,Math.sin(W3D.el)*20,Math.cos(ang)*Math.cos(W3D.el)*20);oc.lookAt(0,0,0);return oc}
+function setPose(row,i,n){const [cn,a,b,loop]=MAP[row];const c=clips[cn];mixer.stopAllAction();const ac=mixer.clipAction(c);ac.play();
+ const f=loop?a+(b-a)*i/n:a+(b-a)*(n>1?i/(n-1):0);M.rotation.y=c.userData.yaw;mixer.setTime(f*c.duration);M.updateMatrixWorld(true)}
+// one frame: render at 1x, hard alpha, 1px dark outline
+function frame(S,oc){const N=W3D.px,NH=W3D.ph;R.setClearColor(0,0);R.clear();R.render(S,oc);
+ const gl=R.getContext(),buf=new Uint8Array(N*NH*4);gl.readPixels(0,0,N,NH,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+ const im=new ImageData(N,NH),d=im.data;for(let y=0;y<NH;y++)for(let x=0;x<N;x++){const s=((NH-1-y)*N+x)*4,q=(y*N+x)*4;d[q]=buf[s];d[q+1]=buf[s+1];d[q+2]=buf[s+2];d[q+3]=buf[s+3]>8?255:0}
+ for(let y=0;y<NH;y++)for(let x=0;x<N;x++){const q=(y*N+x)*4;if(d[q+3])continue;const on=(xx,yy)=>xx>=0&&yy>=0&&xx<N&&yy<NH&&d[(yy*N+xx)*4+3]===255;if(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)){d[q]=22;d[q+1]=14;d[q+2]=24;d[q+3]=254}}
+ return im}
+function sheet(p2){const S=scene(p2),N=W3D.px,NH=W3D.ph,CC=10;let n=0;for(const [,c] of W3D.rows)n+=c;n*=W3D.views.length;const RR=Math.ceil(n/CC);
+ const cv=document.createElement('canvas');cv.width=N*CC;cv.height=NH*RR;const cx=cv.getContext('2d');let ix=0;
+ for(const [v,ang] of W3D.views){const oc=cam(ang);for(const [r,c] of W3D.rows)for(let i=0;i<c;i++){setPose(r,i,c);cx.putImageData(frame(S,oc),(ix%CC)*N,Math.floor(ix/CC)*NH);ix++}}
+ return cv}
+window.B.sheet=sheet;window.B.setPose=setPose;window.B.MAP=MAP;
+// preview: one clip sampled n times from the front three-quarter view
+window.B.strip=(cn,n=10,ang=.62)=>{const S=scene(0),oc=cam(ang),N=W3D.px,NH=W3D.ph,cv=document.createElement('canvas');cv.width=N*n;cv.height=NH;const cx=cv.getContext('2d');const c=clips[cn];
+ M.rotation.y=c.userData.yaw;for(let i=0;i<n;i++){mixer.stopAllAction();mixer.clipAction(c).play();mixer.setTime(c.duration*i/n);M.updateMatrixWorld(true);cx.putImageData(frame(S,oc),i*N,0)}return cv};
+async function save(cv,name){const b=await new Promise(r=>cv.toBlob(r,'image/png'));const res=await fetch('/save?name='+name,{method:'POST',body:b});return res.status+' '+(await res.text())}
+document.getElementById('bake').onclick=async()=>{o.textContent='baking…';const a=sheet(0),b=sheet(1);out.innerHTML='';[a,b].forEach(c=>{c.className='out';out.appendChild(c)});
+ o.textContent=(await save(a,'warden3d.png'))+' / '+(await save(b,'warden3d2.png'))};
+window.B.bake=()=>document.getElementById('bake').onclick();
+</script></body></html>
