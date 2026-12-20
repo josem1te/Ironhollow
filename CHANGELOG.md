@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-20 — v1.18 retro-sprite boss shader test (tag pre-sprite-shader)
+- Alonzo sent a clip of a 3D character drawn like a retro pixel sprite (stepped edges, horizontal scanlines) and chose the shader test before any 3D boss work. Only the look is taken, not the character.
+- The six painted bosses (and the painted side bosses and souls that use the same sheets) are drawn with the art averaged in 2x2 texel blocks (blockier edges, and less shimmer when the art is shrunk) and horizontal scanlines on the screen, every other row of the low-resolution render darker by 20%, the rows between lighter by 5%. sprFx, SFX, SFXU.
+- First try sampled one texel per block, which scrambled the dithered pixel art; switched to averaging and screen-space lines.
+- Settings "Boss look: retro sprite / painted" (ih118-bfx) switches it live. Rendering only. Knights and heroes are unchanged.
+- Checked in the browser on the Warden (landscape) and the Seraph (portrait), no errors. Not seen on a phone.
 ## 2026-12-19 — v1.17 the finale's floor falls away (tag pre-sky-fall)
 - A gameplay change Alonzo asked for ("Build it", the gentle version Claude recommended).
 - When the Oath enters phase 2, the three side platforms and their bridges show pale cracks, shake, rumble and shed dust for 3 s (SKYF.warn), with the toast "The floor is breaking away. Get to the middle!". Then they break off and fall into the clouds, and the layout shrinks to the main floor. The main floor never breaks.
