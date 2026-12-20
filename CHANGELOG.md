@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.20 - 2026-12-20 - Warden stand-in in the design's colours
+- Alonzo: "Tint the golem while I make the model". The code-built Warden now follows art/reference/voxel/warden-3d-model-source.webp: blackened iron with gold trim, his right arm cracked stone ending in a pillar fist, a crown of broken spires, a gold visor slit, an eclipse core (black disc, gold ring; red in phase 2, with red cracks) in a split chest, a wine-red tabard front and back, a bronze bell on his back.
+- Rendering only. `W3D_TINT=false` brings back the v1.19 grey golem (`w3dGolemOld`).
+- Tested at 844x390 (sheet, intro, fight) and 390x844; no errors. Not seen on a phone. Tag before: pre-warden-tint.
+
 ## v1.19 - 2026-12-20 - Warden 3D test (code-built stand-in)
 - Alonzo: "Let's try option 2 with one boss", then "Code-built stand-in". The Hollow Warden can now be a 3D stone golem built from blocks in code, baked at fight load into a pixel sprite sheet: every move from three angles (front three-quarter, side, back three-quarter), so attacks, stagger and death now turn with him. Phase 2 has a second sheet with red veins and a hotter core.
 - Rendering only: same moves, timings and hitboxes. Settings: "Warden: 3D test / painted" (ih119-w3d) swaps live; the painted Warden is unchanged behind it. Code: W3D, w3dGolem, w3dKey (poses), w3dBake. A real GLB model can replace w3dGolem later and keep the bake.
