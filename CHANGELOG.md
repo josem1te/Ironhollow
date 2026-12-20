@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.19 - 2026-12-20 - Warden 3D test (code-built stand-in)
+- Alonzo: "Let's try option 2 with one boss", then "Code-built stand-in". The Hollow Warden can now be a 3D stone golem built from blocks in code, baked at fight load into a pixel sprite sheet: every move from three angles (front three-quarter, side, back three-quarter), so attacks, stagger and death now turn with him. Phase 2 has a second sheet with red veins and a hotter core.
+- Rendering only: same moves, timings and hitboxes. Settings: "Warden: 3D test / painted" (ih119-w3d) swaps live; the painted Warden is unchanged behind it. Code: W3D, w3dGolem, w3dKey (poses), w3dBake. A real GLB model can replace w3dGolem later and keep the bake.
+- Tested at 844x390 and 390x844: intro, fight, turning, phase-2 sheet, toggle both ways; no errors. Each sheet bakes in about 0.7 s on desktop at fight load; not checked on a phone. Tag before: pre-warden3d.
+
 ## 2026-12-20 — v1.18 retro-sprite boss shader test (tag pre-sprite-shader)
 - Alonzo sent a clip of a 3D character drawn like a retro pixel sprite (stepped edges, horizontal scanlines) and chose the shader test before any 3D boss work. Only the look is taken, not the character.
 - The six painted bosses (and the painted side bosses and souls that use the same sheets) are drawn with the art averaged in 2x2 texel blocks (blockier edges, and less shimmer when the art is shrunk) and horizontal scanlines on the screen, every other row of the low-resolution render darker by 20%, the rows between lighter by 5%. sprFx, SFX, SFXU.

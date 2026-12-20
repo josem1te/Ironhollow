@@ -312,7 +312,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D test</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -3452,6 +3452,69 @@ Object.assign(ART_BOSS.dragon,{arch:{bite:'bite',tail:'swipe',breath:'breath',st
 Object.assign(ART_BOSS.seraph,{arch:{swipe:'swipe',dash:'charge',nova:'cast',swords:'cast',avatar:'cast',ring:'cast',fly:'cast'},fx:[1,.35,.25]});
 Object.assign(ART_BOSS.wraith,{arch:{swipe:'swipe',burrow:'sink',dash:'charge',hands:'cast',souls:'cast',blink:'cast',ring:'cast',summon:'cast'},fx:[.5,1,.9]});
 Object.assign(ART_BOSS.warden,{arch:{slam:'slam',swipe:'swipe',charge:'charge',spikes:'cast',leap:'leap',orbs:'cast',ring:'cast'},fx:[1,.25,.3],wsc:.8});
+// v1.19 W3D (Alonzo: "option 2 with one boss", a code-built stand-in): the Hollow Warden as a 3D stone golem built from blocks in code, posed for
+// every row the painted sheet has and baked at load into a sprite sheet: each pose from three angles (front three-quarter, side, back
+// three-quarter), rendered small (W3D.px) for stepped pixel edges, outlined, then doubled. The game still draws a 2D sprite; bFace/bSetFrame pick
+// the angle as before, but now attacks, stagger and death have side and back frames too. A real model (GLB) can replace w3dGolem later and
+// keep the bake. Settings "Warden: 3D test / painted" (ih119-w3d) swaps live. Rendering only.
+const W3D={on:true,px:104,ph:120,C:10,el:.73,pxu:.06,feet:100,views:[['',.62],['S',1.22],['B',2.5]],
+ rows:[['idle',6],['move',6],['w_slam',3],['a_slam',3],['w_swipe',3],['a_swipe',3],['w_charge',3],['a_charge',3],['w_cast',3],['a_cast',3],['w_leap',3],['a_leap',3],['stagger',2],['death',4]]};
+try{if(localStorage.getItem('ih119-w3d')==='0')W3D.on=false}catch(e){}
+const W3P={};for(const k of ['p1','p2','FW','FH','C','ax','ay','wsc','file'])W3P[k]=ART_BOSS.warden[k];
+const W3M=(()=>{const rows={};let n=0;for(const [v] of W3D.views)for(const [r,c] of W3D.rows){rows[r+v]=[n,c];n+=c}const R=Math.ceil(n/W3D.C);return{p1:{rows,R},p2:{rows,R},FW:W3D.px*2,FH:W3D.ph*2,C:W3D.C,ax:W3D.px,ay:W3D.feet*2,wsc:1.26,file:'warden',w3d:1}})();
+function w3dUse(on){W3D.on=on;Object.assign(ART_BOSS.warden,on?W3M:Object.assign({w3d:0},W3P));for(const k of ['warden','warden2']){if(BSPR[k]){S.remove(BSPR[k].sp);BSPR[k].mat.dispose();BSPR[k].tex.dispose();delete BSPR[k]}delete ARTIMG[k]}}
+// the golem: a skeleton of pivots (J) holding jittered stone blocks; pose(J,o) sets the joints from a few numbers
+function w3dGolem(p2){const g=new THREE.Group(),J={},sm=new THREE.MeshLambertMaterial({color:0x7a7484,flatShading:true}),sd=new THREE.MeshLambertMaterial({color:0x48444f,flatShading:true}),
+  core=new THREE.MeshBasicMaterial({color:p2?0xff2a1a:0xff4a4a}),eye=new THREE.MeshBasicMaterial({color:p2?0xff3a1a:0xffc870}),vein=new THREE.MeshBasicMaterial({color:0xff3a1a});
+ const piv=(par,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);par.add(o);return o},
+  blk=(par,w,h,d,m,x,y,z)=>mesh(jitter(new THREE.BoxGeometry(w,h,d,2,2,2),Math.min(w,h,d)*.16,99),m,x,y,z,par),
+  rock=(par,r,m,x,y,z)=>mesh(jitter(dod(r),r*.18,99),m,x,y,z,par);
+ J.root=piv(g,0,0,0);J.hip=piv(J.root,0,1.7,0);blk(J.hip,1.5,.55,1.0,sd,0,0,0);
+ J.tor=piv(J.hip,0,.2,0);blk(J.tor,2.3,1.7,1.4,sm,0,1.05,0);blk(J.tor,1.6,.6,1.1,sd,0,.2,0);
+ J.core=new THREE.Mesh(new THREE.OctahedronGeometry(.36,0),core);J.core.position.set(0,1.15,.74);J.core.scale.set(1,1.3,.6);J.tor.add(J.core);
+ if(p2)for(const [x,y,a] of [[-.5,1.5,.5],[.55,.8,-.6],[-.7,.7,1.1],[.4,1.6,-1.2]]){const v=new THREE.Mesh(new THREE.BoxGeometry(.6,.07,.05),vein);v.position.set(x,y,.72);v.rotation.z=a;J.tor.add(v)}
+ rock(J.tor,.62,sm,-1.42,1.75,0);rock(J.tor,.62,sm,1.42,1.75,0);
+ J.head=piv(J.tor,0,1.95,.1);blk(J.head,.85,.7,.8,sm,0,.3,0);for(const x of [-.2,.2]){const e=new THREE.Mesh(new THREE.BoxGeometry(.16,.09,.05),eye);e.position.set(x,.32,.42);J.head.add(e)}
+ for(const s of [-1,1]){const k=s<0?'L':'R',sh=J['s'+k]=piv(J.tor,s*1.42,1.55,0);blk(sh,.6,1.15,.6,sd,0,-.55,0);const el=J['e'+k]=piv(sh,0,-1.12,0);blk(el,.72,1.0,.72,sm,0,-.48,0);rock(el,.55,sm,0,-1.12,.05);
+  const th=J['t'+k]=piv(J.hip,s*.58,-.1,0);blk(th,.74,.9,.74,sd,0,-.45,0);const kn=J['k'+k]=piv(th,0,-.9,0);blk(kn,.78,.72,.78,sm,0,-.36,0);blk(kn,.95,.3,1.15,sd,0,-.66,.12)}
+ return{g,J,core:J.core}}
+function w3dPose(M,o){const J=M.J,d=(k,v)=>o[k]==null?v:o[k];J.root.rotation.set(d('rx',0),0,d('rz',0));J.hip.position.y=d('hy',1.7);J.tor.rotation.set(d('tb',0),d('tt',0),0);J.head.rotation.x=d('hd',0);
+ for(const k of ['L','R']){const a=o['a'+k]||[0,0,0],l=o['l'+k]||[0,0];J['s'+k].rotation.set(a[0],0,(k==='L'?-1:1)*a[1]);J['e'+k].rotation.x=-(a[2]||0);J['t'+k].rotation.x=-l[0];J['k'+k].rotation.x=l[1]}
+ M.core.scale.set(d('cs',1),1.3*d('cs',1),.6*d('cs',1))}
+// poses: row name -> frame i of n -> joint numbers. a*: [raise forward (radians, negative = up/forward), raise sideways, elbow bend]; l*: [thigh forward, knee bend]
+function w3dKey(row,i,n){const k=(i+1)/n,T=2*Math.PI,S=Math.sin,C=Math.cos;
+ switch(row){
+  case 'idle':{const b=S(i/n*T);return{hy:1.7+.05*b,tb:.06+.02*b,aL:[.06*b,.12,.15],aR:[-.06*b,.12,.15]}}
+  case 'move':{const s=S(i/n*T),c=Math.abs(C(i/n*T));return{hy:1.62+.1*c,tb:.12,lL:[.55*s,.35+.35*Math.max(0,-s)],lR:[-.55*s,.35+.35*Math.max(0,s)],aL:[-.45*s,.15,.3],aR:[.45*s,.15,.3]}}
+  case 'w_slam':return{hy:1.7-.08*k,tb:-.18*k,hd:-.2*k,aL:[-2.9*k,.25*k,.4*k],aR:[-2.9*k,.25*k,.4*k],cs:1+.25*k};
+  case 'a_slam':return[{hy:1.45,tb:.5,aL:[-.9,.1,.2],aR:[-.9,.1,.2],lL:[.4,.6],lR:[-.2,.6]},{hy:1.25,tb:.8,aL:[-.55,.05,0],aR:[-.55,.05,0],lL:[.6,1],lR:[-.3,.9]},{hy:1.5,tb:.45,aL:[-.6,.1,.2],aR:[-.6,.1,.2],lL:[.3,.5],lR:[-.15,.5]}][i];
+  case 'w_swipe':return{tt:.7*k,tb:.1,aR:[-.6*k,.8*k,.6*k],aL:[.2,.2,.3],lL:[.25*k,.2],lR:[-.2*k,.2]};
+  case 'a_swipe':return[{tt:.1,tb:.25,aR:[-1.4,.6,.2],aL:[.3,.2,.3],lL:[.3,.3]},{tt:-.7,tb:.3,aR:[-1.5,-.3,.1],aL:[.4,.3,.3],lL:[.35,.35],lR:[-.25,.2]},{tt:-.45,tb:.2,aR:[-.9,-.2,.3],aL:[.3,.2,.3],lL:[.2,.25]}][i];
+  case 'w_charge':return{hy:1.7-.25*k,tb:.55*k,hd:-.35*k,aL:[.8*k,.25,.4],aR:[.8*k,.25,.4],lL:[.35*k,.7*k],lR:[-.3*k,.6*k]};
+  case 'a_charge':{const s=S(i/n*T);return{hy:1.5,tb:.6,hd:-.4,lL:[.75*s,.5+.4*Math.max(0,-s)],lR:[-.75*s,.5+.4*Math.max(0,s)],aL:[.7-.3*s,.3,.5],aR:[.7+.3*s,.3,.5]}}
+  case 'w_cast':return{hd:-.25*k,tb:-.1*k,aL:[-.4*k,1.25*k,.3],aR:[-.4*k,1.25*k,.3],cs:1+.5*k};
+  case 'a_cast':return{hd:-.15,tb:.15,aL:[-1.9-.2*i,.45,.1],aR:[-1.9-.2*i,.45,.1],cs:1.6-.15*i};
+  case 'w_leap':return{hy:1.7-.45*k,tb:.5*k,aL:[.9*k,.2,.3],aR:[.9*k,.2,.3],lL:[.6*k,1.3*k],lR:[.5*k,1.2*k]};
+  case 'a_leap':return[{hy:1.85,tb:-.1,aL:[-2.8,.3,.5],aR:[-2.8,.3,.5],lL:[.9,1.2],lR:[.6,1.0]},{hy:1.25,tb:.8,aL:[-.55,.05,0],aR:[-.55,.05,0],lL:[.6,1],lR:[-.3,.9]},{hy:1.5,tb:.45,aL:[-.6,.1,.2],aR:[-.6,.1,.2],lL:[.3,.5],lR:[-.15,.5]}][i];
+  case 'stagger':return{hy:1.65,tb:-.35-.1*i,hd:-.45,tt:.2-.4*i,aL:[.3,.9,.6],aR:[.2,1.0,.5],lL:[-.3,.3],lR:[.25,.2]};
+  case 'death':return[{hy:1.2,tb:.45,hd:.3,aL:[.1,.2,.2],aR:[.1,.2,.2],lL:[1.2,1.6],lR:[.2,1.2],cs:.8},{hy:.95,tb:.9,hd:.4,aL:[-.5,.2,.1],aR:[-.5,.2,.1],lL:[1.4,1.9],lR:[1.3,1.9],cs:.6},{rz:.8,rx:.15,hy:1.0,tb:.5,aL:[-1.2,.4,0],aR:[-1.2,.4,0],lL:[.3,.4],lR:[.2,.3],cs:.4},{rz:1.4,rx:.1,hy:.85,tb:.2,hd:.3,aL:[-2.2,.7,0],aR:[-2.2,.7,0],lL:[.1,.2],lR:[0,.1],cs:.25}][i]}
+ return{}}
+function w3dBake(p2){const N=W3D.px,NH=W3D.ph,CC=W3D.C,rows=W3M.p1.rows,R2=W3M.p1.R,cv=document.createElement('canvas');cv.width=N*2*CC;cv.height=NH*2*R2;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+ const sc=new THREE.Scene(),M=w3dGolem(p2);sc.add(M.g);sc.add(new THREE.HemisphereLight(0xb8b0c8,0x1a1420,.5));
+ const key=new THREE.DirectionalLight(0xffe8d8,.8);key.position.set(-4,7,6);sc.add(key);const rim=new THREE.DirectionalLight(p2?0xff4030:0xff6a5a,.45);rim.position.set(5,3,-6);sc.add(rim);
+ const u=W3D.pxu,oc=new THREE.OrthographicCamera(-N/2*u,N/2*u,W3D.feet*u,-(NH-W3D.feet)*u,.1,60);oc.position.set(0,Math.sin(W3D.el)*20,Math.cos(W3D.el)*20);oc.lookAt(0,0,0);
+ const rt=new THREE.WebGLRenderTarget(N,NH),buf=new Uint8Array(N*NH*4),sm=document.createElement('canvas');sm.width=N;sm.height=NH;const sx=sm.getContext('2d'),im=sx.createImageData(N,NH);
+ const pRT=R.getRenderTarget(),pc=R.getClearColor(new THREE.Color()),pa=R.getClearAlpha(),pS=R.shadowMap.enabled;R.shadowMap.enabled=false;R.setClearColor(0x000000,0);
+ for(const [v,ang] of W3D.views){M.g.rotation.y=ang;for(const [r,cnt] of W3D.rows)for(let i=0;i<cnt;i++){w3dPose(M,w3dKey(r,i,cnt));
+  R.setRenderTarget(rt);R.clear();R.render(sc,oc);R.readRenderTargetPixels(rt,0,0,N,NH,buf);
+  const d=im.data;for(let y=0;y<NH;y++)for(let x=0;x<N;x++){const s=((NH-1-y)*N+x)*4,o=(y*N+x)*4;d[o]=buf[s];d[o+1]=buf[s+1];d[o+2]=buf[s+2];d[o+3]=buf[s+3]>8?255:0}
+  for(let y=0;y<NH;y++)for(let x=0;x<N;x++){const o=(y*N+x)*4;if(d[o+3])continue;const on=(xx,yy)=>xx>=0&&yy>=0&&xx<N&&yy<NH&&d[(yy*N+xx)*4+3]===255;if(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)){d[o]=22;d[o+1]=14;d[o+2]=24;d[o+3]=254}}
+  sx.putImageData(im,0,0);const ix=rows[r+v][0]+i;cx.drawImage(sm,(ix%CC)*N*2,Math.floor(ix/CC)*NH*2,N*2,NH*2)}}
+ R.setRenderTarget(pRT);R.setClearColor(pc,pa);R.shadowMap.enabled=pS;rt.dispose();
+ cv.complete=true;cv.naturalWidth=cv.width;cv.naturalHeight=cv.height;return cv}
+if(W3D.on)Object.assign(ART_BOSS.warden,W3M);
+{const lab=()=>$('w3dbtn').textContent='Warden: '+(W3D.on?'3D test':'painted');lab();
+ $('w3dbtn').addEventListener('click',()=>{w3dUse(!W3D.on);try{localStorage.setItem('ih119-w3d',W3D.on?'1':'0')}catch(e){}lab()})}
 Object.assign(ART_BOSS.beast,{arch:{swipe:'swipe',leap:'leap',dash:'charge',howl:'howl',brand:'howl',rendx:'swipe'},fx:[1,.2,.15],wsc:.82});
 Object.assign(ART_BOSS.wraith,{wsc:.75});
 Object.assign(ART_BOSS.colossus,{arch:{slam:'slam',swipe:'swipe',charge:'charge',geyser:'cast',leap:'leap',fireballs:'cast',ring:'cast'},fx:[1,.55,.15],wsc:.85});
@@ -3466,7 +3529,7 @@ const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'T
 // v1.09 LAZY_ART: boss sheets load when first asked for (artImg), not all at startup; the forge waits only for heroes,
 // start() waits behind the forge overlay for the fight's own sheets (artGate), and the rest load in the background in the hub.
 // LAZY_ART=false brings back loading everything up front.
-const ARTIMG={},artImg=k=>{if(!ARTIMG[k]){const id=ART_BOSS[k]?k:k.slice(0,-1),im=new Image();im.src=ART_BOSS[id].file+(id===k?'':'2')+'.png';ARTIMG[k]=im}return ARTIMG[k]};
+const ARTIMG={},artImg=k=>{if(!ARTIMG[k]){const id=ART_BOSS[k]?k:k.slice(0,-1);if(ART_BOSS[id].w3d)return ARTIMG[k]=w3dBake(id!==k);const im=new Image();im.src=ART_BOSS[id].file+(id===k?'':'2')+'.png';ARTIMG[k]=im}return ARTIMG[k]};
 if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(id+'2')}
 const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2'))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
