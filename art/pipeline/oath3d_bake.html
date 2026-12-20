@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Oath 3D bake</title>
+<!-- v1.23: exports the Oath Unbroken (Alonzo's Meshy model, art/models/oath-*.fbx, Mixamo-named rig) for the game's live 3D draw
+     into game/oath3d.json, same binary layout as warden3d.json (see warden3d_bake.html B.exportLive). Run art/pipeline/bake_server.py,
+     open http://127.0.0.1:8769/art/pipeline/oath3d_bake.html, wait for "ready", then call B.exportLive() in the console.
+     Fixes on the way: Meshy's auto-rig spread the sword over the thumb, hand, right leg and toes, so the blade bent between hand and
+     foot ("the sword is floppy af"); every sword vertex is rebound to RightHand alone. The model is untextured, so it is coloured by
+     region here: black iron, gold crown and trim, black cape with a gold hem, dark blade with a gold guard. Two gold eye lights are
+     added on the Head bone. -->
+<style>body{margin:0;background:#2a2a33;color:#ddd;font:12px monospace}#ui{padding:6px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.149.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.149.0/examples/jsm/"}}</script>
+</head><body><div id="ui"><span id="o">loading…</span></div>
+<script type="module">
+import * as THREE from 'three';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const o=document.getElementById('o');
+// clip files: key -> file (each FBX carries the same rig and one clip)
+// (oath-idle.fbx holds the fall and oath-death.fbx the idle: the two were saved under each other's names)
+const FILES={idle:'oath-death',walk:'oath-walk',over:'oath-overhead',spin:'oath-spin',block:'oath-block',death:'oath-idle'};
+const HGT=5.0;
+const COL={iron:[.16,.15,.17],ironL:[.26,.24,.26],gold:[.78,.6,.26],goldD:[.52,.38,.16],cloth:[.09,.08,.1],blade:[.3,.29,.32]};
+const B=window.B={THREE};
+const ld=f=>new Promise((res,rej)=>new FBXLoader().load('../models/'+f+'.fbx',res,null,rej));
+(async()=>{
+ const objs={};for(const k in FILES)objs[k]=await ld(FILES[k]);
+ const m=objs.idle;const mesh=[];m.traverse(c=>{if(c.isSkinnedMesh)mesh.push(c)});const sk=mesh[0];
+ m.updateMatrixWorld(true);
+ const g=sk.geometry,P=g.attributes.position,v=new THREE.Vector3(),box=new THREE.Box3();
+ for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(sk.matrixWorld);box.expandByPoint(v)}
+ const s=HGT/(box.max.y-box.min.y);m.scale.multiplyScalar(s);m.updateMatrixWorld(true);
+ box.makeEmpty();const W=[];for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(sk.matrixWorld);box.expandByPoint(v);W.push(v.clone())}
+ const ct=box.getCenter(new THREE.Vector3());m.position.x-=ct.x;m.position.z-=ct.z;m.position.y-=box.min.y;m.updateMatrixWorld(true);
+ W.forEach(p=>{p.x-=ct.x;p.z-=ct.z;p.y-=box.min.y});const sz=box.getSize(new THREE.Vector3());
+ const bones=sk.skeleton.bones,bn=bones.map(b=>b.name.replace('mixamorig','')),SI=g.attributes.skinIndex,SW=g.attributes.skinWeight;
+ Object.assign(B,{m,sk,W,sz,bn,objs});
+ // the sword (and the gauntlet gripping it): a column in front of his right side, picked in rest pose (x<-.5 is his right, +z is front)
+ const isS=p=>p.x<-.5&&((p.z>.68&&p.y>.3)||(p.z>.74&&p.y<=.3)||(p.y>2.3&&p.y<3.1&&p.z>.3)),hi=bn.indexOf('RightHand');
+ const sword=new Uint8Array(P.count);let ns=0;for(let i=0;i<P.count;i++)if(isS(W[i])){sword[i]=1;ns++;SI.array[i*4]=hi;SW.array[i*4]=1;for(let j=1;j<4;j++){SI.array[i*4+j]=0;SW.array[i*4+j]=0}}
+ SI.needsUpdate=SW.needsUpdate=true;
+ // region colours
+ const zs=W.map(p=>p.z).sort((a,b)=>a-b),zb=zs[Math.floor(zs.length*.12)],C=new Float32Array(P.count*3),cnt={};
+ for(let i=0;i<P.count;i++){const p=W[i];let c=COL.iron,k='iron';
+  if(sword[i]){if(p.y>3.1||(p.y>2.33&&p.y<2.52)){c=COL.gold;k='gold'}else if(p.y>=2.52&&p.z<.68){c=COL.iron;k='iron'}else if(p.y>=2.52){c=COL.goldD;k='gold'}else{c=COL.blade;k='blade'}}
+  else if(p.y>4.32){c=COL.gold;k='crown'}
+  else if(p.z<zb&&p.y<3.9){if(p.y<.45){c=COL.goldD;k='hem'}else{c=COL.cloth;k='cape'}}
+  else if(p.y>.5&&p.y<4.2&&(p.y%.46)<.022){c=COL.goldD;k='trim'}
+  else if((i*7919)%11<2){c=COL.ironL;k='ironL'}
+  cnt[k]=(cnt[k]||0)+1;C[i*3]=c[0];C[i*3+1]=c[1];C[i*3+2]=c[2]}
+ g.setAttribute('color',new THREE.BufferAttribute(C,3));sk.material=new THREE.MeshLambertMaterial({vertexColors:true});
+ // gold eyes on the Head bone, at the visor's front surface
+ const hd=bones[bn.indexOf('Head')],hw=hd.getWorldPosition(new THREE.Vector3());let eyY=0,eyZ=-9,nh=0;
+ for(let i=0;i<P.count;i++){const p=W[i];if(Math.abs(p.x)<.12&&p.y>hw.y-.05&&p.y<hw.y+.35&&!sword[i]){if(p.z>eyZ){eyZ=p.z;eyY=p.y}nh++}}
+ const eyes=new THREE.Group(),em=new THREE.MeshBasicMaterial({color:0xffd36a});
+ for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),em);e.position.set(sx*.075,0,0);e.scale.set(1.6,.7,.6);eyes.add(e)}
+ m.add(eyes);eyes.position.set(0,hw.y+.16,eyZ-.02);m.updateMatrixWorld(true);hd.attach(eyes);
+ // rest snapshot for the export (before any clip moves the bones)
+ m.updateMatrixWorld(true);const SB=bones,REST={W:SB.map(b=>b.matrixWorld.clone()),L:SB.map(b=>({p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()})),V:[]};
+ {const t=new THREE.Vector3();for(let i=0;i<P.count;i++){t.fromBufferAttribute(P,i);sk.boneTransform(i,t);t.applyMatrix4(sk.matrixWorld);REST.V.push(t.clone())}}
+ // clips: one per file, renamed to its key; hips kept in place (no root drift) and each clip turned to face forward
+ // (oath-overhead.fbx names its bones without the mixamorig prefix: its tracks are renamed to match)
+ const clips={},bset=new Set(bones.map(b=>b.name));for(const k in objs){const a=objs[k].animations[0];a.name=k;clips[k]=a;
+  a.tracks.forEach(t=>{const [nm,pr]=t.name.split('.');if(!bset.has(nm)&&bset.has('mixamorig'+nm))t.name='mixamorig'+nm+'.'+pr});
+  a.tracks=a.tracks.filter(t=>bset.has(t.name.split('.')[0]));
+  // the same file was exported Y-up while the others are Z-up (it laid him on his back): turn its hips track +90 degrees about X
+  if(k==='over'){const Cq=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2),q=new THREE.Quaternion(),vv=new THREE.Vector3();
+   a.tracks.forEach(t=>{if(/Hips\.quaternion$/.test(t.name))for(let i=0;i<t.values.length;i+=4){q.fromArray(t.values,i).premultiply(Cq);q.toArray(t.values,i)}
+    if(/Hips\.position$/.test(t.name))for(let i=0;i<t.values.length;i+=3){vv.fromArray(t.values,i).applyQuaternion(Cq);vv.toArray(t.values,i)}})}
+  a.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const x0=t.values[0],z0=t.values[2];for(let i=0;i<t.values.length;i+=3){t.values[i]=x0;t.values[i+2]=z0}}})}
+ const mixer=new THREE.AnimationMixer(m),hips=bones.find(b=>/Hips$/.test(b.name)),yawOf=()=>{m.updateMatrixWorld(true);const q=new THREE.Quaternion();hips.getWorldQuaternion(q);const f=new THREE.Vector3(0,0,1).applyQuaternion(q);return Math.atan2(f.x,f.z)};mixer.stopAllAction();m.updateMatrixWorld(true);const y0=yawOf();
+ for(const k in clips){const a=clips[k];mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:y0-yawOf()}}mixer.stopAllAction();
+ Object.assign(B,{rest:REST,C,eyes,clips,mixer,hips,sword,info:{ns,cnt,eye:[eyY,eyZ,nh],yaw:Object.fromEntries(Object.entries(clips).map(([k,a])=>[k,+a.userData.yaw.toFixed(2)]))}});
+ // a hand-height trace through a clip, to time its apex and impact: [fraction, hand y, hand forward z]
+ B.trace=(k,n=24)=>{const a=clips[k],h=bones[hi],v=new THREE.Vector3(),r=[];for(let i=0;i<=n;i++){mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(a.duration*i/n);m.rotation.y=a.userData.yaw;m.updateMatrixWorld(true);h.getWorldPosition(v);r.push([+(i/n).toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)])}m.rotation.y=0;mixer.stopAllAction();return r};
+ o.textContent='ready '+JSON.stringify(B.info);
+})().catch(e=>{o.textContent='ERR '+e;console.error(e)});
+// export: same layout as warden3d_bake.html's exportLive, with H.eyes in place of the core and bell
+B.exportLive=async()=>{const RS=B.rest,sk=B.sk,g=sk.geometry,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,C=B.C,bones=sk.skeleton.bones,nb=bones.length,mixer=B.mixer,hips=B.hips;
+ const map=new Map(),pos=[],col=[],si=[],sw=[],idx=[];
+ for(let i=0;i<RS.V.length;i++){const p=RS.V[i],k=[p.x,p.y,p.z].map(x=>Math.round(x*2e4)).join(',')+'|'+[0,1,2,3].map(j=>SI.array[i*4+j]).join(',');let n=map.get(k);
+  if(n==null){n=pos.length/3;map.set(k,n);pos.push(p.x,p.y,p.z);col.push(Math.round(C[i*3]*255),Math.round(C[i*3+1]*255),Math.round(C[i*3+2]*255),255);
+   let w=[0,1,2,3].map(j=>SW.array[i*4+j]),s=w.reduce((a,b)=>a+b,0)||1;w=w.map(x=>Math.round(x/s*255));w[0]+=255-w.reduce((a,b)=>a+b,0);
+   for(let j=0;j<4;j++){si.push(SI.array[i*4+j]);sw.push(w[j])}}idx.push(n)}
+ const nv=pos.length/3,ni=idx.length,big=nv>65535,bi=b=>bones.indexOf(b);
+ const H={nv,ni,big,h:HGT,rootM:hips.parent.matrixWorld.toArray(),
+  bones:bones.map((b,i)=>({n:b.name.replace('mixamorig',''),p:bi(b.parent),lp:RS.L[i].p.toArray(),lq:RS.L[i].q.toArray(),ls:RS.L[i].s.toArray()})),
+  inv:RS.W.map(m=>m.clone().invert().toArray()),hip:bi(hips),clips:[]};
+ const e=B.eyes;H.eyes={b:bi(e.parent),p:e.position.toArray(),q:e.quaternion.toArray(),s:e.scale.toArray()};
+ const anim=[];for(const cn of Object.keys(FILES)){const c=B.clips[cn],nf=Math.max(2,Math.round(c.duration*30)+1),Q=new Int16Array(nf*nb*4),HP=new Float32Array(nf*3);
+  mixer.stopAllAction();mixer.clipAction(c).play();
+  for(let f=0;f<nf;f++){mixer.setTime(Math.min(c.duration,f/30));for(let b=0;b<nb;b++){const q=bones[b].quaternion;Q.set([q.x,q.y,q.z,q.w].map(x=>Math.round(x*32767)),(f*nb+b)*4)}HP.set(hips.position.toArray(),f*3)}
+  H.clips.push({n:cn,d:c.duration,nf,yaw:c.userData.yaw});anim.push(Q,HP)}
+ mixer.stopAllAction();
+ const hj=new TextEncoder().encode(JSON.stringify(H)),al=x=>(x+3)&~3;
+ const parts=[new Float32Array(pos),new Uint8Array(col),new Uint8Array(si),new Uint8Array(sw),big?new Uint32Array(idx):new Uint16Array(idx),...anim];
+ let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);
+ const buf=new ArrayBuffer(len),dv=new DataView(buf),u8=new Uint8Array(buf);dv.setUint32(0,hj.length,true);u8.set(hj,4);let o2=al(4+hj.length);
+ for(const a of parts){o2=al(o2);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o2);o2+=a.byteLength}
+ let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+ const res=await fetch('/save?name=oath3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return {nv,ni,bytes:len,status:res.status}};
+</script></body></html>
