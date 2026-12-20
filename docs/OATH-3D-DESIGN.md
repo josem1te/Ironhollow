@@ -7,6 +7,8 @@ Alonzo chose **art/reference/voxel/vael-voxel-concept.webp** as the Oath's desig
 
 **Gold versions (2026-12-20):** `oath-gold-front-concept.webp` (smooth render, hands resting on the planted sword) and `oath-gold-back-concept.webp` (voxel, sword held at his right side) are the colour and detail target. The front pose can't be rigged as it is (the planted sword joins his hands and legs into one shape), so the Meshy source needs the back view's sword pose seen from the front.
 
+**Meshy source (2026-12-20):** `oath-3d-model-source.webp`: front view, sword in his right hand point down and clear of his leg, arms off the body, feet apart. Use this one for image-to-3D.
+
 ## Who he is (from the lore bible and `STORY`)
 **The Oath Unbroken / What Vael Swore · Finale.** Not a person: the vow Vael made to the King, given a body. He fights like a knight because Vael does. Dying line: "We meant it. Didn't we?" Fought in the sky arena (v1.16), with the falling floor in phase 2 (v1.17).
 
