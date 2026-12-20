@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.22b - 2026-12-20 - The Warden's attacks follow through
+- From Alonzo's phone recording: "the attacks don't feel followed through". Cause: the slam and swipe deal damage the instant the wind-up ends and go straight to recovery (no act state), so the old mapping held the raised pose and then cut to after the impact; the downswing never played, and recovery was cut off when he walked again.
+- Measured each clip's hand path: Attack peaks at .325 and hits the floor at .40, Axe_Spin_Attack peaks at .27 and sweeps through by .37, Chest_Pound_Taunt reaches out at .42.
+- `W3R` is now [clip, start, apex, impact, end, D]: the wind-up rises to the apex, the last D seconds swing (accelerating) to the impact frame exactly as the wind-up ends, then the follow-through plays at 1.25x clip speed (`W3F`) even after recovery ends; it yields to a new wind-up, a stagger, death, or walking off after .35 s. Blending out of an attack takes .22 s. The death fall now lowers him to the floor (the clip keeps the hips at standing height).
+- Tested: simulated wind-ups land on the impact frame (slam .40, swipe .37); slam and swipe seen in a fight at 844x390 and 390x844; no errors. Not seen on a phone.
+
 ## v1.22 - 2026-12-20 - The Warden is drawn as real 3D
 - Alonzo found the baked Warden "2D af" and chose real 3D. `exportLive` in `art/pipeline/warden3d_bake.html` writes `game/warden3d.json` (575 KB): the mesh merged to 10.6k vertices in its rest pose with the region colours, the 44-bone skeleton, the eclipse core and bell placements, and the seven used clips sampled at 30 fps.
 - In game (`W3L`): `w3lLoad` reads it (the forge overlay waits for it through `artReady`), `w3lBuild` makes a skinned mesh with an inverted-hull outline in the fight scene, so he goes through the pixel pass, is lit by the arena, casts a shadow and turns freely. `w3lPick` maps each sprite row and the boss's state (wind-up progress, act, recovery, walk phase, death time) to a clip and time; `w3lApply` samples it and blends clip changes over .14 s. His sprite still runs (camera framing, hero silhouette) with its material hidden. Hit flash, stun and burn tints go to the emissive; phase 2 turns the core red and adds a red pulse. Also drawn in the Cast lineup (turns all eight ways).
