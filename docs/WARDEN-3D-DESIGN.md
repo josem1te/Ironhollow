@@ -3,7 +3,7 @@
 For the 3D-baked boss pipeline (v1.19). The code-built block golem is a stand-in; this is the character a real model should be.
 
 ## Decision (2026-12-20)
-Alonzo chose **art/reference/voxel/warden-3d-model-source.webp** as the Warden's design and the source for image-to-3D. `warden-voxel-concept.webp` is a style target only (it reads as a different, Vael-like knight). The other voxel concepts in `art/reference/voxel/` are style targets for the cast; the Demon King one is a candidate to replace the placeholder Demon King. Alonzo's prompt for the proof is `docs/40-voxel-style-warden-proof.md` (stop if no GLB).
+Alonzo chose **art/reference/voxel/warden-3d-model-source.webp** as the Warden's design and the source for image-to-3D. `warden-voxel-concept.webp` is a style target only (it reads as a different, Vael-like knight). The other voxel concepts in `art/reference/voxel/` are style targets for the cast; the Demon King one is a candidate to replace the placeholder Demon King. Alonzo's prompt for the proof is `docs/40-voxel-style-warden-proof.md` (stop if no GLB). Back view: `warden-3d-model-back.webp` (bell, stone arm on the same side). PNG copies of both for Meshy sit beside them. Alonzo's pipeline notes (Meshy first for licence, GLB + FBX, rig checks): `docs/warden-3d-pipeline-catch.md`. Meshy free output is CC BY 4.0, so the game's credits must name Meshy if it ships.
 
 ## Who he is (from the lore bible)
 Once the **High Warden of the Order**: the knight-lord who commanded the cathedral's guard. When the eclipse came he **set himself in the cathedral's stone** to guard the bell tower forever. Now he no longer remembers why. He is a **fallen lord turned half into his own cathedral**: still a knight underneath, but stone has grown over him.
