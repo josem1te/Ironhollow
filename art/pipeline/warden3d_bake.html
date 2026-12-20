@@ -99,7 +99,7 @@ document.getElementById('bake').onclick=async()=>{o.textContent='baking…';cons
  o.textContent=(await save(a,'warden3d.png'))+' / '+(await save(b,'warden3d2.png'))};
 window.B.bake=()=>document.getElementById('bake').onclick();
 // v1.22 live 3D: export the model (rest-pose world positions, merged, region colours), the skeleton and the used clips
-// sampled at 30 fps into game/warden3d.bin. Layout: uint32 header length, header JSON, then (4-byte aligned) positions f32 nv*3,
+// sampled at 30 fps into game/warden3d.json ({v:1,b64}: the binary base64-encoded, since the artifact host serves no .bin). Layout: uint32 header length, header JSON, then (4-byte aligned) positions f32 nv*3,
 // colours u8 nv*4, skin index u8 nv*4, skin weight u8 nv*4, index u16/u32 ni, per clip: quats i16 nf*nb*4, hips position f32 nf*3.
 const LIVECLIPS=['Combat_Stance','Walking','Attack','Axe_Spin_Attack','Running','Chest_Pound_Taunt','falling_down'];
 window.B.exportLive=async()=>{const RS=window.B.rest,sk=window.B.sk,g=sk.geometry,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,C=window.B.C,bones=sk.skeleton.bones,nb=bones.length;
@@ -124,5 +124,5 @@ window.B.exportLive=async()=>{const RS=window.B.rest,sk=window.B.sk,g=sk.geometr
  let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);
  const buf=new ArrayBuffer(len),dv=new DataView(buf),u8=new Uint8Array(buf);dv.setUint32(0,hj.length,true);u8.set(hj,4);let o=al(4+hj.length);
  for(const a of parts){o=al(o);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o);o+=a.byteLength}
- const res=await fetch('/save?name=warden3d.bin',{method:'POST',body:buf});return {nv,ni,bytes:len,status:res.status}};
+ let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));const res=await fetch('/save?name=warden3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return {nv,ni,bytes:len,status:res.status}};
 </script></body></html>

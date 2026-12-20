@@ -2,7 +2,7 @@
 
 Usage (from the repo root):  python art/pipeline/bake_server.py
 Then open http://127.0.0.1:8769/art/pipeline/warden3d_bake.html and press Bake.
-POST /save?name=<file>.png|.bin writes the body into game/<file>.png (letters, digits, - and _ only).
+POST /save?name=<file>.png|.json writes the body into game/<file>.png (letters, digits, - and _ only).
 """
 import http.server, os, re, sys, urllib.parse
 
@@ -18,7 +18,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
         name = (q.get('name') or [''])[0]
-        if u.path != '/save' or not re.fullmatch(r'[\w\-]+\.(png|bin)', name):
+        if u.path != '/save' or not re.fullmatch(r'[\w\-]+\.(png|json)', name):
             self.send_error(400, 'bad save')
             return
         n = int(self.headers.get('Content-Length', 0))

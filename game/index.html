@@ -3466,13 +3466,13 @@ const W3M=(()=>{const rows={};let n=0;for(const [v] of W3D.views)for(const [r,c]
 // art/pipeline/warden3d_bake.html (game/warden3d.png, warden3d2.png; same rows and views as W3M, 1x frames). false = the code golem.
 const W3D_MODEL=true,W3MM=Object.assign({},W3M,{FW:W3D.px,FH:W3D.ph,ax:W3D.px/2,ay:W3D.feet,wsc:2.5,file:'warden3d',w3d:0,sfStep:1});
 const w3dMeta=()=>W3D_MODEL?W3MM:W3M;
-function w3lLoad(){if(W3L.st)return;W3L.st=1;fetch('warden3d.bin').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(buf=>{
+function w3lLoad(){if(W3L.st)return;W3L.st=1;fetch('warden3d.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const s=atob(j.b64),buf=new ArrayBuffer(s.length),u8=new Uint8Array(buf);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);
  const dv=new DataView(buf),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),al=x=>(x+3)&~3;let o=al(4+hl);
  const take=(T,n)=>{o=al(o);const a=new T(buf,o,n);o+=n*T.BYTES_PER_ELEMENT;return a},nv=H.nv,nb=H.bones.length;
  const D={H,pos:take(Float32Array,nv*3),col:take(Uint8Array,nv*4),si:take(Uint8Array,nv*4),sw:take(Uint8Array,nv*4),idx:take(H.big?Uint32Array:Uint16Array,H.ni),Q:[],HP:[],ci:{}};
  W3L.dur={};H.clips.forEach((c,i)=>{const q=take(Int16Array,c.nf*nb*4),F=new Float32Array(q.length);for(let k=0;k<q.length;k+=4){let x=q[k],y=q[k+1],z=q[k+2],w=q[k+3];const l=Math.hypot(x,y,z,w)||1;F[k]=x/l;F[k+1]=y/l;F[k+2]=z/l;F[k+3]=w/l}
   D.Q.push(F);D.HP.push(Float32Array.from(take(Float32Array,c.nf*3)));D.ci[c.n]=i;W3L.dur[c.n]=c.d});
- W3L.data=D;w3lBuild();W3L.ready=true}).catch(e=>{console.warn('warden3d.bin',e);W3L.on=false;W3L.ready=true})}
+ W3L.data=D;w3lBuild();W3L.ready=true}).catch(e=>{console.warn('warden3d.json',e);W3L.on=false;W3L.ready=true})}
 function w3lBuild(){const D=W3L.data,H=D.H,nv=H.nv,nb=H.bones.length,g=new THREE.BufferGeometry(),c3=new Uint8Array(nv*3);for(let i=0;i<nv;i++)for(let k=0;k<3;k++)c3[i*3+k]=Math.min(255,D.col[i*4+k]*W3L.lit)
  g.setAttribute('position',new THREE.BufferAttribute(D.pos,3));g.setAttribute('color',new THREE.BufferAttribute(c3,3,true));g.setAttribute('skinIndex',new THREE.BufferAttribute(D.si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(D.sw,4,true));
  g.setIndex(new THREE.BufferAttribute(D.idx,1));g.computeVertexNormals();
@@ -3627,7 +3627,7 @@ const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'T
 // LAZY_ART=false brings back loading everything up front.
 const ARTIMG={},artImg=k=>{if(!ARTIMG[k]){const id=ART_BOSS[k]?k:k.slice(0,-1);if(ART_BOSS[id].w3d)return ARTIMG[k]=w3dBake(id!==k);const im=new Image();im.src=ART_BOSS[id].file+(id===k?'':'2')+'.png';ARTIMG[k]=im}return ARTIMG[k]};
 if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(id+'2')}
-// v1.22 live 3D Warden (Alonzo chose real 3D over baked sprites): game/warden3d.bin (written by art/pipeline/warden3d_bake.html,
+// v1.22 live 3D Warden (Alonzo chose real 3D over baked sprites): game/warden3d.json (binary as base64; written by art/pipeline/warden3d_bake.html,
 // exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
 // the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
 // its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
