@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-20 - v1.22d confirmed on phone
+- Alonzo: the Warden's intro "Looks right".
+
 ## v1.22d - 2026-12-20 - The Warden's intro shows all of him
 - Alonzo: "Fix the intro close-up". Cause: the intro camera sizes its shot by `B.r` for a sprite about 3 units tall; the 3D Warden's crown is about 5.8 units up, so the shot cropped his head and showed mostly his legs, low on the screen behind the title card.
 - `w3lDraw` measures his crown height each frame (`W3L.ih`, per unit of scale). `w3lIntroZ` scales the intro shot by it (`W3L.iref` 4.2, `W3L.ip` 1.55 more pull-back in portrait) and the camera aims lower (`W3L.iy` .45), so he stands in the upper half above the title. `W3L.icam=false` brings back the v1.22c intro. Other bosses are unchanged.
