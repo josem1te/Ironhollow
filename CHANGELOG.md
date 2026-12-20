@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## v1.22c - 2026-12-20 - The camera keeps the Warden in frame
+- Alonzo: "fix the camera cutting him off". Cause: `camFit` only framed the boss sprite's centre line (head and feet), not the live 3D model, and its bottom limit (`CAMF.bot` -.86) lets points sit under the touch buttons. With the Warden between the camera and the hero his body filled the bottom of the screen behind the buttons.
+- `w3lFitPts` adds the model's crown, shoulders, hips and feet (bone positions) to the points `camFit` frames (`W3L.cam`).
+- `CAMF.bb` keeps boss points above `bbP` -.48 (portrait) / `bbL` -.72 (landscape) in screen space; below that the camera tilts up and pulls back as it already does for the top. The hero can still go down to `CAMF.bot`. `CAMF.bb=false` and `W3L.cam=false` bring back v1.22b framing. Applies to every boss.
+- Tested: Warden pinned between camera and hero at 390x844 (pulls back to about 35% zoom, feet above Kick/Parry) and 844x390; boss far away unchanged; no errors. Not seen on a phone.
+
 ## v1.22b - 2026-12-20 - The Warden's attacks follow through
 - From Alonzo's phone recording: "the attacks don't feel followed through". Cause: the slam and swipe deal damage the instant the wind-up ends and go straight to recovery (no act state), so the old mapping held the raised pose and then cut to after the impact; the downswing never played, and recovery was cut off when he walked again.
 - Measured each clip's hand path: Attack peaks at .325 and hits the floor at .40, Axe_Spin_Attack peaks at .27 and sweeps through by .37, Chest_Pound_Taunt reaches out at .42.

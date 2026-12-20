@@ -3488,7 +3488,7 @@ function w3lBuild(){const D=W3L.data,H=D.H,nv=H.nv,nb=H.bones.length,g=new THREE
  const core=new THREE.Group(),disc=new THREE.Mesh(new THREE.CylinderGeometry(rr*.85,rr*.85,rr*.15,16),new THREE.MeshBasicMaterial({color:0x07060a}));disc.rotation.x=PI/2;core.add(disc);
  const ring=new THREE.MeshBasicMaterial({color:0xffa24a});core.add(new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ring));part(core,H.core);
  const bell=new THREE.Group();bell.add(new THREE.Mesh(new THREE.CylinderGeometry(rr*.4,rr*.85,rr*1.3,8),new THREE.MeshLambertMaterial({color:0x8c6a36})));part(bell,H.bell);
- pg.visible=false;S.add(pg);Object.assign(W3L,{g:pg,mat,om,ring,bones,hip:bones[H.hip],tq:new Float32Array(nb*4),now:new Float32Array(nb*4),from:new Float32Array(nb*4),nh:new Float32Array(3),fh:new Float32Array(3)})}
+ pg.visible=false;S.add(pg);Object.assign(W3L,{g:pg,mat,om,ring,bones,hip:bones[H.hip],fit:bones.filter(b=>/^(HeadTop_End|LeftArm|RightArm|Hips|LeftFoot|RightFoot)$/.test(b.name)),tq:new Float32Array(nb*4),now:new Float32Array(nb*4),from:new Float32Array(nb*4),nh:new Float32Array(3),fh:new Float32Array(3)})}
 const w3lLive=()=>W3L.on&&W3D.on&&W3D_MODEL&&W3L.ready&&!!W3L.g;
 // v1.22b follow-through (Alonzo's phone video: "the attacks don't feel followed through"). The slam and swipe deal their damage the
 // instant the wind-up ends and go straight to recovery, so each move is timed to that moment: [clip, start, apex, impact, end, D] as
@@ -3636,7 +3636,7 @@ if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(i
 // exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
 // the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
 // its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
-const W3L={on:true,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
+const W3L={on:true,cam:true,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
 function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
@@ -5591,15 +5591,21 @@ function animModels(dt,tt){
 const camT=new THREE.Vector3(),tmp=new THREE.Vector3();
 // fight framing (v0.21): aim between hero and boss, and pull back (eased, capped) until the boss's head clears the HUD
 // and both stay inside the screen. Beyond the cap, an edge arrow points at the boss. NDC limits: top leaves room for the boss bar.
-const CAMF={w:.3,top:.6,topL:.68,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5},_pv=new THREE.Vector3();
+const CAMF={w:.3,top:.6,topL:.68,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5,bb:true,bbP:-.48,bbL:-.72},_pv=new THREE.Vector3();
 function curBossSpr(){if(GKV&&GKV.sp.visible)return GKV;if(BCUR&&BCUR.sp.visible)return BCUR;for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
 function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
+// v1.22c (Alonzo: "fix the camera cutting him off"): the live 3D Warden is wider than his sprite's centre line and reaches toward
+// the camera, so camFit also frames his crown, shoulders, hips and feet (last frame's bone positions). W3L.cam=false: v1.22 framing.
+// CAMF.bb (v1.22c): boss points must stay above bbP (portrait) / bbL (landscape) in screen space, clear of the touch buttons;
+// below it the camera slides up and zooms out. The hero may still go down to CAMF.bot. bb:false = v1.22 framing.
+function w3lFitPts(pts){if(!W3L.cam||!w3lLive()||!W3L.g.visible||!W3L.fit)return;const s=W3L.g.scale.x;for(const b of W3L.fit){b.getWorldPosition(_pv);pts.push([_pv.x,_pv.y+(/HeadTop/.test(b.name)?.5*s:0),_pv.z])}}
 function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr(),TOP=camTop();let t=G.czT||0;
- const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];
- let out=false,tight=false,hi=-9,lo=9;for(const q of pts){const v=_pv.set(q[0],q[1],q[2]).project(cam);if(q===pts[0])G.headY=v.z>1?9:v.y;if(v.z>1){out=true;continue}hi=Math.max(hi,v.y);lo=Math.min(lo,v.y);
+ const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];w3lFitPts(pts);
+ let out=false,tight=false,hi=-9,lo=9,lowB=false;const bbl=por?CAMF.bbP:CAMF.bbL;for(let i=0;i<pts.length;i++){const q=pts[i],v=_pv.set(q[0],q[1],q[2]).project(cam);if(i===0)G.headY=v.z>1?9:v.y;if(v.z>1){out=true;continue}hi=Math.max(hi,v.y);lo=Math.min(lo,v.y);
+  if(CAMF.bb&&(i<2||i>3)){if(v.y<bbl){out=true;lowB=true}else if(v.y<bbl+.1)tight=true}
   if(v.y>TOP||v.y<CAMF.bot||Math.abs(v.x)>CAMF.side)out=true;if(v.y>TOP-.15||v.y<CAMF.bot+.1||Math.abs(v.x)>CAMF.side-.12)tight=true}
  // tilt first: if only the top is crowded and there's room at the bottom, aim higher (scene slides down) instead of zooming out
- const room=lo-CAMF.bot;let c=G.cyT||0;if(hi>TOP&&room>.08)c+=CAMF.tilt*dt;else if(room<.03)c-=CAMF.tilt*dt;else if(hi<TOP-.2)c-=CAMF.tilt*.3*dt;G.cyT=Math.max(0,Math.min(CAMF.tiltMax,c));
+ const room=lowB?0:lo-CAMF.bot;let c=G.cyT||0;if(hi>TOP&&room>.08)c+=CAMF.tilt*dt;else if(room<.03)c-=CAMF.tilt*dt;else if(hi<TOP-.2)c-=CAMF.tilt*.3*dt;G.cyT=Math.max(0,Math.min(CAMF.tiltMax,c));
  if(out&&(room<=.08||G.cyT>=CAMF.tiltMax-.01))t+=CAMF.grow*dt;else if(!tight)t-=CAMF.shrink*dt;G.czT=Math.max(0,Math.min(mx,t));return G.czT}
 // off-screen pointer: when the boss is fully out of view, an arrow at the screen edge points toward it
 function bossArrow(){const el=$('barrow');
