@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-19 — v1.17 the finale's floor falls away (tag pre-sky-fall)
+- A gameplay change Alonzo asked for ("Build it", the gentle version Claude recommended).
+- When the Oath enters phase 2, the three side platforms and their bridges show pale cracks, shake, rumble and shed dust for 3 s (SKYF.warn), with the toast "The floor is breaking away. Get to the middle!". Then they break off and fall into the clouds, and the layout shrinks to the main floor. The main floor never breaks.
+- A hero caught off the main floor takes the usual fall (FALL_SOFT, 30%) and lands back on the main floor; if the Oath is out there it is moved onto the main floor.
+- The side platforms, bridges, stumps, braziers and the side pit are now built in their own groups in uildSky. setArena calls L.reset, so every attempt starts whole.
+- SKY_FALL=false turns it off.
+- Checked in the browser at 844x390 and 390x844: the warning, the fall, a hero caught on a side platform (lost 30% and landed on the main floor), and the floor whole again on retry. No errors. Not seen on a phone.
 ## 2026-12-19 — v1.16 the finale's sky arena (tag pre-sky-arena)
 - Alonzo sent a reel of a floating-ruin arena ("I like the in the sky arena vibe") and said "Build it" to Claude's proposal. Only the idea is taken (fan art of another game's boss fight: no golden door, carved circle or orange look).
 - The Oath is now fought in ARENAS[6] (uildSky): the Eclipse Cathedral's broken nave torn loose above a cloud sea during the eclipse. Same layout copied from the cathedral (floor, pits, bridges, colliders), so the fight is unchanged.

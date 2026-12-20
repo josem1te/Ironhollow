@@ -1325,12 +1325,17 @@ function buildStormGothic(g,ai,L){
 // standing on its own rock across the gap. ARENAS[6], built on a copy of the cathedral's layout (same floor, pits, bridges): rendering only.
 // Rubble drifts up past the rim, ruin islands bob in the distance, bells sway in the far arches, and when the Oath falls the eclipse slides away
 // and dawn breaks over the clouds. arI() picks it for FOE.k==='fin'; false = the finale stays in the cathedral.
+// v1.17 SKY_FALL (a gameplay change Alonzo asked for): when the Oath enters phase 2, the three side platforms and their bridges crack (SKYF.warn s of
+// pale cracks, dust and rumbling), then break off and fall into the clouds; the main floor never breaks. Anyone caught off it takes the usual
+// fall (FALL_SOFT) and lands back on the main floor. setArena calls L.reset, so every attempt starts whole. false = the floor never falls.
+const SKY_FALL=true,SKYF={warn:3};
 const SKY_ON=true;function arI(){return SKY_ON&&ARENAS[6]&&typeof FOE!=='undefined'&&FOE&&FOE.k==='fin'?6:sel.b}
 function buildSky(g,ai,L){
- platform(g,{side:0x3a383c,under:0x262228,f:[0x464446,0x464446,0x464446],plain:1,notiles:1},L);L.pitMat.color.setHex(0x14121a);// the pits look down through the floor to the cloud sea
- const stone=M(0x6a6664,{roughness:1}),K=gothKit(g,L,7717,{stone,stoneD:M(0x524c4a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ const R0m=L.c[0][2],onM=(x,z)=>Math.hypot(x,z)<R0m,cF=L.c.map(c=>c.slice()),bF=L.b.map(b=>b.slice()),Lm={c:[L.c[0]],b:[],h:L.h.filter(h=>onM(h[0],h[1]))},Lk={c:[L.c[0]],b:L.b,h:L.h};
+ platform(g,{side:0x3a383c,under:0x262228,f:[0x464446,0x464446,0x464446],plain:1,notiles:1},Lm);L.pitMat=Lm.pitMat;L.pitMat.color.setHex(0x14121a);// the side platforms and bridges are built below in their own groups, so they can fall// the pits look down through the floor to the cloud sea
+ const stone=M(0x6a6664,{roughness:1}),K=gothKit(g,Lk,7717,{stone,stoneD:M(0x524c4a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  const LV=liveKit(g,{dc:0x9a9088,p2c:0xff4a3a,dawn:0xffe8c8,dh:9,dy:3,wind:1.8});
- K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x3e3c3e:k<.3?0x52504e:0x4a4848).multiplyScalar(.95+rnd()*.08)},3.75);
+ const fcol=()=>{const k=rnd();return K.C.setHex(k<.1?0x3e3c3e:k<.3?0x52504e:0x4a4848).multiplyScalar(.95+rnd()*.08)};K.floor(fcol,3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2e2a28}),46);
  // the eclipse sigil, carved dark: a black sun in a ring with twelve short rays (grooves only: nothing bright on this floor)
  const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x464446,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
@@ -1344,11 +1349,52 @@ function buildSky(g,ai,L){
   mesh(new THREE.CylinderGeometry(.05,.05,1.6,5),chainM,0,-.8,0,pv);const b=mesh(bellG,bronze,0,-1.6,0,pv);b.castShadow=true;LV.swing.push(pv)});
  {const pg=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-2.4);s.lineTo(.2,-1.9);s.lineTo(0,-2.8);s.lineTo(-.25,-2.1);s.lineTo(-.5,-2.6);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})(),pm=M(0x2a2018,{roughness:1,side:THREE.DoubleSide,emissive:0x0a0602});
   mids.far.forEach(([x,z],k)=>{if(k%2===0)return;const r=Math.hypot(x,z),ix=-x/r,iz=-z/r,b=new THREE.Mesh(pg,pm);b.position.set(x+ix*.5,H-.6,z+iz*.5);b.rotation.order='YXZ';b.rotation.y=Math.atan2(ix,iz);b.scale.set(1,1.3,1);g.add(b);LV.ban.push(b)})}
- K.sideStumps();
- // braziers at the outer edge of each side platform (visual only; never on the walking line)
- const iron=M(0x2a2624,{roughness:.8});L.c.slice(1).forEach(([cx,cz,r])=>{const a=Math.atan2(cz,cx),x=cx+Math.cos(a)*(r-.7),z=cz+Math.sin(a)*(r-.7);
-  mesh(new THREE.CylinderGeometry(.08,.14,1.3,6),iron,x,.65,z,g);mesh(new THREE.CylinderGeometry(.42,.22,.32,8),iron,x,1.42,z,g);
-  const fl=glow(0xffb060,1.5,.85);fl.position.set(x,1.85,z);g.add(fl);LV.br.push({f:fl,s:1.5,o:.85,c:0xffb060})});
+ // the side platforms, each in its own group centred on it (with its bridges, stumps, brazier, pits and the cracks that warn it will fall)
+ const sideM=M(0x3a383c,{roughness:1}),undM=M(0x262228,{roughness:1}),topM=M(0x464446,{roughness:.95,flatShading:false}),iron=M(0x2a2624,{roughness:.8}),slabM=M(0xffffff,{roughness:.95});
+ const crkM=new THREE.MeshBasicMaterial({color:0xd8d0c4,transparent:true,opacity:0,depthWrite:false}),crkG=new THREE.PlaneGeometry(1,1).rotateX(-PI/2),D2=new THREE.Object3D();
+ const SIDE=cF.slice(1).map(([cx,cz,r])=>{const sg=new THREE.Group();sg.position.set(cx,0,cz);g.add(sg);
+  mesh(jitter(new THREE.CylinderGeometry(r,r*.8,5,22,2),.35,99),sideM,0,-2.56,0,sg).receiveShadow=true;
+  const tp=new THREE.Mesh(new THREE.CircleGeometry(r,40).rotateX(-PI/2),topM);tp.position.y=-.08;tp.receiveShadow=true;sg.add(tp);
+  mesh(jitter(new THREE.ConeGeometry(r*.8,7,9,2),.8,99),undM,0,-8,0,sg).rotation.x=PI;
+  const sl=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),slabM,140);sl.count=0;sl.receiveShadow=true;sl.frustumCulled=false;sg.add(sl);
+  const ph=L.h.filter(h=>!onM(h[0],h[1])&&Math.hypot(h[0]-cx,h[1]-cz)<r);
+  for(let x=Math.floor((cx-r)/1.5)*1.5+.75;x<cx+r;x+=1.5)for(let z=Math.floor((cz-r)/1.5)*1.5+.75;z<cz+r;z+=1.5){if(Math.hypot(x-cx,z-cz)>r-1.05||ph.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+.95)||sl.count>=140)continue;
+   D2.position.set(x-cx,-.075+rnd()*.018,z-cz);D2.rotation.set(0,(rnd()-.5)*.05,0);D2.scale.set(1.38,.1,1.38);D2.updateMatrix();sl.setMatrixAt(sl.count,D2.matrix);sl.setColorAt(sl.count,fcol());sl.count++}
+  sl.instanceMatrix.needsUpdate=true;if(sl.instanceColor)sl.instanceColor.needsUpdate=true;
+  for(let i=0;i<3;i++){const a=rnd()*PI*2,h=1+rnd()*2.6;mesh(new THREE.CylinderGeometry(.42,.5,h,7),stone,Math.cos(a)*(r-.8),h/2,Math.sin(a)*(r-.8),sg).castShadow=true}
+  {const a=Math.atan2(cz,cx),x=Math.cos(a)*(r-.7),z=Math.sin(a)*(r-.7);// brazier at the outer edge (visual only; never on the walking line)
+   mesh(new THREE.CylinderGeometry(.08,.14,1.3,6),iron,x,.65,z,sg);mesh(new THREE.CylinderGeometry(.42,.22,.32,8),iron,x,1.42,z,sg);
+   const fl=glow(0xffb060,1.5,.85);fl.position.set(x,1.85,z);sg.add(fl);LV.br.push({f:fl,s:1.5,o:.85,c:0xffb060})}
+  const ck=new THREE.InstancedMesh(crkG,crkM,60);ck.count=0;ck.frustumCulled=false;sg.add(ck);
+  const crack=(x,z,n)=>{let ang=rnd()*PI;for(let k=0;k<n&&ck.count<60;k++){const l=.6+rnd()*1.1;D2.position.set(x-cx,-.012,z-cz);D2.rotation.set(0,ang,0);D2.scale.set(l,1,.07);D2.updateMatrix();ck.setMatrixAt(ck.count++,D2.matrix);x+=Math.cos(ang)*l*.95;z-=Math.sin(ang)*l*.95;ang+=(rnd()-.5)*1.3}};
+  for(let i=0;i<7;i++){const a=rnd()*PI*2,rr=rnd()*(r-1.5);crack(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr,3)}
+  return {g:sg,cx,cz,r,ck,crack,ph,v:0}});
+ const near=(x,z)=>SIDE.reduce((m,s)=>Math.hypot(x-s.cx,z-s.cz)<Math.hypot(x-m.cx,z-m.cz)?s:m,SIDE[0]);
+ bF.forEach(([x1,z1,x2,z2,w])=>{const s=onM(x1,z1)?near(x2,z2):near(x1,z1),len=Math.hypot(x2-x1,z2-z1)+2,ang=-Math.atan2(z2-z1,x2-x1);
+  const bm=new THREE.Mesh(new THREE.BoxGeometry(len,1.4,w),[sideM,sideM,topM,sideM,sideM,sideM]);bm.position.set((x1+x2)/2-s.cx,-.775,(z1+z2)/2-s.cz);bm.rotation.y=ang;bm.receiveShadow=true;bm.castShadow=true;s.g.add(bm);
+  const [mx,mz]=onM(x1,z1)?[x1,z1]:[x2,z2],[ox,oz]=onM(x1,z1)?[x2,z2]:[x1,z1];// the break line where the bridge leaves the main floor, plus cracks along it
+  for(let k=0;k<3;k++){const f=.1+k*.32;s.crack(mx+(ox-mx)*f,mz+(oz-mz)*f,3)}
+  s.ck.instanceMatrix.needsUpdate=true});
+ for(const s of SIDE)s.ck.instanceMatrix.needsUpdate=true;
+ L.h0=L.h.map(h=>h[2]);{let mi=0;L.pm=L.h.map(([x,z,r])=>{if(onM(x,z))return Lm.pm[mi++];const s=near(x,z),pm=new THREE.Mesh(new THREE.CircleGeometry(1,28).rotateX(-PI/2),L.pitMat);pm.scale.set(r,1,r);pm.position.set(x-s.cx,-.015,z-s.cz);s.g.add(pm);
+  for(let i=0;i<11;i++){const a=i/11*PI*2+rnd()*.3,rk=mesh(dod(.2+rnd()*.2),sideM,x-s.cx+Math.cos(a)*(r+.05),-.04,z-s.cz+Math.sin(a)*(r+.05),s.g);rk.scale.y=.6}return pm})}
+ // the fall: 0 whole, 1 warning, 2 falling, 3 gone
+ const FALL={s:0,t:0};
+ L.reset=()=>{FALL.s=0;FALL.t=0;L.c.splice(0,L.c.length,...cF.map(c=>c.slice()));L.b.splice(0,L.b.length,...bF.map(b=>b.slice()));crkM.opacity=0;for(const s of SIDE){s.g.visible=true;s.g.position.set(s.cx,0,s.cz);s.g.rotation.set(0,0,0);s.v=0}};
+ const toMain=(x0,z0,pad)=>{const a=Math.atan2(z0,x0),r=Math.min(Math.hypot(x0,z0),R0m-pad);let x=Math.cos(a)*r,z=Math.sin(a)*r;for(let n=0;n<10&&!onGround(x,z,.8);n++){x*=.82;z*=.82}return [x,z]};
+ const skyFall=(dt,tt)=>{if(!SKY_FALL||!SIDE.length)return;
+  if(FALL.s===0){if(G&&G.run&&B&&B.p2&&!B.dead&&FOE&&FOE.k==='fin'){FALL.s=1;FALL.t=0;sfx('crumble');G.shake=Math.max(G.shake,.3);toast('The floor is breaking away. Get to the middle!',2800)}return}
+  FALL.t+=dt;
+  if(FALL.s===1){const k=Math.min(1,FALL.t/SKYF.warn);crkM.opacity=(.3+.6*k)*(.75+.25*Math.sin(tt*14));
+   for(const s of SIDE)s.g.position.y=Math.sin(tt*38+s.cx)*.035*k;
+   if(Math.random()<dt*7*(.3+k)){const s=SIDE[Math.floor(Math.random()*SIDE.length)],a=Math.random()*PI*2,rr=Math.random()*s.r;burst(s.cx+Math.cos(a)*rr,.3,s.cz+Math.sin(a)*rr,0x9a9088,5,2,.5)}
+   if(Math.random()<dt*1.1)sfx('crumble');
+   if(FALL.t>=SKYF.warn){FALL.s=2;FALL.t=0;L.c.length=1;L.b.length=0;sfx('crumble');sfx('boom');G.shake=Math.max(G.shake,.7);buzz(200);
+    if(P&&!P.dead){if(P.sx==null||!onGround(P.sx,P.sz,.6)){const [x,z]=toMain(P.sx==null?P.pos.x:P.sx,P.sx==null?P.pos.z:P.sz,2.5);P.sx=x;P.sz=z}}// a hero caught out lands back on the main floor
+    if(B&&!B.fly&&!onGround(B.pos.x,B.pos.z,B.r*.45)){const [x,z]=toMain(B.pos.x,B.pos.z,3);B.pos.x=x;B.pos.z=z;burst(x,1,z,0x9a9088,14,3,.5)}}
+   return}
+  if(FALL.s===2){crkM.opacity=Math.max(0,crkM.opacity-dt*.8);for(const s of SIDE){s.v+=dt*9;s.g.position.y-=s.v*dt;s.g.rotation.x+=dt*.22*Math.sign(s.cz||1);s.g.rotation.z-=dt*.22*Math.sign(s.cx||1)}
+   if(FALL.t>4){FALL.s=3;for(const s of SIDE)s.g.visible=false}}};
  // the bell tower across the gap, on its own rock; its great bell hangs in the belfry
  const dark=M(0x26222a,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*46,tz=Math.sin(fa)*46,tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
  mesh(jitter(new THREE.ConeGeometry(9,22,9,3),1.6,99),M(0x2a2428,{roughness:1}),0,-13,0,tw).rotation.x=PI;mesh(new THREE.CylinderGeometry(8.5,9,2,9),dark,0,-1.2,0,tw);
@@ -1376,9 +1422,9 @@ function buildSky(g,ai,L){
   LV.ecl={disc,c1,c2,x:ex,y:ey,z:ez}}
  // rubble drifting up past the rim, out of the clouds and on into the sky
  {const rk=new THREE.InstancedMesh(dod(1),M(0x5a5452,{roughness:1}),44);rk.frustumCulled=false;g.add(rk);LV.rk=rk;LV.rks=[];
-  for(let i=0;i<44;i++){let a,r,x,z,n=0;do{a=rnd()*PI*2;r=R0+2+rnd()*22;x=Math.cos(a)*r;z=Math.sin(a)*r}while(!K.clear(x,z,2.5)&&++n<20);LV.rks.push({x,z,y:-16+rnd()*30,v:.25+rnd()*.5,s:.25+rnd()*.7,rx:rnd()*3,ry:rnd()*3,w:(rnd()-.5)*.8})}}
+  for(let i=0;i<44;i++){let a,r,x,z,n=0;do{a=rnd()*PI*2;r=R0+2+rnd()*22;x=Math.cos(a)*r;z=Math.sin(a)*r}while(!(K.clear(x,z,2.5)&&cF.slice(1).every(([cx,cz,r])=>Math.hypot(x-cx,z-cz)>r+2.5))&&++n<20);LV.rks.push({x,z,y:-16+rnd()*30,v:.25+rnd()*.5,s:.25+rnd()*.7,rx:rnd()*3,ry:rnd()*3,w:(rnd()-.5)*.8})}}
  const sky0=[new THREE.Color(0x06050c),new THREE.Color(0x4a3424),new THREE.Color(0x2c2232)],skyD=[new THREE.Color(0x2a3e62),new THREE.Color(0xffc890),new THREE.Color(0xd8a49a)],fog0=new THREE.Color(0x2c2232),fogD=new THREE.Color(0x9a7a78),D=new THREE.Object3D(),cc=new THREE.Color();
- LV.ext=(L,dt,tt)=>{const dd=L.dd,p2=L.p2;
+ LV.ext=(L,dt,tt)=>{skyFall(dt,tt);const dd=L.dd,p2=L.p2;
   for(const q of L.rks){q.y+=q.v*dt*(1+.6*p2);if(q.y>16)q.y=-17;D.position.set(q.x+Math.sin(tt*.2+q.rx)*.6,q.y,q.z+Math.cos(tt*.17+q.ry)*.6);D.rotation.set(q.rx+tt*q.w,q.ry+tt*q.w*.7,0);D.scale.setScalar(q.s);D.updateMatrix();L.rk.setMatrixAt(L.rks.indexOf(q),D.matrix)}L.rk.instanceMatrix.needsUpdate=true;
   for(const i of L.isl)i.g.position.y=i.y+Math.sin(tt*i.v+i.p)*1.2;
   const e=L.ecl,sl=dd*dd;e.disc.position.set(e.x+sl*26,e.y-sl*6,e.z);e.disc.material.opacity=1-.85*dd;
@@ -2453,7 +2499,7 @@ function hubArtTick(dt,tt){hallTick(dt,tt);if(HUBART.mode!=='court')return;
   else{u.wait-=dt;if(u.wait<=0){s.visible=true;u.life=.5+Math.random()*.4;s.position.set(1.15,.76,-.05);u.v.set((Math.random()-.5)*2.2,1.8+Math.random()*1.8,(Math.random()-.5)*2.2)}}}}
 function showHub(on){hubG.visible=on;if(on){room.visible=false;ARENAS.forEach(a=>a.g.visible=false);skyU.top.value.set(0x07060c);skyU.mid.value.set(0x2a1a2a);skyU.low.value.set(0x0c080c);S.fog.color.set(0x140c12);S.fog.near=16;S.fog.far=40;hemi.color.set(0xb8a0c0);hemi.groundColor.set(0x140a10);hemi.intensity=.4;sun.color.set(0x9a8ab8);sun.intensity=.35;rim.color.set(0xff8a3a);rim.intensity=.6;
  if(HUBART.mode==='hall'){hemi.color.set(0xd8b8a8);hemi.groundColor.set(0x2a1a18);hemi.intensity=.75;sun.color.set(0xb0a0c8);sun.intensity=.3;S.fog.near=22;S.fog.far=48}}}
-function setArena(i){room.visible=false;ARENAS.forEach((a,j)=>a.g.visible=i===j);const a=ARENAS[i];LAY=a.L;solids=a.solids;skyU.top.value.set(a.sky[0]);skyU.mid.value.set(a.sky[1]);skyU.low.value.set(a.sky[2]);S.fog.color.set(a.fog);S.fog.near=a.fn;S.fog.far=a.ff;hemi.color.set(a.hemi[0]);hemi.groundColor.set(a.hemi[1]);hemi.intensity=a.hemi[2];sun.color.set(a.sun[0]);sun.intensity=a.sun[1]*1.12;rim.color.set(a.rim||0xe0404e);rim.intensity=a.rimI||.9}
+function setArena(i){room.visible=false;ARENAS.forEach((a,j)=>a.g.visible=i===j);const a=ARENAS[i];LAY=a.L;solids=a.solids;skyU.top.value.set(a.sky[0]);skyU.mid.value.set(a.sky[1]);skyU.low.value.set(a.sky[2]);S.fog.color.set(a.fog);S.fog.near=a.fn;S.fog.far=a.ff;if(a.L.reset)a.L.reset();hemi.color.set(a.hemi[0]);hemi.groundColor.set(a.hemi[1]);hemi.intensity=a.hemi[2];sun.color.set(a.sun[0]);sun.intensity=a.sun[1]*1.12;rim.color.set(a.rim||0xe0404e);rim.intensity=a.rimI||.9}
 
 // ---------- heroes
 const skinM=M(0xd8b49a,{flatShading:false}),darkM=M(0x1a1420),shadowM=new THREE.MeshBasicMaterial({color:0x07060a});
