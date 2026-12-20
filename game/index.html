@@ -3522,6 +3522,7 @@ function w3lPick(V,b,row,fi,run,tt,dt){const n=(V.b.rows[row]||[0]).length,fr=n>
 function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;
  const [c,t,dy]=w3lPick(V,b,row,fi,run,tt,dt);w3lApply(c,t,dt);
  const sc=W3L.sc*(cast?1:(G&&G.T?G.T.sc:1));g.position.set(V.sp.position.x,y+dy*sc,V.sp.position.z);g.rotation.y=(V.vf==null?0:V.vf)+W3L.yaw;g.scale.setScalar(sc);
+ if(W3L.icam&&W3L.fit&&!cast){const h=W3L.fit.find(b=>/HeadTop/.test(b.name));if(h){g.updateMatrixWorld(true);h.getWorldPosition(_pv);W3L.ih=Math.max(W3L.ih,(_pv.y-g.position.y)/sc+.5)}}
  g.visible=V.sp.visible;const op=V.mat.opacity;W3L.mat.transparent=W3L.om.transparent=op<.99;W3L.mat.opacity=W3L.om.opacity=op;
  const pp=p2?.05+.03*Math.sin(tt*3):0;W3L.mat.emissive.setRGB((tc?tc.r:0)+fl*.5+pp,(tc?tc.g:0)+fl*.38,(tc?tc.b:0)+fl*.28);W3L.ring.color.set(p2?0xff3a1a:0xffa24a)}function w3dUse(on){W3D.on=on;Object.assign(ART_BOSS.warden,on?w3dMeta():Object.assign({w3d:0,sfStep:0},W3P));for(const k of ['warden','warden2']){if(BSPR[k]){S.remove(BSPR[k].sp);BSPR[k].mat.dispose();BSPR[k].tex.dispose();delete BSPR[k]}delete ARTIMG[k]}}
 // the golem: a skeleton of pivots (J) holding jittered stone blocks; pose(J,o) sets the joints from a few numbers
@@ -3636,7 +3637,7 @@ if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(i
 // exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
 // the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
 // its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
-const W3L={on:true,cam:true,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
+const W3L={on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,ip:1.55,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
 function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
@@ -5598,6 +5599,9 @@ function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
 // the camera, so camFit also frames his crown, shoulders, hips and feet (last frame's bone positions). W3L.cam=false: v1.22 framing.
 // CAMF.bb (v1.22c): boss points must stay above bbP (portrait) / bbL (landscape) in screen space, clear of the touch buttons;
 // below it the camera slides up and zooms out. The hero may still go down to CAMF.bot. bb:false = v1.22 framing.
+// v1.22d: the intro camera was sized for a ~3-unit sprite; w3lIntroZ scales the shot by the live model's crown height (W3L.ih per unit of scale,
+// measured each frame in w3lDraw). W3L.icam=false: v1.22c intro.
+function w3lIntroZ(){return W3L.icam&&W3L.ih>0&&W3L.g&&W3L.g.visible?(W3L.ih*W3L.g.scale.x+.4)/W3L.iref*(innerWidth<innerHeight?W3L.ip:1):0}
 function w3lFitPts(pts){if(!W3L.cam||!w3lLive()||!W3L.g.visible||!W3L.fit)return;const s=W3L.g.scale.x;for(const b of W3L.fit){b.getWorldPosition(_pv);pts.push([_pv.x,_pv.y+(/HeadTop/.test(b.name)?.5*s:0),_pv.z])}}
 function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr(),TOP=camTop();let t=G.czT||0;
  const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];w3lFitPts(pts);
@@ -5636,7 +5640,7 @@ function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR
  const S1=silFor(V);S1.a+=((behind?.6:0)-S1.a)*(1-Math.exp(-12*dt));S1.s.visible=S1.a>.02;
  if(S1.s.visible){S1.s.position.copy(V.sp.position);S1.s.scale.copy(V.sp.scale);S1.s.center.copy(V.sp.center);S1.m.rotation=V.mat.rotation;S1.col.value.copy(_hc).lerp(_hw,.25);S1.m.opacity=S1.a}}
 function updateCam(dt,tt){
- if(G&&G.run&&G.intro>0){const k=1-G.intro/3.2,a=B.face+.9-k*1.5,zs=Math.max(1,B.r/1.6),r=(9-k*2.5)*zs;camT.set(B.pos.x,(1.6+k*.8)*zs,B.pos.z);cam.position.set(B.pos.x+Math.sin(a)*r,(2+k*2.2)*zs,B.pos.z+Math.cos(a)*r)}
+ if(G&&G.run&&G.intro>0){const k=1-G.intro/3.2,a=B.face+.9-k*1.5,wz=w3lIntroZ(),zs=Math.max(1,B.r/1.6,wz),r=(9-k*2.5)*zs;camT.set(B.pos.x,(1.6+k*.8)*zs*(wz?W3L.iy:1),B.pos.z);cam.position.set(B.pos.x+Math.sin(a)*r,(2+k*2.2)*zs,B.pos.z+Math.cos(a)*r)}
  else if(G&&G.run){const cn=G.cine>0,w=RED?.92:cn?.5:CAMF.w;tmp.set(P.pos.x+(B.pos.x-P.pos.x)*w,0,P.pos.z+(B.pos.z-P.pos.z)*w);camT.lerp(tmp,1-Math.exp(-6*dt));
   const zt=cn?0:RED?.35:camFit(dt);G.cz=(G.cz||0)+(zt-(G.cz||0))*(1-Math.exp(-2.5*dt));G.cy=(G.cy||0)+((cn?0:G.cyT||0)-(G.cy||0))*(1-Math.exp(-3*dt));
   CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO)}
