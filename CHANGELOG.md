@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-20 - v1.22b and v1.22c confirmed on phone
+- Alonzo: the Warden's attacks "Feels right" (v1.22b follow-through) and the camera "Looks right, it's fixed" (v1.22c framing).
+
 ## v1.22c - 2026-12-20 - The camera keeps the Warden in frame
 - Alonzo: "fix the camera cutting him off". Cause: `camFit` only framed the boss sprite's centre line (head and feet), not the live 3D model, and its bottom limit (`CAMF.bot` -.86) lets points sit under the touch buttons. With the Warden between the camera and the hero his body filled the bottom of the screen behind the buttons.
 - `w3lFitPts` adds the model's crown, shoulders, hips and feet (bone positions) to the points `camFit` frames (`W3L.cam`).
