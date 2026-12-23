@@ -1,6 +1,9 @@
 # Ironhollow — Changelog
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
+
+## 2026-12-23 - v1.23 confirmed on phone
+- Alonzo: the 3D Oath "Looks right".
 ## v1.23 - 2026-12-20 - The Oath Unbroken is drawn as real 3D
 - Alonzo's Meshy knight (six clips: Idle_02, Proud_Strut, the overhead cut, Axe_Spin_Attack, Block10, Shot_in_the_Back_and_Fall) is the finale boss, drawn live like the Warden. Bake page `art/pipeline/oath3d_bake.html` exports `game/oath3d.json` (10,416 vertices, about 0.7 MB).
 - Fixes in the bake: the floppy sword ("the sword is floppy af") came from Meshy's auto-rig binding the blade to the thumb, hand, right leg and toes; all 4,176 sword and grip vertices are now bound to the right hand alone, so the blade stays rigid. The overhead clip was exported Y-up and named its bones without the `mixamorig` prefix (it laid him on his back); its tracks are renamed and turned upright. `oath-idle.fbx` and `oath-death.fbx` hold each other's clips; the bake page maps them the right way round. Coloured by region (black iron, gold crown, trim, guard and pommel, black cape with a gold hem, dark blade) with two gold eye lights on the head; phase 2 adds a gold glow and white-gold eyes.
