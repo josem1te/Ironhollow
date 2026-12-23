@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Gravedigger 3D bake</title>
+<!-- Builds the Gravedigger (Alonzo's textured Meshy model, art/models/gravedigger-*.fbx, images stripped by fbx_strip.py) for the
+     game's live 3D draw: bulks the body and widens the hat (SHAPE), samples the texture into vertex colours (TEX), and adds the spade,
+     coffin and belt lantern, which are built here in code and bound rigidly to one bone each. The spade is in his RIGHT hand and the
+     coffin on his LEFT forearm (mirrored from the concept) because Mixamo's weapon clips lead with the right hand and block with the left.
+     The preview draws exactly what is exported. Run art/pipeline/bake_server.py, open
+     http://127.0.0.1:8769/art/pipeline/gravedigger3d_bake.html, wait for "ready"; B.view(clip,fraction,angle), then B.exportLive(). -->
+<style>body{margin:0;background:#2a2a33;color:#ddd;font:12px monospace}#o{padding:4px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.149.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.149.0/examples/jsm/"}}</script>
+</head><body><div id="o">loading</div>
+<script type="module">
+import * as THREE from 'three';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const o=document.getElementById('o'),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const FILES={walk:'gravedigger-walk'};// more clips go here as they arrive: key -> file in art/models
+const HGT=5.0;
+const TEX={gain:1.0,lift:.015};
+const SHAPE={arm:1.38,fore:1.32,hand:1.28,chestX:1.2,chestZ:1.34,hipX:1.12,hipZ:1.22,leg:1.14,foot:1.18,brim:1.6,crown:1.12,droop:.22};
+const COL={wood:[.25,.19,.14],woodD:[.15,.115,.09],iron:[.31,.3,.31],rust:[.24,.17,.13],steel:[.4,.37,.35],haft:[.27,.2,.14],wrap:[.4,.35,.28],glow:[.62,1,.6],lant:[.24,.24,.24]};
+const B=window.B={THREE};
+const ld=f=>new Promise((res,rej)=>new FBXLoader().load('../models/'+f+'.fbx',res,null,rej));
+const img=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='../models/'+f});
+const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)};
+(async()=>{
+ const objs={};for(const k in FILES)objs[k]=await ld(FILES[k]);
+ const tx=await img('gravedigger-tex.jpg'),cv=document.createElement('canvas');cv.width=cv.height=1024;const cx=cv.getContext('2d');cx.drawImage(tx,0,0,1024,1024);const TD=cx.getImageData(0,0,1024,1024).data;
+ const m=objs.walk;let sk;m.traverse(c=>{if(c.isSkinnedMesh)sk=c});m.updateMatrixWorld(true);
+ const g=sk.geometry,P=g.attributes.position,UV=g.attributes.uv,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,n=P.count;
+ const bones=sk.skeleton.bones,bn=bones.map(b=>b.name.replace('mixamorig','')),bi=x=>bn.indexOf(x);
+ const rest=()=>{const r=[];for(let i=0;i<n;i++){const t=V3().fromBufferAttribute(P,i);sk.boneTransform(i,t);r.push(t.applyMatrix4(sk.matrixWorld))}return r};
+ let W=rest();const box=new THREE.Box3().setFromPoints(W),s=HGT/(box.max.y-box.min.y);m.scale.multiplyScalar(s);m.updateMatrixWorld(true);
+ W=rest();box.setFromPoints(W);const ct=box.getCenter(V3());m.position.x-=ct.x;m.position.z-=ct.z;m.position.y-=box.min.y;m.updateMatrixWorld(true);W=rest();
+ const J={};bones.forEach((b,i)=>J[bn[i]]=b.getWorldPosition(V3()));
+ // body shaping: each bone scales its vertices about its own axis; blended by the skin weights, so there are no seams
+ const radial=(a,b,k)=>{const d=b.clone().sub(a).normalize();return p=>{const q=a.clone().addScaledVector(d,p.clone().sub(a).dot(d));return q.add(p.clone().sub(q).multiplyScalar(k))}};
+ const about=(c,x,y,z)=>p=>V3(c.x+(p.x-c.x)*x,c.y+(p.y-c.y)*y,c.z+(p.z-c.z)*z),id=p=>p.clone();
+ const SF=bn.map(k=>{const S=/^Left/.test(k)?'Left':'Right';
+  if(/Shoulder$|(Left|Right)Arm$/.test(k))return radial(J[S+'Arm'],J[S+'ForeArm'],SHAPE.arm);if(/ForeArm$/.test(k))return radial(J[S+'ForeArm'],J[S+'Hand'],SHAPE.fore);
+  if(/Hand/.test(k))return about(J[S+'Hand'],SHAPE.hand,SHAPE.hand,SHAPE.hand);if(/^Spine/.test(k))return about(J.Spine1,SHAPE.chestX,1,SHAPE.chestZ);if(k==='Hips')return about(J.Hips,SHAPE.hipX,1,SHAPE.hipZ);
+  if(/UpLeg$/.test(k))return radial(J[S+'UpLeg'],J[S+'Leg'],SHAPE.leg);if(/Leg$/.test(k))return radial(J[S+'Leg'],J[S+'Foot'],SHAPE.leg);if(/Foot|Toe/.test(k))return about(V3(J[S+'Foot'].x,0,J[S+'Foot'].z),SHAPE.foot,1.05,SHAPE.foot);return id});
+ const hw=i=>{let w=0;for(let j=0;j<4;j++)if(bn[SI.array[i*4+j]]==='Head')w+=SW.array[i*4+j];return w};
+ // the hat: the brim is the widest ring above the head joint
+ const rows={};W.forEach((p,i)=>{if(hw(i)>.5){const k=Math.round(p.y*20);const r=Math.hypot(p.x-J.Head.x,p.z-J.Head.z);if(!(rows[k]>r))rows[k]=r}});
+ let bk=0;for(const k in rows)if(!bk||rows[k]>rows[bk])bk=k;const brimY=bk/20,brimR=rows[bk],top=5;
+ const pos=[],col=[],si=[],sw=[],tri=[];const push=(p,c,I,w)=>{pos.push(p.x,p.y,p.z);col.push(...c);si.push(...I);sw.push(...w);tri.push(tri.length)};
+ const NP=W.map((p,i)=>{const q=V3();let tw=0;for(let j=0;j<4;j++){const w=SW.array[i*4+j];if(w>0){q.addScaledVector(SF[SI.array[i*4+j]](p),w);tw+=w}}q.multiplyScalar(1/tw);
+  if(hw(i)>.5){const x=p.x-J.Head.x,z=p.z-J.Head.z,r=Math.hypot(x,z);if(p.y>brimY-.22&&r>brimR*.45){const u=(r-brimR*.45)/(brimR*.55),k=1+(SHAPE.brim-1)*u;q.x=J.Head.x+x*k;q.z=J.Head.z+z*k;
+    const an=Math.atan2(z,x);q.y-=SHAPE.droop*u*u*(.55+.6*hash(Math.round(an*5),1,2))}else if(p.y>brimY){q.y=brimY+(p.y-brimY)*SHAPE.crown*1.15;q.x=J.Head.x+x*SHAPE.crown;q.z=J.Head.z+z*SHAPE.crown}}return q});
+ const samp=i=>{const u=UV.getX(i),v=1-UV.getY(i),X=((u%1+1)%1*1024)|0,Y=((v%1+1)%1*1024)|0;let r=0,G=0,b=0,c=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const k=(Math.min(1023,Math.max(0,Y+dy))*1024+Math.min(1023,Math.max(0,X+dx)))*4;r+=TD[k];G+=TD[k+1];b+=TD[k+2];c++}return[r,G,b].map(x=>Math.min(1,x/c/255*TEX.gain+TEX.lift))};
+ for(let i=0;i<n;i++){const I=[],w=[];for(let j=0;j<4;j++){I.push(SI.array[i*4+j]);w.push(SW.array[i*4+j])}push(NP[i],samp(i),I,w)}
+ const bodyN=n;
+ // props: geometry in a local frame, placed in the rest pose and bound to one bone; cf(point, normal) gives a face colour
+ const add=(geo,M,bone,cf)=>{const q=geo.index?geo.toNonIndexed():geo,p=q.attributes.position,b=bi(bone);for(let i=0;i<p.count;i+=3){const v=[0,1,2].map(j=>V3().fromBufferAttribute(p,i+j)),c=v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1/3),nn=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize(),k=cf(c,nn);v.forEach(x=>push(x.applyMatrix4(M),k,[b,0,0,0],[1,0,0,0]))}};
+ const mul=(c,k)=>c.map(x=>Math.min(1,x*k)),T=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),V3(1,1,1));
+ const mott=(c,amt)=>p=>mul(c,1-amt/2+amt*hash(Math.round(p.x*9),Math.round(p.y*7),Math.round(p.z*9)));
+ const basis=(at,X,Y,Z)=>new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(at);
+ {// spade: local +y runs from the T-grip to the blade, the blade lies in the local xy plane
+  const h=J.RightHand.clone().lerp(J.RightHandMiddle1,.75),arm=J.RightHand.clone().sub(J.RightForeArm).normalize(),up=V3(0,1,0);
+  const fw=V3(0,0,1).addScaledVector(arm,-arm.z).normalize(),t=.6,Y=fw.clone().multiplyScalar(Math.cos(t)).addScaledVector(arm,Math.sin(t)).normalize(),X=arm.clone().addScaledVector(Y,-arm.dot(Y)).normalize(),Z=X.clone().cross(Y).normalize();
+  const palm=h.clone().addScaledVector(up,-.1),M=basis(palm,X,Y,Z).multiply(T(0,-1.15,0)),A=(geo,l,cf)=>add(geo,M.clone().multiply(l),'RightHand',cf);
+  A(new THREE.CylinderGeometry(.075,.085,2.9,7,8),T(0,1.45,0),mott(COL.haft,.4));A(new THREE.CylinderGeometry(.08,.08,.62,6),T(0,.02,0,0,0,Math.PI/2),mott(COL.haft,.4));
+  for(const y of [.95,1.12,1.29])A(new THREE.CylinderGeometry(.105,.105,.12,7),T(0,y,0),mott(COL.wrap,.3));A(new THREE.CylinderGeometry(.15,.1,.6,7),T(0,2.75,0),mott(COL.iron,.4));
+  const sh=new THREE.Shape();sh.moveTo(-.16,0);sh.lineTo(-.5,.16);sh.lineTo(-.78,.62);sh.lineTo(-.86,1.02);sh.quadraticCurveTo(-.5,1.5,0,1.62);sh.quadraticCurveTo(.5,1.5,.86,1.02);sh.lineTo(.78,.62);sh.lineTo(.5,.16);sh.lineTo(.16,0);
+  A(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.045,bevelSize:.07,bevelSegments:1,curveSegments:7}),T(0,2.92,-.03),(p,nn)=>Math.abs(nn.z)<.95?mul(COL.steel,p.y>.8?1.25:.75):mul(COL.rust,1.05+.2*hash(Math.round(p.x*4),Math.round(p.y*4),3)));
+  A(new THREE.CylinderGeometry(.09,.05,1.0,5),T(0,3.3,0),mott(COL.iron,.3));}
+ {// coffin: local +y runs up its length (toward the shoulder), local +z is the lid
+  const arm=J.LeftForeArm.clone().sub(J.LeftHand).normalize(),Z0=V3(0,1,0),Z=Z0.addScaledVector(arm,-Z0.dot(arm)).normalize(),X=arm.clone().cross(Z).normalize();
+  const c=J.LeftForeArm.clone().lerp(J.LeftHand,.72).addScaledVector(Z,.24),M=basis(c,X,arm,Z),A=(geo,l,cf)=>add(geo,M.clone().multiply(l),'LeftForeArm',cf);
+  const hexa=k=>{const q=new THREE.Shape(),pt=[[-.4,1.72],[.4,1.72],[.78,.95],[.44,-1.72],[-.44,-1.72],[-.78,.95]];pt.forEach((p,i)=>i?q.lineTo(p[0]*k-0*i,p[1]-(1-k)*Math.sign(p[1])*1.0):q.moveTo(p[0]*k,p[1]-(1-k)*Math.sign(p[1])*1.0));return q};
+  const plank=(p,nn)=>mul(COL.wood,(.7+.5*hash(Math.floor((p.x+2)*4.2),7,1))*(.9+.2*hash(Math.round(p.x*5),Math.round(p.y*3),4)));
+  A(new THREE.ExtrudeGeometry(hexa(1),{depth:.42,bevelEnabled:false}),T(0,0,0),mott(COL.woodD,.35));
+  // the lid is cut into planks so each can carry its own tone
+  for(let i=0;i<6;i++){const x=-.58+i*.232,w=.215,yt=x=>{const a=Math.abs(x);return a<.36?1.6:1.6-(a-.36)/.34*.72},yb=x=>{const a=Math.abs(x);return a<.38?-1.6:-1.6+(a-.38)/.3*2.4};const sh=new THREE.Shape();sh.moveTo(x-w/2,yb(x-w/2));sh.lineTo(x+w/2,yb(x+w/2));sh.lineTo(x+w/2,yt(x+w/2));sh.lineTo(x-w/2,yt(x-w/2));const tone=.75+.5*hash(i,3,9);
+   A(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:false}),T(0,0,.42),p=>mul(COL.wood,tone*(.9+.2*hash(Math.round(p.y*3),i,4))))}
+  const ir=mott(COL.iron,.35);A(new THREE.BoxGeometry(.17,1.75,.09),T(0,.2,.52),ir);A(new THREE.BoxGeometry(.82,.17,.09),T(0,.62,.52),ir);for(const [x,y] of [[0,1.1],[0,-.68],[.42,.62],[-.42,.62]])A(new THREE.BoxGeometry(.25,.25,.1),T(x,y,.52,0,0,Math.PI/4),ir);
+  A(new THREE.BoxGeometry(1.26,.12,.52),T(0,-.62,.25),mott(COL.rust,.4));A(new THREE.BoxGeometry(1.04,.12,.52),T(0,-1.3,.25),mott(COL.rust,.4));}
+ {// belt lantern, on his left hip in front
+  const c=V3(J.Hips.x+.42,J.Hips.y-.02,0);let zf=0;NP.forEach(p=>{if(Math.abs(p.x-c.x)<.12&&Math.abs(p.y-c.y)<.25&&p.z>zf)zf=p.z});c.z=zf+.14;const A=(geo,l,cf)=>add(geo,T(c.x,c.y,c.z).multiply(l),'Hips',cf),ir=mott(COL.lant,.2);
+  A(new THREE.CylinderGeometry(.12,.12,.27,6),T(0,0,0),()=>COL.glow);A(new THREE.CylinderGeometry(.06,.17,.12,6),T(0,.2,0),ir);A(new THREE.CylinderGeometry(.16,.16,.06,6),T(0,-.16,0),ir);A(new THREE.TorusGeometry(.07,.02,4,8),T(0,.31,0),ir);
+  for(let i=0;i<3;i++){const a=i/3*Math.PI*2+.5;A(new THREE.BoxGeometry(.035,.3,.035),T(Math.cos(a)*.13,0,Math.sin(a)*.13),ir)}}
+ // eyes: two green lights in the shadow under the brim
+ const ez=J.Head.z+.33;// the face is a shallow shadowed surface about here (measured)
+ const eyes=new THREE.Group();for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),new THREE.MeshBasicMaterial({color:0xa8ffa0}));e.position.set(sx*.075,0,0);e.scale.set(1.6,.7,.6);eyes.add(e)}
+ eyes.position.set(J.Head.x,brimY-.22,ez+.02);eyes.scale.setScalar(1.35);m.add(eyes);m.updateMatrixWorld(true);{const w=V3(J.Head.x,brimY-.22,ez+.02);eyes.position.copy(m.worldToLocal(w.clone()));eyes.scale.setScalar(1.35/m.getWorldScale(V3()).x);eyes.quaternion.copy(m.getWorldQuaternion(new THREE.Quaternion()).invert());m.updateMatrixWorld(true);bones[bi('Head')].attach(eyes)}
+ // rest snapshot, then weld equal vertices (same place, bones and colour patch) into the exported mesh
+ m.updateMatrixWorld(true);const RW=bones.map(b=>b.matrixWorld.clone()),RL=bones.map(b=>({p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()}));
+ const map=new Map(),X={pos:[],col:[],cn:[],si:[],sw:[],idx:[]};
+ for(let i=0;i<tri.length;i++){const p=[0,1,2].map(k=>pos[i*3+k]),body=i<bodyN,key=p.map(x=>Math.round(x*2e3)).join(',')+(body?'':'|'+((i-bodyN)/3|0));let q=map.get(key);
+  if(q==null){q=X.pos.length/3;map.set(key,q);X.pos.push(...p);X.col.push(0,0,0);X.cn.push(0);let w=[0,1,2,3].map(k=>sw[i*4+k]),t=w.reduce((a,b)=>a+b,0)||1;w=w.map(x=>Math.round(x/t*255));w[0]+=255-w.reduce((a,b)=>a+b,0);X.si.push(...si.slice(i*4,i*4+4));X.sw.push(...w)}
+  for(let k=0;k<3;k++)X.col[q*3+k]+=col[i*3+k];X.cn[q]++;X.idx.push(q)}
+ X.cn.forEach((c,q)=>{for(let k=0;k<3;k++)X.col[q*3+k]/=c});
+ // preview mesh, same data as the export
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(X.pos,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(X.col,3));pg.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(X.si,4));pg.setAttribute('skinWeight',new THREE.Float32BufferAttribute(X.sw.map(w=>w/255),4));pg.setIndex(X.idx);pg.computeVertexNormals();
+ const pm=new THREE.SkinnedMesh(pg,new THREE.MeshLambertMaterial({vertexColors:true}));pm.bind(new THREE.Skeleton(bones,RW.map(w=>w.clone().invert())),new THREE.Matrix4());pm.frustumCulled=false;sk.visible=false;
+ // clips: hips kept in place, each turned to face forward
+ const clips={},mixer=new THREE.AnimationMixer(m),hips=bones[bi('Hips')],set=new Set(bones.map(b=>b.name));
+ for(const k in objs){const a=objs[k].animations[0];a.name=k;clips[k]=a;a.tracks=a.tracks.filter(t=>set.has(t.name.split('.')[0])&&!/scale$/.test(t.name));a.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const wp=V3(),pi=hips.parent.matrixWorld.clone(),inv=pi.clone().invert(),c0=V3(t.values[0],t.values[1],t.values[2]).applyMatrix4(pi);for(let i=0;i<t.values.length;i+=3){wp.fromArray(t.values,i).applyMatrix4(pi);wp.x=0;wp.z=0;wp.applyMatrix4(inv).toArray(t.values,i)}}})}
+ const yawOf=()=>{m.updateMatrixWorld(true);const f=J.LeftUpLeg.clone();const a=bones[bi('LeftUpLeg')].getWorldPosition(V3()).sub(bones[bi('RightUpLeg')].getWorldPosition(V3()));return Math.atan2(-a.z,a.x)};
+ for(const k in clips){const a=clips[k];mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:-yawOf()}}mixer.stopAllAction();
+ const S=new THREE.Scene();S.background=new THREE.Color(0x56605f);S.add(m,pm);S.add(new THREE.HemisphereLight(0xc4ccca,0x221c24,.9));const kl=new THREE.DirectionalLight(0xffe8d8,1.1);kl.position.set(-4,7,6);S.add(kl);
+ const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.appendChild(R.domElement);R.setScissorTest(true);
+ // strip of views: B.strip([[clip|null, fraction, angle], ...], cell width, cell height, camera pitch)
+ B.strip=(L,w=230,h=330,pitch=.12)=>{R.setSize(w*L.length,h);L.forEach(([k,f,a],i)=>{mixer.stopAllAction();bones.forEach((b,j)=>{b.position.copy(RL[j].p);b.quaternion.copy(RL[j].q);b.scale.copy(RL[j].s)});m.rotation.y=0;if(k){mixer.clipAction(clips[k]).play();mixer.setTime(clips[k].duration*f);a-=clips[k].userData.yaw}m.updateMatrixWorld(true);R.setViewport(i*w,0,w,h);R.setScissor(i*w,0,w,h);const c=new THREE.PerspectiveCamera(30,w/h,.1,100);c.position.set(Math.sin(a)*Math.cos(pitch)*14,2.5+Math.sin(pitch)*14,Math.cos(a)*Math.cos(pitch)*14);c.lookAt(0,2.5,0);R.render(S,c)})};
+ B.strip([[null,0,0],['walk',0,.5],['walk',.3,-.7]]);
+ Object.assign(B,{X,RW,RL,bones,bn,eyes,clips,mixer,hips,J,info:{nv:X.pos.length/3,tris:X.idx.length/3,body:bodyN/3,brimY,brimR,hand:J.RightHand.toArray().map(v=>+v.toFixed(2)),mid:J.RightHandMiddle1.toArray().map(v=>+v.toFixed(2)),lfa:J.LeftForeArm.toArray().map(v=>+v.toFixed(2))}});
+ o.textContent='ready '+JSON.stringify(B.info);
+})().catch(e=>{o.textContent='ERR '+e+' '+(e.stack||'');console.error(e)});
+// export: same layout as oath3d_bake.html's exportLive
+B.exportLive=async()=>{const {X,RW,RL,bones,mixer,hips}=B,nb=bones.length,nv=X.pos.length/3,ni=X.idx.length,big=nv>65535,ix=b=>bones.indexOf(b);
+ const col=new Uint8Array(nv*4);for(let i=0;i<nv;i++){for(let k=0;k<3;k++)col[i*4+k]=Math.round(X.col[i*3+k]*255);col[i*4+3]=255}
+ bones.forEach((b,i)=>{b.position.copy(RL[i].p);b.quaternion.copy(RL[i].q);b.scale.copy(RL[i].s)});
+ const H={nv,ni,big,h:HGT,rootM:hips.parent.matrixWorld.toArray(),bones:bones.map((b,i)=>({n:b.name.replace('mixamorig',''),p:ix(b.parent),lp:RL[i].p.toArray(),lq:RL[i].q.toArray(),ls:RL[i].s.toArray()})),inv:RW.map(m=>m.clone().invert().toArray()),hip:ix(hips),clips:[]};
+ const e=B.eyes;H.eyes={b:ix(e.parent),p:e.position.toArray(),q:e.quaternion.toArray(),s:e.scale.toArray()};
+ const anim=[];for(const cn of Object.keys(FILES)){const c=B.clips[cn],nf=Math.max(2,Math.round(c.duration*30)+1),Q=new Int16Array(nf*nb*4),HP=new Float32Array(nf*3);mixer.stopAllAction();mixer.clipAction(c).play();
+  for(let f=0;f<nf;f++){mixer.setTime(Math.min(c.duration-1e-4,f/30));for(let b=0;b<nb;b++){const q=bones[b].quaternion;Q.set([q.x,q.y,q.z,q.w].map(x=>Math.round(x*32767)),(f*nb+b)*4)}HP.set(hips.position.toArray(),f*3)}
+  H.clips.push({n:cn,d:c.duration,nf,yaw:c.userData.yaw});anim.push(Q,HP)}mixer.stopAllAction();
+ const hj=new TextEncoder().encode(JSON.stringify(H)),al=x=>(x+3)&~3,parts=[new Float32Array(X.pos),col,new Uint8Array(X.si),new Uint8Array(X.sw),big?new Uint32Array(X.idx):new Uint16Array(X.idx),...anim];
+ let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);const buf=new ArrayBuffer(len),u8=new Uint8Array(buf);new DataView(buf).setUint32(0,hj.length,true);u8.set(hj,4);let o2=al(4+hj.length);
+ for(const a of parts){o2=al(o2);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o2);o2+=a.byteLength}
+ let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+ const res=await fetch('/save?name=gravedigger3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
+</script></body></html>

@@ -7,6 +7,8 @@ Alonzo chose "a missing side boss" as the next 3D boss. The Gravedigger is Claud
 
 **Why him first:** his concept already exists (`art/reference/gatekeepers/gravedigger-concept.webp`), and he stands on two legs, so Meshy's auto-rig and Mixamo clips fit. The Slag Hound has four legs (Mixamo is humanoid only). The Kite Knight flies and has wings that a humanoid rig has no bones for.
 
+**Model (2026-12-23):** Alonzo's textured Meshy model has empty hands; Claude builds the spade and coffin in code (`art/pipeline/gravedigger3d_bake.html`). Hands are mirrored from the concept: spade right, coffin left, to fit Mixamo's clips. Preview: `art/reference/gravedigger-3d-preview.png`.
+
 ## Who he is (lore bible)
 He "digs graves that won't stay closed". The Mother of Graves sealed every grave in the vale on the night of the bargain; he keeps digging anyway. Beating him gives the fragment "A spade that never dulled" (already written in `STORY`).
 

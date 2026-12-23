@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-23 - The Gravedigger's 3D model, first build (not in the game yet)
+- Alonzo's Meshy model (10,000 triangles, textured, Mixamo-named rig, one clip: Casual_Walk), and "You build them" for the spade and coffin.
+- `art/pipeline/fbx_strip.py` empties the images embedded in a binary FBX: his file went from 49 MB to under 1 MB (`art/models/gravedigger-walk.fbx`), with the colour texture kept at 1024 px (`gravedigger-tex.jpg`).
+- `art/pipeline/gravedigger3d_bake.html` bulks his arms, chest and legs, widens and droops the hat brim, samples the texture into vertex colours, and builds the spade, coffin and belt lantern in code, each bound to one bone so they can't bend. Green eye lights under the brim. 10,806 triangles in all.
+- The spade is in his right hand and the coffin on his left arm, mirrored from the concept, because Mixamo's weapon clips swing with the right hand and block with the left.
+- Checked on the bake page only, in the walk from four sides and at about fight size: `art/reference/gravedigger-3d-preview.png`. Waiting on idle, overhead, swing and death clips, and on Alonzo's OK for the proposed fight.
+
 ## 2026-12-23 - Decision: a missing side boss goes 3D next
 - Alonzo chose a missing side boss over the Demon King. Claude proposes the Gravedigger first (his concept exists and he fits a humanoid rig). Brief, image prompt, clip list and a proposed fight: `docs/GRAVEDIGGER-3D-DESIGN.md`. The pick and the fight await Alonzo's OK. Nothing in the game changed.
 
