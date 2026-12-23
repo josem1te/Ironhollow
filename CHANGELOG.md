@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-23 - Decision: a missing side boss goes 3D next
+- Alonzo chose a missing side boss over the Demon King. Claude proposes the Gravedigger first (his concept exists and he fits a humanoid rig). Brief, image prompt, clip list and a proposed fight: `docs/GRAVEDIGGER-3D-DESIGN.md`. The pick and the fight await Alonzo's OK. Nothing in the game changed.
+
 ## 2026-12-23 - v1.23 confirmed on phone
 - Alonzo: the 3D Oath "Looks right".
 ## v1.23 - 2026-12-20 - The Oath Unbroken is drawn as real 3D
