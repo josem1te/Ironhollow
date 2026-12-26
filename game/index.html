@@ -312,7 +312,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Prototype v0.27 · best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div class="sets"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -584,9 +584,9 @@ const cam=new THREE.PerspectiveCamera(40,1,.1,220);
 const CO=new THREE.Vector3();
 const CO0=new THREE.Vector3();
 const postS=new THREE.Scene(),postC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);let rt=null;
-const postM=new THREE.ShaderMaterial({uniforms:{t:{value:null}},depthTest:false,depthWrite:false,
+const postM=new THREE.ShaderMaterial({uniforms:{t:{value:null},bP:{value:new THREE.Vector4(.5,.5,.3,1)},bQ:{value:new THREE.Vector4(.5,.5,.2,0)},bC:{value:new THREE.Color(1,.8,.45)},bD:{value:0},bA:{value:0}},depthTest:false,depthWrite:false,
  vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:'uniform sampler2D t;varying vec2 vU;void main(){vec3 c=texture2D(t,vU).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.2);c=(c-.5)*1.1+.5;vec2 p=mod(floor(gl_FragCoord.xy),2.);float d=(mod(p.x*2.+p.y*3.,4.)/4.-.375)*.6;float L=16.;c=floor(c*L+d+.5)/L;gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});
+ fragmentShader:'uniform sampler2D t;uniform vec4 bP,bQ;uniform vec3 bC;uniform float bD,bA;varying vec2 vU;void main(){vec3 c=texture2D(t,vU).rgb;if(bD+bA+bQ.w>.002){vec2 a=vec2(bP.w,1.),p1=(vU-bP.xy)*a/bP.z,p2=(vU-bQ.xy)*a/bQ.z;float f=exp(-dot(p1,p1))*bA,h=exp(-dot(p2,p2))*bQ.w;c*=1.-bD*(1.-clamp(f+h,0.,1.));c+=c*bC*(f*1.1+h*.75)+bC*f*f*.06;float m=max(c.r,max(c.g,c.b));if(m>.7)c*=(.7+.24*(1.-exp(-(m-.7)*1.6)))/m;}float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.2);c=(c-.5)*1.1+.5;vec2 p=mod(floor(gl_FragCoord.xy),2.);float d=(mod(p.x*2.+p.y*3.,4.)/4.-.375)*.6;float L=16.;c=floor(c*L+d+.5)/L;gl_FragColor=vec4(clamp(c,0.,1.),1.);}'});
 postS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),postM));
 function setRT(){const v=new THREE.Vector2();R.getDrawingBufferSize(v);if(rt)rt.dispose();rt=new THREE.WebGLRenderTarget(v.x,v.y,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});postM.uniforms.t.value=rt.texture}
 let PVIEW=false;
@@ -632,6 +632,11 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'swing':nz(t,.2,{f:1400,f2:350,q:1.4,g:.22*v});break;
  case 'heavy':nz(t,.35,{f:900,f2:180,q:1.2,g:.35});tn(t,.3,{f:110,f2:45,g:.25});break;
  case 'hit':nz(t,.13,{type:'lowpass',f:2400,f2:500,g:.45*v});tn(t,.14,{f:170,f2:60,g:.4*v});break;
+ // v1.24 big hits: a breath in, then a low thud under a phone-audible body, a crack and a ringing tail
+ case 'bhWind':nz(t,.2,{f:260,f2:1500,q:1.6,g:.16*v,a:.15});break;
+ case 'bhHit':tn(t,.7,{f:86,f2:27,g:.7*v});tn(t,.24,{f:330,f2:95,g:.42*v});nz(t,.05,{type:'highpass',f:2600,g:.4*v});nz(t,.5,{type:'lowpass',f:1500,f2:120,g:.5*v,brown:1});[620,931,1410].forEach((f,i)=>tn(t+.01,1-i*.2,{f,type:'triangle',g:(.07-i*.018)*v}));break;
+ case 'bhParry':[880,1322,1985,2960].forEach((f,i)=>tn(t,1.7-i*.3,{f,type:i?'sine':'triangle',g:(.15-i*.028)*v}));tn(t,.4,{f:190,f2:60,g:.45*v});break;
+ case 'bhKill':tn(t,1.6,{f:70,f2:22,g:.8*v});tn(t,.4,{f:290,f2:70,g:.45*v});nz(t,1.2,{type:'lowpass',f:1900,f2:90,g:.5*v,brown:1});nz(t+.05,.9,{f:900,f2:300,q:2,g:.14*v});[440,660,987].forEach((f,i)=>tn(t+.03,2.2-i*.4,{f,type:'triangle',g:(.09-i*.02)*v}));break;
  case 'hitBig':nz(t,.25,{type:'lowpass',f:1800,f2:250,g:.6});tn(t,.35,{f:120,f2:32,g:.6});break;
  case 'clang':[1240,1873,2490,3310].forEach((f,i)=>tn(t,.9-i*.15,{f,type:i?'sine':'triangle',g:(.2-i*.035)*v}));nz(t,.06,{type:'highpass',f:3000,g:.5*v});break;
  case 'door':tn(t,.28,{f:95,f2:52,g:.3*v});nz(t,.35,{type:'lowpass',f:520,f2:140,g:.32*v,brown:1});nz(t+.02,.04,{type:'highpass',f:2200,g:.1*v});nz(t+.18,.05,{type:'bandpass',f:900,q:3,g:.08*v});break;
@@ -4063,6 +4068,7 @@ function resetActors(ti){
 }
 const gone=()=>B.air||B.under||B.fly;const grounded=()=>!(B.air||B.under);
 function clearWorld(){
+ BH.t=BH.d=BH.a=BH.h=0;
  if(RED)redEnd(true);if(B)killTele();duoTel();DUO=null;if(typeof bContact2!=='undefined')bContact2.visible=false;
  for(const w of walls)S.remove(w.m);
  for(const o of orbs)S.remove(o.m);for(const r of rings)S.remove(r.m);for(const s of shots)S.remove(s.m);for(const q of pools)S.remove(q.m);for(const q of meteors){S.remove(q.m);S.remove(q.mk)}
@@ -4337,6 +4343,37 @@ function decal(x,z,r,c,life,op,ang){const m=new THREE.Mesh(poolG,new THREE.MeshB
 function slow(t){if(G)G.slow=Math.max(G.slow||0,t)}
 function iceBurst(x,z,n,r,big){for(let k=0;k<n;k++){const a=k/n*PI*2+Math.random()*.3,mm=new THREE.Mesh(spikeG,iceM);mm.position.set(x+Math.cos(a)*r,0,z+Math.sin(a)*r);mm.rotation.z=-Math.cos(a)*.45;mm.rotation.x=Math.sin(a)*.45;const sc=(big||.6)*(.7+Math.random()*.5);mm.scale.set(sc,.01,sc);S.add(mm);fxs.push({m:mm,t:0,d:1.2,k:'spike',sy:sc})}}
 function lingerFire(x,z,r,life){const g=new THREE.Group();for(let k=0;k<7;k++){const f=glow(k%2?0xff5a1a:0xffb040,.9+Math.random()*.6,.9);f.position.set((Math.random()-.5)*r*2,.4+Math.random()*.4,(Math.random()-.5)*r*2);g.add(f)}g.position.set(x,0,z);S.add(g);fxs.push({m:g,t:0,d:life,k:'linger'})}
+// v1.24 BIG HITS (Alonzo's reference clip, "Build the test"): Vael's landed charged heavy, his perfect parry and his killing blow light the arena.
+// The screen dips just before, a light in the weapon's colour bursts at the blow (post pass, postM: bD dip, bP/bA burst, bQ the struck boss
+// cooling down), glowing cuts stay in the floor (fxs 'scar') and heavier sounds play. Look and sound only: damage and timing are unchanged.
+// Reduce flashing softens it. The "Big hits" setting (ih124-bh) turns it off. The light needs the pixel look (postM); cuts and sound don't.
+const BH={on:true,t:0,d:0,dk:0,a:0,h:0,ar:2.6,hr:1.1,x:0,z:0,r:5,dip:.5,cap:9,v:new THREE.Vector3(),c:new THREE.Color(),col:{eclipse:0xa070ff,cleaver:0xffa850,needle:0xd8e8ff},inf:{frost:0x9ae6ff,storm:0xb8a8ff,fire:0xffa850}};
+try{if(localStorage.getItem('ih124-bh')==='0')BH.on=false}catch(e){}
+{const lab=()=>$('bhbtn').textContent='Big hits: '+(BH.on?'lit':'plain');lab();
+ $('bhbtn').addEventListener('click',()=>{BH.on=!BH.on;try{localStorage.setItem('ih124-bh',BH.on?'1':'0')}catch(e){}lab()})}
+function bhOn(){return BH.on&&HEROES[sel.h].id==='vael'}
+function bhCol(){return BH.col[curW().id]||BH.inf[curI().id]||0xffd890}
+function bhHp(){let s=B.dead?0:B.hp;if(DUO&&DUO.alive)s+=DUO.o.hp;for(const q of mins)if(!q.dead)s+=q.hp||0;return s}
+function bhWind(t){if(!bhOn())return;BH.t=t+.06;BH.dk=BH.dip;sfx('bhWind',2.6)}
+function bhFire(x,z,a,r,h,hold){BH.x=x;BH.z=z;BH.a=Math.max(BH.a,a);BH.r=r;BH.h=Math.max(BH.h,h);BH.t=hold;BH.dk=BH.dip;BH.c.set(bhCol())}
+// a glowing cut: a thin tapered strip on the floor, left out wherever there is no floor under it
+// (R: a curved cut of radius R around x,z instead, len = its angle, so it shows either side of the boss)
+function bhCut(x,z,ang,len,w,life,R){if(fxs.reduce((n,f)=>n+(f.k==='scar'),0)>BH.cap*2)return;const N=16,sx=Math.sin(ang),cz=Math.cos(ang),bend=(Math.random()-.5)*.5;
+ const at=(i,s,k)=>{const u=i/N;if(R){const q=ang+(u-.5)*len,r=R+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+Math.sin(q)*r,z+Math.cos(q)*r]}const o=(u-.5)*len,b=bend*Math.sin(u*PI)+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+sx*o+cz*b,z+cz*o-sx*b]};
+ for(const [k,c,op,d] of [[1,bhCol(),.85,life],[.38,0xfff6e0,1,life*.45]]){const v=[];
+  for(let i=0;i<N;i++){const a=at(i,-1,k),b=at(i,1,k),e=at(i+1,-1,k),f=at(i+1,1,k);if(!onGround((a[0]+f[0])/2,(a[1]+f[1])/2,.1))continue;const y=k<1?.062:.055;v.push(a[0],y,a[1],b[0],y,b[1],e[0],y,e[1],b[0],y,b[1],f[0],y,f[1],e[0],y,e[1])}
+  if(!v.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(m);fxs.push({m,t:0,d,k:'scar',op,own:1,geo:g})}}
+function bhHeavy(x,z,hit){if(!bhOn())return;const f=P.face;bhCut(P.pos.x,P.pos.z,f+(Math.random()-.5)*.3,2.9,.2,3.2,3.7);if(!hit)return;
+ bhFire(x,z,1,5.2,.9,.12);sfx('bhHit',.75);burst(x,.4,z,bhCol(),12,7,.35,false,.6,9)}
+function bhParry(x,z){if(!bhOn())return;const f=P.face;bhFire(x,z,.9,4.2,.7,.1);sfx('bhParry',.75);bhCut(x,z,f+.9,4.2,.16,2.2);bhCut(x,z,f-.9,4.2,.16,2.2)}
+function bhKill(){if(!bhOn())return;const x=B.pos.x,z=B.pos.z,f=P.face;bhFire(x,z,1.25,7.5,1.2,.5);sfx('bhKill',.65);bhCut(x,z,f,10,.3,5);bhCut(x,z,f+1.1,8.5,.24,4.5);bhCut(x,z,f-1.1,8.5,.24,4.5)}
+function bhPt(x,y,z,r,u){BH.v.set(x,y,z).project(cam);u.x=BH.v.x*.5+.5;u.y=BH.v.y*.5+.5;const y0=u.y;BH.v.set(x,y+1,z).project(cam);u.z=Math.max(.02,Math.abs(BH.v.y*.5+.5-y0)*r*1.35)}
+function bhTick(dt){const U=postM.uniforms,rf=OPTS.rf;if(!(G&&G.run)&&UI!=='end'){BH.t=0;BH.a=BH.h=0;BH.d=0}
+ if(BH.t>0){BH.t-=dt;BH.d+=(BH.dk*(rf?.35:1)-BH.d)*(1-Math.exp(-(rf?6:16)*dt))}else BH.d*=Math.exp(-4*dt);
+ BH.a*=Math.exp(-BH.ar*(BH.t>0?.4:1)*dt*(rf?.8:1.4));BH.h*=Math.exp(-BH.hr*dt*1.3);if(BH.a<.01)BH.a=0;if(BH.h<.01)BH.h=0;if(BH.d<.004)BH.d=0;
+ U.bD.value=BH.d;U.bA.value=BH.a*(rf?.3:1);U.bQ.value.w=B?BH.h*(rf?.35:1):0;if(!BH.a&&!BH.h)return;
+ U.bC.value.copy(BH.c);bhPt(BH.x,.8,BH.z,BH.r,U.bP.value);U.bP.value.w=cam.aspect;if(B)bhPt(B.pos.x,1.8,B.pos.z,2.4,U.bQ.value)}
 function slash2(x,z,f,r0,r1,len,c,y){slash(x,z,f,r0,r1,len,c,y);slash(x,z,f,r1-.35,r1-.05,len*.92,0xffffff,(y||1)+.02)}
 function num(x,y,z,t,cls){t=String(t).replace(/\d+\.\d+/g,m=>String(Math.round(+m)));if(!OPTS.nums&&/^[+-]?\d+$/.test(t))return;const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);
  // v0.76 (§36 pass 6): numbers spawned close together stack upward and fan sideways instead of printing on top of each other, and at most NUMS.cap stay on screen (the oldest goes first). NUMS.on=false brings back v0.75.
@@ -4399,7 +4436,7 @@ function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.pa
  const pf=PP_ON&&t<=.03+PP.win;p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;furyAdd(pf?FURY.parry+FURY.perfect:FURY.parry);if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
  if(pf){// v0.91 perfect parry (Alonzo: "Perfect parry"): parrying in the first PP.win seconds of the window. A big gold ring, a longer stun,
   // full stamina back and part of your lost (rally) health back. PP_ON=false removes it.
-  G.ppf=(G.ppf||0)+1;sfx('clang',.6);sfx('crack',.35);slow(.45);G.shake=Math.max(G.shake,.6);buzz([20,30,40]);p.st=100;flash(fx,1.3,fz,0xffd040,8,.35);shock(fx,fz,3.4,0xffd040,.35);shock(fx,fz,2.2,0xfff4c0,.25);burst(fx,1.3,fz,0xffd040,30,9,.5);
+  G.ppf=(G.ppf||0)+1;sfx('clang',.6);sfx('crack',.35);slow(.45);bhParry(fx,fz);G.shake=Math.max(G.shake,.6);buzz([20,30,40]);p.st=100;flash(fx,1.3,fz,0xffd040,8,.35);shock(fx,fz,3.4,0xffd040,.35);shock(fx,fz,2.2,0xfff4c0,.25);burst(fx,1.3,fz,0xffd040,30,9,.5);
   const hv=Math.min(p.rally||0,Math.round(p.max*PP.heal),p.max-p.hp);if(hv>0){p.rally-=hv;p.hp+=hv;num(p.pos.x,2.7,p.pos.z,'+'+hv,'heal')}}
  if(q){q.s='stag';q.t=pf?3:2;q.parried=1;num(q.pos.x,2,q.pos.z,pf?'Perfect parry':'Parried','crit')}
  else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=pf?2.4+PP.stun:2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,pf?'Perfect parry':'Parried','crit big')}
@@ -4468,7 +4505,7 @@ function startAtk(kind,ml,wx,wz){
  }else if(kind==='heavy'){a=w==='sword'?{dur:.58,hits:[.18],lunge:7}:xb?{dur:.7,hits:[.16]}:{dur:.48,hits:[.1]};useSt(24)}
  else{p.cd=HEROES[sel.h].cd*(G.cdm||1);if(w==='sword')a={dur:.62,hits:[.15,.4]};else if(w==='bow'){a={dur:.5,hits:[.16]};p.kb.set(-Math.sin(p.face)*12,0,-Math.cos(p.face)*12)}else a={dur:.55,hits:[.22]}}
  if(w==='sword'&&WM&&kind!=='skill'){a.dur*=WM.spd;a.hits=a.hits.map(x=>x*WM.spd);if(a.lunge)a.lunge*=WM.lunge}
- a.kind=kind;a.t=0;a.step=p.step;a.hits0=a.hits[0];p.atk=a;p.hold=false;
+ a.kind=kind;a.t=0;a.step=p.step;a.hits0=a.hits[0];p.atk=a;p.hold=false;if(kind==='heavy'&&w==='sword')bhWind(a.hits0);
 }
 function resolve(a){
 const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,el=heroEl(),xb=w==='bow'&&LOOK[h.id].wpn==='xbow',fx=Math.sin(p.face),fz=Math.cos(p.face);
@@ -4494,7 +4531,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   return}
  if(w==='sword'){sfx(a.kind==='light'&&a.step<3?'swing':'heavy');
   if(a.kind==='skill'){slash2(p.pos.x,p.pos.z,p.face,1,3.4,PI*2,c,.9);meleeHit(3.4,PI,26,15);shock(p.pos.x,p.pos.z,3.4,c,.3);burst(p.pos.x,.8,p.pos.z,c,16,5,.5);decal(p.pos.x,p.pos.z,3,0x3a0610,2.5,.45);burst(p.pos.x,.2,p.pos.z,0x8a7a70,10,4,.8,true,.6,6)}
-  else if(a.kind==='heavy'){slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,c,4);meleeHit(3.6,1.4,50,38);G.shake=Math.max(G.shake,.4);if(waOn('w_slag')){lingerFire(hx,hz,1.3,3);burst(hx,.3,hz,0xff6a1a,14,4,.6);if(!B.dead&&Math.hypot(B.pos.x-hx,B.pos.z-hz)<B.r+1.8)burnBoss(2.5)}if(EE_WAVE&&waOn('w_crescent')){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
+  else if(a.kind==='heavy'){if(bhOn()){slash(p.pos.x,p.pos.z,p.face,2.75,4.1,2.9,bhCol(),.98);slash(p.pos.x,p.pos.z,p.face,3.35,3.85,2.6,0xffffff,1.02)}else slash2(p.pos.x,p.pos.z,p.face,1.1,3.9,2.6,c,1);const hx=p.pos.x+fx*2.4,hz=p.pos.z+fz*2.4;decal(hx,hz,2.6,0x07050a,3.5,.75,p.face-PI/2);burst(hx,.2,hz,0x8a7a70,16,4,.8,true,.7,6);flash(hx,.6,hz,bhOn()?bhCol():c,4);{const h0=bhHp();meleeHit(3.6,1.4,50,38);bhHeavy(hx,hz,bhHp()<h0)}G.shake=Math.max(G.shake,.4);if(waOn('w_slag')){lingerFire(hx,hz,1.3,3);burst(hx,.3,hz,0xff6a1a,14,4,.6);if(!B.dead&&Math.hypot(B.pos.x-hx,B.pos.z-hz)<B.r+1.8)burnBoss(2.5)}if(EE_WAVE&&waOn('w_crescent')){shoot({x:p.pos.x+fx*1.4,z:p.pos.z+fz*1.4},p.face,16,22,12,.5,'eclipse',{pierce:1,c:0x9a5aff});flash(p.pos.x+fx*2,.8,p.pos.z+fz*2,0x8a50ff,3)}}
   else{const st=a.step,r=st===3?3:2.6;slash2(p.pos.x,p.pos.z,p.face,.9,r+.2,st===3?1.6:2.2,st===3?c:0xb8a8b0,1);meleeHit(r,1.25,[17,19,32][st-1],[6,6,15][st-1]);if(st===3){burst(p.pos.x+fx*2,.2,p.pos.z+fz*2,0x8a7a70,8,3,.7,true,.5,6)}}
   return;
  }
@@ -5176,6 +5213,7 @@ function upFx(dt){
   else if(f.k==='spike'){const t=f.t,sy=f.sy||1;f.m.scale.y=sy*(t<.12?t/.12:t<.6*f.d/.9?1:Math.max(.01,1-(t-.6*f.d/.9)/.3))}
   else if(f.k==='flash'){const sc=f.S*(.4+.6*k);f.m.scale.set(sc,sc,1);f.m.material.opacity=1-k}
   else if(f.k==='blade'){const t=Math.max(0,f.t);f.m.position.y=Math.max(.8,9-t*55);if(t>0&&t-dt<=0)0;if(f.m.position.y<=.8&&!f.hitF){f.hitF=1;burst(f.m.position.x,.2,f.m.position.z,0xffd070,3,2,.4)}f.m.children.forEach(c=>{if(c.material)c.material.opacity=Math.min(1,(1-k)/.3)});f.m.children[0].material.transparent=true}
+  else if(f.k==='scar')f.m.material.opacity=f.op*Math.min(1,(1-k)/.75);
   else if(f.k==='decal'){f.m.material.opacity=f.op*Math.min(1,(1-k)/.4)}
   else if(f.k==='linger'){f.m.children.forEach(c=>{c.material.opacity=(.5+.5*Math.random())*Math.min(1,(1-k)/.3);c.position.y+=dt*.3;if(c.position.y>1.3)c.position.y=.3})}
   if(k>=1){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose();if(f.k==='linger'||f.k==='blade')f.m.children.forEach(c=>c.material.dispose());fxs.splice(i,1)}}
@@ -5260,7 +5298,7 @@ function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!S
 function win(){
  if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
- sfx('boom');buzz([0,60,500]);setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE){if(FOE.k==='boss'&&!descS().boss[BD.id])G.redeem=1;descS()[FOE.k][BD.id]=1}if(FOE&&FOE.k==='squire')descS().frags.f1=1;
+ sfx('boom');buzz([0,60,500]);bhKill();setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE){if(FOE.k==='boss'&&!descS().boss[BD.id])G.redeem=1;descS()[FOE.k][BD.id]=1}if(FOE&&FOE.k==='squire')descS().frags.f1=1;
     {const dw=Object.keys(WFORGE).find(w=>WFORGE[w]===BD.id&&BD===BOSSES.find(b=>b.id===BD.id));if(dw&&!RUN&&!G.redeem&&Math.random()<DROP.p){const W=WPNS.find(w=>w.id===dw),had=SAVE.own.includes(dw),cur=wabOf(W),ab=rollAb(had?cur:null,dw);if(!had){SAVE.own.push(dw);(SAVE.wr||(SAVE.wr={}))[dw]=ab}G.drop={w:dw,ab,had,cur}}}if(FOE&&FOE.k==='side'&&!descS().frags[BD.id]){descS().frags[BD.id]=1;G.frag=BD.id}
    G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
    if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
@@ -5710,7 +5748,7 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);duoTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);hud(dt);
+ if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
 resetActors(0);if(HUB.on)enterHub();

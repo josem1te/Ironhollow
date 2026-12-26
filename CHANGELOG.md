@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-26 - v1.24 Big hits light the arena (a test, Vael only)
+- Alonzo sent a clip of a spear fighter in a dark arena whose hits light the room, and said "Build the test". Taken from it: the dip before a hit, the light burst, the struck enemy cooling down, cuts left in the floor. Left out: a permanently dark arena and full-screen glare.
+- Vael's landed charged heavy, his perfect parry and his killing blow: the screen dips, a light in the weapon's colour bursts at the blow, the boss glows and cools, glowing cuts stay in the floor for 2 to 5 seconds, and heavier sounds play. A heavy that misses leaves only the cut. His heavy's swing arc is now a crescent in the weapon's colour instead of a wide red fan.
+- Colours: pale gold by default, violet for the Eclipse Edge, amber for the Slag Cleaver, cold white for the Pale Needle; frost, storm and fire infusions use their own. Never red, which means "attack coming".
+- Look and sound only: no damage, range or timing changed. "Reduce flashing" cuts the light to about a third. Settings "Big hits: lit/plain" (`ih124-bh`) turns it all off. With the pixel look off, the cuts and sounds play but the light doesn't.
+- Checked at 844x390 and 390x844 on the Warden and the Oath with no console errors: heavy, perfect parry, kill, the off switch (same damage), Reduce flashing. Sound levels were measured, then trimmed; nobody has listened to them yet. Not seen on a phone. Tag before it: `pre-big-hits`.
+
 ## 2026-12-23 - The Gravedigger's 3D model, first build (not in the game yet)
 - Alonzo's Meshy model (10,000 triangles, textured, Mixamo-named rig, one clip: Casual_Walk), and "You build them" for the spade and coffin.
 - `art/pipeline/fbx_strip.py` empties the images embedded in a binary FBX: his file went from 49 MB to under 1 MB (`art/models/gravedigger-walk.fbx`), with the colour texture kept at 1024 px (`gravedigger-tex.jpg`).
