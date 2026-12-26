@@ -635,6 +635,9 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  // v1.24 big hits: a breath in, then a low thud under a phone-audible body, a crack and a ringing tail
  case 'bhWind':nz(t,.2,{f:260,f2:1500,q:1.6,g:.16*v,a:.15});break;
  case 'bhHit':tn(t,.7,{f:86,f2:27,g:.7*v});tn(t,.24,{f:330,f2:95,g:.42*v});nz(t,.05,{type:'highpass',f:2600,g:.4*v});nz(t,.5,{type:'lowpass',f:1500,f2:120,g:.5*v,brown:1});[620,931,1410].forEach((f,i)=>tn(t+.01,1-i*.2,{f,type:'triangle',g:(.07-i*.018)*v}));break;
+ case 'bhStorm':tn(t,.4,{f:150,f2:38,g:.6*v});nz(t,.04,{type:'highpass',f:3200,g:.5*v});for(let i=0;i<6;i++)nz(t+.03+i*.045+Math.random()*.02,.035,{type:'highpass',f:1800+Math.random()*2600,g:(.34-i*.045)*v});tn(t,.22,{f:1500,f2:180,type:'sawtooth',lp:2600,g:.16*v});nz(t+.05,.8,{type:'lowpass',f:700,f2:110,g:.4*v,brown:1});break;
+ case 'bhFrost':tn(t,.45,{f:120,f2:36,g:.55*v});nz(t,.09,{type:'highpass',f:4200,g:.36*v});[1760,2349,3136,4186,2637].forEach((f,i)=>tn(t+i*.035,.9-i*.1,{f:f*(1+Math.random()*.02),g:(.1-i*.012)*v}));for(let i=0;i<5;i++)nz(t+.06+i*.06,.05,{f:3000+Math.random()*2500,q:7,g:.22*v});break;
+ case 'bhEmber':tn(t,.6,{f:105,f2:28,g:.65*v});tn(t,.2,{f:260,f2:80,g:.35*v});nz(t,.75,{type:'lowpass',f:1300,f2:160,g:.55*v,brown:1,a:.02});nz(t+.05,.7,{f:700,f2:260,q:1.2,g:.2*v,a:.06});for(let i=0;i<4;i++)nz(t+.15+i*.09+Math.random()*.03,.03,{type:'highpass',f:1600+Math.random()*1500,g:.14*v});break;
  case 'bhParry':[880,1322,1985,2960].forEach((f,i)=>tn(t,1.7-i*.3,{f,type:i?'sine':'triangle',g:(.15-i*.028)*v}));tn(t,.4,{f:190,f2:60,g:.45*v});break;
  case 'bhKill':tn(t,1.6,{f:70,f2:22,g:.8*v});tn(t,.4,{f:290,f2:70,g:.45*v});nz(t,1.2,{type:'lowpass',f:1900,f2:90,g:.5*v,brown:1});nz(t+.05,.9,{f:900,f2:300,q:2,g:.14*v});[440,660,987].forEach((f,i)=>tn(t+.03,2.2-i*.4,{f,type:'triangle',g:(.09-i*.02)*v}));break;
  case 'hitBig':nz(t,.25,{type:'lowpass',f:1800,f2:250,g:.6});tn(t,.35,{f:120,f2:32,g:.6});break;
@@ -4107,7 +4110,7 @@ function start(ti){
  {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
- {const rl=BNAME_ROLE?({gk:'Gatekeeper',side:'Side path',squire:'Prologue'})[FOE&&FOE.k]:G.T.n;$('bname').textContent=BD.n+(rl?' · '+rl:'')}$('sn').textContent=HEROES[sel.h].sk.split(' ')[1];
+ {const rl=BNAME_ROLE?({gk:'Gatekeeper',side:'Side path',squire:'Prologue'})[FOE&&FOE.k]:G.T.n;$('bname').textContent=BD.n+(rl?' · '+rl:'')}$('sn').textContent=HEROES[sel.h].sk.split(' ').pop();
  $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on','intro');
  G.tip=BD.tip;
 }
@@ -4347,33 +4350,44 @@ function lingerFire(x,z,r,life){const g=new THREE.Group();for(let k=0;k<7;k++){c
 // The screen dips just before, a light in the weapon's colour bursts at the blow (post pass, postM: bD dip, bP/bA burst, bQ the struck boss
 // cooling down), glowing cuts stay in the floor (fxs 'scar') and heavier sounds play. Look and sound only: damage and timing are unchanged.
 // Reduce flashing softens it. The "Big hits" setting (ih124-bh) turns it off. The light needs the pixel look (postM); cuts and sound don't.
-const BH={on:true,t:0,d:0,dk:0,a:0,h:0,ar:2.6,hr:1.1,x:0,z:0,r:5,dip:.5,cap:9,v:new THREE.Vector3(),c:new THREE.Color(),col:{eclipse:0xa070ff,cleaver:0xffa850,needle:0xd8e8ff},inf:{frost:0x9ae6ff,storm:0xb8a8ff,fire:0xffa850}};
+// v1.25 every hero (BH.all=false: Vael only again): bhShot marks charged shots by who fired them (Wren a lightning line along the arrow's path, Isolde ice cracks,
+// Ashka an ember splash), with BH.hero colours and a sound each (bhStorm, bhFrost, bhEmber).
+const BH={on:true,all:true,o:null,hero:{wren:0x86ffc6,isolde:0xa6e6ff,ashka:0xffb45a},t:0,d:0,dk:0,a:0,h:0,ar:2.6,hr:1.1,x:0,z:0,r:5,dip:.5,cap:9,v:new THREE.Vector3(),c:new THREE.Color(),col:{eclipse:0xa070ff,cleaver:0xffa850,needle:0xd8e8ff},inf:{frost:0x9ae6ff,storm:0xb8a8ff,fire:0xffa850}};
 try{if(localStorage.getItem('ih124-bh')==='0')BH.on=false}catch(e){}
 {const lab=()=>$('bhbtn').textContent='Big hits: '+(BH.on?'lit':'plain');lab();
  $('bhbtn').addEventListener('click',()=>{BH.on=!BH.on;try{localStorage.setItem('ih124-bh',BH.on?'1':'0')}catch(e){}lab()})}
-function bhOn(){return BH.on&&HEROES[sel.h].id==='vael'}
-function bhCol(){return BH.col[curW().id]||BH.inf[curI().id]||0xffd890}
+function bhOn(){return BH.on&&(BH.all||HEROES[sel.h].id==='vael')}
+function bhCol(){return BH.col[curW().id]||BH.inf[curI().id]||BH.hero[HEROES[sel.h].id]||0xffd890}
 function bhHp(){let s=B.dead?0:B.hp;if(DUO&&DUO.alive)s+=DUO.o.hp;for(const q of mins)if(!q.dead)s+=q.hp||0;return s}
-function bhWind(t){if(!bhOn())return;BH.t=t+.06;BH.dk=BH.dip;sfx('bhWind',2.6)}
-function bhFire(x,z,a,r,h,hold){BH.x=x;BH.z=z;BH.a=Math.max(BH.a,a);BH.r=r;BH.h=Math.max(BH.h,h);BH.t=hold;BH.dk=BH.dip;BH.c.set(bhCol())}
+function bhWind(t,dk){if(!bhOn())return;BH.t=t+.06;BH.dk=dk||BH.dip;sfx('bhWind',2.6)}
+function bhFire(x,z,a,r,h,hold){BH.x=x;BH.z=z;BH.a=Math.max(BH.a,a);BH.r=r;BH.h=Math.max(BH.h,h);BH.t=hold;BH.dk=BH.dip;BH.c.set(bhCol());
+ // the boss that cools down is the one that was hit (Choir of Two), and nobody does if only a minion was
+ const D=o=>Math.hypot(o.pos.x-x,o.pos.z-z)-o.r;BH.o=DUO&&DUO.alive&&D(DUO.o)<D(B)?DUO.o:B;if(D(BH.o)>4)BH.h=0}
 // a glowing cut: a thin tapered strip on the floor, left out wherever there is no floor under it
 // (R: a curved cut of radius R around x,z instead, len = its angle, so it shows either side of the boss)
-function bhCut(x,z,ang,len,w,life,R){if(fxs.reduce((n,f)=>n+(f.k==='scar'),0)>BH.cap*2)return;const N=16,sx=Math.sin(ang),cz=Math.cos(ang),bend=(Math.random()-.5)*.5;
- const at=(i,s,k)=>{const u=i/N;if(R){const q=ang+(u-.5)*len,r=R+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+Math.sin(q)*r,z+Math.cos(q)*r]}const o=(u-.5)*len,b=bend*Math.sin(u*PI)+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+sx*o+cz*b,z+cz*o-sx*b]};
+function bhCut(x,z,ang,len,w,life,R,J){if(fxs.reduce((n,f)=>n+(f.k==='scar'),0)>BH.cap*2)return;const N=16,sx=Math.sin(ang),cz=Math.cos(ang),bend=J?0:(Math.random()-.5)*.5,jg=[];for(let i=0;i<=N;i++)jg.push(J&&i&&i<N?(Math.random()<.5?-1:1)*J*(.15+Math.random()*1.35):0);
+ const at=(i,s,k)=>{const u=i/N;if(R){const q=ang+(u-.5)*len,r=R+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+Math.sin(q)*r,z+Math.cos(q)*r]}const o=(u-.5)*len,b=jg[i]+bend*Math.sin(u*PI)+s*w*k*Math.pow(Math.sin(Math.max(.03,u)*PI),.7)*(.75+.25*Math.sin(i*2.7));return [x+sx*o+cz*b,z+cz*o-sx*b]};
  for(const [k,c,op,d] of [[1,bhCol(),.85,life],[.38,0xfff6e0,1,life*.45]]){const v=[];
   for(let i=0;i<N;i++){const a=at(i,-1,k),b=at(i,1,k),e=at(i+1,-1,k),f=at(i+1,1,k);if(!onGround((a[0]+f[0])/2,(a[1]+f[1])/2,.1))continue;const y=k<1?.062:.055;v.push(a[0],y,a[1],b[0],y,b[1],e[0],y,e[1],b[0],y,b[1],f[0],y,f[1],e[0],y,e[1])}
   if(!v.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(m);fxs.push({m,t:0,d,k:'scar',op,own:1,geo:g})}}
-function bhHeavy(x,z,hit){if(!bhOn())return;const f=P.face;bhCut(P.pos.x,P.pos.z,f+(Math.random()-.5)*.3,2.9,.2,3.2,3.7);if(!hit)return;
+function bhHeavy(x,z,hit){if(!bhOn())return;const f=P.face;bhCut(P.pos.x,P.pos.z,f+(Math.random()-.5)*.3,2.9,.2,3.2,3.7);if(!hit||G.over)return;
  bhFire(x,z,1,5.2,.9,.12);sfx('bhHit',.75);burst(x,.4,z,bhCol(),12,7,.35,false,.6,9)}
+function bhShot(s,x,z){if(!bhOn()||s.bh||s.poise<20||s.kind==='knife'||s.kind==='eclipse')return;s.bh=1;const a=s.ang;
+ const L=Math.min(16,Math.hypot(x-s.x0,z-s.z0)+3),ray=(q,r0,r1,w,life,J)=>bhCut(x+Math.sin(q)*(r0+r1)/2,z+Math.cos(q)*(r0+r1)/2,q,r1-r0,w,life,0,J);
+ if(s.kind==='ice'){const o=Math.random();for(let i=0;i<7;i++)ray(o+i/7*PI*2+(Math.random()-.5)*.3,1.5,4.4+Math.random()*2,.17,3+Math.random(),.24)}
+ else if(s.kind==='fire'){const o=Math.random();for(let i=0;i<8;i++){const q=o+i/8*PI*2+(Math.random()-.5)*.4,r=1.2+Math.random()*.9;ray(q,r,r+.9+Math.random()*1.7,.24,2.2+Math.random()*1.4)}}
+ else bhCut(x-Math.sin(a)*(L/2-3),z-Math.cos(a)*(L/2-3),a,L,.2,2.8,0,HEROES[sel.h].id==='wren'?.3:0);
+ if(G.over)return;bhFire(x,z,1,s.kind==='arrow'?4.6:5.4,.9,.1);burst(x,.5,z,bhCol(),12,7,.35,false,.6,s.kind==='ice'?6:9);
+ sfx(s.kind==='ice'?'bhFrost':s.kind==='fire'?'bhEmber':HEROES[sel.h].id==='wren'?'bhStorm':'bhHit',s.kind==='arrow'?.75:.5)}
 function bhParry(x,z){if(!bhOn())return;const f=P.face;bhFire(x,z,.9,4.2,.7,.1);sfx('bhParry',.75);bhCut(x,z,f+.9,4.2,.16,2.2);bhCut(x,z,f-.9,4.2,.16,2.2)}
 function bhKill(){if(!bhOn())return;const x=B.pos.x,z=B.pos.z,f=P.face;bhFire(x,z,1.25,7.5,1.2,.5);sfx('bhKill',.65);bhCut(x,z,f,10,.3,5);bhCut(x,z,f+1.1,8.5,.24,4.5);bhCut(x,z,f-1.1,8.5,.24,4.5)}
 function bhPt(x,y,z,r,u){BH.v.set(x,y,z).project(cam);u.x=BH.v.x*.5+.5;u.y=BH.v.y*.5+.5;const y0=u.y;BH.v.set(x,y+1,z).project(cam);u.z=Math.max(.02,Math.abs(BH.v.y*.5+.5-y0)*r*1.35)}
 function bhTick(dt){const U=postM.uniforms,rf=OPTS.rf;if(!(G&&G.run)&&UI!=='end'){BH.t=0;BH.a=BH.h=0;BH.d=0}
  if(BH.t>0){BH.t-=dt;BH.d+=(BH.dk*(rf?.35:1)-BH.d)*(1-Math.exp(-(rf?6:16)*dt))}else BH.d*=Math.exp(-4*dt);
  BH.a*=Math.exp(-BH.ar*(BH.t>0?.4:1)*dt*(rf?.8:1.4));BH.h*=Math.exp(-BH.hr*dt*1.3);if(BH.a<.01)BH.a=0;if(BH.h<.01)BH.h=0;if(BH.d<.004)BH.d=0;
- U.bD.value=BH.d;U.bA.value=BH.a*(rf?.3:1);U.bQ.value.w=B?BH.h*(rf?.35:1):0;if(!BH.a&&!BH.h)return;
- U.bC.value.copy(BH.c);bhPt(BH.x,.8,BH.z,BH.r,U.bP.value);U.bP.value.w=cam.aspect;if(B)bhPt(B.pos.x,1.8,B.pos.z,2.4,U.bQ.value)}
+ U.bD.value=BH.d;U.bA.value=BH.a*(rf?.3:1);U.bQ.value.w=BH.o?BH.h*(rf?.35:1):0;if(!BH.a&&!BH.h)return;
+ U.bC.value.copy(BH.c);bhPt(BH.x,.8,BH.z,BH.r,U.bP.value);U.bP.value.w=cam.aspect;if(BH.o)bhPt(BH.o.pos.x,1.8,BH.o.pos.z,2.4,U.bQ.value)}
 function slash2(x,z,f,r0,r1,len,c,y){slash(x,z,f,r0,r1,len,c,y);slash(x,z,f,r1-.35,r1-.05,len*.92,0xffffff,(y||1)+.02)}
 function num(x,y,z,t,cls){t=String(t).replace(/\d+\.\d+/g,m=>String(Math.round(+m)));if(!OPTS.nums&&/^[+-]?\d+$/.test(t))return;const d=document.createElement('div');d.className='num '+(cls||'');d.textContent=t;$('nums').appendChild(d);
  // v0.76 (§36 pass 6): numbers spawned close together stack upward and fan sideways instead of printing on top of each other, and at most NUMS.cap stay on screen (the oldest goes first). NUMS.on=false brings back v0.75.
@@ -4505,7 +4519,7 @@ function startAtk(kind,ml,wx,wz){
  }else if(kind==='heavy'){a=w==='sword'?{dur:.58,hits:[.18],lunge:7}:xb?{dur:.7,hits:[.16]}:{dur:.48,hits:[.1]};useSt(24)}
  else{p.cd=HEROES[sel.h].cd*(G.cdm||1);if(w==='sword')a={dur:.62,hits:[.15,.4]};else if(w==='bow'){a={dur:.5,hits:[.16]};p.kb.set(-Math.sin(p.face)*12,0,-Math.cos(p.face)*12)}else a={dur:.55,hits:[.22]}}
  if(w==='sword'&&WM&&kind!=='skill'){a.dur*=WM.spd;a.hits=a.hits.map(x=>x*WM.spd);if(a.lunge)a.lunge*=WM.lunge}
- a.kind=kind;a.t=0;a.step=p.step;a.hits0=a.hits[0];p.atk=a;p.hold=false;if(kind==='heavy'&&w==='sword')bhWind(a.hits0);
+ a.kind=kind;a.t=0;a.step=p.step;a.hits0=a.hits[0];p.atk=a;p.hold=false;if(kind==='heavy'){if(w==='sword')bhWind(a.hits0);else bhWind(a.hits0+Math.min(.45,Math.max(0,d-B.r)/(w==='bow'?34:15)),.36)}
 }
 function resolve(a){
 const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,el=heroEl(),xb=w==='bow'&&LOOK[h.id].wpn==='xbow',fx=Math.sin(p.face),fz=Math.cos(p.face);
@@ -4576,7 +4590,7 @@ function shoot(from,ang,spd,dmg,poise,life,kind,o){
  else if(kind==='ice'){const cr=new THREE.Mesh(iceG,iceM);cr.scale.set(.8,.8,2.6);g.add(cr);g.add(glow(c,1.3,.8))}
  else if(kind!=='eclipse'){g.add(glow(0xff3a0a,1.9,.9));g.add(glow(0xffa040,1.2,1));g.add(glow(0xffffff,.5,1))}
  g.scale.setScalar(sc);g.position.set(from.x,1.1,from.z);g.rotation.y=ang;S.add(g);
- shots.push({m:g,ang,spd,dmg,poise,l:life,pierce:o.pierce,hit:false,home:o.home||0,aoe:o.aoe||0,burn:o.burn||0,c,kind,sc,trail:0});
+ shots.push({m:g,x0:from.x,z0:from.z,ang,spd,dmg,poise,l:life,pierce:o.pierce,hit:false,home:o.home||0,aoe:o.aoe||0,burn:o.burn||0,c,kind,sc,trail:0});
 }
 function impact(s,x,z){
  if(s.kind==='fire'){if(s.aoe)sfx('explode');flash(x,1.1,z,0xffa040,s.aoe?6:2.4);burst(x,1.1,z,0xff7a2a,s.aoe?24:8,s.aoe?6:3,.6);smoke(x,1,z,s.aoe?8:3);decal(x,z,s.aoe?2.4:.9,0x0a0504,3,.6);if(s.aoe){shock(x,z,s.aoe,0xff7a2a,.3);lingerFire(x,z,1.4,2);slow(.1)}}
@@ -4593,8 +4607,8 @@ function upShots(dt){
   else if(s.kind==='ice'){s.m.children[0].rotation.z+=dt*6;if(s.trail<=0){s.trail=.035;burst(p.x,p.y,p.z,0xcff4ff,1,.4,.5*s.sc,true,.4,0)}}
   else if(s.trail<=0){s.trail=.02;burst(p.x,p.y,p.z,s.c,1,.3,.35*s.sc,false,.22,0);if(s.sc>1&&Math.random()<.6)burst(p.x+(Math.random()-.5)*.5,p.y+(Math.random()-.5)*.5,p.z,0xffffff,1,.5,.3,false,.12,0)}
   let dead=s.l<=0||Math.hypot(p.x,p.z)>60;
-  if(!dead)for(const q of mins){if(q.dead||(s.hm&&s.hm.includes(q)))continue;if(Math.hypot(p.x-q.pos.x,p.z-q.pos.z)<q.r+.35){hitMin(q,Math.round(s.dmg*(s.kind==='knife'?2:1)),Math.sin(s.ang)*7,Math.cos(s.ang)*7);if(s.aoe){impact(s,p.x,p.z);aoeMins(p.x,p.z,s.aoe,Math.round(s.dmg*.7))}else impact(s,p.x,p.z);if(!s.pierce){dead=true;break}(s.hm=s.hm||[]).push(q)}}
-  if(!dead)duoBoth(()=>{if(!dead&&!s.hit&&!B.dead&&grounded()&&Math.hypot(p.x-B.pos.x,p.z-B.pos.z)<B.r+(B.fly?1:.3)){s.hit=true;hitBoss(s.dmg,s.poise,p.x,p.z,s.c,s.poise>=20,s.kind==='knife'?'phys':heroEl());if(s.kind!=='knife')infBuild(s.dmg);if(s.burn)burnBoss(s.burn);impact(s,p.x,p.z);if(!s.pierce)dead=true}});
+  if(!dead)for(const q of mins){if(q.dead||(s.hm&&s.hm.includes(q)))continue;if(Math.hypot(p.x-q.pos.x,p.z-q.pos.z)<q.r+.35){hitMin(q,Math.round(s.dmg*(s.kind==='knife'?2:1)),Math.sin(s.ang)*7,Math.cos(s.ang)*7);if(s.aoe){impact(s,p.x,p.z);aoeMins(p.x,p.z,s.aoe,Math.round(s.dmg*.7))}else impact(s,p.x,p.z);bhShot(s,p.x,p.z);if(!s.pierce){dead=true;break}(s.hm=s.hm||[]).push(q)}}
+  if(!dead)duoBoth(()=>{if(!dead&&!s.hit&&!B.dead&&grounded()&&Math.hypot(p.x-B.pos.x,p.z-B.pos.z)<B.r+(B.fly?1:.3)){s.hit=true;hitBoss(s.dmg,s.poise,p.x,p.z,s.c,s.poise>=20,s.kind==='knife'?'phys':heroEl());if(s.kind!=='knife')infBuild(s.dmg);if(s.burn)burnBoss(s.burn);impact(s,p.x,p.z);bhShot(s,p.x,p.z);if(!s.pierce)dead=true}});
   if(dead){S.remove(s.m);shots.splice(i,1)}}
  for(let i=bombs.length-1;i>=0;i--){const q=bombs[i];q.t+=dt;const k=Math.min(1,q.t/q.d);q.m.position.set(q.x0+(q.tx-q.x0)*k,1.3+Math.sin(k*PI)*3.2-1.2*k,q.z0+(q.tz-q.z0)*k);q.m.rotation.x+=dt*10;if(Math.random()<.5)burst(q.m.position.x,q.m.position.y,q.m.position.z,0xffa040,1,.5,.35,false,.25,0);
   if(k>=1){S.remove(q.m);bombs.splice(i,1);const x=q.tx,z=q.tz;impact({kind:'fire',aoe:2.6,c:0xff8a3a,sc:1},x,z);aoeMins(x,z,2.6,30);duoBoth(()=>{if(!gone()&&!B.dead&&Math.hypot(B.pos.x-x,B.pos.z-z)<B.r+2.6){hitBoss(30,20,x,z,0xff8a3a,true,'fire');burnBoss(3)}});}}

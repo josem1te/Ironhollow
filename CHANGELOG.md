@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-26 - v1.25 Big hits for Wren, Isolde and Ashka
+- Alonzo: "do the other heroes' big hits while I get the clips". Their charged shots, perfect parries and killing blows now light the arena like Vael's, each with its own colour, floor mark and sound.
+- Wren: storm green, a jagged lightning line along the arrow's path, a crackle. Isolde: ice blue, cracks shooting out past her ice, a glassy shatter. Ashka: ember gold, a splash of glowing streaks, a fiery whoomp. Wren's daggers use the crescent cut in her green; the crossbow leaves a straight line. Infusion colours still win, except bleed, which keeps the hero's colour.
+- The arena stays dim while the shot flies (up to about half a second). A shot that misses gives only the dip.
+- Two v1.24 faults fixed: a heavy that killed cut its own kill light short, and in the Choir of Two the lead knight could glow when her partner was hit.
+- Also fixed: Ashka's skill button showed "ready" with no name (the code took the second word of "Meteor").
+- Look and sound only, apart from that label. "Big hits" and "Reduce flashing" cover all heroes; `BH.all=false` goes back to Vael only.
+- Checked with no console errors: Wren and Isolde at 844x390, Ashka at 390x844 and 844x390, daggers, crossbow, Isolde's perfect parry, Wren's kill, a miss, the Choir partner. Sounds measured, not listened to. Not seen on a phone. Tag before it: `pre-big-hits-heroes`.
+
 ## 2026-12-26 - Big hits (v1.24) accepted for now
 - Alonzo: "I think it's good for now, we can always revisit." The lit big hits stay on by default for Vael. Open to tuning later; the other heroes don't have them yet.
 
