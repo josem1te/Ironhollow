@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-26: v1.26, the Gravedigger's fight (not on the map yet)
+Alonzo: "Let's do it", to building the approved fight before the clips arrive. Tag `pre-gravedigger`.
+- **Moves:** Spade slam (the spade sticks in the ground for about 2 s), Spade sweep (parryable), Coffin guard (12% damage from the front; go round him or kick), Open Graves (three graves, the first under the hero; 17 base damage and a 0.75 s hold).
+- **Coffin breaks** for good at 45% health: no more guard, faster, two sweeps in a row.
+- **Model:** live 3D from Alonzo's Meshy model with the spade, coffin and lantern built in code (`game/gravedigger3d.json`, 509 KB). `GRAVE3D=false` falls back to the Toll Collector's art.
+- **Stand-in animation:** idle, slam, sweep and death are borrowed from the Oath's clips and fitted to his skeleton; the coffin guard pose is made in code; the walk is his own. To be replaced by Alonzo's clips, then the timing tuned.
+- **Hidden:** he still has `soon:1`, so the map shows "art to come". To try him, press and hold the word Settings for 1.5 s (`GRAVE_TEST`). It counts as a trial fight, so nothing is saved.
+- **Tested** in 844x390 and 390x844 with Vael: every move, front and back hits on the guard, kick, parry, coffin break, win, retry, 45 s of him fighting on his own, and the Toll Collector's fight. No errors. Not seen on a phone; difficulty not judged by a player.
+
 ## 2026-12-26 - v1.25 Big hits for Wren, Isolde and Ashka
 - Alonzo: "do the other heroes' big hits while I get the clips". Their charged shots, perfect parries and killing blows now light the arena like Vael's, each with its own colour, floor mark and sound.
 - Wren: storm green, a jagged lightning line along the arrow's path, a crackle. Isolde: ice blue, cracks shooting out past her ice, a glassy shatter. Ashka: ember gold, a splash of glowing streaks, a fiery whoomp. Wren's daggers use the crescent cut in her green; the crossbow leaves a straight line. Infusion colours still win, except bleed, which keeps the hero's colour.

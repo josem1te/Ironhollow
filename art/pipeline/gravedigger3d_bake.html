@@ -5,7 +5,7 @@
      coffin and belt lantern, which are built here in code and bound rigidly to one bone each. The spade is in his RIGHT hand and the
      coffin on his LEFT forearm (mirrored from the concept) because Mixamo's weapon clips lead with the right hand and block with the left.
      The preview draws exactly what is exported. Run art/pipeline/bake_server.py, open
-     http://127.0.0.1:8769/art/pipeline/gravedigger3d_bake.html, wait for "ready"; B.view(clip,fraction,angle), then B.exportLive(). -->
+     http://127.0.0.1:8769/art/pipeline/gravedigger3d_bake.html, wait for "ready"; check with B.strip([[clip,fraction,angle],...]), then B.exportLive(). -->
 <style>body{margin:0;background:#2a2a33;color:#ddd;font:12px monospace}#o{padding:4px}</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.149.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.149.0/examples/jsm/"}}</script>
 </head><body><div id="o">loading</div>
@@ -14,6 +14,10 @@ import * as THREE from 'three';
 import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 const o=document.getElementById('o'),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const FILES={walk:'gravedigger-walk'};// more clips go here as they arrive: key -> file in art/models
+// stand-ins until his own clips arrive: the Oath's clips, carried over bone by bone (world turn from each rig's rest pose). To use a real
+// clip, save it as art/models/gravedigger-<key>.fbx, add it to FILES and delete its line here. 'guard' is made from idle below.
+const BORROW={idle:'oath-death',over:'oath-overhead',spin:'oath-spin',death:'oath-idle'};
+const ONE_ARM={over:1,spin:1};
 const HGT=5.0;
 const TEX={gain:1.0,lift:.015};
 const SHAPE={arm:1.38,fore:1.32,hand:1.28,chestX:1.2,chestZ:1.34,hipX:1.12,hipZ:1.22,leg:1.14,foot:1.18,brim:1.6,crown:1.12,droop:.22};
@@ -23,7 +27,7 @@ const ld=f=>new Promise((res,rej)=>new FBXLoader().load('../models/'+f+'.fbx',re
 const img=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='../models/'+f});
 const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)};
 (async()=>{
- const objs={};for(const k in FILES)objs[k]=await ld(FILES[k]);
+ const objs={};for(const k in FILES)objs[k]=await ld(FILES[k]);const src={};for(const k in BORROW)src[k]=await ld(BORROW[k]);
  const tx=await img('gravedigger-tex.jpg'),cv=document.createElement('canvas');cv.width=cv.height=1024;const cx=cv.getContext('2d');cx.drawImage(tx,0,0,1024,1024);const TD=cx.getImageData(0,0,1024,1024).data;
  const m=objs.walk;let sk;m.traverse(c=>{if(c.isSkinnedMesh)sk=c});m.updateMatrixWorld(true);
  const g=sk.geometry,P=g.attributes.position,UV=g.attributes.uv,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,n=P.count;
@@ -49,7 +53,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
     const an=Math.atan2(z,x);q.y-=SHAPE.droop*u*u*(.55+.6*hash(Math.round(an*5),1,2))}else if(p.y>brimY){q.y=brimY+(p.y-brimY)*SHAPE.crown*1.15;q.x=J.Head.x+x*SHAPE.crown;q.z=J.Head.z+z*SHAPE.crown}}return q});
  const samp=i=>{const u=UV.getX(i),v=1-UV.getY(i),X=((u%1+1)%1*1024)|0,Y=((v%1+1)%1*1024)|0;let r=0,G=0,b=0,c=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const k=(Math.min(1023,Math.max(0,Y+dy))*1024+Math.min(1023,Math.max(0,X+dx)))*4;r+=TD[k];G+=TD[k+1];b+=TD[k+2];c++}return[r,G,b].map(x=>Math.min(1,x/c/255*TEX.gain+TEX.lift))};
  for(let i=0;i<n;i++){const I=[],w=[];for(let j=0;j<4;j++){I.push(SI.array[i*4+j]);w.push(SW.array[i*4+j])}push(NP[i],samp(i),I,w)}
- const bodyN=n;
+ const bodyN=n,parts={};
  // props: geometry in a local frame, placed in the rest pose and bound to one bone; cf(point, normal) gives a face colour
  const add=(geo,M,bone,cf)=>{const q=geo.index?geo.toNonIndexed():geo,p=q.attributes.position,b=bi(bone);for(let i=0;i<p.count;i+=3){const v=[0,1,2].map(j=>V3().fromBufferAttribute(p,i+j)),c=v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1/3),nn=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize(),k=cf(c,nn);v.forEach(x=>push(x.applyMatrix4(M),k,[b,0,0,0],[1,0,0,0]))}};
  const mul=(c,k)=>c.map(x=>Math.min(1,x*k)),T=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),V3(1,1,1));
@@ -64,6 +68,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
   const sh=new THREE.Shape();sh.moveTo(-.16,0);sh.lineTo(-.5,.16);sh.lineTo(-.78,.62);sh.lineTo(-.86,1.02);sh.quadraticCurveTo(-.5,1.5,0,1.62);sh.quadraticCurveTo(.5,1.5,.86,1.02);sh.lineTo(.78,.62);sh.lineTo(.5,.16);sh.lineTo(.16,0);
   A(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.045,bevelSize:.07,bevelSegments:1,curveSegments:7}),T(0,2.92,-.03),(p,nn)=>Math.abs(nn.z)<.95?mul(COL.steel,p.y>.8?1.25:.75):mul(COL.rust,1.05+.2*hash(Math.round(p.x*4),Math.round(p.y*4),3)));
   A(new THREE.CylinderGeometry(.09,.05,1.0,5),T(0,3.3,0),mott(COL.iron,.3));}
+ parts.coffin=[tri.length/3];
  {// coffin: local +y runs up its length (toward the shoulder), local +z is the lid
   const arm=J.LeftForeArm.clone().sub(J.LeftHand).normalize(),Z0=V3(0,1,0),Z=Z0.addScaledVector(arm,-Z0.dot(arm)).normalize(),X=arm.clone().cross(Z).normalize();
   const c=J.LeftForeArm.clone().lerp(J.LeftHand,.72).addScaledVector(Z,.24),M=basis(c,X,arm,Z),A=(geo,l,cf)=>add(geo,M.clone().multiply(l),'LeftForeArm',cf);
@@ -75,6 +80,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
    A(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:false}),T(0,0,.42),p=>mul(COL.wood,tone*(.9+.2*hash(Math.round(p.y*3),i,4))))}
   const ir=mott(COL.iron,.35);A(new THREE.BoxGeometry(.17,1.75,.09),T(0,.2,.52),ir);A(new THREE.BoxGeometry(.82,.17,.09),T(0,.62,.52),ir);for(const [x,y] of [[0,1.1],[0,-.68],[.42,.62],[-.42,.62]])A(new THREE.BoxGeometry(.25,.25,.1),T(x,y,.52,0,0,Math.PI/4),ir);
   A(new THREE.BoxGeometry(1.26,.12,.52),T(0,-.62,.25),mott(COL.rust,.4));A(new THREE.BoxGeometry(1.04,.12,.52),T(0,-1.3,.25),mott(COL.rust,.4));}
+ parts.coffin.push(tri.length/3);
  {// belt lantern, on his left hip in front
   const c=V3(J.Hips.x+.42,J.Hips.y-.02,0);let zf=0;NP.forEach(p=>{if(Math.abs(p.x-c.x)<.12&&Math.abs(p.y-c.y)<.25&&p.z>zf)zf=p.z});c.z=zf+.14;const A=(geo,l,cf)=>add(geo,T(c.x,c.y,c.z).multiply(l),'Hips',cf),ir=mott(COL.lant,.2);
   A(new THREE.CylinderGeometry(.12,.12,.27,6),T(0,0,0),()=>COL.glow);A(new THREE.CylinderGeometry(.06,.17,.12,6),T(0,.2,0),ir);A(new THREE.CylinderGeometry(.16,.16,.06,6),T(0,-.16,0),ir);A(new THREE.TorusGeometry(.07,.02,4,8),T(0,.31,0),ir);
@@ -87,7 +93,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
  m.updateMatrixWorld(true);const RW=bones.map(b=>b.matrixWorld.clone()),RL=bones.map(b=>({p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()}));
  const map=new Map(),X={pos:[],col:[],cn:[],si:[],sw:[],idx:[]};
  for(let i=0;i<tri.length;i++){const p=[0,1,2].map(k=>pos[i*3+k]),body=i<bodyN,key=p.map(x=>Math.round(x*2e3)).join(',')+(body?'':'|'+((i-bodyN)/3|0));let q=map.get(key);
-  if(q==null){q=X.pos.length/3;map.set(key,q);X.pos.push(...p);X.col.push(0,0,0);X.cn.push(0);let w=[0,1,2,3].map(k=>sw[i*4+k]),t=w.reduce((a,b)=>a+b,0)||1;w=w.map(x=>Math.round(x/t*255));w[0]+=255-w.reduce((a,b)=>a+b,0);X.si.push(...si.slice(i*4,i*4+4));X.sw.push(...w)}
+  if(q==null){q=X.pos.length/3;map.set(key,q);X.pos.push(...p);X.col.push(0,0,0);X.cn.push(0);let w=[0,1,2,3].map(k=>sw[i*4+k]),t=w.reduce((a,b)=>a+b,0)||1;w=w.map(x=>Math.round(x/t*255));w[w.indexOf(Math.max(...w))]+=255-w.reduce((a,b)=>a+b,0);/* onto the largest weight: on a zero one it wrapped to 255 */X.si.push(...si.slice(i*4,i*4+4));X.sw.push(...w)}
   for(let k=0;k<3;k++)X.col[q*3+k]+=col[i*3+k];X.cn[q]++;X.idx.push(q)}
  X.cn.forEach((c,q)=>{for(let k=0;k<3;k++)X.col[q*3+k]/=c});
  // preview mesh, same data as the export
@@ -96,6 +102,40 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
  // clips: hips kept in place, each turned to face forward
  const clips={},mixer=new THREE.AnimationMixer(m),hips=bones[bi('Hips')],set=new Set(bones.map(b=>b.name));
  for(const k in objs){const a=objs[k].animations[0];a.name=k;clips[k]=a;a.tracks=a.tracks.filter(t=>set.has(t.name.split('.')[0])&&!/scale$/.test(t.name));a.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const wp=V3(),pi=hips.parent.matrixWorld.clone(),inv=pi.clone().invert(),c0=V3(t.values[0],t.values[1],t.values[2]).applyMatrix4(pi);for(let i=0;i<t.values.length;i+=3){wp.fromArray(t.values,i).applyMatrix4(pi);wp.x=0;wp.z=0;wp.applyMatrix4(inv).toArray(t.values,i)}}})}
+ // borrowed clips: turn each bone by the same world rotation the source bone makes away from its own rest pose
+ {const key=x=>x.replace('mixamorig',''),Q=()=>new THREE.Quaternion(),RQ=RW.map(w=>{const q=Q();w.decompose(V3(),q,V3());return q}),Hr=V3().setFromMatrixPosition(RW[bi('Hips')]),par=hips.parent,pq=par.getWorldQuaternion(Q()),pinv=par.matrixWorld.clone().invert(),order=bones.map((b,i)=>i);
+  const bake=(name,nf,W,Hy)=>{const T=[],val=bones.map(()=>[]),hp=[];for(let f=0;f<nf;f++){T.push(f/30);const wq=W(f);order.forEach(i=>{const pi=bones.indexOf(bones[i].parent),p=pi>=0?wq[pi]:pq;const q=p.clone().invert().multiply(wq[i]);const v=val[i],l=v.length;if(l&&v[l-4]*q.x+v[l-3]*q.y+v[l-2]*q.z+v[l-1]*q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);v.push(q.x,q.y,q.z,q.w)});hp.push(...V3(0,Hy(f),0).applyMatrix4(pinv).toArray())}
+   const tr=bones.map((b,i)=>new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',T,val[i]));tr.push(new THREE.VectorKeyframeTrack(hips.name+'.position',T,hp));return clips[name]=new THREE.AnimationClip(name,(nf-1)/30,tr)};
+  let idl=null;const LA=bones.map((b,i)=>i).filter(i=>/^Left(Shoulder|Arm|ForeArm|Hand)/.test(bn[i])),sp2=bi('Spine2');
+  for(const k in src){const so=src.idle;let ss;so.traverse(c=>{if(c.isSkinnedMesh)ss=c});so.updateMatrixWorld(true);const sb=ss.skeleton.bones,ix=bn.map(x=>sb.findIndex(b=>key(b.name)===x)),SR=ss.skeleton.boneInverses.map(a=>{const q=Q(),p=V3();a.clone().invert().decompose(p,q,V3());return{q,p}});
+   const a=src[k].animations[0],names=new Set(sb.map(b=>b.name));a.tracks.forEach(t=>{const [nm,pr]=t.name.split('.');if(!names.has(nm)&&names.has('mixamorig'+nm))t.name='mixamorig'+nm+'.'+pr});a.tracks=a.tracks.filter(t=>names.has(t.name.split('.')[0])&&!/scale$/.test(t.name));
+   // the overhead file was exported with its axes turned: +90 degrees about X on the hips track, as in oath3d_bake.html
+   if(k==='over'){const Cq=new THREE.Quaternion().setFromAxisAngle(V3(1,0,0),Math.PI/2),q=Q(),v=V3();a.tracks.forEach(t=>{if(/Hips\.quaternion$/.test(t.name))for(let i=0;i<t.values.length;i+=4)q.fromArray(t.values,i).premultiply(Cq).toArray(t.values,i);if(/Hips\.position$/.test(t.name))for(let i=0;i<t.values.length;i+=3)v.fromArray(t.values,i).applyQuaternion(Cq).toArray(t.values,i)})}
+   const mx=new THREE.AnimationMixer(so);mx.clipAction(a).play();const nf=Math.round(a.duration*30)+1,hi=sb.findIndex(b=>/Hips$/.test(b.name)),he=sb.findIndex(b=>/Head$/.test(b.name)),fr=[];
+   const up=V3().subVectors(SR[he].p,SR[hi].p).normalize();mx.setTime(0);so.updateMatrixWorld(true);const u2=sb[he].getWorldPosition(V3()).sub(sb[hi].getWorldPosition(V3())).normalize();
+   // an export whose axes differ from its own rest pose lies on its back: stand it up again
+   const fix=Math.abs(u2.y)<.6?new THREE.Quaternion().setFromAxisAngle(V3(1,0,0),u2.z<0?Math.PI/2:-Math.PI/2):Q();(B.dbg=B.dbg||{})[k]={up:up.toArray().map(v=>+v.toFixed(2)),u2:u2.toArray().map(v=>+v.toFixed(2)),miss:bn.filter((x,i)=>ix[i]<0)};
+   // the two rigs rest differently (his arms hang in an A): swing each limb bone onto the source's rest direction before applying its motion
+   const AL=bones.map((b,i)=>{const M=/^(Left|Right)(Arm|ForeArm|Hand|UpLeg|Leg)$/.exec(bn[i]);if(!M)return Q();const c=M[1]+{Arm:'ForeArm',ForeArm:'Hand',Hand:'HandMiddle1',UpLeg:'Leg',Leg:'Foot'}[M[2]],a1=bi(c),a0=ix[i],a2=ix[a1];if(a1<0||a0<0||a2<0)return null;
+    return new THREE.Quaternion().setFromUnitVectors(V3().setFromMatrixPosition(RW[a1]).sub(V3().setFromMatrixPosition(RW[i])).normalize(),SR[a2].p.clone().sub(SR[a0].p).normalize())});
+   AL.forEach((q,i)=>{if(!q)AL[i]=AL[bones.indexOf(bones[i].parent)]});
+   const ry=Math.abs(up.y)>.6?'y':'z',h0=Math.abs(SR[hi].p[ry]);
+   for(let f=0;f<nf;f++){mx.setTime(Math.min(a.duration-1e-4,f/30));so.updateMatrixWorld(true);fr.push({q:sb.map(b=>b.getWorldQuaternion(Q())),y:sb[hi].getWorldPosition(V3()).applyQuaternion(fix).y})}
+   mx.stopAllAction();mx.uncacheRoot(so);B.dbg[k].hip=[h0,fr[0].y,fr[nf>>1].y];
+   bake(k,nf,f=>{const w=[];bones.forEach((b,i)=>{const j=ix[i];if(j<0){const pi=bones.indexOf(b.parent);w[i]=pi>=0?w[pi].clone().multiply(RL[i].q):RQ[i].clone()}else w[i]=fix.clone().multiply(fr[f].q[j]).multiply(SR[j].q.clone().invert()).multiply(AL[i]).multiply(RQ[i])});
+    // the Oath swings two-handed: here the coffin arm keeps its idle hold against the chest and only the spade arm swings
+    if(k==='idle'&&!idl)idl=w.map(q=>q.clone());if(ONE_ARM[k]&&idl){const d=w[sp2].clone().multiply(idl[sp2].clone().invert());for(const i of LA)w[i]=d.clone().multiply(idl[i])}return w},f=>Hr.y*fr[f].y/h0)}
+  // coffin guard: his idle, with the left arm driven forward so the coffin stands upright before him, lid to the front; he sways behind it
+  {const a=clips.idle,nf=61,mx=new THREE.AnimationMixer(m);mx.clipAction(a).play();const L=x=>bi(x),la=L('LeftArm'),lf=L('LeftForeArm'),lh=L('LeftHand');const rd=(x,y)=>V3().setFromMatrixPosition(RW[L(y)]).sub(V3().setFromMatrixPosition(RW[L(x)])).normalize();
+   const uA=rd('LeftArm','LeftForeArm'),arm=rd('LeftHand','LeftForeArm'),Z0=V3(0,1,0),Zr=Z0.addScaledVector(arm,-Z0.dot(arm)).normalize(),Xr=arm.clone().cross(Zr).normalize(),fr=[];
+   for(let f=0;f<nf;f++){mx.setTime(Math.min(a.duration-1e-4,f/60*Math.min(2,a.duration)));m.updateMatrixWorld(true);const w=bones.map(b=>b.getWorldQuaternion(Q()));const d=bones[L('LeftUpLeg')].getWorldPosition(V3()).sub(bones[L('RightUpLeg')].getWorldPosition(V3())),th=Math.atan2(-d.z,d.x),Yq=new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),th);
+    const sway=Math.sin(f/60*Math.PI*2)*.04,up=V3(-.1,1,-.08+sway).normalize(),fw=V3(-.12,0,1);fw.addScaledVector(up,-fw.dot(up)).normalize();const sx=up.clone().cross(fw).normalize();
+    w[la]=Yq.clone().multiply(new THREE.Quaternion().setFromUnitVectors(uA,V3(-.18,.12+sway,1).normalize())).multiply(RQ[la]);
+    const A=new THREE.Matrix4().makeBasis(Xr,arm,Zr),C=new THREE.Matrix4().makeBasis(sx,up,fw);w[lf]=Yq.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(C.multiply(A.clone().transpose()))).multiply(RQ[lf]);
+    bones.forEach((b,i)=>{let q=bones.indexOf(b.parent),un=false;while(q>=0){if(q===lf){un=true;break}q=bones.indexOf(bones[q].parent)}if(un){const pi=bones.indexOf(b.parent);w[i]=w[pi].clone().multiply(RL[i].q)}});
+    fr.push({w,y:hips.getWorldPosition(V3()).y*.95})}
+   mx.stopAllAction();bake('guard',nf,f=>fr[f].w,f=>fr[f].y)}}
+ B.RQh=RW[bi('RightHand')].clone();
  const yawOf=()=>{m.updateMatrixWorld(true);const f=J.LeftUpLeg.clone();const a=bones[bi('LeftUpLeg')].getWorldPosition(V3()).sub(bones[bi('RightUpLeg')].getWorldPosition(V3()));return Math.atan2(-a.z,a.x)};
  for(const k in clips){const a=clips[k];mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:-yawOf()}}mixer.stopAllAction();
  const S=new THREE.Scene();S.background=new THREE.Color(0x56605f);S.add(m,pm);S.add(new THREE.HemisphereLight(0xc4ccca,0x221c24,.9));const kl=new THREE.DirectionalLight(0xffe8d8,1.1);kl.position.set(-4,7,6);S.add(kl);
@@ -103,7 +143,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
  // strip of views: B.strip([[clip|null, fraction, angle], ...], cell width, cell height, camera pitch)
  B.strip=(L,w=230,h=330,pitch=.12)=>{R.setSize(w*L.length,h);L.forEach(([k,f,a],i)=>{mixer.stopAllAction();bones.forEach((b,j)=>{b.position.copy(RL[j].p);b.quaternion.copy(RL[j].q);b.scale.copy(RL[j].s)});m.rotation.y=0;if(k){mixer.clipAction(clips[k]).play();mixer.setTime(clips[k].duration*f);a-=clips[k].userData.yaw}m.updateMatrixWorld(true);R.setViewport(i*w,0,w,h);R.setScissor(i*w,0,w,h);const c=new THREE.PerspectiveCamera(30,w/h,.1,100);c.position.set(Math.sin(a)*Math.cos(pitch)*14,2.5+Math.sin(pitch)*14,Math.cos(a)*Math.cos(pitch)*14);c.lookAt(0,2.5,0);R.render(S,c)})};
  B.strip([[null,0,0],['walk',0,.5],['walk',.3,-.7]]);
- Object.assign(B,{X,RW,RL,bones,bn,eyes,clips,mixer,hips,J,info:{nv:X.pos.length/3,tris:X.idx.length/3,body:bodyN/3,brimY,brimR,hand:J.RightHand.toArray().map(v=>+v.toFixed(2)),mid:J.RightHandMiddle1.toArray().map(v=>+v.toFixed(2)),lfa:J.LeftForeArm.toArray().map(v=>+v.toFixed(2))}});
+ Object.assign(B,{parts,X,RW,RL,bones,bn,eyes,clips,mixer,hips,J,info:{nv:X.pos.length/3,tris:X.idx.length/3,body:bodyN/3,brimY,brimR,hand:J.RightHand.toArray().map(v=>+v.toFixed(2)),mid:J.RightHandMiddle1.toArray().map(v=>+v.toFixed(2)),lfa:J.LeftForeArm.toArray().map(v=>+v.toFixed(2))}});
  o.textContent='ready '+JSON.stringify(B.info);
 })().catch(e=>{o.textContent='ERR '+e+' '+(e.stack||'');console.error(e)});
 // export: same layout as oath3d_bake.html's exportLive
@@ -112,7 +152,7 @@ B.exportLive=async()=>{const {X,RW,RL,bones,mixer,hips}=B,nb=bones.length,nv=X.p
  bones.forEach((b,i)=>{b.position.copy(RL[i].p);b.quaternion.copy(RL[i].q);b.scale.copy(RL[i].s)});
  const H={nv,ni,big,h:HGT,rootM:hips.parent.matrixWorld.toArray(),bones:bones.map((b,i)=>({n:b.name.replace('mixamorig',''),p:ix(b.parent),lp:RL[i].p.toArray(),lq:RL[i].q.toArray(),ls:RL[i].s.toArray()})),inv:RW.map(m=>m.clone().invert().toArray()),hip:ix(hips),clips:[]};
  const e=B.eyes;H.eyes={b:ix(e.parent),p:e.position.toArray(),q:e.quaternion.toArray(),s:e.scale.toArray()};
- const anim=[];for(const cn of Object.keys(FILES)){const c=B.clips[cn],nf=Math.max(2,Math.round(c.duration*30)+1),Q=new Int16Array(nf*nb*4),HP=new Float32Array(nf*3);mixer.stopAllAction();mixer.clipAction(c).play();
+ const anim=[];H.parts=B.parts;for(const cn of Object.keys(B.clips)){const c=B.clips[cn],nf=Math.max(2,Math.round(c.duration*30)+1),Q=new Int16Array(nf*nb*4),HP=new Float32Array(nf*3);mixer.stopAllAction();mixer.clipAction(c).play();
   for(let f=0;f<nf;f++){mixer.setTime(Math.min(c.duration-1e-4,f/30));for(let b=0;b<nb;b++){const q=bones[b].quaternion;Q.set([q.x,q.y,q.z,q.w].map(x=>Math.round(x*32767)),(f*nb+b)*4)}HP.set(hips.position.toArray(),f*3)}
   H.clips.push({n:cn,d:c.duration,nf,yaw:c.userData.yaw});anim.push(Q,HP)}mixer.stopAllAction();
  const hj=new TextEncoder().encode(JSON.stringify(H)),al=x=>(x+3)&~3,parts=[new Float32Array(X.pos),col,new Uint8Array(X.si),new Uint8Array(X.sw),big?new Uint32Array(X.idx):new Uint16Array(X.idx),...anim];

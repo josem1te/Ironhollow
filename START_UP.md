@@ -15,7 +15,7 @@ Last updated: 2026-12-17 (Exit)
 - Check sound with the iPhone on silent (FIRST-TASKS task 1, only testable on your phone). (added 2026-12-15)
 
 ## Current status
-- Version v1.25 on `main` (2026-12-26: every hero's big hits light the arena. Vael's are accepted for now; Wren's, Isolde's and Ashka's await Alonzo's phone check. Before that, 2026-12-20: the Warden and the Oath Unbroken are Alonzo's Meshy models drawn as real 3D in fights; see CHANGELOG for the passes.)
+- Version v1.26 on `main` (2026-12-26: the Gravedigger's fight is built with stand-in animation and hidden from the map; hold the word Settings for 1.5 s to try it. Waiting on his clips: idle, overhead slam, wide swing, death. v1.25: every hero's big hits light the arena. Vael's are accepted for now; Wren's, Isolde's and Ashka's await Alonzo's phone check. Before that, 2026-12-20: the Warden and the Oath Unbroken are Alonzo's Meshy models drawn as real 3D in fights; see CHANGELOG for the passes.)
 - Arenas: pass 1 (life and fight reactions, no new art) is done for all six. Pass 2 would use Alonzo's painted arena art.
 - Sound: each painted room has its own background sound (v0.64). Music is made in code (v0.65–v0.66): a lofi-feeling hub theme in the Hall and Armory, a cathedral organ in the Shrine, a blacksmith's anvil song in the Forge (sparks on the beat), and a theme per boss that builds in phase 2.
 - Painted, living rooms: Great Hall (solid table and chairs, souls seated round the fire), Armory (glinting racks, glowing dais, ember-lit visors), Shrine (the Watcher angel), Forge (heartbeat furnace, bellows, ghost hammer)., Cast gallery (v1.06: one statue per main boss under a dust sheet until it is beaten). Every hub room is now painted.

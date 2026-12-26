@@ -471,7 +471,7 @@ const KN_STYLE=true,KSTY={aldric:{s:.95,ch:-1,fe:.5,sig:'kbell',d:'Patient and h
  fenwick:{s:1.4,ch:0,fe:.15,sig:'kbolt',d:'Hit and run. He strikes in three lightning dashes.'}};const OATH={id:'oath',n:'The Oath Unbroken',arena:BOSSES[0].arena,col:'#e8c25a',r:.85,hpM:.8,spd:1.2,weak:'',resist:'',moves:['swipe','dash','leap','slam','nova'],kit:KPAL(['#0c0a08','#1a1610','#2a2418','#3a3220'],['#3a2a10','#7a5a20','#c09a40','#ecd080']),ksc:1.4,d:'',tip:'It fights the way you were taught. Watch the glint, parry the sword, roll the lunge.'};// v0.55 finale foe: Vael's own oath
 const ENDS={"night": {"t": "The Long Night", "p": ["The oath falls, and the cathedral is silent.", "Beyond it the throne stands empty. It has always stood empty, waiting for someone who would keep the oath.", "Vael sits. The crown is heavy. It always was.", "The Eclipse holds. The bargain renews. At the Hollow Rest, the fire burns a little lower.", "No one kneels. No one needs to."]}, "bell": {"t": "The Last Bell", "p": ["The oath falls. Beyond the throne, the tower door stands open.", "Vael climbs. Seven fragments, one truth: the King was only afraid.", "The bell has not rung since the night of the bargain. It is heavier than any oath.", "Once is enough.", "Across Ironhollow, everything that could not die is finally allowed to.", "At the fire, the knights stand and walk into the light. The Ashkeeper goes last.", "The sun rises over a quiet kingdom."]}};
 const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.72,moves:['swipe','hands','orbs'],tip:'Stay close: the candle flares before every cast.'},
- {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',soon:1},
+ {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',soon:1,spr:'toll',r:1.35,hpM:1,spd:.85,moves:['gslam','gsweep','gguard','graves'],tip:'His coffin stops anything from the front: get round him or kick it aside. When the spade sticks in the ground, punish.'},
  {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.9,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
  {id:'choir',n:'Choir of Two',spr:'choirw',duo:'choirr',r:.9,hpM:.45,dmgM:.8,moves:['swipe','dash','nova'],tip:'Two knights strike together. Fell one and the other enrages.'},{id:'kite',n:'The Kite Knight',soon:1}].map((s,i)=>Object.assign({arena:BOSSES[i].arena,col:BOSSES[i].col,weak:'',resist:'',d:''},s));
 if(KN_STYLE)GKS.forEach(g=>{const s=KSTY[g.id];g.sty=s;g.spd=1.15*s.s;g.moves=g.moves.concat(s.sig,s.sig);g.tip=s.d+' Watch the glint, parry the sword, roll the lunge.'});
@@ -3496,7 +3496,7 @@ function w3lBuild(Z=W3L){const D=Z.data,H=D.H,nv=H.nv,nb=H.bones.length,g=new TH
  let ring=null;if(H.core){const core=new THREE.Group(),disc=new THREE.Mesh(new THREE.CylinderGeometry(rr*.85,rr*.85,rr*.15,16),new THREE.MeshBasicMaterial({color:0x07060a}));disc.rotation.x=PI/2;core.add(disc);
  ring=new THREE.MeshBasicMaterial({color:0xffa24a});core.add(new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ring));part(core,H.core);
  const bell=new THREE.Group();bell.add(new THREE.Mesh(new THREE.CylinderGeometry(rr*.4,rr*.85,rr*1.3,8),new THREE.MeshLambertMaterial({color:0x8c6a36})));part(bell,H.bell)}
- if(H.eyes){const e=new THREE.Group(),em=Z.eyeM=new THREE.MeshBasicMaterial({color:0xffd36a});for(const sx of [-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),em);m.position.set(sx*.075,0,0);m.scale.set(1.6,.7,.6);e.add(m)}part(e,H.eyes)}
+ if(H.eyes){const e=new THREE.Group(),em=Z.eyeM=new THREE.MeshBasicMaterial({color:Z.eye||0xffd36a});for(const sx of [-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),em);m.position.set(sx*.075,0,0);m.scale.set(1.6,.7,.6);e.add(m)}part(e,H.eyes)}
  pg.visible=false;S.add(pg);Object.assign(Z,{g:pg,mat,om,ring,bones,hip:bones[H.hip],fit:bones.filter(b=>/^(HeadTop_End|LeftArm|RightArm|Hips|LeftFoot|RightFoot)$/.test(b.name)),tq:new Float32Array(nb*4),now:new Float32Array(nb*4),from:new Float32Array(nb*4),nh:new Float32Array(3),fh:new Float32Array(3)})}
 const w3lLive=()=>W3L.on&&W3D.on&&W3D_MODEL&&W3L.ready&&!!W3L.g;
 // v1.22b follow-through (Alonzo's phone video: "the attacks don't feel followed through"). The slam and swipe deal their damage the
@@ -3679,7 +3679,39 @@ const W3L={file:'warden3d.json',on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,
 // drawn from knightSprite in the finale. OATH3D=false brings back the black-and-gold kit sprite.
 const OATH3D=true,O3L={file:'oath3d.json',on:true,sc:.8,lit:1.3,blend:.14,out:.022,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
 const o3lOn=()=>OATH3D&&O3L.on;function o3lReady(){if(!o3lOn())return true;w3lLoad(O3L);return O3L.ready}
-function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
+function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}// v1.26 the Gravedigger as a live 3D model (Alonzo's Meshy model, art/pipeline/gravedigger3d_bake.html -> game/gravedigger3d.json). Drawn over the hidden
+// Toll Collector sprite, which only carries his place for the camera. His clips are stand-ins borrowed from the Oath until Alonzo's arrive.
+const GRAVE3D=true,G3L={file:'gravedigger3d.json',on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
+const g3lOn=()=>GRAVE3D&&G3L.on;function g3lReady(){if(!g3lOn())return true;w3lLoad(G3L);return G3L.ready}
+// {c clip, s start, ap apex, im impact, e end, D swing seconds}; stick = he holds the impact (spade in the ground) until that much recovery is left
+const G3R={gslam:{c:'over',s:.05,ap:.21,im:.355,e:.355,D:.2,stick:.55},gsweep:{c:'spin',s:.04,ap:.25,im:.41,e:.58,D:.22},gguard:{c:'guard'},graves:{c:'over',s:.05,ap:.21,im:.355,e:.355,D:.2,stick:.45}};
+function g3lPick(b,run,tt,dt,sp){const Z=G3L,du=Z.dur,L=(c,t)=>[c,(t==null?tt:t)%du[c]],C=(c,f)=>[c,Math.max(0,Math.min(1,f))*du[c]];
+ if(Z.dbg)return C(Z.dbg[0],Z.dbg[1]);// test hook: hold a pose
+ if(!run||!b)return L('idle');
+ if(b.dead){Z.dd=(Z.dd||0)+dt;return C('death',Math.min(.98,.08+Z.dd*1.35/du.death))}Z.dd=0;
+ if(G.intro>0)return L('idle');
+ const k=G3R[b.atk]?b.atk:b.atk==='slam'?'gslam':'gsweep',R=G3R[k],s=b.s;
+ if(s==='rec'&&Z.ps==='wind'){Z.imp=0;Z.ia=k}else Z.imp=(Z.imp==null?9:Z.imp)+dt;Z.ps=s;
+ if(s==='stun')return C('death',.1+.03*(.5+.5*Math.sin(tt*5)));
+ if(k==='gguard'&&(s==='wind'||s==='act'))return L('guard');
+ if(s==='wind'){const wt=Math.max(.01,b.wt||.01),rem=Math.max(0,b.t),el=wt-rem,D=Math.min(R.D,wt*.6);
+  if(rem>D){const u=Math.min(1,el/Math.max(.01,wt-D));return C(R.c,R.s+(R.ap-R.s)*(1-(1-u)*(1-u)))}const u=1-rem/D;return C(R.c,R.ap+(R.im-R.ap)*u*u)}
+ const F=G3R[Z.ia];if(s==='rec'&&F&&F.stick&&b.atk===Z.ia&&b.t>F.stick)return C(F.c,F.im);
+ if(F&&!F.stick&&F.c==='spin'&&!(s==='chase'&&sp>.8&&Z.imp>.35)){const fr=F.im+Z.imp*W3F.rate/du.spin;if(fr<F.e)return C('spin',fr)}
+ if(sp>.3){Z.wp+=dt*Math.min(1.5,Math.max(.7,sp/1.5));return L('walk',Z.wp)}return L('idle')}
+// the coffin is its own stretch of the index: collapsing it hides the coffin once it breaks
+function g3lCoffin(show){const Z=G3L;if(Z.cof===show||!Z.data)return;Z.cof=show;const D=Z.data,c=D.H.parts.coffin,a=c[0]*3,e=c[1]*3;if(!Z.ci0)Z.ci0=D.idx.slice(a,e);if(show)D.idx.set(Z.ci0,a);else D.idx.fill(0,a,e);Z.mesh.geometry.index.needsUpdate=true}
+function g3lDraw(V,b,dt,tt,run,fl,tc){const Z=G3L,on=g3lOn()&&BD&&BD.id==='grave'&&UI!=='cast';if(on)w3lLoad(Z);const live=on&&Z.ready&&!!Z.g;V.mat.visible=!live;if(!live)return;const g=Z.g;
+ if(!Z.mesh){g.traverse(o=>{if(o.isSkinnedMesh&&!Z.mesh)Z.mesh=o});const H=Z.data.H,hi=H.bones.findIndex(x=>x.n==='Head'),hd=Z.bones[hi],m=new THREE.Matrix4().fromArray(H.inv[hi]),o=new THREE.Object3D(),h0=new THREE.Vector3().setFromMatrixPosition(m.clone().invert());o.name='HeadTop_End';o.position.set(h0.x,H.h-.35,h0.z).applyMatrix4(m);hd.add(o);Z.fit.push(o)}
+ g3lCoffin(!(run&&b&&b.cof));
+ const px=b?b.pos.x:0,pz=b?b.pos.z:0,sp=Z.lx==null?0:Math.hypot(px-Z.lx,pz-Z.lz)/Math.max(dt,1e-3);Z.lx=px;Z.lz=pz;Z.sp=(Z.sp||0)+(sp-(Z.sp||0))*Math.min(1,dt*10);
+ const [c,t]=g3lPick(b,run,tt,dt,Z.sp);w3lApply(c,t,dt,Z);
+ const fa=run&&b?b.face:Math.sin(tt*.35)*.5+.5;Z.vf=Z.vf==null?fa:lerpAng(Z.vf,fa,1-Math.exp(-7*dt));
+ const s=Z.sc*(G&&G.T?G.T.sc:1);g.position.copy(V.sp.position);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(s);
+ {const h=Z.fit[Z.fit.length-1];g.updateMatrixWorld(true);h.getWorldPosition(_pv);Z.ih=Math.max(Z.ih,(_pv.y-g.position.y)/s+.5)}
+ g.visible=V.sp.visible;const op=V.mat.opacity;Z.mat.transparent=Z.om.transparent=op<.99;Z.mat.opacity=Z.om.opacity=op;
+ const br=run&&b&&b.cof?.03+.02*Math.sin(tt*4):0;Z.mat.emissive.setRGB((tc?tc.r:0)+fl*.5+br*.4,(tc?tc.g:0)+fl*.38+br,(tc?tc.b:0)+fl*.28+br*.4)}
+const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(id!=='grave'||g3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
@@ -4081,7 +4113,7 @@ function clearWorld(){
  for(const z of hzs){S.remove(z.tel);if(z.obj)S.remove(z.obj);if(z.dark)S.remove(z.dark);if(z.lit)S.remove(z.lit)}hzs=[];for(const q of mins)S.remove(q.o.g);mins=[];for(const q of bombs)S.remove(q.m);bombs=[];if(typeof doomMesh!=='undefined')doomMesh.visible=false;$('doomv').style.boxShadow='';
  walls=[];orbs=[];rings=[];fxs=[];shots=[];parts=[];nums=[];pools=[];meteors=[];
 }
-function artNeed(){const L=[castList()[sel.b].id];if(FOE&&FOE.bd){if(FOE.bd.spr)L.push(FOE.bd.spr);if(FOE.bd.duo)L.push(FOE.bd.duo);if(FOE.bd.id==='oath'&&o3lOn())L.push('oath')}return L.filter(id=>ART_BOSS[id]||id==='oath')}
+function artNeed(){const L=[castList()[sel.b].id];if(FOE&&FOE.bd){if(FOE.bd.spr)L.push(FOE.bd.spr);if(FOE.bd.duo)L.push(FOE.bd.duo);if(FOE.bd.id==='oath'&&o3lOn())L.push('oath');if(FOE.bd.id==='grave'&&g3lOn())L.push('grave')}return L.filter(id=>ART_BOSS[id]||id==='oath'||id==='grave')}
 let ARTW=0;function artGate(ti){if(!LAZY_ART)return false;const L=artNeed();if(L.every(artReady))return false;if(ARTW)return true;ARTW=1;
  const fo=$('forge');fo.hidden=false;fo.classList.remove('done');fbi.style.width='60%';fgl.textContent='Forging '+castList()[sel.b].n.replace('The ','');
  const w=()=>{if(L.every(artReady)){for(const id of L)if(ART_BOSS[id])for(const p2 of [0,1])getBSpr(0,p2,id);ARTW=0;fo.classList.add('done');setTimeout(()=>fo.hidden=true,300);start(ti);return}setTimeout(w,80)};w();return true}
@@ -4105,7 +4137,7 @@ function start(ti){
  if(RUN)G.dm=Math.min(G.dm,PIL_DMG_CAP);
  // v0.31 Hard pilgrimage: wounds carry over between fights and only one flask comes back
  if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
- G.trial=!!TRIAL&&!RUN;
+ G.trial=(!!TRIAL||!!(FOE&&FOE.test))&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
  {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
@@ -4469,6 +4501,7 @@ function upPlayer(dt){
  if(p.hold&&!p.dodge){p.chg+=dt;p.sw=(p.sw||0)-dt;if(p.sw<=0&&p.chg>.1){p.sw=.025;const a=Math.random()*PI*2,m=glow(h.hex,.35,1);m.position.set(p.pos.x+Math.cos(a)*1.5,.4+Math.random()*1.4,p.pos.z+Math.sin(a)*1.5);S.add(m);parts.push({m,vx:-Math.cos(a)*5,vy:0,vz:-Math.sin(a)*5,l:.28,L:.28,g:0,s0:.35})}if(p.chg>=CHG&&!p.full){p.full=true;flash(p.pos.x,1,p.pos.z,h.hex,3);shock(p.pos.x,p.pos.z,1.4,h.hex,.2);burst(p.pos.x,1,p.pos.z,h.hex,10,3,.5)}}
  if(G.q&&G.t-G.qt>.3)G.q=null;
  if(p.grab&&grabTick(dt))return;
+ if(p.root&&rootTick(dt))return;
  if(p.parry){p.parry.t+=dt;if(p.parry.t>=.75)p.parry=null}
  const busy=p.dodge||p.drink||(p.parry&&p.parry.t<.65)||(p.atk&&p.atk.t<p.atk.dur-.12);
  if(G.q&&!busy){const q=G.q;G.q=null;
@@ -4532,7 +4565,7 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   for(const q of mins){if(q.dead)continue;const mx=q.pos.x-p.pos.x,mz=q.pos.z-p.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(mx,mz)))<=1.1){G.kicks=(G.kicks||0)+1;hitMin(q,6,mx/md*KICK.kb,mz/md*KICK.kb);q.s='stag';q.t=.7}}
   if(!B.dead&&!gone()){const bx=B.pos.x-p.pos.x,bz=B.pos.z-p.pos.z,bd=Math.hypot(bx,bz)||.01;
    if(bd-B.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(bx,bz)))<=1.1){const ux=bx/bd,uz=bz/bd;G.kicks=(G.kicks||0)+1;
-    if(B.s==='act'&&B.atk==='kguard'){B.s='stun';B.stunType='';B.t=1.3;B.gHit=0;sfx('crack');num(B.pos.x,4.4,B.pos.z,'Guard broken','crit big');hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
+    if(B.s==='act'&&(B.atk==='kguard'||B.atk==='gguard')){B.s='stun';B.stunType='';B.t=1.3;B.gHit=0;sfx('crack');num(B.pos.x,4.4,B.pos.z,'Guard broken','crit big');hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
     else if(BD.kit||BD.spr||BD.duo){const nx=B.pos.x+ux*KICK.push,nz=B.pos.z+uz*KICK.push;
      if(!onGround(nx,nz,B.r*.45)&&B.s!=='stun'){killTele();B.s='stun';B.stunType='';B.t=KICK.teeter;num(B.pos.x,4.4,B.pos.z,'Teetering','crit big');burst(nx,.3,nz,0x9a8270,12,3,.8,true,.6,8);hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
      else{B.pos.x=nx;B.pos.z=nz;hitBoss(5,14,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
@@ -4638,8 +4671,14 @@ function swapW(ml,wx,wz){const h=HEROES[sel.h],lk=LOOK[h.id];if(!offOk(h))return
  if(!G.pur){const nl=wLvl(lk.wpn);G.dm=G.dm/(1+UPG.dmg*(G.wl||0))*(1+UPG.dmg*nl);G.wl=nl}
  G.swaps=(G.swaps||0)+1;G.swT=G.t+SWAP.win;const W=WPNS.find(w=>w.id===lk.wpn);num(P.pos.x,3,P.pos.z,W.n,'crit');sfx('swing');sfx('clang',.3);flash(P.pos.x,1.3,P.pos.z,0xe8d6b0,3,.2);burst(P.pos.x,1.2,P.pos.z,0xe8d6b0,12,4,.4);
  if(P.st>0)startAtk('light',ml,wx,wz)}
+// v1.26 the Gravedigger's coffin stops blows from in front of him; it breaks for good at 45% health, and then he is faster and swings twice
+const gBlocks=()=>B.s==='act'&&B.atk==='gguard'&&!B.cof&&Math.abs(angDiff(B.face,Math.atan2(P.pos.x-B.pos.x,P.pos.z-B.pos.z)))<1.15;
+function coffinBreak(){const b=B,x=b.pos.x+Math.sin(b.face)*1.2,z=b.pos.z+Math.cos(b.face)*1.2;b.cof=1;b.cn=0;killTele();b.spd*=1.3;b.tele*=.92;if(G.T.p2)b.p2=true;if(b.s!=='stun'){b.s='rec';b.t=1.5}
+ sfx('crack');sfx('boom');buzz(200);G.shake=Math.max(G.shake,.7);shock(x,z,4.5,0xb08a5a,.4);flash(x,2,z,0xa8ffa0,5,.3);
+ burst(x,2,z,0x5a3e26,30,7,.9,true,1.1,11);burst(x,2,z,0x2e2016,18,5,.8,true,1.2,11);num(b.pos.x,4.6,b.pos.z,'Coffin broken','crit big');toast('The coffin splinters. Nothing slows him now.',2600)}
 function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(B.dead)return;if(B.s==='act'&&B.atk==='kguard'){B.gHit=1;dmg*=.2}
+ if(gBlocks()){dmg*=.12;poise=0;if(!(B.blk>0)){B.blk=.45;sfx('clang',.7);num(B.pos.x,4.2,B.pos.z,'Blocked','crit');burst(B.pos.x+Math.sin(B.face)*1.5,1.6,B.pos.z+Math.cos(B.face)*1.5,0x8a6a44,7,4,.4,true,.4,6)}}
  const stun=B.s==='stun',mul=el&&el===BD.weak?1.3:el&&el===BD.resist?.6:1;
  dmg=Math.round(dmg*mul*(G.t<(G.furyT||0)?FURY.mul:1)*(G.t<(G.swT||0)?SWAP.mul:1)*(stun?1.6:1)*(B.fb>0?1.2:1)*(.9+Math.random()*.2));BHIT.k=Math.max(BHIT.k,heavy?1:.45);BHIT.x=B.pos.x-P.pos.x;BHIT.z=B.pos.z-P.pos.z;
  if(el!=='')dmg=Math.round(dmg*(G.dm||1));B.hp-=dmg;B.flash=.12;B.since=0;furyAdd(FURY.hit);sfx(heavy?'hitBig':'hit');if(P.rally>0&&!P.dead){const hv=Math.min(P.rally,Math.max(1,Math.round(dmg*.5*(G.rlm||1))),P.max-P.hp);if(hv>0){P.rally-=hv;P.hp+=hv;num(P.pos.x,2.7,P.pos.z,'+'+hv,'heal')}}G.stop=Math.max(G.stop,heavy?.09:.045);G.shake=Math.max(G.shake,heavy?.32:.16);
@@ -4648,12 +4687,12 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
  if(B.hp<=0){B.hp=0;if(DUO&&DUO.alive){duoFall();return}win();return}
  if(!stun&&poise){B.poise-=poise*(B.fly?2.2:1);if(B.poise<=0&&B.fly){B.poise=B.maxPoise;killTele();B.fly=false;B.fl=null;B.y=0;B.s='stun';B.stunType='stagger';B.t=2.6;sfx('boom');shock(B.pos.x,B.pos.z,3,BMod.fx);num(B.pos.x,4,B.pos.z,'Grounded','crit big')}
   else if(B.poise<=0&&!gone()){B.poise=B.maxPoise;killTele();B.s='stun';B.stunType='stagger';B.t=2.1;B.vis=1;G.stop=.12;num(B.pos.x,5,B.pos.z,'Staggered','crit big')}}
- if(G.T.p2&&!B.p2&&!DUO&&B.hp<=B.max/2&&!gone())phase2();
+ if(G.T.p2&&!B.p2&&!DUO&&BD.id!=='grave'&&B.hp<=B.max/2&&!gone())phase2();
   if(OMEN_ON&&OMEN[BD.id]&&!B.omen&&B.hp<=B.max*.6&&!B.dead&&!gone())omenStart();
 }
 // v1.01 death recap and test log (Alonzo: "Do all of them"): every hit on the hero is named (HITK is set by hazards, orbs, minions
 // and grabs just before they hurt; otherwise the boss's current move). RECAP_ON shows what killed you; TLOG_ON keeps a log friends can copy.
-let HITK='';const RECAP_ON=true,TLOG_ON=true,HITN={slam:'Ground slam',swipe:'Swing',charge:'Charge',spikes:'Crystal spikes',leap:'Leap',orbs:'Orbs',ring:'Shockwave ring',geyser:'Lava geyser',fireballs:'Fireballs',burrow:'Burrow',dash:'Lunge',hands:'Grasping hands',souls:'Soul orbs',blink:'Blink strike',summon:'Shades',howl:'Hounds',nova:'Nova',swords:'Light swords',fly:'Dive',avatar:'Avatar',bite:'Bite',tail:'Tail sweep',breath:'Breath',storm:'Lightning',buffet:'Wing buffet',flyrun:'Strafing run',warp:'Warp',eclipse:'Eclipse',slagx:'Slag lines',cross:'Crossings',judg:'Judgment',thring:'Thunder rings',grab:'Grab',brand:'Hellbrand',rend:'Rending combo',rendx:'Rending combo',kbell:'Bell feint',kaxe:'Ember axe',kguard:'En garde counter',kflare:'Lantern flare',kthrust:'Long thrust',kbolt:'Lightning dashes',vigil:'Candle vigil',chainx:'Chain hammer',duet:'Duet',minion:'A minion',chandelier:'Falling chandelier',erupt:'Eruption',bolt:'Lightning bolt',fire:'Fire',hit:'A hit'};
+let HITK='';const RECAP_ON=true,TLOG_ON=true,HITN={gslam:'Spade slam',gsweep:'Spade sweep',graves:'Open graves',slam:'Ground slam',swipe:'Swing',charge:'Charge',spikes:'Crystal spikes',leap:'Leap',orbs:'Orbs',ring:'Shockwave ring',geyser:'Lava geyser',fireballs:'Fireballs',burrow:'Burrow',dash:'Lunge',hands:'Grasping hands',souls:'Soul orbs',blink:'Blink strike',summon:'Shades',howl:'Hounds',nova:'Nova',swords:'Light swords',fly:'Dive',avatar:'Avatar',bite:'Bite',tail:'Tail sweep',breath:'Breath',storm:'Lightning',buffet:'Wing buffet',flyrun:'Strafing run',warp:'Warp',eclipse:'Eclipse',slagx:'Slag lines',cross:'Crossings',judg:'Judgment',thring:'Thunder rings',grab:'Grab',brand:'Hellbrand',rend:'Rending combo',rendx:'Rending combo',kbell:'Bell feint',kaxe:'Ember axe',kguard:'En garde counter',kflare:'Lantern flare',kthrust:'Long thrust',kbolt:'Lightning dashes',vigil:'Candle vigil',chainx:'Chain hammer',duet:'Duet',minion:'A minion',chandelier:'Falling chandelier',erupt:'Eruption',bolt:'Lightning bolt',fire:'Fire',hit:'A hit'};
 function hitName(k){if(!k)return 'A hit';if(k.startsWith('e_'))return 'Echo of the '+hitName(k.slice(2)).toLowerCase();return HITN[k]||k[0].toUpperCase()+k.slice(1)}
 function recapHTML(){if(!RECAP_ON||!G.lastHit||P.fell)return '';const H=G.hits||{},top=Object.keys(H).sort((a,b)=>H[b].d-H[a].d)[0],L=G.lastHit;
  return `<div class="tune recap" style="grid-column:1/-1;flex-basis:100%;width:100%;font:13px Inter,sans-serif;color:#f0b0a8;margin-top:6px">Killed by <span style="font-weight:700;color:#ffd8d0">${hitName(L.k)}</span> (${L.d} damage).`+(top&&top!==L.k?` Hurt most by ${hitName(top)}: ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''}.`:top?` It did ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''} this fight.`:'')+'</div>'}
@@ -4674,7 +4713,7 @@ function scorch(n){const p=P;if(p.dead)return;const dmg=Math.max(1,Math.round(n*
 
 // ---------- boss AI
 const DK_MOVES=true;
-const MV={grab:{t:0,c:(d,r)=>d<r+3.5&&!P.grab,w:1.3},e_eclipse:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1},e_slagx:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1.1},e_cross:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1.1},e_brand:{t:0,c:(d,r)=>B.omen&&!BRAND&&d<r+10,w:1},e_judg:{t:0,c:(d,r)=>B.omen&&d>r+2&&!hzs.some(z=>z.sig),w:1.2},e_thring:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1},vigil:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.4},chainx:{t:0,c:(d,r)=>d<r+11&&!hzs.some(z=>z.sig),w:1.4},duet:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
+const MV={gslam:{t:0,c:(d,r)=>d<r+4.2,w:2.4},gsweep:{t:0,c:(d,r)=>d<r+3.6,w:2.6},gguard:{t:0,c:(d,r)=>!B.cof&&d<r+8,w:1.4},graves:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.5},grab:{t:0,c:(d,r)=>d<r+3.5&&!P.grab,w:1.3},e_eclipse:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1},e_slagx:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1.1},e_cross:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1.1},e_brand:{t:0,c:(d,r)=>B.omen&&!BRAND&&d<r+10,w:1},e_judg:{t:0,c:(d,r)=>B.omen&&d>r+2&&!hzs.some(z=>z.sig),w:1.2},e_thring:{t:0,c:()=>B.omen&&!hzs.some(z=>z.sig),w:1},vigil:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.4},chainx:{t:0,c:(d,r)=>d<r+11&&!hzs.some(z=>z.sig),w:1.4},duet:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},eclipse:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},slagx:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},cross:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.3},judg:{t:0,c:(d,r)=>d>r+2&&!hzs.some(z=>z.sig),w:1.4},thring:{t:0,c:()=>!hzs.some(z=>z.sig),w:1.2},kbell:{t:0,c:(d,r)=>d<r+3.4,w:2},kaxe:{t:0,c:(d,r)=>d>r+2&&d<14,w:1.6},kguard:{t:0,c:(d,r)=>d<r+4,w:1.2},kflare:{t:0,c:(d,r)=>d<r+6.5,w:1.5},kthrust:{t:0,c:(d,r)=>d>r+1.5&&d<r+8,w:2},kbolt:{t:0,c:(d,r)=>d>r+2,w:1.6},brand:{t:0,c:(d,r)=>!BRAND&&d<r+10,w:1.1},rend:{t:0,c:(d,r)=>d<r+3.8,w:2.2},rendx:{t:9,c:()=>false,w:0},
  nova:{t:0,c:(d,r)=>d<r+3.6,w:2},swords:{t:0,c:()=>true,w:1.3},fly:{t:0,c:(d,r)=>d>r+1,w:1.3},avatar:{t:1,p2:1,c:()=>!(B.avT>0),w:1.4},
  bite:{t:0,c:(d,r,bh)=>!bh&&d<r+3.6,w:3},tail:{t:0,c:(d,r,bh)=>bh&&d<r+4.6,w:6},breath:{t:0,c:(d,r,bh)=>!bh&&d<r+12,w:2},storm:{t:0,c:()=>true,w:1.3},buffet:{t:0,c:(d,r)=>d<r+4,w:1.2},flyrun:{t:1,c:(d,r)=>d>r+3,w:1.3},warp:{t:1,c:(d,r)=>d>r+6,w:.9},
  slam:{t:0,c:(d,r)=>d<r+3.2,w:2.5},swipe:{t:0,c:(d,r)=>d<r+3.8,w:3},charge:{t:0,c:(d,r)=>d>r+2,w:2},dash:{t:0,c:(d,r)=>d>r+2,w:1.8},
@@ -4716,6 +4755,7 @@ function upBoss(dt){
  const dx=p.pos.x-b.pos.x,dz=p.pos.z-b.pos.z,d=Math.hypot(dx,dz),toP=Math.atan2(dx,dz);
  b.flash=Math.max(0,b.flash-dt);b.t-=dt;b.since+=dt;if(b.since>2.5)b.poise=Math.min(b.maxPoise,b.poise+14*dt);
  if(b.burn>0){b.burn-=dt;b.bt-=dt;if(b.bt<=0){b.bt=.5;const v=Math.round(4*(BD.weak==='fire'?1.3:1));b.hp-=v;num(b.pos.x+(Math.random()-.5),3.4,b.pos.z,v,'burn');burst(b.pos.x,2,b.pos.z,0xff7a2a,3,2,.5);if(b.hp<=0){b.hp=0;if(DUO&&DUO.alive){duoFall();return}win();return}}}
+ if(BD.id==='grave'&&!b.cof&&b.hp<=b.max*.45&&!b.dead)coffinBreak();
  if(b.frenzy>0)b.frenzy-=dt;if(b.fb>0)b.fb-=dt;b.bs=(b.bs||0)+dt;if(b.bs>3&&b.bu>0)b.bu=Math.max(0,b.bu-8*dt);const spd=(b.fb>0?.75:1)*b.spd*(b.p2?1.2:1)*(BD.id==='wraith'?1.15:BD.id==='beast'?1.25:1)*(b.frenzy>0?1.3:1),tele=b.tele*(b.p2?.85:1)*(BD.id==='beast'?.85:1);
  if(b.s==='chase'&&b.twin){duoChase(b,dt,spd);if(b.t<=0)pick(d,tele)}
  else if(b.s==='chase'){
@@ -4725,10 +4765,10 @@ function upBoss(dt){
   if(b.t<=0)pick(d,tele);
  }else if(b.s==='wind'){
   const k=1-Math.max(0,b.t)/b.wt,a=b.atk;
-  const track={charge:.65,dash:.75,swipe:.5,kbell:.45,kaxe:.8,kflare:.6,kthrust:.75,kbolt:.85,kguard:1,leap:1,blink:1,burrow:1,bite:.5,breath:.6,fly:1,flyrun:.9,avatar:0,tail:0}[a]??.2;
+  const track={gslam:.55,gsweep:.5,gguard:1,charge:.65,dash:.75,swipe:.5,kbell:.45,kaxe:.8,kflare:.6,kthrust:.75,kbolt:.85,kguard:1,leap:1,blink:1,burrow:1,bite:.5,breath:.6,fly:1,flyrun:.9,avatar:0,tail:0}[a]??.2;
   if(k<track)b.face=lerpAng(b.face,toP,1-Math.exp(-8*dt));
   if(a==='blink'||a==='burrow')b.vis=1-k;
-  if(b.tel){if(!['spikes','geyser','hands','swords','storm','flyrun','avatar'].includes(a)){b.tel.position.x=b.pos.x;b.tel.position.z=b.pos.z}if(a==='charge'||a==='dash'||a==='swipe'||a==='bite'||a==='breath'||a==='kbell'||a==='kaxe'||a==='kflare'||a==='kthrust'||a==='kbolt')b.tel.rotation.y=b.face;if(a==='tail')b.tel.rotation.y=b.face+PI;teleUpd(k)}
+  if(b.tel){if(!['spikes','geyser','hands','swords','storm','flyrun','avatar'].includes(a)){b.tel.position.x=b.pos.x;b.tel.position.z=b.pos.z}if(a==='charge'||a==='dash'||a==='swipe'||a==='bite'||a==='breath'||a==='kbell'||a==='kaxe'||a==='kflare'||a==='kthrust'||a==='kbolt'||a==='gslam'||a==='gsweep')b.tel.rotation.y=b.face;if(a==='tail')b.tel.rotation.y=b.face+PI;teleUpd(k)}
   if(b.bait&&a==='kbell'&&b.t<=b.bait){b.bait=0;bellToll(.35);const x=b.pos.x+Math.sin(b.face)*.9,z=b.pos.z+Math.cos(b.face)*.9;flash(x,2.3,z,0xffe8b0,5,.25);burst(x,2.3,z,0xffe8b0,10,3,.35)}
   if(b.t<=0)exec(tele);
  }else if(b.s==='act')actUpdate(dt,spd,tele);
@@ -4764,6 +4804,7 @@ function pick(d,tele){if(TUT_CALM&&TUT&&TUT.i<2){B.t=.5;return}if(B.twin&&DUO&&D
  const T=G.T,b=B,opts=[];b.chained=false;b.rend=0;b.rc=0;
  const bh=Math.abs(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)))>1.7;if(b.avT>0)b.avT--;
  for(const k of BD.moves){const mv=MV[k];if(mv.t>T.tier||(mv.p2&&!b.p2)||!mv.c(d,b.r,bh))continue;let w=mv.w;if(b.last===k)w*=.3;for(let i=0;i<w*10;i++)opts.push(k)}
+ if(!opts.length&&BD.id==='grave'){b.t=.4;return}
  if(!opts.length)opts.push(BD.id==='dragon'?(bh?'tail':'bite'):'swipe');
  {const mk=opts[Math.random()*opts.length|0];if(mk==='rend'){b.rend=1;b.rc=0;startMove('swipe',tele)}else startMove(mk,tele)}
 }
@@ -4772,6 +4813,9 @@ function startMove(k,tele,quick){
  const t0=(kind,a,c)=>{const t=mkTele(kind,a,c);t.position.x=b.pos.x;t.position.z=b.pos.z;t.rotation.y=b.face;return t};
  if(k==='slam'){b.t=1*tele*q;b.tel=t0('circle',b.r+2.6)}
  else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph'||!!BD.kit||!!BD.duo;b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:BD.kit?2.6:bs?3:3.4),wr?2.7:bs?2:2.2);if(BD.kit&&!quick&&Math.random()<(BD.sty?BD.sty.fe:DTUNE.feint))b.t+=.4*tele}
+ else if(k==='gslam'){b.t=1.1*tele*(b.cof?.8:1);b.tel=t0('line',2.6,b.r+4.4)}
+ else if(k==='gsweep'){b.t=.8*tele*(b.cof?.72:1)*(quick?.75:1);b.tel=t0('cone',b.r+3.6,2.4)}
+ else if(k==='gguard'){b.t=.4*tele}
  else if(k==='charge'){b.t=1*tele;b.tel=t0('line',b.r*1.4,18)}
  else if(k==='dash'){b.t=.75*tele;b.tel=t0('line',b.r*1.6,16)}
  else if(k==='spikes'||k==='geyser'||k==='hands'){b.t=(k==='hands'?.85:1)*tele;const n=G.T.spikes+(b.p2?2:0)-(k==='geyser'?1:0),R=k==='geyser'?1.45:1.15;b.pts=[{x:P.pos.x,z:P.pos.z}];
@@ -4824,6 +4868,18 @@ function exec(tele){
   if(BD.id==='colossus')for(let i=0;i<3;i++){const a=b.face+(i-1)*.7;pool(b.pos.x+Math.sin(a)*(b.r+2),b.pos.z+Math.cos(a)*(b.r+2),1.1,3)}
   if(BD.id==='beast'||BD.id==='seraph'||BD.kit||BD.duo){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if(b.rend){b.rc++;if(b.rc<3)startMove('swipe',tele,true);else{b.rend=0;b.rc=0;b.cn=0;startMove('rendx',tele)}}else if((b.cn||0)<1+T.tier+(BD.kit?1+(BD.sty?BD.sty.ch:0):0)&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
   else if(!b.chained&&(wr?Math.random()<.6:(T.combo&&Math.random()<.5))){b.chained=true;startMove(wr?'swipe':'slam',tele,true);b.chained=true}else{b.s='rec';b.t=.75*T.rec}
+ }else if(k==='gslam'){// v1.26 Gravedigger: a slow spade slam; the blade sticks in the soil, which is the big opening
+  const sx=Math.sin(b.face),sz=Math.cos(b.face),L2=b.r+4.4,hx=b.pos.x+sx*(b.r+1.9),hz=b.pos.z+sz*(b.r+1.9);sfx('boom');sfx('crack');G.shake=Math.max(G.shake,.6);
+  shock(hx,hz,2.4,0xb8a080,.3);decal(hx,hz,1.7,0x0a0806,5,.65);burst(hx,.3,hz,0x6a5238,22,6,.7,true,.8,9);
+  const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,al=dx*sx+dz*sz,ac=Math.abs(dx*sz-dz*sx);if(P.inv<=0&&al>-.3&&al<L2+.35&&ac<1.65)hurt(27,b.pos,true);
+  walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z,a=wx*sx+wz*sz;if(a>0&&a<L2+1&&Math.abs(wx*sz-wz*sx)<2.4)dmgWall(w,2)});
+  num(hx,1.6,hz,'Stuck','crit');b.s='rec';b.t=(b.cof?1.35:2.05)*T.rec;
+ }else if(k==='gsweep'){// a wide, low swing that can be parried; with the coffin gone he swings twice
+  const R2=b.r+3.6,dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z;sfx('heavy');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,2.4,0xd8c8a0,1.4);burst(b.pos.x+Math.sin(b.face)*2.4,.2,b.pos.z+Math.cos(b.face)*2.4,0x6a5238,8,4,.5,true,.5,6);
+  if(Math.hypot(dx,dz)<R2+.4&&Math.abs(angDiff(b.face,Math.atan2(dx,dz)))<1.2&&P.inv<=0){if(tryParry(b.pos)){b.cn=0;return}hurt(20,b.pos,false)}
+  walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z;if(Math.hypot(wx,wz)<R2+1.2&&Math.abs(angDiff(b.face,Math.atan2(wx,wz)))<1.2)dmgWall(w,1)});
+  if(b.cof&&!b.cn){b.cn=1;startMove('gsweep',tele,true)}else{b.cn=0;b.s='rec';b.t=(b.cof?.8:1)*T.rec}
+ }else if(k==='gguard'){b.s='act';b.gt=2.6;b.blk=0;sfx('clang',.5);burst(b.pos.x+Math.sin(b.face)*1.4,.2,b.pos.z+Math.cos(b.face)*1.4,0x6a5238,8,2,.5,true,.5,4);
  }else if(k==='rendx'){// v0.86 the Rending combo's fourth blow: held late, wide and heavy, then a long opening
   const R2=b.r+4.2,arc=1.3;sfx('heavy');sfx('boom');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.8);shock(b.pos.x+Math.sin(b.face)*2,b.pos.z+Math.cos(b.face)*2,2.2,BMod.fx,.3);G.shake=Math.max(G.shake,.6);
   {const nx=b.pos.x+Math.sin(b.face)*1.6,nz=b.pos.z+Math.cos(b.face)*1.6;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}}
@@ -4938,6 +4994,10 @@ function actUpdate(dt,spd,tele){
   const tp=F.ph==='strafe'?.38:F.ph==='flare'||(F.ph==='land'&&F.flare>.3)?-.42:Math.max(-.3,Math.min(.3,-F.vy*.07));F.pitch=ease(F.pitch,tp,4);F.bank=ease(F.bank,Math.max(-.6,Math.min(.6,-F.turn*.55)),4);F.yOff=b.y>.3?-Math.sin(F.phi)*.32*F.amp:0;
   if(b.y>3&&Math.random()<.45)wingSpark();
   return}
+ if(k==='gguard'){// he shuffles forward behind the coffin and turns slowly, so running round him works
+  b.gt-=dt;b.blk=Math.max(0,(b.blk||0)-dt);const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,d=Math.hypot(dx,dz);b.face=lerpAng(b.face,Math.atan2(dx,dz),1-Math.exp(-1.5*dt));
+  if(d>b.r+1.3){b.pos.x+=Math.sin(b.face)*1.7*spd*dt;b.pos.z+=Math.cos(b.face)*1.7*spd*dt}
+  if(b.gt<=0){b.cn=0;if(d<b.r+4)startMove('gsweep',tele);else{b.s='rec';b.t=.5*T.rec}}return}
  if(k==='kguard'){b.gt-=dt;b.face=lerpAng(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z),1-Math.exp(-6*dt));
   if(b.gHit){b.gHit=0;sfx('parry');num(b.pos.x,4.2,b.pos.z,'Countered','crit');b.cn=9;startMove('swipe',tele,true);b.t*=.8;b.wt=b.t;return}
   if(b.gt<=0){b.chained=true;startMove('dash',tele)}return}
@@ -5111,7 +5171,19 @@ function grabTick(dt){const p=P,b=B,gr=p.grab;if(b.dead||p.dead||gone()){p.grab=
  if(gr.n<2&&gr.t>=.3+gr.n*.3){gr.n++;scorch(gr.g.tk);flash(p.pos.x,1.4,p.pos.z,gr.g.c,3,.15);G.shake=Math.max(G.shake,.25)}
  if(gr.t>=GRAB.dur){p.grab=null;p.inv=0;const c=gr.g.c;flash(p.pos.x,1.4,p.pos.z,c,7,.35);shock(p.pos.x,p.pos.z,2.6,c,.3);burst(p.pos.x,1.2,p.pos.z,c,30,8,.6);HITK='grab';hurt(gr.g.d,b.pos,true);b.t=1.1;return false}
  return true}
+// v1.26 Open Graves: a pit, a mound and a leaning cross; being caught holds the hero for a moment (P.root)
+const GRV={hold:.75,R:1.45,box:new THREE.BoxGeometry(1,1,1)};
+function graveOpen(x,z){const g=new THREE.Group(),bx=(w,h,l,c,px,py,pz)=>{const m=new THREE.Mesh(GRV.box,new THREE.MeshLambertMaterial({color:c,transparent:true}));m.scale.set(w,h,l);m.position.set(px,py,pz);g.add(m);return m},pit=new THREE.Mesh(GRV.box,new THREE.MeshBasicMaterial({color:0x050406,transparent:true}));
+ pit.scale.set(1.25,.03,2.2);pit.position.y=.05;g.add(pit);bx(.42,.3,2.1,0x4a3826,.92,.12,0);bx(.36,.22,1.8,0x3c2c1e,-.86,.09,.1);const a=bx(.2,1.5,.16,0x6a6660,0,.75,-1.35),b=bx(.8,.2,.16,0x6a6660,0,1.1,-1.35);a.rotation.z=b.rotation.z=.12;
+ g.position.set(x,0,z);g.rotation.y=PI/4+(Math.random()-.5)*.5;S.add(g);fxs.push({m:g,t:0,d:2.6,k:'grave'});
+ sfx('crack');sfx('boom');G.shake=Math.max(G.shake,.3);burst(x,.3,z,0x6a5238,18,5,.7,true,.8,8);flash(x,.6,z,0xa8ffa0,2.6,.3);
+ if(!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)<GRV.R+.1){hurt(17,{x,z},false);if(!P.dead){P.kb.set(0,0,0);P.root={t:GRV.hold,x:P.pos.x,z:P.pos.z};P.inv=Math.max(P.inv,GRV.hold+.35);num(P.pos.x,3,P.pos.z,'Held','hurt')}}}
+function rootTick(dt){const p=P,r=p.root;r.t-=dt;if(r.t<=0||p.dead||gone()){p.root=null;return false}
+ p.pos.x=r.x+Math.sin(G.t*38)*.04;p.pos.z=r.z;p.kb.set(0,0,0);p.atk=null;p.dodge=null;p.parry=null;p.hold=false;p.drink=null;p.moving=false;G.q=null;p.hurt=.2;if(Math.random()<.3)burst(p.pos.x,.3,p.pos.z,0x6a5238,2,2,.4,true,.4,4);return true}
 const SIGB={grab:b=>grabExec(b),
+ graves(b){// the first grave opens under the hero, the next two where a runner would go
+  const x0=P.pos.x,z0=P.pos.z,a0=Math.atan2(x0-b.pos.x,z0-b.pos.z),sd=Math.random()<.5?1:-1;sfx('boom');G.shake=Math.max(G.shake,.35);burst(b.pos.x+Math.sin(b.face)*2.6,.3,b.pos.z+Math.cos(b.face)*2.6,0x6a5238,16,5,.6,true,.7,8);
+  [[0,0],[a0+sd*1.35,2.9],[a0-sd*1.35,2.9]].forEach(([a,r],i)=>{const x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r;if(!onGround(x,z,.4))return;hzCirc([{x,z}],GRV.R,.85,i*.5,()=>graveOpen(x,z),0xffa040)})},
  eclipse(b,e){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe (e: Aldric's lesser echo, v1.00)
   let x=P.pos.x,z=P.pos.z;for(let tr=0;tr<12;tr++){const a=Math.random()*PI*2,r=2.5+Math.random()*2;const nx=P.pos.x+Math.cos(a)*r,nz=P.pos.z+Math.sin(a)*r;if(onGround(nx,nz,1)){x=nx;z=nz;break}}
   const R=e?3.2:2.6,dk=new THREE.Mesh(new THREE.RingGeometry(R,60,64).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x05030a,transparent:true,opacity:0,depthWrite:false,depthTest:false}));dk.position.set(x,.08,z);dk.renderOrder=18;S.add(dk);
@@ -5228,9 +5300,10 @@ function upFx(dt){
   else if(f.k==='flash'){const sc=f.S*(.4+.6*k);f.m.scale.set(sc,sc,1);f.m.material.opacity=1-k}
   else if(f.k==='blade'){const t=Math.max(0,f.t);f.m.position.y=Math.max(.8,9-t*55);if(t>0&&t-dt<=0)0;if(f.m.position.y<=.8&&!f.hitF){f.hitF=1;burst(f.m.position.x,.2,f.m.position.z,0xffd070,3,2,.4)}f.m.children.forEach(c=>{if(c.material)c.material.opacity=Math.min(1,(1-k)/.3)});f.m.children[0].material.transparent=true}
   else if(f.k==='scar')f.m.material.opacity=f.op*Math.min(1,(1-k)/.75);
+  else if(f.k==='grave'){f.m.position.y=-1.2*(1-Math.min(1,f.t/.14));f.m.children.forEach(c=>{c.material.opacity=Math.min(1,(1-k)/.3)})}
   else if(f.k==='decal'){f.m.material.opacity=f.op*Math.min(1,(1-k)/.4)}
   else if(f.k==='linger'){f.m.children.forEach(c=>{c.material.opacity=(.5+.5*Math.random())*Math.min(1,(1-k)/.3);c.position.y+=dt*.3;if(c.position.y>1.3)c.position.y=.3})}
-  if(k>=1){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose();if(f.k==='linger'||f.k==='blade')f.m.children.forEach(c=>c.material.dispose());fxs.splice(i,1)}}
+  if(k>=1){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose();if(f.k==='linger'||f.k==='blade'||f.k==='grave')f.m.children.forEach(c=>c.material.dispose());fxs.splice(i,1)}}
  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.vy-=q.g*dt;if(q.g<0){const g2=q.s0*(1+(1-q.l/q.L)*1.3);q.m.scale.set(g2,g2,1)}q.m.position.x+=q.vx*dt;q.m.position.y=Math.max(.05,q.m.position.y+q.vy*dt);q.m.position.z+=q.vz*dt;q.l-=dt;q.m.material.opacity=Math.max(0,q.l/q.L);if(q.l<=0){S.remove(q.m);q.m.material.dispose();parts.splice(i,1)}}
  const w=innerWidth,h=innerHeight;
  for(let i=nums.length-1;i>=0;i--){const n=nums[i];n.l-=dt;n.p.y+=1.6*dt;const v=n.p.clone().project(cam);n.d.style.left=(v.x+1)/2*w+(n.ox||0)+'px';n.d.style.top=(1-v.y)/2*h+(n.oy||0)+'px';n.d.style.opacity=Math.min(1,n.l*2.5);if(n.l<=0){n.d.remove();nums.splice(i,1)}}
@@ -5457,9 +5530,12 @@ const KSPR_ON=true,KSPR={aldric:{cape:'class',a:['#121216','#24242c','#3c3c48','
 function kSpr(bd){const K=KSPR_ON&&KSPR[bd.id],key=K?bd.id:'_';if(GKV&&GKV.pid===bd.id)return;if(GKV){GKV.sp.visible=GKV.sh.visible=false}
  let V=GKVS[key];if(!V){V=GKVS[key]=mkSpr('vael',K?{helm:'kn_'+bd.id,cape:K.cape}:null);V.trail.visible=false;V.slotK=''}
  let over=bd.kit;if(K){const W=WPNS.find(w=>w.inh===bd.id),o=Object.assign({},bd.kit);K.a.forEach((c,i)=>o[2+i]=c);K.c.forEach((c,i)=>o[6+i]=c);K.t.forEach((c,i)=>o[10+i]=c);if(W&&W.look)Object.assign(o,W.look.pal);over=o;if(W)wpnSlot(V,W.shape)}
- sprPaint(V,over);V.pid=bd.id;GKV=V}function descFight(ch,k){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:null;
+ sprPaint(V,over);V.pid=bd.id;GKV=V}// v1.26 test start for a boss that isn't on the map yet: press and hold the word Settings for 1.5 s. Counts as a trial fight, so nothing is saved.
+const GRAVE_TEST=true;let gvT=0;if(GRAVE_TEST){const h=$('sheet').querySelector('h2'),off=()=>clearTimeout(gvT);h.style.touchAction='none';h.style.userSelect=h.style.webkitUserSelect='none';h.addEventListener('contextmenu',e=>e.preventDefault());
+ h.addEventListener('pointerdown',()=>{off();gvT=setTimeout(()=>{if(UI!=='hub'&&UI!=='menu')return;$('sheet').hidden=true;descFight(2,'side',1)},1500)});for(const e of ['pointerup','pointercancel','pointerleave'])h.addEventListener(e,off)}
+function descFight(ch,k,test){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:null;
  if(bd&&bd.kit)kSpr(bd);
- if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd};sel.b=k==='fin'?0:ch;save();if(k==='squire'||k==='fin'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
+ if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd,test};sel.b=k==='fin'?0:ch;save();if(k==='squire'||k==='fin'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
 let JOUR=false,JBOOK=false;
 // v0.96 Armory dais: standing at it previews what the current hero carries. DAIS_ON=false brings back the plain label.
 const DAIS_ON=true;function daisLine(){const h=HEROES[sel.h],lk=LOOK[h.id],W=WPNS.find(w=>w.id===lk.wpn),ab=W&&wabOf(W)&&WABIL.find(a=>a.id===wabOf(W)),off=offOk(h)?WPNS.find(w=>w.id===lk.off):null;return h.n+': '+(W?W.n:'')+(wLvl(lk.wpn)?' +'+wLvl(lk.wpn):'')+(off?' \u00b7 off-hand '+off.n:'')+(ab?' \u00b7 '+ab.n:'')}
@@ -5511,7 +5587,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
  if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82);o3lDraw(V,b,dt,tt,run,sc,sp)}
-function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
+function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);if(!(DUO&&DUO.rend))BCUR=V;
@@ -5533,7 +5609,7 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if
  // hit flash and status tints mirror the 3D emissive feedback
  const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';const U=V.U||BSU;U.flash.value=HIT_TINT?(run&&b.flash>.04?(b.flash-.04)/.08:0):(run&&b.flash>0?.65:0);
  const tc=U.tint.value;if(ice)tc.setRGB(.05,.18,.3);else if(stun)tc.setRGB(.12+.08*Math.sin(tt*10),.1+.06*Math.sin(tt*10),0);else if(run&&b.burn>0)tc.setRGB(.16+.08*Math.sin(tt*14),.06,0);else if(run&&b.fb>0)tc.setRGB(0,.08,.16);else if(run&&b.s==='wind')tc.setRGB(...V.b.fx.map(x=>x*.07*(.5+.5*Math.sin(tt*16))));else tc.setRGB(0,0,0);
- if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);
+ if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='grave')g3lDraw(V,b,dt,tt,run,U.flash.value,tc);
  // shed feathers on the Seraph's silent dive
  if(run&&V.id==='seraph'&&V.row==='dive'&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);
 }
@@ -5686,7 +5762,7 @@ function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
 // below it the camera slides up and zooms out. The hero may still go down to CAMF.bot. bb:false = v1.22 framing.
 // v1.22d: the intro camera was sized for a ~3-unit sprite; w3lIntroZ scales the shot by the live model's crown height (W3L.ih per unit of scale,
 // measured each frame in w3lDraw). W3L.icam=false: v1.22c intro.
-const w3lZ=()=>O3L.g&&O3L.g.visible?O3L:W3L;function w3lIntroZ(){const Z=w3lZ();return W3L.icam&&Z.ih>0&&Z.g&&Z.g.visible?(Z.ih*Z.g.scale.x+.4)/(Z.iref||W3L.iref)*(innerWidth<innerHeight?W3L.ip:1):0}
+const w3lZ=()=>O3L.g&&O3L.g.visible?O3L:G3L.g&&G3L.g.visible?G3L:W3L;function w3lIntroZ(){const Z=w3lZ();return W3L.icam&&Z.ih>0&&Z.g&&Z.g.visible?(Z.ih*Z.g.scale.x+.4)/(Z.iref||W3L.iref)*(innerWidth<innerHeight?W3L.ip:1):0}
 function w3lFitPts(pts){const Z=w3lZ();if(!W3L.cam||!Z.g||!Z.g.visible||!Z.fit)return;const s=Z.g.scale.x;for(const b of Z.fit){b.getWorldPosition(_pv);pts.push([_pv.x,_pv.y+(/HeadTop/.test(b.name)?.5*s:0),_pv.z])}}
 function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,bs=curBossSpr(),TOP=camTop();let t=G.czT||0;
  const by=bs?bs.sp.position.y:(B.y||0),bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,pts=[[B.pos.x,by+bh*.8,B.pos.z],[B.pos.x,by,B.pos.z],[P.pos.x,1.9,P.pos.z],[P.pos.x,0,P.pos.z]];w3lFitPts(pts);
