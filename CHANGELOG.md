@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-26 - Big hits (v1.24) accepted for now
+- Alonzo: "I think it's good for now, we can always revisit." The lit big hits stay on by default for Vael. Open to tuning later; the other heroes don't have them yet.
+
 ## 2026-12-26 - v1.24 Big hits light the arena (a test, Vael only)
 - Alonzo sent a clip of a spear fighter in a dark arena whose hits light the room, and said "Build the test". Taken from it: the dip before a hit, the light burst, the struck enemy cooling down, cuts left in the floor. Left out: a permanently dark arena and full-screen glare.
 - Vael's landed charged heavy, his perfect parry and his killing blow: the screen dips, a light in the weapon's colour bursts at the blow, the boss glows and cools, glowing cuts stay in the floor for 2 to 5 seconds, and heavier sounds play. A heavy that misses leaves only the cut. His heavy's swing arc is now a crescent in the weapon's colour instead of a wide red fan.

@@ -15,7 +15,7 @@ Last updated: 2026-12-17 (Exit)
 - Check sound with the iPhone on silent (FIRST-TASKS task 1, only testable on your phone). (added 2026-12-15)
 
 ## Current status
-- Version v1.24 on `main` (2026-12-26: Vael's big hits light the arena, a test awaiting Alonzo's phone check. Before that, 2026-12-20: the Warden and the Oath Unbroken are Alonzo's Meshy models drawn as real 3D in fights; see CHANGELOG for the passes.)
+- Version v1.24 on `main` (2026-12-26: Vael's big hits light the arena, accepted for now, open to revisiting. Before that, 2026-12-20: the Warden and the Oath Unbroken are Alonzo's Meshy models drawn as real 3D in fights; see CHANGELOG for the passes.)
 - Arenas: pass 1 (life and fight reactions, no new art) is done for all six. Pass 2 would use Alonzo's painted arena art.
 - Sound: each painted room has its own background sound (v0.64). Music is made in code (v0.65–v0.66): a lofi-feeling hub theme in the Hall and Armory, a cathedral organ in the Shrine, a blacksmith's anvil song in the Forge (sparks on the beat), and a theme per boss that builds in phase 2.
 - Painted, living rooms: Great Hall (solid table and chairs, souls seated round the fire), Armory (glinting racks, glowing dais, ember-lit visors), Shrine (the Watcher angel), Forge (heartbeat furnace, bellows, ghost hammer)., Cast gallery (v1.06: one statue per main boss under a dust sheet until it is beaten). Every hub room is now painted.
