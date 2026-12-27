@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: Blender proof approved (not started)
+- Alonzo: "Approve Blender proof". Proof 1 of the §44 audit runs after the Oath's and Gravedigger's looks and the Kite Knight file comparison are settled. Nothing is installed yet. Proof 2 (UniRig) is not approved.
+
 ## 2026-12-27: §44 3D pipeline tools audit (no game change)
 - `docs/3D-PIPELINE-AUDIT.md` ranks Blender, UniRig, Poly Haven, Hunyuan3D and MapAnything. Nothing was installed, downloaded or spent.
 - Proof 1, awaiting approval: thin the Warden's mesh with Blender's Python package, without an MCP server. Proof 2 (UniRig) only if Meshy's newly listed four-legged rig fails on the Slag Hound.
