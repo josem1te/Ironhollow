@@ -3,11 +3,12 @@
 Chapter 2's side boss (Molten Deep), the last one missing. Beating it gives the seventh memory fragment and makes the Last Bell ending reachable.
 
 ## Status (2026-12-27)
-**Approved by Alonzo, with a limit of 60 Meshy credits.** Spent so far: 39.
+**Approved by Alonzo, with a limit of 60 Meshy credits.** Spent so far: 44, and no more are planned.
 - Step 1, the clean picture: done, `art/reference/slag-hound-meshy-input.webp` (nano-banana-pro, 9 credits). Approved.
 - Meshy task for the picture: `01a2b9dc-f582-772a-a1c1-3ed105a6e8cb`.
 - Step 2, the model: done (30 credits), Meshy task `01a2b9de-f48f-7578-812d-a486ee58f8e1`. Preview: `art/reference/slag-hound-3d-preview.jpg`. One solid piece, four separate legs, faces +Z. Meshy's file has 2,051,370 triangles (65 MB, not in the repo), far over the rig's 380,000 limit, so it was thinned in Blender for free: `art/models/slag-hound-150k.glb` and `slag-hound-20k.glb`, textured.
-- Step 3, the rig: 5 credits, awaiting Alonzo's yes. The 1-credit check only takes Meshy's own task, which is over the limit, so it is skipped; Meshy refunds failed tasks (docs, through search).
+- Step 3, the rig: done (5 credits), Meshy task `01a2b9e1-a0b5-7160-8bac-94483aa9cefb`, from the 20k model with `animation_type: quadruped`. 49 bones including a jaw, ears and a five-bone tail. Walk (0.67 s loop) and run (0.38 s loop) came with it: `art/models/slag-hound-walk.glb`, `slag-hound-run.glb` (both hold the rigged mesh and texture). Checked frame by frame: paws stay on the ground in the walk, no tearing seen; the skin stretches most around the legs in the run. Awaiting Alonzo's yes on the movement.
+- Meshy's animation catalog has no clips found for dog, wolf, quadruped or bite (0 of 680), so idle, bite, pounce, tail sweep, stun and death are posed in code. The jaw bone is not tested yet.
 - The jaw is sculpted slightly open and the eyes are dark slits: the bite needs a jaw bone added in code, and the eyes need glow added in code.
 
 ## What it is (lore bible)
@@ -50,7 +51,7 @@ Balance: 3,379 credits when last checked.
 |---|---|---|
 | New picture | 9 | paid |
 | Textured model | 30 | paid |
-| Four-legged rig | 5 | Meshy's docs, read through search |
+| Four-legged rig | 5 | paid |
 | Walk and run | 0 | come with the rig (docs, through search) |
 | Extra clips | about 3 each | not confirmed |
 
