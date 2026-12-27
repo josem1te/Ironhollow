@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.27, the Gravedigger with Alonzo's clips, on the map
+Alonzo sent six Meshy clips. Tag `pre-gravedigger-clips`.
+- **Used:** Idle_12 (idle, head lifted so his green eyes show), Weapon_Combo_1 (slam: its leap and plunge), Thrust_Slash (sweeps; after the coffin breaks, its two cuts play in order), mage_soell_cast_8 (Open Graves), Dead (death and stagger). Casual_Walk stays. Not used: Roll_Dodge_1 (too nimble for him).
+- **Changes to the clips:** the slam is turned so the spade lands on the warning strip; the coffin arm stays at his side in the sweeps. The coffin guard is still posed in code, from his new idle.
+- **On the map:** `soon:1` removed. He is chapter 3's side path (after Ser Caspian) and gives the fragment "A spade that never dulled". Five of the seven fragments can now be found. The hidden Settings start stays, as a trial fight.
+- Damage and wind-up lengths are unchanged. The slam's dust lands a little further out, where the spade is.
+- The model file is now `gravedigger3d_v2.json`, so a cached v1.26 file can't be loaded with the new code.
+- **Tested** at 844x390 and 390x844 with Vael: every move, the coffin break, the death, a real win (fragment and embers saved), and the way in through Caspian's "Take the side path". No errors. Not seen on a phone, not tried with the other heroes; difficulty not judged by a player.
+
 ## 2026-12-26: v1.26, the Gravedigger's fight (not on the map yet)
 Alonzo: "Let's do it", to building the approved fight before the clips arrive. Tag `pre-gravedigger`.
 - **Moves:** Spade slam (the spade sticks in the ground for about 2 s), Spade sweep (parryable), Coffin guard (12% damage from the front; go round him or kick), Open Graves (three graves, the first under the hero; 17 base damage and a 0.75 s hold).

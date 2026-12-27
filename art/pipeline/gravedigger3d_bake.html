@@ -13,11 +13,14 @@
 import * as THREE from 'three';
 import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
 const o=document.getElementById('o'),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
-const FILES={walk:'gravedigger-walk'};// more clips go here as they arrive: key -> file in art/models
-// stand-ins until his own clips arrive: the Oath's clips, carried over bone by bone (world turn from each rig's rest pose). To use a real
-// clip, save it as art/models/gravedigger-<key>.fbx, add it to FILES and delete its line here. 'guard' is made from idle below.
-const BORROW={idle:'oath-death',over:'oath-overhead',spin:'oath-spin',death:'oath-idle'};
-const ONE_ARM={over:1,spin:1};
+const FILES={walk:'gravedigger-walk',idle:'gravedigger-idle',dead:'gravedigger-dead',cast:'gravedigger-cast',combo:'gravedigger-combo',thrust:'gravedigger-thrust'};// more clips go here as they arrive: key -> file in art/models
+// clips can also be borrowed from the Oath, carried over bone by bone (v1.26 did this before Alonzo's clips came): e.g. {over:'oath-overhead'}.
+// 'guard' is made from idle below.
+const BORROW={};
+// clips whose coffin arm keeps its idle hold, and how far the head is lifted (radians) so the eyes show under the brim
+const ONE_ARM={over:1,spin:1,thrust:1},LIFT={idle:.3,walk:.12};
+// extra turn per clip (radians): the combo's plunge lands off to his left, so turn him until the spade comes down straight ahead
+const AIM={combo:-.41};
 const HGT=5.0;
 const TEX={gain:1.0,lift:.015};
 const SHAPE={arm:1.38,fore:1.32,hand:1.28,chestX:1.2,chestZ:1.34,hipX:1.12,hipZ:1.22,leg:1.14,foot:1.18,brim:1.6,crown:1.12,droop:.22};
@@ -107,7 +110,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
   const bake=(name,nf,W,Hy)=>{const T=[],val=bones.map(()=>[]),hp=[];for(let f=0;f<nf;f++){T.push(f/30);const wq=W(f);order.forEach(i=>{const pi=bones.indexOf(bones[i].parent),p=pi>=0?wq[pi]:pq;const q=p.clone().invert().multiply(wq[i]);const v=val[i],l=v.length;if(l&&v[l-4]*q.x+v[l-3]*q.y+v[l-2]*q.z+v[l-1]*q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);v.push(q.x,q.y,q.z,q.w)});hp.push(...V3(0,Hy(f),0).applyMatrix4(pinv).toArray())}
    const tr=bones.map((b,i)=>new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',T,val[i]));tr.push(new THREE.VectorKeyframeTrack(hips.name+'.position',T,hp));return clips[name]=new THREE.AnimationClip(name,(nf-1)/30,tr)};
   let idl=null;const LA=bones.map((b,i)=>i).filter(i=>/^Left(Shoulder|Arm|ForeArm|Hand)/.test(bn[i])),sp2=bi('Spine2');
-  for(const k in src){const so=src.idle;let ss;so.traverse(c=>{if(c.isSkinnedMesh)ss=c});so.updateMatrixWorld(true);const sb=ss.skeleton.bones,ix=bn.map(x=>sb.findIndex(b=>key(b.name)===x)),SR=ss.skeleton.boneInverses.map(a=>{const q=Q(),p=V3();a.clone().invert().decompose(p,q,V3());return{q,p}});
+  for(const k in src){const so=src[Object.keys(src)[0]];let ss;so.traverse(c=>{if(c.isSkinnedMesh)ss=c});so.updateMatrixWorld(true);const sb=ss.skeleton.bones,ix=bn.map(x=>sb.findIndex(b=>key(b.name)===x)),SR=ss.skeleton.boneInverses.map(a=>{const q=Q(),p=V3();a.clone().invert().decompose(p,q,V3());return{q,p}});
    const a=src[k].animations[0],names=new Set(sb.map(b=>b.name));a.tracks.forEach(t=>{const [nm,pr]=t.name.split('.');if(!names.has(nm)&&names.has('mixamorig'+nm))t.name='mixamorig'+nm+'.'+pr});a.tracks=a.tracks.filter(t=>names.has(t.name.split('.')[0])&&!/scale$/.test(t.name));
    // the overhead file was exported with its axes turned: +90 degrees about X on the hips track, as in oath3d_bake.html
    if(k==='over'){const Cq=new THREE.Quaternion().setFromAxisAngle(V3(1,0,0),Math.PI/2),q=Q(),v=V3();a.tracks.forEach(t=>{if(/Hips\.quaternion$/.test(t.name))for(let i=0;i<t.values.length;i+=4)q.fromArray(t.values,i).premultiply(Cq).toArray(t.values,i);if(/Hips\.position$/.test(t.name))for(let i=0;i<t.values.length;i+=3)v.fromArray(t.values,i).applyQuaternion(Cq).toArray(t.values,i)})}
@@ -125,10 +128,16 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
    bake(k,nf,f=>{const w=[];bones.forEach((b,i)=>{const j=ix[i];if(j<0){const pi=bones.indexOf(b.parent);w[i]=pi>=0?w[pi].clone().multiply(RL[i].q):RQ[i].clone()}else w[i]=fix.clone().multiply(fr[f].q[j]).multiply(SR[j].q.clone().invert()).multiply(AL[i]).multiply(RQ[i])});
     // the Oath swings two-handed: here the coffin arm keeps its idle hold against the chest and only the spade arm swings
     if(k==='idle'&&!idl)idl=w.map(q=>q.clone());if(ONE_ARM[k]&&idl){const d=w[sp2].clone().multiply(idl[sp2].clone().invert());for(const i of LA)w[i]=d.clone().multiply(idl[i])}return w},f=>Hr.y*fr[f].y/h0)}
+  // his own clips: lift the head, and keep the coffin arm quiet where ONE_ARM says so
+  for(const k of ['idle','walk','thrust']){const a=clips[k],lift=LIFT[k]||0,arm=ONE_ARM[k];if(!a)continue;const mx=new THREE.AnimationMixer(m);mx.clipAction(a).play();const nf=Math.round(a.duration*30)+1,fr=[],hd=bi('Head');
+   for(let f=0;f<nf;f++){mx.setTime(Math.min(a.duration-1e-4,f/30));m.updateMatrixWorld(true);const w=bones.map(b=>b.getWorldQuaternion(Q()));if(k==='idle'&&!f)idl=w.map(q=>q.clone());
+    if(lift){const s=bones[bi('LeftUpLeg')].getWorldPosition(V3()).sub(bones[bi('RightUpLeg')].getWorldPosition(V3())).setY(0).normalize();w[hd].premultiply(new THREE.Quaternion().setFromAxisAngle(s,-lift))}
+    if(arm){const d=w[sp2].clone().multiply(idl[sp2].clone().invert());for(const i of LA)w[i]=d.clone().multiply(idl[i])}fr.push({w,y:hips.getWorldPosition(V3()).y})}
+   mx.stopAllAction();bake(k,nf,f=>fr[f].w,f=>fr[f].y)}
   // coffin guard: his idle, with the left arm driven forward so the coffin stands upright before him, lid to the front; he sways behind it
   {const a=clips.idle,nf=61,mx=new THREE.AnimationMixer(m);mx.clipAction(a).play();const L=x=>bi(x),la=L('LeftArm'),lf=L('LeftForeArm'),lh=L('LeftHand');const rd=(x,y)=>V3().setFromMatrixPosition(RW[L(y)]).sub(V3().setFromMatrixPosition(RW[L(x)])).normalize();
    const uA=rd('LeftArm','LeftForeArm'),arm=rd('LeftHand','LeftForeArm'),Z0=V3(0,1,0),Zr=Z0.addScaledVector(arm,-Z0.dot(arm)).normalize(),Xr=arm.clone().cross(Zr).normalize(),fr=[];
-   for(let f=0;f<nf;f++){mx.setTime(Math.min(a.duration-1e-4,f/60*Math.min(2,a.duration)));m.updateMatrixWorld(true);const w=bones.map(b=>b.getWorldQuaternion(Q()));const d=bones[L('LeftUpLeg')].getWorldPosition(V3()).sub(bones[L('RightUpLeg')].getWorldPosition(V3())),th=Math.atan2(-d.z,d.x),Yq=new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),th);
+   for(let f=0;f<nf;f++){mx.setTime(.6*(1-Math.cos(f/60*Math.PI*2)));m.updateMatrixWorld(true);const w=bones.map(b=>b.getWorldQuaternion(Q()));const d=bones[L('LeftUpLeg')].getWorldPosition(V3()).sub(bones[L('RightUpLeg')].getWorldPosition(V3())),th=Math.atan2(-d.z,d.x),Yq=new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),th);
     const sway=Math.sin(f/60*Math.PI*2)*.04,up=V3(-.1,1,-.08+sway).normalize(),fw=V3(-.12,0,1);fw.addScaledVector(up,-fw.dot(up)).normalize();const sx=up.clone().cross(fw).normalize();
     w[la]=Yq.clone().multiply(new THREE.Quaternion().setFromUnitVectors(uA,V3(-.18,.12+sway,1).normalize())).multiply(RQ[la]);
     const A=new THREE.Matrix4().makeBasis(Xr,arm,Zr),C=new THREE.Matrix4().makeBasis(sx,up,fw);w[lf]=Yq.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(C.multiply(A.clone().transpose()))).multiply(RQ[lf]);
@@ -137,7 +146,7 @@ const hash=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return 
    mx.stopAllAction();bake('guard',nf,f=>fr[f].w,f=>fr[f].y)}}
  B.RQh=RW[bi('RightHand')].clone();
  const yawOf=()=>{m.updateMatrixWorld(true);const f=J.LeftUpLeg.clone();const a=bones[bi('LeftUpLeg')].getWorldPosition(V3()).sub(bones[bi('RightUpLeg')].getWorldPosition(V3()));return Math.atan2(-a.z,a.x)};
- for(const k in clips){const a=clips[k];mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:-yawOf()}}mixer.stopAllAction();
+ for(const k in clips){const a=clips[k];mixer.stopAllAction();mixer.clipAction(a).play();mixer.setTime(0);a.userData={yaw:-yawOf()+(AIM[k]||0)}}mixer.stopAllAction();
  const S=new THREE.Scene();S.background=new THREE.Color(0x56605f);S.add(m,pm);S.add(new THREE.HemisphereLight(0xc4ccca,0x221c24,.9));const kl=new THREE.DirectionalLight(0xffe8d8,1.1);kl.position.set(-4,7,6);S.add(kl);
  const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.appendChild(R.domElement);R.setScissorTest(true);
  // strip of views: B.strip([[clip|null, fraction, angle], ...], cell width, cell height, camera pitch)
@@ -159,5 +168,5 @@ B.exportLive=async()=>{const {X,RW,RL,bones,mixer,hips}=B,nb=bones.length,nv=X.p
  let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);const buf=new ArrayBuffer(len),u8=new Uint8Array(buf);new DataView(buf).setUint32(0,hj.length,true);u8.set(hj,4);let o2=al(4+hj.length);
  for(const a of parts){o2=al(o2);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o2);o2+=a.byteLength}
  let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
- const res=await fetch('/save?name=gravedigger3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
+ const res=await fetch('/save?name=gravedigger3d_v2.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
 </script></body></html>

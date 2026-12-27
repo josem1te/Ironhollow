@@ -471,7 +471,7 @@ const KN_STYLE=true,KSTY={aldric:{s:.95,ch:-1,fe:.5,sig:'kbell',d:'Patient and h
  fenwick:{s:1.4,ch:0,fe:.15,sig:'kbolt',d:'Hit and run. He strikes in three lightning dashes.'}};const OATH={id:'oath',n:'The Oath Unbroken',arena:BOSSES[0].arena,col:'#e8c25a',r:.85,hpM:.8,spd:1.2,weak:'',resist:'',moves:['swipe','dash','leap','slam','nova'],kit:KPAL(['#0c0a08','#1a1610','#2a2418','#3a3220'],['#3a2a10','#7a5a20','#c09a40','#ecd080']),ksc:1.4,d:'',tip:'It fights the way you were taught. Watch the glint, parry the sword, roll the lunge.'};// v0.55 finale foe: Vael's own oath
 const ENDS={"night": {"t": "The Long Night", "p": ["The oath falls, and the cathedral is silent.", "Beyond it the throne stands empty. It has always stood empty, waiting for someone who would keep the oath.", "Vael sits. The crown is heavy. It always was.", "The Eclipse holds. The bargain renews. At the Hollow Rest, the fire burns a little lower.", "No one kneels. No one needs to."]}, "bell": {"t": "The Last Bell", "p": ["The oath falls. Beyond the throne, the tower door stands open.", "Vael climbs. Seven fragments, one truth: the King was only afraid.", "The bell has not rung since the night of the bargain. It is heavier than any oath.", "Once is enough.", "Across Ironhollow, everything that could not die is finally allowed to.", "At the fire, the knights stand and walk into the light. The Ashkeeper goes last.", "The sun rises over a quiet kingdom."]}};
 const SIDES=[{id:'acolyte',n:'The Candle Acolyte',spr:'acolyte',r:1,hpM:.72,moves:['swipe','hands','orbs'],tip:'Stay close: the candle flares before every cast.'},
- {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',soon:1,spr:'toll',r:1.35,hpM:1,spd:.85,moves:['gslam','gsweep','gguard','graves'],tip:'His coffin stops anything from the front: get round him or kick it aside. When the spade sticks in the ground, punish.'},
+ {id:'slag',n:'Slag Hound Alpha',soon:1},{id:'grave',n:'The Gravedigger',spr:'toll',r:1.35,hpM:1,spd:.85,moves:['gslam','gsweep','gguard','graves'],tip:'His coffin stops anything from the front: get round him or kick it aside. When the spade sticks in the ground, punish.'},
  {id:'toll',n:'The Toll Collector',spr:'toll',r:1.3,hpM:.9,moves:['slam','swipe','spikes'],tip:'The hammer comes down slow and hard. Roll to the side, then punish.'},
  {id:'choir',n:'Choir of Two',spr:'choirw',duo:'choirr',r:.9,hpM:.45,dmgM:.8,moves:['swipe','dash','nova'],tip:'Two knights strike together. Fell one and the other enrages.'},{id:'kite',n:'The Kite Knight',soon:1}].map((s,i)=>Object.assign({arena:BOSSES[i].arena,col:BOSSES[i].col,weak:'',resist:'',d:''},s));
 if(KN_STYLE)GKS.forEach(g=>{const s=KSTY[g.id];g.sty=s;g.spd=1.15*s.s;g.moves=g.moves.concat(s.sig,s.sig);g.tip=s.d+' Watch the glint, parry the sword, roll the lunge.'});
@@ -3680,24 +3680,25 @@ const W3L={file:'warden3d.json',on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,
 const OATH3D=true,O3L={file:'oath3d.json',on:true,sc:.8,lit:1.3,blend:.14,out:.022,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
 const o3lOn=()=>OATH3D&&O3L.on;function o3lReady(){if(!o3lOn())return true;w3lLoad(O3L);return O3L.ready}
 function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();return W3L.ready}// v1.26 the Gravedigger as a live 3D model (Alonzo's Meshy model, art/pipeline/gravedigger3d_bake.html -> game/gravedigger3d.json). Drawn over the hidden
-// Toll Collector sprite, which only carries his place for the camera. His clips are stand-ins borrowed from the Oath until Alonzo's arrive.
-const GRAVE3D=true,G3L={file:'gravedigger3d.json',on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
+// Toll Collector sprite, which only carries his place for the camera. v1.27: Alonzo's own clips (idle, combo, thrust, cast, dead, walk).
+const GRAVE3D=true,G3L={file:'gravedigger3d_v2.json',on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
 const g3lOn=()=>GRAVE3D&&G3L.on;function g3lReady(){if(!g3lOn())return true;w3lLoad(G3L);return G3L.ready}
-// {c clip, s start, ap apex, im impact, e end, D swing seconds}; stick = he holds the impact (spade in the ground) until that much recovery is left
-const G3R={gslam:{c:'over',s:.05,ap:.21,im:.355,e:.355,D:.2,stick:.55},gsweep:{c:'spin',s:.04,ap:.25,im:.41,e:.58,D:.22},gguard:{c:'guard'},graves:{c:'over',s:.05,ap:.21,im:.355,e:.355,D:.2,stick:.45}};
+// {c clip, s start, ap apex, im impact, e end, D swing seconds}; lin = the swing plays at the clip's own speed (his leap); stick = he holds the impact (spade in
+// the ground) until that much recovery is left, then pulls it out from out. gsweep1 is the first of the two cuts once the coffin is gone; gsweep carries on from it.
+const G3R={gslam:{c:'combo',s:.455,ap:.5,im:.722,D:.78,lin:1,stick:.6,out:.79},gsweep:{c:'thrust',s:.3,ap:.43,im:.51,e:.61,D:.24},gsweep1:{c:'thrust',s:.1,ap:.17,im:.24,e:.29,D:.21},gguard:{c:'guard'},graves:{c:'cast',s:0,ap:.32,im:.42,e:.97,D:.12}};
 function g3lPick(b,run,tt,dt,sp){const Z=G3L,du=Z.dur,L=(c,t)=>[c,(t==null?tt:t)%du[c]],C=(c,f)=>[c,Math.max(0,Math.min(1,f))*du[c]];
  if(Z.dbg)return C(Z.dbg[0],Z.dbg[1]);// test hook: hold a pose
  if(!run||!b)return L('idle');
- if(b.dead){Z.dd=(Z.dd||0)+dt;return C('death',Math.min(.98,.08+Z.dd*1.35/du.death))}Z.dd=0;
+ if(b.dead){Z.dd=(Z.dd||0)+dt;return C('dead',Math.min(.98,.05+Z.dd*1.5/du.dead))}Z.dd=0;
  if(G.intro>0)return L('idle');
- const k=G3R[b.atk]?b.atk:b.atk==='slam'?'gslam':'gsweep',R=G3R[k],s=b.s;
- if(s==='rec'&&Z.ps==='wind'){Z.imp=0;Z.ia=k}else Z.imp=(Z.imp==null?9:Z.imp)+dt;Z.ps=s;
- if(s==='stun')return C('death',.1+.03*(.5+.5*Math.sin(tt*5)));
+ const k=b.atk==='gsweep'&&b.cof&&!b.cn?'gsweep1':G3R[b.atk]?b.atk:b.atk==='slam'?'gslam':'gsweep',R=G3R[k],s=b.s;
+ if(s==='rec'&&Z.ps==='wind'){Z.imp=0;Z.ia=Z.wk}else Z.imp=(Z.imp==null?9:Z.imp)+dt;Z.ps=s;
+ if(s==='stun')return C('dead',.11+.025*(.5+.5*Math.sin(tt*5)));
  if(k==='gguard'&&(s==='wind'||s==='act'))return L('guard');
- if(s==='wind'){const wt=Math.max(.01,b.wt||.01),rem=Math.max(0,b.t),el=wt-rem,D=Math.min(R.D,wt*.6);
-  if(rem>D){const u=Math.min(1,el/Math.max(.01,wt-D));return C(R.c,R.s+(R.ap-R.s)*(1-(1-u)*(1-u)))}const u=1-rem/D;return C(R.c,R.ap+(R.im-R.ap)*u*u)}
- const F=G3R[Z.ia];if(s==='rec'&&F&&F.stick&&b.atk===Z.ia&&b.t>F.stick)return C(F.c,F.im);
- if(F&&!F.stick&&F.c==='spin'&&!(s==='chase'&&sp>.8&&Z.imp>.35)){const fr=F.im+Z.imp*W3F.rate/du.spin;if(fr<F.e)return C('spin',fr)}
+ if(s==='wind'){Z.wk=k;const wt=Math.max(.01,b.wt||.01),rem=Math.max(0,b.t),el=wt-rem,D=Math.min(R.D,wt*(R.lin?.75:.6));
+  if(rem>D){const u=Math.min(1,el/Math.max(.01,wt-D));return C(R.c,R.s+(R.ap-R.s)*(1-(1-u)*(1-u)))}const u=1-rem/D;return C(R.c,R.ap+(R.im-R.ap)*(R.lin?u:u*u))}
+ const F=G3R[Z.ia];if(s==='rec'&&F&&F.stick&&b.atk===Z.ia)return b.t>F.stick?C(F.c,F.im):C(F.c,Math.min(.97,F.out+(F.stick-b.t)/du[F.c]));
+ if(F&&F.e&&!(s==='chase'&&sp>.8&&Z.imp>.35)){const fr=F.im+Z.imp*W3F.rate/du[F.c];if(fr<F.e)return C(F.c,fr)}
  if(sp>.3){Z.wp+=dt*Math.min(1.5,Math.max(.7,sp/1.5));return L('walk',Z.wp)}return L('idle')}
 // the coffin is its own stretch of the index: collapsing it hides the coffin once it breaks
 function g3lCoffin(show){const Z=G3L;if(Z.cof===show||!Z.data)return;Z.cof=show;const D=Z.data,c=D.H.parts.coffin,a=c[0]*3,e=c[1]*3;if(!Z.ci0)Z.ci0=D.idx.slice(a,e);if(show)D.idx.set(Z.ci0,a);else D.idx.fill(0,a,e);Z.mesh.geometry.index.needsUpdate=true}
@@ -4869,7 +4870,7 @@ function exec(tele){
   if(BD.id==='beast'||BD.id==='seraph'||BD.kit||BD.duo){const nx=b.pos.x+Math.sin(b.face)*1.1,nz=b.pos.z+Math.cos(b.face)*1.1;if(onGround(nx,nz,b.r*.45)){b.pos.x=nx;b.pos.z=nz}if(b.rend){b.rc++;if(b.rc<3)startMove('swipe',tele,true);else{b.rend=0;b.rc=0;b.cn=0;startMove('rendx',tele)}}else if((b.cn||0)<1+T.tier+(BD.kit?1+(BD.sty?BD.sty.ch:0):0)&&Math.random()<.8){b.cn=(b.cn||0)+1;startMove('swipe',tele,true)}else{b.cn=0;b.s='rec';b.t=.7*T.rec}}
   else if(!b.chained&&(wr?Math.random()<.6:(T.combo&&Math.random()<.5))){b.chained=true;startMove(wr?'swipe':'slam',tele,true);b.chained=true}else{b.s='rec';b.t=.75*T.rec}
  }else if(k==='gslam'){// v1.26 Gravedigger: a slow spade slam; the blade sticks in the soil, which is the big opening
-  const sx=Math.sin(b.face),sz=Math.cos(b.face),L2=b.r+4.4,hx=b.pos.x+sx*(b.r+1.9),hz=b.pos.z+sz*(b.r+1.9);sfx('boom');sfx('crack');G.shake=Math.max(G.shake,.6);
+  const sx=Math.sin(b.face),sz=Math.cos(b.face),L2=b.r+4.4,hx=b.pos.x+sx*(b.r+2.3),hz=b.pos.z+sz*(b.r+2.3);sfx('boom');sfx('crack');G.shake=Math.max(G.shake,.6);
   shock(hx,hz,2.4,0xb8a080,.3);decal(hx,hz,1.7,0x0a0806,5,.65);burst(hx,.3,hz,0x6a5238,22,6,.7,true,.8,9);
   const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,al=dx*sx+dz*sz,ac=Math.abs(dx*sz-dz*sx);if(P.inv<=0&&al>-.3&&al<L2+.35&&ac<1.65)hurt(27,b.pos,true);
   walls.slice().forEach(w=>{const wx=w.x-b.pos.x,wz=w.z-b.pos.z,a=wx*sx+wz*sz;if(a>0&&a<L2+1&&Math.abs(wx*sz-wz*sx)<2.4)dmgWall(w,2)});
@@ -5182,7 +5183,7 @@ function rootTick(dt){const p=P,r=p.root;r.t-=dt;if(r.t<=0||p.dead||gone()){p.ro
  p.pos.x=r.x+Math.sin(G.t*38)*.04;p.pos.z=r.z;p.kb.set(0,0,0);p.atk=null;p.dodge=null;p.parry=null;p.hold=false;p.drink=null;p.moving=false;G.q=null;p.hurt=.2;if(Math.random()<.3)burst(p.pos.x,.3,p.pos.z,0x6a5238,2,2,.4,true,.4,4);return true}
 const SIGB={grab:b=>grabExec(b),
  graves(b){// the first grave opens under the hero, the next two where a runner would go
-  const x0=P.pos.x,z0=P.pos.z,a0=Math.atan2(x0-b.pos.x,z0-b.pos.z),sd=Math.random()<.5?1:-1;sfx('boom');G.shake=Math.max(G.shake,.35);burst(b.pos.x+Math.sin(b.face)*2.6,.3,b.pos.z+Math.cos(b.face)*2.6,0x6a5238,16,5,.6,true,.7,8);
+  const x0=P.pos.x,z0=P.pos.z,a0=Math.atan2(x0-b.pos.x,z0-b.pos.z),sd=Math.random()<.5?1:-1;sfx('boom');G.shake=Math.max(G.shake,.35);flash(b.pos.x,4.6,b.pos.z,0xa8ffa0,4,.35);burst(b.pos.x,4.4,b.pos.z,0xa8ffa0,12,3,.45);
   [[0,0],[a0+sd*1.35,2.9],[a0-sd*1.35,2.9]].forEach(([a,r],i)=>{const x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r;if(!onGround(x,z,.4))return;hzCirc([{x,z}],GRV.R,.85,i*.5,()=>graveOpen(x,z),0xffa040)})},
  eclipse(b,e){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe (e: Aldric's lesser echo, v1.00)
   let x=P.pos.x,z=P.pos.z;for(let tr=0;tr<12;tr++){const a=Math.random()*PI*2,r=2.5+Math.random()*2;const nx=P.pos.x+Math.cos(a)*r,nz=P.pos.z+Math.sin(a)*r;if(onGround(nx,nz,1)){x=nx;z=nz;break}}
