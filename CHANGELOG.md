@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: §44 3D pipeline tools audit (no game change)
+- `docs/3D-PIPELINE-AUDIT.md` ranks Blender, UniRig, Poly Haven, Hunyuan3D and MapAnything. Nothing was installed, downloaded or spent.
+- Proof 1, awaiting approval: thin the Warden's mesh with Blender's Python package, without an MCP server. Proof 2 (UniRig) only if Meshy's newly listed four-legged rig fails on the Slag Hound.
+- Hunyuan3D is ruled out by its license (no display of its output in the EU, UK or South Korea).
+- Several official sites were blocked here; the audit marks what was read directly and what came through search. §40c, §40d, §41a, §42b and §43 are not in the repo.
+
 ## 2026-12-27: v1.38 the Oath's voxel look (Cast lineup only, awaiting approval)
 - The Oath Unbroken is in the Cast lineup for the first time (after the Kite Knight): seven poses, Phase 2, Turn, and a Look button. About 6,200 cubes. The finale is unchanged until approval (`KVOX.oLive=true`).
 - Tuned: the dark iron is lifted so shoulders, legs and cape separate; the gold is left alone. The greatsword stays a clean blade, brighter and slightly thicker in this look only (reach unchanged).
