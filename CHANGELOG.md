@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.46 Blender proof: a thinned Warden (test, Cast lineup only)
+- `art/pipeline/thin_mesh.py` (bpy 5.3.1, build-time only) halves the Warden's mesh: 20,516 triangles to 10,257, 217 KB to 154 KB packed (29% smaller; the pass line was 174 KB). It thins the game's own `warden3d.json` instead of the FBX, so the skeleton and all 7 clips are copied unchanged.
+- In the lineup the Warden's File button now goes small, thinned, original. Real fights still use the small file; `tl:true` on `W3L` switches them. If the thinned file won't load, the small one is used.
+- Measured in identical poses across all 7 clips: 99% of the original's points lie within 0.02 units of the thinned surface on a 5-unit-tall boss. A few stray points outside the body are gone (the black spikes in the smooth look). 5,357 cubes instead of 5,352.
+- Tested: the lineup and a real fight with the thinned file at 844x390 and 390x844; a real fight with the small file at 844x390; the thinned file missing; the Oath's lineup. No errors. Not seen on a phone. 0 Meshy credits.
+- If Alonzo rejects it: delete `warden3d_rt.bin`, `thin_mesh.py`, and `pt`/`tl`/`tn` in the loader.
+
 ## 2026-12-27: v1.45 the Gravedigger's small file in real fights; the small-file rollout is finished
 - Alonzo compared the Gravedigger's two files on his phone: "Gravedigger looks the same". His real fights now load the small one (297 KB to 145 KB). To go back: `pl:false` on `G3L`.
 - All four live 3D bosses now use small files: about 1.48 MB down to 0.78 MB in total. The originals stay as the fallback.
