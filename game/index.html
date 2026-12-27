@@ -3550,11 +3550,11 @@ function w3lPick(V,b,row,fi,run,tt,dt){const n=(V.b.rows[row]||[0]).length,fr=n>
  for(let k=0;k<3;k++){const v=HP[f0*3+k]*(1-u)+HP[f0*3+3+k]*u;Z.nh[k]=Z.fh[k]*(1-w)+v*w}Z.hip.position.fromArray(Z.nh);
  Z.yaw=lerpAng(Z.y0,cl.yaw,w)}
 // called for the Warden's sprite each frame (fights and the Cast lineup): poses and places the model, hides the sprite's drawing
-function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;
+function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;w3lVox();
  const [c,t,dy]=w3lPick(V,b,row,fi,run,tt,dt);w3lApply(c,t,dt);
  const sc=W3L.sc*(cast?1:(G&&G.T?G.T.sc:1));g.position.set(V.sp.position.x,y+dy*sc,V.sp.position.z);g.rotation.y=(V.vf==null?0:V.vf)+W3L.yaw;g.scale.setScalar(sc);
  if(W3L.icam&&W3L.fit&&!cast){const h=W3L.fit.find(b=>/HeadTop/.test(b.name));if(h){g.updateMatrixWorld(true);h.getWorldPosition(_pv);W3L.ih=Math.max(W3L.ih,(_pv.y-g.position.y)/sc+.5)}}
- g.visible=V.sp.visible;const op=V.mat.opacity;W3L.mat.transparent=W3L.om.transparent=op<.99;W3L.mat.opacity=W3L.om.opacity=op;
+ g.visible=V.sp.visible;const op=V.mat.opacity;W3L.mat.transparent=W3L.om.transparent=op<.99;W3L.mat.opacity=W3L.om.opacity=op;if(W3L.om2){W3L.om2.transparent=op<.99;W3L.om2.opacity=op}
  const pp=p2?.05+.03*Math.sin(tt*3):0;W3L.mat.emissive.setRGB((tc?tc.r:0)+fl*.5+pp,(tc?tc.g:0)+fl*.38,(tc?tc.b:0)+fl*.28);W3L.ring.color.set(p2?0xff3a1a:0xffa24a)}// the Oath's moves on his six clips: {c clip, s start, ap apex, im impact, e end, D swing seconds} as fractions, timed like W3R (impact as the wind-up ends);
 // thr = his lunges (guard raised in the wind-up, arm driven out on the act), cast = his bell, bolt and eclipse casts (guard raised)
 const O3R={slam:{c:'over',s:.06,ap:.21,im:.46,e:.62,D:.24},leap:{c:'over',s:.08,ap:.21,im:.44,e:.62,D:.12,ac:.21},
@@ -3696,7 +3696,7 @@ if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(i
 // exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
 // the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
 // its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
-const W3L={file:'warden3d.json',on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,ip:1.55,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
+const W3L={file:'warden3d.json',vx:{form:.8,con:.85,gain:.87,red:.55,out:.012},on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,ip:1.55,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
 // v1.23 the Oath Unbroken as a live 3D model (Alonzo's Meshy knight, baked by art/pipeline/oath3d_bake.html into game/oath3d.json);
 // drawn from knightSprite in the finale. OATH3D=false brings back the black-and-gold kit sprite.
 const OATH3D=true,O3L={file:'oath3d.json',on:true,sc:.8,lit:1.3,blend:.14,out:.022,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
@@ -3767,16 +3767,22 @@ function k3Wings(o,t,ph,tear){const Z=K3L,bq=(nm,x,y,z)=>{const e=Z.wb[nm];e.b.q
  for(let i=0;i<3;i++){const s1=Math.sin(t*3.1+i*.9);bq('C'+i+'a',wd*.75+.05*s1,0,(i-1)*.06*wd);bq('C'+i+'b',wd*.5+.1*Math.sin(t*3.1+i*.9-1),0,(i-1)*.1*wd+.04*s1)}}
 // v1.32 KVOX (approved by Alonzo 2026-12-27: "Voxel with scanlines"; v1.35 uses it in real fights): the Kite Knight rebuilt from small cubes plus the painted bosses' scanlines
 // (design pillars: voxel-layered, scanlines across the body). kVox turns the loaded mesh into cubes on the same bones, so every clip still plays.
-// Every fight uses it (KVOX.all=false: only the lineup and practice fights). The lineup's Look button still switches to smooth.
-const KVOX={ok:true,all:true,on:true,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0'}catch(e){}
+// Every Kite Knight fight uses it (KVOX.all=false: only the lineup and practice fights). The lineup's Look button still switches to smooth.
+// v1.36 (awaiting approval): the Warden too, in the Cast lineup only; KVOX.wLive=true puts it in his fights once approved. He has his own Look choice.
+const KVOX={ok:true,all:true,on:true,wOk:true,wOn:true,wLive:false,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0';KVOX.wOn=localStorage.getItem('ih136-kvoxw')!=='0'}catch(e){}
 const kvWant=()=>KVOX.ok&&KVOX.on&&(UI==='cast'||KVOX.all||!!(G&&G.trial)||!!(FOE&&FOE.test));
+const kvWantW=()=>KVOX.ok&&KVOX.wOk&&KVOX.wOn&&(UI==='cast'||KVOX.wLive);
+// built the first time it is wanted, so fights that stay smooth never pay for it. The eclipse core is lifted out of the cubes; core and bell stay clean shapes
+function w3lVox(){const Z=W3L,g=Z.g;if(!Z.smooth){if(!kvWantW())return;Z.smooth=[];const ms=new Set();g.traverse(o=>{if(o.isSkinnedMesh)Z.smooth.push(o);else if(o.isMesh)ms.add(o.material)});kvScan(Z.mat);Z.mat.needsUpdate=true;for(const m of ms){kvScan(m,m.isMeshBasicMaterial?.3:0);m.needsUpdate=true}
+  try{kVox(Z)}catch(e){console.warn('kVox warden',e);KVOX.wOk=false;Z.vox=null}}
+ if(Z.vox){const w=kvWantW();KVOX.U.kvOn.value=w?1:0;for(const m of Z.smooth)m.visible=!w;for(const m of Z.vox)m.visible=w}}
 // pull = how far (world units) the lightning and the eyes are lifted toward the camera, so the cubes never bury them
 function kvScan(m,pull){m.onBeforeCompile=sh=>{if(pull)sh.vertexShader='uniform float kvOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif(kvOn>.5){vec4 kq=projectionMatrix*vec4(mvPosition.xyz*(1.-'+pull.toFixed(2)+'/length(mvPosition.xyz)),1.);gl_Position.z=kq.z/kq.w*gl_Position.w;}');Object.assign(sh.uniforms,KVOX.U,{sfOn:SFXU.sfOn,sfLine:SFXU.sfLine,sfDk:SFXU.sfDk,sfLift:SFXU.sfLift});
  sh.fragmentShader='uniform float kvOn,sfOn,sfLine,sfDk,sfLift;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(kvOn*sfOn>.5){float ln=mod(floor(gl_FragCoord.y/sfLine),2.);gl_FragColor.rgb*=ln<.5?1.+sfLift:1.-sfDk;}')}}
-function kVox(Z){const D=Z.data,H=D.H,P=D.pos,s=KVOX.size,cut=H.parts.bolt[0]*3;
+function kVox(Z){const D=Z.data,H=D.H,P=D.pos,X=Object.assign({size:KVOX.size,jit:KVOX.jit,form:KVOX.form,con:KVOX.con,red:1,gain:1,out:0},Z.vx),s=X.size,pt=H.parts||{},cut=pt.bolt?pt.bolt[0]*3:H.ni;
  const gid={},grp=H.bones.map(b=>{const n=b.n,w=/^([LR])[WFT]\d/.exec(n),k=w?w[1]+'w':/^C\d[ab]/.test(n)?'c':/^(Left|Right)(Arm|ForeArm|Hand)/.test(n)?n[0]+'a':/^(Left|Right)(UpLeg|Leg|Foot|Toe)/.test(n)?n[0]+'l':'b';return gid[k]||(gid[k]=Object.keys(gid).length+1)});
  const K=(x,y,z)=>(x+512)+(y+512)*1024+(z+512)*1048576,cells=(i0,i1)=>{const M=new Map();
-  const sw=H.parts.sword||[0,0];for(let i=i0;i<i1;i+=3){if(i>=sw[0]*3&&i<sw[1]*3)continue;const v=[D.idx[i],D.idx[i+1],D.idx[i+2]],a=v[0]*3,b=v[1]*3,c=v[2]*3,L=(p,q)=>Math.hypot(P[p]-P[q],P[p+1]-P[q+1],P[p+2]-P[q+2]),n=Math.max(1,Math.ceil(Math.max(L(a,b),L(b,c),L(c,a))/(s*.45)));
+  const sw=pt.sword||[0,0];for(let i=i0;i<i1;i+=3){if(i>=sw[0]*3&&i<sw[1]*3)continue;const v=[D.idx[i],D.idx[i+1],D.idx[i+2]],a=v[0]*3,b=v[1]*3,c=v[2]*3,L=(p,q)=>Math.hypot(P[p]-P[q],P[p+1]-P[q+1],P[p+2]-P[q+2]),n=Math.max(1,Math.ceil(Math.max(L(a,b),L(b,c),L(c,a))/(s*.45)));
    for(let u=0;u<=n;u++)for(let w=0;w<=n-u;w++){const f=u/n,g=w/n,h=1-f-g,x=P[a]*h+P[b]*f+P[c]*g,y=P[a+1]*h+P[b+1]*f+P[c+1]*g,z=P[a+2]*h+P[b+2]*f+P[c+2]*g,ix=Math.floor(x/s),iy=Math.floor(y/s),iz=Math.floor(z/s),k=K(ix,iy,iz);
     let e=M.get(k);if(!e)M.set(k,e={x:ix,y:iy,z:iz,n:0,r:0,g:0,b:0,d:9e9,v:0});const vi=h>=f&&h>=g?v[0]:f>=g?v[1]:v[2];e.n++;
     e.r+=D.col[v[0]*4]*h+D.col[v[1]*4]*f+D.col[v[2]*4]*g;e.g+=D.col[v[0]*4+1]*h+D.col[v[1]*4+1]*f+D.col[v[2]*4+1]*g;e.b+=D.col[v[0]*4+2]*h+D.col[v[1]*4+2]*f+D.col[v[2]*4+2]*g;
@@ -3793,18 +3799,20 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,s=KVOX.size,cut=H.parts.bolt[0]*3;
   for(const c of C.values()){const t=Object.entries(c.w).sort((a,b)=>b[1]-a[1]).slice(0,4),S=t.reduce((a,x)=>a+x[1],0);c.i=[0,0,0,0];c.v=[0,0,0,0];t.forEach((x,j)=>{c.i[j]=+x[0];c.v[j]=x[1]/S})}
   const F=[];for(const e of M.values())for(let f=0;f<6;f++){const d=DIR[f];{const m=M.get(K(e.x+d[0],e.y+d[1],e.z+d[2]));if(m?m.q===e.q:!air[at(e.x+d[0],e.y+d[1],e.z+d[2])])continue}F.push([e,f]);for(const o of FC[f]){const c=C.get(ck(e,o));for(let j=0;j<3;j++)c.n[j]+=d[j]}}
   const n=F.length*4,p=new Float32Array(n*3),nr=new Float32Array(n*3),on=new Float32Array(n*3),mn=Z.smooth[0].geometry.attributes.normal.array,co=new Uint8Array(n*3),si=new Uint8Array(n*4),sw=new Float32Array(n*4),ix=new Uint32Array(F.length*6);let v=0,q=0;
-  for(const [e,f] of F){const h=Math.sin(e.x*12.99+e.y*78.23+e.z*37.72)*43758.5,j=1+(h-Math.floor(h)-.5)*2*KVOX.jit,lu=(e.r+e.g+e.b)/3/e.n*Z.lit,kk=Z.lit*j/e.n*Math.min(1.12,Math.max(.5,Math.pow(Math.max(lu,4)/95,KVOX.con-1)));ix.set([v,v+1,v+2,v,v+2,v+3],q);q+=6;
-   const N=[0,1,2].map(i=>mn[e.v*3+i]),dt=N[0]*DIR[f][0]+N[1]*DIR[f][1]+N[2]*DIR[f][2],sg=dt<-.2?-1:1,S=N.map((a,i)=>a*sg*KVOX.form+DIR[f][i]*(1-KVOX.form)),sl=Math.hypot(...S)||1;
-   for(const o of FC[f]){const c=C.get(ck(e,o)),l=Math.hypot(...c.n)||1;[e.x,e.y,e.z].forEach((b,i)=>{p[v*3+i]=(b+o[i])*s;nr[v*3+i]=S[i]/sl;on[v*3+i]=c.n[i]/l});co[v*3]=Math.min(255,e.r*kk);co[v*3+1]=Math.min(255,e.g*kk);co[v*3+2]=Math.min(255,e.b*kk);si.set(c.i,v*4);sw.set(c.v,v*4);v++}}
+  for(const [e,f] of F){const h=Math.sin(e.x*12.99+e.y*78.23+e.z*37.72)*43758.5,j=1+(h-Math.floor(h)-.5)*2*X.jit,lu=(e.r+e.g+e.b)/3/e.n*Z.lit,kk=X.gain*Z.lit*j/e.n*Math.min(1.12,Math.max(.5,Math.pow(Math.max(lu,4)/95,X.con-1))),rk=e.r>2*Math.max(e.g,e.b)?X.red:1;ix.set([v,v+1,v+2,v,v+2,v+3],q);q+=6;
+   const N=[0,1,2].map(i=>mn[e.v*3+i]),dt=N[0]*DIR[f][0]+N[1]*DIR[f][1]+N[2]*DIR[f][2],sg=dt<-.2?-1:1,S=N.map((a,i)=>a*sg*X.form+DIR[f][i]*(1-X.form)),sl=Math.hypot(...S)||1;
+   for(const o of FC[f]){const c=C.get(ck(e,o)),l=Math.hypot(...c.n)||1;[e.x,e.y,e.z].forEach((b,i)=>{p[v*3+i]=(b+o[i])*s;nr[v*3+i]=S[i]/sl;on[v*3+i]=c.n[i]/l});co[v*3]=Math.min(255,e.r*kk*rk);co[v*3+1]=Math.min(255,e.g*kk);co[v*3+2]=Math.min(255,e.b*kk);si.set(c.i,v*4);sw.set(c.v,v*4);v++}}
   const A=(a,z,m)=>new THREE.BufferAttribute(a,z,m),g=new THREE.BufferGeometry();g.setAttribute('position',A(p,3));g.setAttribute('normal',A(nr,3));g.setAttribute('color',A(co,3,true));g.setAttribute('skinIndex',A(si,4));g.setAttribute('skinWeight',A(sw,4));g.setIndex(A(ix,1));
   const g2=new THREE.BufferGeometry();for(const k in g.attributes)g2.setAttribute(k,g.attributes[k]);g2.setAttribute('normal',A(on,3));g2.setIndex(g.index);return[g,g2,M.size]};
  const t0=performance.now(),[bg,og,nb]=mk(cells(0,cut)),sm=Z.smooth,add=(g,m)=>{const o=new THREE.SkinnedMesh(g,m);o.bind(sm[0].skeleton,sm[0].bindMatrix);o.frustumCulled=false;Z.g.add(o);return o};
- Z.vox=[add(bg,Z.mat),add(og,Z.om)];
- if(H.parts.sword){const g0=sm[0].geometry,gs=new THREE.BufferGeometry();for(const k in g0.attributes)gs.setAttribute(k,g0.attributes[k]);gs.setIndex(g0.index);gs.setDrawRange(H.parts.sword[0]*3,(H.parts.sword[1]-H.parts.sword[0])*3);const m=add(gs,Z.mat);m.castShadow=true;Z.vox.push(m,add(gs,Z.om))}// the sword stays a clean blade
+ // a boss can ask for a thinner outline than his smooth model's, so it doesn't fleck the gaps between cubes
+ if(X.out){Z.om2=new THREE.MeshBasicMaterial({color:0x140c16,side:THREE.BackSide});Z.om2.customProgramCacheKey=()=>'kvo'+X.out;Z.om2.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normalize(objectNormal)*'+X.out.toFixed(3)+';')}}
+ Z.vox=[add(bg,Z.mat),add(og,Z.om2||Z.om)];
+ if(pt.sword){const g0=sm[0].geometry,gs=new THREE.BufferGeometry();for(const k in g0.attributes)gs.setAttribute(k,g0.attributes[k]);gs.setIndex(g0.index);gs.setDrawRange(H.parts.sword[0]*3,(H.parts.sword[1]-H.parts.sword[0])*3);const m=add(gs,Z.mat);m.castShadow=true;Z.vox.push(m,add(gs,Z.om))}// the sword stays a clean blade
  Z.vox[0].castShadow=true;Z.voxI={cubes:nb,verts:bg.attributes.position.count,ms:Math.round(performance.now()-t0)}}
 // the Kite Knight in the Cast lineup: his moves in turn, or walking round all eight directions with the Turn button
 const CASTK=[['Standing','idle',0,1,2.8,[.5,.08,2.2,.1,.15]],['Hovering','hover',0,2,3.4,[.92,.34,5.5]],['Passing cut','swoop',0,2,2.6,[1,.1,9,.08,1]],['Falling blade','attack',.05,.5,2.6,[.55,.1,4,.3]],['Storm cut','thrust',.1,.61,2.6,[.5,.08,4,.15]],['Walking, wing torn','walk',0,1,3.6,[.28,.06,2.2,0,.15],1],['Death','dead',.05,.98,2.6,[.35,.04,2,-.15,.1]]];
-$('castVox').addEventListener('click',()=>{KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
+$('castVox').addEventListener('click',()=>{if(castList()[castB].id==='warden'){KVOX.wOn=!KVOX.wOn;try{localStorage.setItem('ih136-kvoxw',KVOX.wOn?'1':'0')}catch(e){}return}KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
 $('castPak').addEventListener('click',()=>{KPAK.on=!KPAK.on;try{localStorage.setItem('ih134-kpak',KPAK.on?'1':'0')}catch(e){}});
 function castKite(dt,tt){const cv=$('castVox');cv.hidden=!KVOX.ok;cv.textContent='Look: '+(KVOX.on?'voxel':'smooth');const V=getBSpr(0,false,'toll'),Z=K3L;{const p=$('castPak');p.hidden=!KPAK.ok;p.textContent='File: '+(KPAK.on?'small':'original')}kpSync(Z);w3lLoad(Z);castBT+=dt;const T=CASTK[castTurn?0:castBI%CASTK.length],[nm,c,a,e,hold,w,torn]=T;if(!castTurn&&castBT>hold){castBT=0;castBI++}
  const ok=Z.ready&&!!Z.g;V.sp.visible=ok;V.sp.position.set(0,0,.6);V.mat.opacity=1;V.flip=false;
@@ -5778,10 +5786,12 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
  if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82);o3lDraw(V,b,dt,tt,run,sc,sp)}
-function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){$('castVox').hidden=$('castPak').hidden=true;K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
+function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){$('castPak').hidden=true;$('castVox').hidden=!(castMode==='bosses'&&castList()[castB].id==='warden'&&KVOX.ok&&KVOX.wOk&&w3lLive());$('castVox').textContent='Look: '+(KVOX.wOn?'voxel':'smooth');K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
  if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);
+ // v1.36: the lineup opened before a boss's art had loaded showed a red square for good; wait for it (artReady also starts the load)
+ if(UI==='cast'){const c=castList()[castB];if(c.id!=='kite'&&!(artReady(c.id)&&(!c.pair||artReady(c.pair)))){bContact.visible=false;castBT=0;$('castLbl').textContent=c.n.replace('The ','')+' · loading';return}}
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);if(!(DUO&&DUO.rend))BCUR=V;
  if(bm.g.visible===false&&!(bm.fade))return;
  const sc=(G&&G.T?G.T.sc:1)*(V.b.wsc||1);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);

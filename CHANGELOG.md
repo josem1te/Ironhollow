@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.36 the Warden's voxel look (Cast lineup only, awaiting approval)
+- Alonzo: "Start the Warden". The Cast lineup shows him built from about 5,400 small cubes with scanlines, with his own Look button. His real and practice fights stay smooth until approval (`KVOX.wLive=true`).
+- Tuned for him: the Kite Knight's settings turned his stone into black-and-white speckle, so he has lower contrast, a thinner outline and slightly dimmer stone. His tabard is wine red, as in his design; the smooth model's is a bright red close to the attack warnings.
+- Fixed an older bug: opening the lineup before a boss's art had loaded left a red square in place of the boss. It now says "loading" and waits.
+- Tested at 844x390 and 390x844: lineup idle, slam, swipe, death, turning, both phases, both looks; his real fight's opening (still smooth); the Kite Knight's fight (unchanged). No errors. Not seen on a phone.
+- Comparison: `art/reference/warden-voxel-compare.jpg`.
+
 ## 2026-12-27: v1.35 the Kite Knight's voxel look in real fights
 - Alonzo chose the look: "Voxel with scanlines". Every Kite Knight fight now uses it (`KVOX.all=true`). Look only: moves, damage and timing are unchanged.
 - The lineup's Look button still switches to smooth. Its saved choice starts again on voxel (`ih135-kvox`), so trying smooth during the test doesn't carry into real fights.
