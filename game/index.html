@@ -3686,7 +3686,7 @@ ART_BOSS.toll={p1:{rows:{idle:[0,6],move:[6,6],w_slam:[12,3],a_slam:[15,3],w_swi
 for(const [id,ax] of [['choirw',130],['choirr',119]])ART_BOSS[id]={p1:{rows:{idle:[0,6],move:[6,6],w_thrust:[12,3],a_thrust:[15,3],w_sweep:[18,3],a_sweep:[21,3],w_cast:[24,3],a_cast:[27,3],stagger:[30,2],death:[32,4],idleB:[36,6],moveB:[42,6]},R:6},p2:{rows:{idle:[0,6],move:[6,6],w_thrust:[12,3],a_thrust:[15,3],w_sweep:[18,3],a_sweep:[21,3],w_cast:[24,3],a_cast:[27,3],stagger:[30,2],death:[32,4],idleB:[36,6],moveB:[42,6]},R:6},FW:250,FH:244,C:8,ax,ay:230,file:id,wsc:.86,ownU:1,arch:{thrust:'thrust',sweep:'sweep',cast:'cast',swipe:'sweep',dash:'thrust',nova:'cast'},fx:[1,.9,.9]};
 // v0.48 knight souls (hub NPCs, Cast lineup for approval): one sheet each from art/pipeline/souls.py; idle and talk loops, front only.
 const SOULDEF={aldric:[144,173,81,165],branna:[138,170,71,162],caspian:[127,168,78,156],dain:[138,172,88,164],elian:[144,202,76,191],fenwick:[172,172,87,164]};for(const k in SOULDEF){const [FW,FH,ax,ay]=SOULDEF[k];ART_BOSS['soul_'+k]={p1:{rows:{idle:[0,8],talk:[8,8]},R:2},FW,FH,C:8,ax,ay,file:'soul_'+k,mini:1,ghost:1,wsc:.44,arch:{},fx:[.8,.88,1]}}
-const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3},{id:'choirw',n:'Choir of Two',r:.5,arena:4,pair:'choirr'},{id:'kite',n:'The Kite Knight',r:1.1,arena:5,spr:'toll'},{id:'oath',n:'The Oath Unbroken',r:1,arena:0},...['aldric','branna','caspian','dain','elian','fenwick'].map((k,i)=>({id:'soul_'+k,n:'Ser '+k[0].toUpperCase()+k.slice(1)+', redeemed',r:.5,arena:i,soul:1}))];
+const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3},{id:'choirw',n:'Choir of Two',r:.5,arena:4,pair:'choirr'},{id:'kite',n:'The Kite Knight',r:1.1,arena:5,spr:'toll'},{id:'oath',n:'The Oath Unbroken',r:1,arena:0},{id:'grave',n:'The Gravedigger',r:1.35,arena:2},...['aldric','branna','caspian','dain','elian','fenwick'].map((k,i)=>({id:'soul_'+k,n:'Ser '+k[0].toUpperCase()+k.slice(1)+', redeemed',r:.5,arena:i,soul:1}))];
 // v1.09 LAZY_ART: boss sheets load when first asked for (artImg), not all at startup; the forge waits only for heroes,
 // start() waits behind the forge overlay for the fight's own sheets (artGate), and the rest load in the background in the hub.
 // LAZY_ART=false brings back loading everything up front.
@@ -3703,8 +3703,8 @@ const OATH3D=true,O3L={file:'oath3d.json',vx:{form:.8,con:.9,out:.012,lift:52,bl
 const o3lOn=()=>OATH3D&&O3L.on;function o3lReady(){if(!o3lOn())return true;w3lLoad(O3L);if(O3L.ready&&O3L.g&&!O3L.smooth)o3lVox();return O3L.ready}
 function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;w3lLoad();if(W3L.ready&&W3L.g&&!W3L.smooth)w3lVox();return W3L.ready}// v1.26 the Gravedigger as a live 3D model (Alonzo's Meshy model, art/pipeline/gravedigger3d_bake.html -> game/gravedigger3d.json). Drawn over the hidden
 // Toll Collector sprite, which only carries his place for the camera. v1.27: Alonzo's own clips (idle, combo, thrust, cast, dead, walk).
-const GRAVE3D=true,G3L={file:'gravedigger3d_v2.json',on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
-const g3lOn=()=>GRAVE3D&&G3L.on;function g3lReady(){if(!g3lOn())return true;w3lLoad(G3L);return G3L.ready}
+const GRAVE3D=true,G3L={file:'gravedigger3d_v2.json',vx:{form:.8,con:1.35,gain:.76,out:.012,lift:20,blade:.3},on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
+const g3lOn=()=>GRAVE3D&&G3L.on;function g3lReady(){if(!g3lOn())return true;w3lLoad(G3L);if(G3L.ready&&G3L.g&&!G3L.smooth)g3lVox();return G3L.ready}
 // {c clip, s start, ap apex, im impact, e end, D swing seconds}; lin = the swing plays at the clip's own speed (his leap); stick = he holds the impact (spade in
 // the ground) until that much recovery is left, then pulls it out from out. gsweep1 is the first of the two cuts once the coffin is gone; gsweep carries on from it.
 const G3R={gslam:{c:'combo',s:.455,ap:.5,im:.722,D:.78,lin:1,stick:.6,out:.79},gsweep:{c:'thrust',s:.3,ap:.43,im:.51,e:.61,D:.24},gsweep1:{c:'thrust',s:.1,ap:.17,im:.24,e:.29,D:.21},gguard:{c:'guard'},graves:{c:'cast',s:0,ap:.32,im:.42,e:.97,D:.12}};
@@ -3723,16 +3723,17 @@ function g3lPick(b,run,tt,dt,sp){const Z=G3L,du=Z.dur,L=(c,t)=>[c,(t==null?tt:t)
  if(F&&F.e&&!(s==='chase'&&sp>.8&&Z.imp>.35)){const fr=F.im+Z.imp*W3F.rate/du[F.c];if(fr<F.e)return C(F.c,fr)}
  if(sp>.3){Z.wp+=dt*Math.min(1.5,Math.max(.7,sp/1.5));return L('walk',Z.wp)}return L('idle')}
 // the coffin is its own stretch of the index: collapsing it hides the coffin once it breaks
-function g3lCoffin(show){const Z=G3L;if(Z.cof===show||!Z.data)return;Z.cof=show;const D=Z.data,c=D.H.parts.coffin,a=c[0]*3,e=c[1]*3;if(!Z.ci0)Z.ci0=D.idx.slice(a,e);if(show)D.idx.set(Z.ci0,a);else D.idx.fill(0,a,e);Z.mesh.geometry.index.needsUpdate=true}
+function g3lCoffin(show){const Z=G3L;if(Z.voxC)for(const m of Z.voxC)m.visible=show&&Z.vox[0].visible;if(Z.cof===show||!Z.data)return;Z.cof=show;const D=Z.data,c=D.H.parts.coffin,a=c[0]*3,e=c[1]*3;if(!Z.ci0)Z.ci0=D.idx.slice(a,e);if(show)D.idx.set(Z.ci0,a);else D.idx.fill(0,a,e);Z.mesh.geometry.index.needsUpdate=true}
+function g3lInit(){const Z=G3L,g=Z.g;if(Z.mesh)return;g.traverse(o=>{if(o.isSkinnedMesh&&!Z.mesh)Z.mesh=o});const H=Z.data.H,hi=H.bones.findIndex(x=>x.n==='Head'),hd=Z.bones[hi],m=new THREE.Matrix4().fromArray(H.inv[hi]),o=new THREE.Object3D(),h0=new THREE.Vector3().setFromMatrixPosition(m.clone().invert());o.name='HeadTop_End';o.position.set(h0.x,H.h-.35,h0.z).applyMatrix4(m);hd.add(o);Z.fit.push(o)}
 function g3lDraw(V,b,dt,tt,run,fl,tc){const Z=G3L,on=g3lOn()&&BD&&BD.id==='grave'&&UI!=='cast';if(on)w3lLoad(Z);const live=on&&Z.ready&&!!Z.g;V.mat.visible=!live;if(!live)return;const g=Z.g;
- if(!Z.mesh){g.traverse(o=>{if(o.isSkinnedMesh&&!Z.mesh)Z.mesh=o});const H=Z.data.H,hi=H.bones.findIndex(x=>x.n==='Head'),hd=Z.bones[hi],m=new THREE.Matrix4().fromArray(H.inv[hi]),o=new THREE.Object3D(),h0=new THREE.Vector3().setFromMatrixPosition(m.clone().invert());o.name='HeadTop_End';o.position.set(h0.x,H.h-.35,h0.z).applyMatrix4(m);hd.add(o);Z.fit.push(o)}
+ g3lInit();g3lVox();
  g3lCoffin(!(run&&b&&b.cof));
  const px=b?b.pos.x:0,pz=b?b.pos.z:0,sp=Z.lx==null?0:Math.hypot(px-Z.lx,pz-Z.lz)/Math.max(dt,1e-3);Z.lx=px;Z.lz=pz;Z.sp=(Z.sp||0)+(sp-(Z.sp||0))*Math.min(1,dt*10);
  const [c,t]=g3lPick(b,run,tt,dt,Z.sp);w3lApply(c,t,dt,Z);
  const fa=run&&b?b.face:Math.sin(tt*.35)*.5+.5;Z.vf=Z.vf==null?fa:lerpAng(Z.vf,fa,1-Math.exp(-7*dt));
  const s=Z.sc*(G&&G.T?G.T.sc:1);g.position.copy(V.sp.position);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(s);
  {const h=Z.fit[Z.fit.length-1];g.updateMatrixWorld(true);h.getWorldPosition(_pv);Z.ih=Math.max(Z.ih,(_pv.y-g.position.y)/s+.5)}
- g.visible=V.sp.visible;const op=V.mat.opacity;Z.mat.transparent=Z.om.transparent=op<.99;Z.mat.opacity=Z.om.opacity=op;
+ g.visible=V.sp.visible;const op=V.mat.opacity;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=op<.99;m.opacity=op}
  const br=run&&b&&b.cof?.03+.02*Math.sin(tt*4):0;Z.mat.emissive.setRGB((tc?tc.r:0)+fl*.5+br*.4,(tc?tc.g:0)+fl*.38+br,(tc?tc.b:0)+fl*.28+br*.4)}
 // v1.31 the Kite Knight as a live 3D model (Alonzo's Meshy body; wings, cape, sword and lightning from art/pipeline/kite3d_bake.html -> game/kite3d.json).
 // Drawn over the hidden Toll Collector sprite like the Gravedigger. The wings and cape have their own bones, which every clip leaves at rest: k3Wings moves
@@ -3769,7 +3770,7 @@ function k3Wings(o,t,ph,tear){const Z=K3L,bq=(nm,x,y,z)=>{const e=Z.wb[nm];e.b.q
 // (design pillars: voxel-layered, scanlines across the body). kVox turns the loaded mesh into cubes on the same bones, so every clip still plays.
 // Every Kite Knight fight uses it (KVOX.all=false: only the lineup and practice fights). The lineup's Look button still switches to smooth.
 // v1.36: the Warden too (approved by Alonzo 2026-12-27; v1.37 uses it in his fights, KVOX.wLive=false: Cast lineup only). He has his own Look choice.
-const KVOX={ok:true,all:true,on:true,wOk:true,wOn:true,wLive:true,oOk:true,oOn:true,oLive:true,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0';KVOX.wOn=localStorage.getItem('ih136-kvoxw')!=='0';KVOX.oOn=localStorage.getItem('ih138-kvoxo')!=='0'}catch(e){}
+const KVOX={ok:true,all:true,on:true,wOk:true,wOn:true,wLive:true,oOk:true,oOn:true,oLive:true,gOk:true,gOn:true,gLive:false,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0';KVOX.wOn=localStorage.getItem('ih136-kvoxw')!=='0';KVOX.oOn=localStorage.getItem('ih138-kvoxo')!=='0';KVOX.gOn=localStorage.getItem('ih140-kvoxg')!=='0'}catch(e){}
 const kvWant=()=>KVOX.ok&&KVOX.on&&(UI==='cast'||KVOX.all||!!(G&&G.trial)||!!(FOE&&FOE.test));
 const kvWantW=()=>KVOX.ok&&KVOX.wOk&&KVOX.wOn&&(UI==='cast'||KVOX.wLive);
 // built once, as soon as the model has loaded (w3lReady), never mid-fight; skipped while the look is off. The eclipse core is lifted out of the cubes; core and bell stay clean shapes
@@ -3779,6 +3780,8 @@ function voxFor(Z,want,fail){const g=Z.g;if(!Z.smooth){if(!want)return;Z.smooth=
 const w3lVox=()=>voxFor(W3L,kvWantW(),()=>{KVOX.wOk=false});
 // v1.38, live in the finale since v1.39 (approved): the Oath Unbroken; KVOX.oLive=false limits the cubes to the Cast lineup
 const kvWantO=()=>KVOX.ok&&KVOX.oOk&&KVOX.oOn&&(UI==='cast'||KVOX.oLive),o3lVox=()=>voxFor(O3L,kvWantO(),()=>{KVOX.oOk=false});
+// v1.40 (awaiting approval): the Gravedigger, in the Cast lineup only; KVOX.gLive=true puts it in his fights once approved
+const kvWantG=()=>KVOX.ok&&KVOX.gOk&&KVOX.gOn&&(UI==='cast'||KVOX.gLive),g3lVox=()=>voxFor(G3L,kvWantG(),()=>{KVOX.gOk=false});
 // pull = how far (world units) the lightning and the eyes are lifted toward the camera, so the cubes never bury them
 function kvScan(m,pull){m.onBeforeCompile=sh=>{if(pull)sh.vertexShader='uniform float kvOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif(kvOn>.5){vec4 kq=projectionMatrix*vec4(mvPosition.xyz*(1.-'+pull.toFixed(2)+'/length(mvPosition.xyz)),1.);gl_Position.z=kq.z/kq.w*gl_Position.w;}');Object.assign(sh.uniforms,KVOX.U,{sfOn:SFXU.sfOn,sfLine:SFXU.sfLine,sfDk:SFXU.sfDk,sfLift:SFXU.sfLift});
  sh.fragmentShader='uniform float kvOn,sfOn,sfLine,sfDk,sfLift;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(kvOn*sfOn>.5){float ln=mod(floor(gl_FragCoord.y/sfLine),2.);gl_FragColor.rgb*=ln<.5?1.+sfLift:1.-sfDk;}')}}
@@ -3786,8 +3789,8 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,X=Object.assign({size:KVOX.size,ji
  const gid={},grp=H.bones.map(b=>{const n=b.n,w=/^([LR])[WFT]\d/.exec(n),k=w?w[1]+'w':/^C\d[ab]/.test(n)?'c':/^(Left|Right)(Arm|ForeArm|Hand)/.test(n)?n[0]+'a':/^(Left|Right)(UpLeg|Leg|Foot|Toe)/.test(n)?n[0]+'l':'b';return gid[k]||(gid[k]=Object.keys(gid).length+1)});
  // a sword that isn't its own index range (the Oath's): triangles held by the right hand and further than X.blade from the wrist
  let bl=null;if(X.blade){const hi=H.bones.findIndex(b=>b.n==='RightHand'),q=new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(H.inv[hi]).invert()),far=i=>{let m=-1,bi=0;for(let j=0;j<4;j++)if(D.sw[i*4+j]>m){m=D.sw[i*4+j];bi=D.si[i*4+j]}return/^RightHand/.test(H.bones[bi].n)&&Math.hypot(P[i*3]-q.x,P[i*3+1]-q.y,P[i*3+2]-q.z)>X.blade};bl=new Uint8Array(cut/3);for(let t=0;t<bl.length;t++)bl[t]=far(D.idx[t*3])&&far(D.idx[t*3+1])&&far(D.idx[t*3+2])?1:0}
- const K=(x,y,z)=>(x+512)+(y+512)*1024+(z+512)*1048576,cells=(i0,i1)=>{const M=new Map();
-  const sw=pt.sword||[0,0];for(let i=i0;i<i1;i+=3){if(i>=sw[0]*3&&i<sw[1]*3||bl&&bl[i/3])continue;const v=[D.idx[i],D.idx[i+1],D.idx[i+2]],a=v[0]*3,b=v[1]*3,c=v[2]*3,L=(p,q)=>Math.hypot(P[p]-P[q],P[p+1]-P[q+1],P[p+2]-P[q+2]),n=Math.max(1,Math.ceil(Math.max(L(a,b),L(b,c),L(c,a))/(s*.45)));
+ const K=(x,y,z)=>(x+512)+(y+512)*1024+(z+512)*1048576,cells=(i0,i1,cf)=>{const M=new Map(),co=!cf&&pt.coffin||[0,0];
+  const sw=pt.sword||[0,0];for(let i=i0;i<i1;i+=3){if(i>=sw[0]*3&&i<sw[1]*3||i>=co[0]*3&&i<co[1]*3||bl&&bl[i/3])continue;const v=[D.idx[i],D.idx[i+1],D.idx[i+2]],a=v[0]*3,b=v[1]*3,c=v[2]*3,L=(p,q)=>Math.hypot(P[p]-P[q],P[p+1]-P[q+1],P[p+2]-P[q+2]),n=Math.max(1,Math.ceil(Math.max(L(a,b),L(b,c),L(c,a))/(s*.45)));
    for(let u=0;u<=n;u++)for(let w=0;w<=n-u;w++){const f=u/n,g=w/n,h=1-f-g,x=P[a]*h+P[b]*f+P[c]*g,y=P[a+1]*h+P[b+1]*f+P[c+1]*g,z=P[a+2]*h+P[b+2]*f+P[c+2]*g,ix=Math.floor(x/s),iy=Math.floor(y/s),iz=Math.floor(z/s),k=K(ix,iy,iz);
     let e=M.get(k);if(!e)M.set(k,e={x:ix,y:iy,z:iz,n:0,r:0,g:0,b:0,d:9e9,v:0});const vi=h>=f&&h>=g?v[0]:f>=g?v[1]:v[2];e.n++;
     e.r+=D.col[v[0]*4]*h+D.col[v[1]*4]*f+D.col[v[2]*4]*g;e.g+=D.col[v[0]*4+1]*h+D.col[v[1]*4+1]*f+D.col[v[2]*4+1]*g;e.b+=D.col[v[0]*4+2]*h+D.col[v[1]*4+2]*f+D.col[v[2]*4+2]*g;
@@ -3813,13 +3816,22 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,X=Object.assign({size:KVOX.size,ji
  // a boss can ask for a thinner outline than his smooth model's, so it doesn't fleck the gaps between cubes
  if(X.out){Z.om2=new THREE.MeshBasicMaterial({color:0x140c16,side:THREE.BackSide});Z.om2.customProgramCacheKey=()=>'kvo'+X.out;Z.om2.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normalize(objectNormal)*'+X.out.toFixed(3)+';')}}
  Z.vox=[add(bg,Z.mat),add(og,Z.om2||Z.om)];
+ if(pt.coffin){const [a,b]=mk(cells(pt.coffin[0]*3,pt.coffin[1]*3,1));Z.voxC=[add(a,Z.mat),add(b,Z.om2||Z.om)];Z.voxC[0].castShadow=true;Z.vox.push(...Z.voxC)}
  if(pt.sword){const g0=sm[0].geometry,gs=new THREE.BufferGeometry();for(const k in g0.attributes)gs.setAttribute(k,g0.attributes[k]);gs.setIndex(g0.index);gs.setDrawRange(H.parts.sword[0]*3,(H.parts.sword[1]-H.parts.sword[0])*3);const m=add(gs,Z.mat);m.castShadow=true;Z.vox.push(m,add(gs,Z.om))}// the sword stays a clean blade
  if(bl&&bl.some(x=>x)){const g0=sm[0].geometry,gs=new THREE.BufferGeometry(),ii=[];for(const k in g0.attributes)gs.setAttribute(k,g0.attributes[k]);bl.forEach((x,t)=>{if(x)ii.push(D.idx[t*3],D.idx[t*3+1],D.idx[t*3+2])});gs.setIndex(ii);if(X.bw){const p0=g0.attributes.position.array,n0=g0.attributes.normal.array;gs.setAttribute('position',A(p0.map((x,i)=>x+n0[i]*X.bw),3))}if(X.bg!==1){const c0=g0.attributes.color.array,c1=new Uint8Array(c0.length);for(let i=0;i<c0.length;i++)c1[i]=Math.min(255,c0[i]*X.bg);gs.setAttribute('color',A(c1,3,true))}const m=add(gs,Z.mat);m.castShadow=true;Z.vox.push(m,add(gs,Z.om))}
  Z.vox[0].castShadow=true;Z.voxI={cubes:nb,verts:bg.attributes.position.count,ms:Math.round(performance.now()-t0)}}
 // the Kite Knight in the Cast lineup: his moves in turn, or walking round all eight directions with the Turn button
 const CASTK=[['Standing','idle',0,1,2.8,[.5,.08,2.2,.1,.15]],['Hovering','hover',0,2,3.4,[.92,.34,5.5]],['Passing cut','swoop',0,2,2.6,[1,.1,9,.08,1]],['Falling blade','attack',.05,.5,2.6,[.55,.1,4,.3]],['Storm cut','thrust',.1,.61,2.6,[.5,.08,4,.15]],['Walking, wing torn','walk',0,1,3.6,[.28,.06,2.2,0,.15],1],['Death','dead',.05,.98,2.6,[.35,.04,2,-.15,.1]]];
-$('castVox').addEventListener('click',()=>{if(castList()[castB].id==='warden'){KVOX.wOn=!KVOX.wOn;try{localStorage.setItem('ih136-kvoxw',KVOX.wOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='oath'){KVOX.oOn=!KVOX.oOn;try{localStorage.setItem('ih138-kvoxo',KVOX.oOn?'1':'0')}catch(e){}return}KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
+$('castVox').addEventListener('click',()=>{if(castList()[castB].id==='warden'){KVOX.wOn=!KVOX.wOn;try{localStorage.setItem('ih136-kvoxw',KVOX.wOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='oath'){KVOX.oOn=!KVOX.oOn;try{localStorage.setItem('ih138-kvoxo',KVOX.oOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='grave'){KVOX.gOn=!KVOX.gOn;try{localStorage.setItem('ih140-kvoxg',KVOX.gOn?'1':'0')}catch(e){}return}KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
 $('castPak').addEventListener('click',()=>{KPAK.on=!KPAK.on;try{localStorage.setItem('ih134-kpak',KPAK.on?'1':'0')}catch(e){}});
+// the Gravedigger in the Cast lineup (v1.40); Phase 2 shows him with the coffin broken
+const CASTG=[['Standing','idle',null,1,3],['Walking','walk',null,1,3.4],['Spade slam','combo',.455,.722,2.6],['Sweep','thrust',.3,.61,2.4],['Coffin guard','guard',null,1,2.2],['Open graves','cast',0,.6,2.6],['Death','dead',.05,.98,4.4]];
+function castGrave(dt,tt){const Z=G3L,ok=g3lReady()&&g3lOn()&&!!Z.g,cv=$('castVox');cv.hidden=!(ok&&KVOX.ok&&KVOX.gOk);cv.textContent='Look: '+(KVOX.gOn?'voxel':'smooth');for(const k in BSPR)BSPR[k].sp.visible=false;
+ castBT+=dt;const L=CASTG.filter(x=>!(castP2&&x[1]==='guard')),[nm,c,a,e,hold]=L[castTurn?1:castBI%L.length];if(!castTurn&&castBT>hold){castBT=0;castBI++}bContact.visible=ok;$('castP2').hidden=false;
+ $('castLbl').textContent='Gravedigger'+(castP2?' (coffin broken)':'')+' · '+(ok?(castTurn?'turning':nm):'loading');if(!ok){castBT=0;return}
+ const g=Z.g,du=Z.dur[c];g3lInit();g3lVox();g3lCoffin(!castP2);w3lApply(c,a==null?tt%du:du*(a+(e-a)*Math.min(1,castBT/(hold*.75))),dt,Z);const f=castTurn?Math.floor(castBT/1.1)*PI/4:PI/4;Z.vf=Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));
+ g.position.set(0,0,.6);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(Z.sc);g.visible=true;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=false;m.opacity=1}bContact.position.set(0,.03,.6);bContact.scale.setScalar(1.2);
+ const br=castP2?.03+.02*Math.sin(tt*4):0;Z.mat.emissive.setRGB(br*.4,br,br*.4)}
 // the Oath in the Cast lineup (v1.38): clip, from, to (fractions; loops when from is null), seconds shown
 const CASTO=[['Standing','idle',null,1,3],['Walking','walk',null,1,3.4],['Overhead slam','over',.06,.62,2.6],['Wide cut','spin',.04,.58,2.4],['Guard raised','block',0,.9,1.8],['Lunge','spin',.36,.58,1.8],['Death','death',.02,.98,4.4]];
 function castOath(dt,tt){const Z=O3L,ok=o3lReady()&&Z.on&&!!Z.g,cv=$('castVox');cv.hidden=!(ok&&KVOX.ok&&KVOX.oOk);cv.textContent='Look: '+(KVOX.oOn?'voxel':'smooth');for(const k in BSPR)BSPR[k].sp.visible=false;
@@ -5803,7 +5815,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
 function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){$('castPak').hidden=true;$('castVox').hidden=!(castMode==='bosses'&&castList()[castB].id==='warden'&&KVOX.ok&&KVOX.wOk&&w3lLive());$('castVox').textContent='Look: '+(KVOX.wOn?'voxel':'smooth');K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
- if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);if(UI==='cast'&&castList()[castB].id==='oath')return castOath(dt,tt);
+ if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);if(UI==='cast'&&castList()[castB].id==='oath')return castOath(dt,tt);if(UI==='cast'&&castList()[castB].id==='grave')return castGrave(dt,tt);
  // v1.36: the lineup opened before a boss's art had loaded showed a red square for good; wait for it (artReady also starts the load)
  if(UI==='cast'){const c=castList()[castB];if(c.id!=='kite'&&!(artReady(c.id)&&(!c.pair||artReady(c.pair)))){bContact.visible=false;castBT=0;$('castLbl').textContent=c.n.replace('The ','')+' · loading';return}}
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);if(!(DUO&&DUO.rend))BCUR=V;
