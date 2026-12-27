@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.32 voxel look test on the Kite Knight (Alonzo: "Test the look on the Kite Knight")
+- The Kite Knight can be drawn from about 9,200 small cubes with the painted bosses' scanlines. Look only: moves, damage and timing are unchanged.
+- They are in the Cast lineup (after Choir of Two) with a Look: voxel/smooth button. Practice fights follow that button; real fights stay smooth until Alonzo approves. The other three 3D bosses are unchanged.
+- Tried 4 to 17 cm cubes: under about 8 cm is noise at phone size, over 13 cm loses the face and horns. Settled on 8.8 cm, lit by the armour's real shape.
+- Tested at 844x390 and 390x844, no errors, about 30 frames a second in both looks on the PC. Not seen on a phone.
+- Comparison: `art/reference/kite-knight-voxel-compare.jpg`. Rollback tag: `pre-kite-voxel`.
+
 ## 2026-12-27: design pillars added to CLAUDE.md
 - Alonzo: "Check every pass against these keywords. If a change fights a keyword, flag it before building." Added word for word, with a pointer in RULES_CARD.
 - Flagged, nothing changed: stamina already exists; the four live 3D bosses are smooth, have no scanlines and skipped the Cast lineup.
