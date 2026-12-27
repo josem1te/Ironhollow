@@ -61,11 +61,16 @@ const WG={root:V3(.26,.34,-.42),wrist:V3(1.3,1.2,-.25),f:[[V3(1.75,.75,0),V3(3.3
  const rh=bones[bi('RightHand')],RHr=rh.matrixWorld.clone(),ax=V3();{mixer.clipAction(own).play();const l=V3(),r=V3();for(let i=0;i<24;i++){mixer.setTime(own.duration*i/24);m.updateMatrixWorld(true);bones[bi('LeftHandMiddle1')].getWorldPosition(l);bones[bi('RightHandMiddle1')].getWorldPosition(r);const d=l.sub(r);if(d.length()<.9)ax.add(d.applyQuaternion(rh.getWorldQuaternion(Q()).invert()).normalize())}mixer.stopAllAction();toRest();m.updateMatrixWorld(true)}
  {const rq=Q();RHr.decompose(V3(),rq,V3());const Y=ax.clone().normalize().applyQuaternion(rq).negate(),arm=J.RightHand.clone().sub(J.RightForeArm).normalize(),Xx=arm.clone().addScaledVector(Y,-arm.dot(Y)).normalize(),Z=Xx.clone().cross(Y).normalize();
   const palm=J.RightHand.clone().lerp(J.RightHandMiddle1,.85).addScaledVector(V3(0,1,0),-.06),M=new THREE.Matrix4().makeBasis(Xx,Y,Z).setPosition(palm),A=(geo,l,cf)=>add(geo,M.clone().multiply(l),'RightHand',cf);
-  A(new THREE.CylinderGeometry(.06,.07,1.25,7,4),T(0,-.35,0),mott(COL.grip,.5));A(new THREE.OctahedronGeometry(.13),T(0,-1.04,0),mott(COL.edge,.3));
-  for(const sx of [1,-1]){const c=new THREE.ConeGeometry(.09,.62,5);A(c,T(sx*.3,.36,0,0,0,sx*-1.05),mott(COL.edge,.35))}A(new THREE.BoxGeometry(.3,.22,.2),T(0,.3,0),mott(COL.plate,.4));
-  // blade: a broad curve, notched on the back edge, with a dark fuller for the lightning
-  const sh=new THREE.Shape(),cv=y=>.13*y*y*.55;const fr=[],bk=[];for(let i=0;i<=14;i++){const y=i/14*3.5,k=y<2.5?.24+.09*y/2.5:.33*(1-Math.pow((y-2.5)/1,1.6));fr.push([cv(y)+k,y+.4]);bk.push([cv(y)-k*.75-(i%4===3&&i<12?.06:0),y+.4])}sh.moveTo(...bk[0]);fr.forEach(p=>sh.lineTo(...p));bk.slice().reverse().forEach(p=>sh.lineTo(...p));
-  A(new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:1}),T(0,0,-.025),(p,nn)=>Math.abs(nn.z)>.9?mul(COL.blade,.8+.4*hash(Math.round(p.y*5),Math.round(p.x*8))):COL.bladeE);B.tip=V3(cv(3.5),3.9,0).applyMatrix4(M).applyMatrix4(RHr.clone().invert())}
+  parts.sword=[X.idx.length/3];// its own stretch of the index: the game keeps it crisp in the voxel look
+  A(new THREE.CylinderGeometry(.055,.065,1.2,8,6),T(0,-.38,0),p=>mul(COL.grip,Math.floor((p.y+2)*9)%2?1.25:.7));A(new THREE.OctahedronGeometry(.12),T(0,-1.06,0),mott(COL.edge,.3));
+  // crossguard: two bars swept toward the blade, ending in points, and a dark block at the root
+  for(const sx of [1,-1]){const bar=new THREE.CylinderGeometry(.035,.085,.62,4);A(bar,T(sx*.3,.31,0,0,0,sx*-1.3),mott(COL.edge,.3));A(new THREE.ConeGeometry(.06,.3,4),T(sx*.66,.47,0,0,0,sx*-.75),mott(COL.edge,.3))}A(new THREE.BoxGeometry(.24,.24,.19),T(0,.27,0),mott(COL.plate,.4));
+  // blade: long, straight and tapering to a point; bright ground edges, dark flats, a black fuller down the middle, two old nicks
+  const L0=.38,LEN=3.75,ring=[],NR=20;for(let i=0;i<=NR;i++){const u=i/NR,y=L0+LEN*u,w=u<.86?.29-.09*u/.86:.2*(1-(u-.86)/.14),th=.085*(1-.45*u),fd=u>.06&&u<.7?.45:1,nk=sx=>(sx>0&&i===7)||(sx<0&&i===12)?.8:1;
+   ring.push([[w*nk(1),0],[w*.62,th],[w*.2,th],[0,th*fd],[-w*.2,th],[-w*.62,th],[-w*nk(-1),0],[-w*.62,-th],[-w*.2,-th],[0,-th*fd],[w*.2,-th],[w*.62,-th]].map(([x,z])=>V3(x,y,z)))}
+  const ps=[],cs=[],lane=['e','f','g','g','f','e','e','f','g','g','f','e'];for(let i=0;i<NR;i++)for(let k=0;k<12;k++){const a=ring[i][k],b=ring[i][(k+1)%12],c=ring[i+1][(k+1)%12],d=ring[i+1][k];for(const v of [a,c,b,a,d,c]){ps.push(v.x,v.y,v.z)}for(let q=0;q<2;q++)cs.push(lane[k]==='e'?mul(COL.bladeE,1.15):lane[k]==='f'?mul(COL.blade,.62+.22*hash(i,k)):i>=1&&i<NR*.7?[.03,.035,.05]:mul(COL.blade,.62))}
+  {const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(ps,3));let q=0;A(G,T(0,0,0),()=>cs[q++])}
+  parts.sword.push(X.idx.length/3);B.ms={x:Xx.clone(),y:Y.clone(),z:Z.clone(),o:palm.clone()};B.tip=V3(0,L0+LEN,0).applyMatrix4(M).applyMatrix4(RHr.clone().invert())}
  // ---- wings
  const bolts=[];// [points with skin], drawn as thin bright ribbons
  for(const [S,x] of [['L',1],['R',-1]]){const wr=J[S+'W1'],ro=J[S+'W0'],mir=v=>V3(v.x*x,v.y,v.z);
@@ -98,7 +103,7 @@ const WG={root:V3(.26,.34,-.42),wrist:V3(1.3,1.2,-.25),f:[[V3(1.75,.75,0),V3(3.3
  parts.bolt=[X.idx.length/3];
  for(const pts of bolts)for(const zz of [.035,-.035]){let pv=null;pts.forEach(([p,I,w],j)=>{const r=.022*(1-.5*j/pts.length),d=(pts[Math.min(pts.length-1,j+1)][0]).clone().sub(pts[Math.max(0,j-1)][0]).normalize(),sd=V3(-d.y,d.x,0).multiplyScalar(r),a=vert(p.clone().add(sd).add(V3(0,0,zz)),COL.bolt,I,w),b=vert(p.clone().sub(sd).add(V3(0,0,zz)),COL.bolt,I,w);if(pv){const [c,e]=pv;X.idx.push(c,e,b,c,b,a,c,b,e,c,a,b)}pv=[a,b]})}
  {// and down the blade
-  const b=bi('RightHand'),M=RHr.clone(),t=B.tip.clone().applyMatrix4(M),h0=J.RightHand.clone().lerp(J.RightHandMiddle1,.85),d=t.clone().sub(h0),nrm=d.clone().normalize(),sd=nrm.clone().cross(V3(0,0,1)).normalize(),fr=nrm.clone().cross(sd).normalize();for(const z of [.095,-.095]){let pv=null;for(let j=0;j<=12;j++){const u=.17+.74*j/12,p=h0.clone().addScaledVector(d,u).addScaledVector(sd,(hash(j,z>0?1:2)-.5)*.2).addScaledVector(fr,z),a=vert(p.clone().addScaledVector(sd,.022),COL.bolt,[b,0,0,0],[1,0,0,0]),c=vert(p.clone().addScaledVector(sd,-.022),COL.bolt,[b,0,0,0],[1,0,0,0]);if(pv)X.idx.push(pv[0],pv[1],c,pv[0],c,a,pv[0],c,pv[1],pv[0],a,c);pv=[a,c]}}}
+  const b=bi('RightHand'),ms=B.ms,at=(y,x,z)=>ms.o.clone().addScaledVector(ms.y,y).addScaledVector(ms.x,x).addScaledVector(ms.z,z);for(const z of [.09,-.09]){let pv=null;for(let j=0;j<=14;j++){const y=.55+2.9*j/14,x=(hash(j,z>0?1:2)-.5)*.13,a=vert(at(y,x+.017,z),COL.bolt,[b,0,0,0],[1,0,0,0]),c=vert(at(y,x-.017,z),COL.bolt,[b,0,0,0],[1,0,0,0]);if(pv)X.idx.push(pv[0],pv[1],c,pv[0],c,a,pv[0],c,pv[1],pv[0],a,c);pv=[a,c]}}}
  parts.bolt.push(X.idx.length/3);
  // eyes: two cold slits deep in the helm
  const eyes=new THREE.Group();for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),new THREE.MeshBasicMaterial({color:0xbfe0ff}));e.position.set(sx*.08,0,0);e.scale.set(1.7,.42,.5);e.rotation.z=sx*.3;eyes.add(e)}
@@ -163,5 +168,5 @@ B.exportLive=async()=>{B.reset();const {X,RW,RL,bones,mixer,hips}=B,nb=bones.len
  let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);const buf=new ArrayBuffer(len),u8=new Uint8Array(buf);new DataView(buf).setUint32(0,hj.length,true);u8.set(hj,4);let o2=al(4+hj.length);
  for(const a of parts){o2=al(o2);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o2);o2+=a.byteLength}
  let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
- const res=await fetch('/save?name=kite3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
+ const res=await fetch('/save?name=kite3d_v2.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
 </script></body></html>

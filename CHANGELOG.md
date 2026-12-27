@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.33 the Kite Knight's greatsword; the fight approved
+- Alonzo: "Fight feels good, sword looks like a steak so we need to give it more of a sword feel". The fight (v1.31) is accepted as it is.
+- New blade: long, straight and tapered to a point, bright ground edges, dark flats, a black fuller with the lightning in it, a swept crossguard and a wrapped grip. Same reach, so no move, damage or timing changed.
+- In the voxel look the sword now stays a clean blade; only the body and wings are cubes.
+- The model file is now `kite3d_v2.json` so installed phones can't keep the old blade. Rollback tag: `pre-kite-sword`.
+- Tested at 844x390 and 390x844: lineup in both looks, all five moves in the voxel look, no errors. Not seen on a phone.
+- Tools: Meshy has an official connector for Claude (https://mcp.meshy.ai/mcp, sign in, any plan). Alonzo to connect it if they want Claude to make and rig models directly.
+
 ## 2026-12-27: Exit
 Alonzo: "Let's run exit" (passed on by the Start Up session). No game changes in this entry.
 - **Done since the last Exit (2026-12-17):** v0.72b to v1.32, each with its own entry below. In the last two days: the Gravedigger and the Kite Knight, big hits for every hero, Developer mode, the design pillars and the voxel look test.

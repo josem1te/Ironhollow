@@ -6,7 +6,8 @@ Last updated: 2026-12-27 (Exit)
 - **Choose the Kite Knight's look** (v1.32): scanlines only (Claude's lean), voxel with scanlines, or smooth. See it in the Cast lineup (Bosses, then Boss › to the Kite Knight; the Look button swaps) or in a practice fight. Picture: `art/reference/kite-knight-voxel-compare.jpg`. The Warden, the Oath and the Gravedigger wait on this choice. (asked 2026-12-27)
 - **Restate the look rule.** `RULES_CARD.md` says "Look: 2D / HD-2D pixel art; 3D is retired" (2026-12-15), but four bosses are live 3D (Warden, Oath, Gravedigger, Kite Knight) and the design pillars say "dimensional bosses". Claude hasn't reworded it. (flagged 2026-12-27)
 - **Push `main`** in GitHub Desktop. GitHub has everything up to v1.30 and the Kite Knight brief (`191d6fb`); the Kite Knight's model, fight and voxel test and the design pillars are not there yet. Each push updates https://josem1te.github.io/Ironhollow/ in about a minute. (updated 2026-12-27)
-- **Play the Kite Knight's fight** (v1.31) on the phone: is it fair, and easy to see? Settings, Developer mode, Open the fight map, chapter 6's side path. (added 2026-12-27)
+- Check the Kite Knight's new greatsword (v1.33) on the phone. (added 2026-12-27)
+- Optional: connect Meshy to Claude (Customize, Connectors, Add custom connector, https://mcp.meshy.ai/mcp). (added 2026-12-27)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
 - Concept art or a model for the Slag Hound, the last missing side boss (needed for the seventh memory fragment and the Last Bell ending). (added 2026-12-16)
@@ -20,8 +21,8 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.32** on `main` (2026-12-27); the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
-- **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight built, not yet judged by a player) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
+- **Version v1.33** on `main` (2026-12-27); the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** a test on the Kite Knight only. Real fights stay smooth until Alonzo approves (`KVOX.all`).
 - **Descent:** all six chapters and the finale can be played. Every side path is built except the Slag Hound's, so six of the seven fragments can be found and the Last Bell can't be reached yet.
 - **Developer mode:** the first button in Settings opens every fight as practice. Before release set `DEV.ok=false`.
@@ -32,14 +33,13 @@ Last updated: 2026-12-27 (Exit)
 
 ## Next steps (Claude's recommendation; Alonzo to confirm)
 1. Finish the Kite Knight's look from Alonzo's choice, then show the same look on the other three 3D bosses in the Cast lineup, one at a time. (added 2026-12-27)
-2. Tune the Kite Knight's fight from his phone playtest. (added 2026-12-27)
-3. The Slag Hound: concept, Cast lineup approval, then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
-4. The original Demon King design, before release. (added 2026-12-27)
-5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
+2. The Slag Hound: concept, Cast lineup approval, then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
+3. The original Demon King design, before release. (added 2026-12-27)
+4. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
 - Unverified from v1.32: the cubes and scanlines on a real phone screen. (added 2026-12-27)
-- Unverified from v1.31: the Kite Knight's difficulty, dodge timing and visibility. The three heroes other than Vael only had short automatic runs. (added 2026-12-27)
+- Unverified from v1.31: the Kite Knight with the three heroes other than Vael (short automatic runs only). (added 2026-12-27)
 - Unverified from v1.30: the Developer mode button on the phone. (added 2026-12-27)
 - Unverified from v1.24–v1.25: nobody has listened to the big-hit sounds; they were only measured. (added 2026-12-26)
 - The Gravedigger and the Kite Knight went into fights without a Cast lineup approval first. The Kite Knight is in the lineup now; the Gravedigger isn't. (added 2026-12-27)
