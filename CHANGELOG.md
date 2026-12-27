@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: Exit
+Alonzo: "Let's run exit" (passed on by the Start Up session). No game changes in this entry.
+- **Done since the last Exit (2026-12-17):** v0.72b to v1.32, each with its own entry below. In the last two days: the Gravedigger and the Kite Knight, big hits for every hero, Developer mode, the design pillars and the voxel look test.
+- **Decisions:** the Kite Knight's fight plan ("Build the fight"); the design pillars ("Check every pass against these keywords"); the voxel test ("Test the look on the Kite Knight"). At Start Up: "Close the 7MB one, keep the other two".
+- **Closed:** "About 7MB of boss images load before the first fight" (2026-12-15). Boss art has loaded on demand since v1.09 (`LAZY_ART=true`, checked today).
+- **Kept open, original dates:** the offline fallback for three.js, and the heroes' chunkier code-drawn art.
+- **Flagged for Alonzo:** RULES_CARD still says "3D is retired", but four bosses are live 3D and the pillars say "dimensional bosses". Not reworded; Alonzo to restate it.
+- **Still a guess:** the Kite Knight's difficulty and visibility; how the cubes and scanlines look on a phone; the big-hit sounds (measured, not heard); that "no stamina" means "don't add more"; and the older phone checks listed in START_UP.
+- **Waiting on Alonzo first:** the Kite Knight's look (scanlines only, voxel with scanlines, or smooth).
+- START_UP.md was rewritten. It had fallen behind: it still gave v1.30 as the version and asked for Kite Knight art.
+
 ## 2026-12-27: v1.32 voxel look test on the Kite Knight (Alonzo: "Test the look on the Kite Knight")
 - The Kite Knight can be drawn from about 9,200 small cubes with the painted bosses' scanlines. Look only: moves, damage and timing are unchanged.
 - They are in the Cast lineup (after Choir of Two) with a Look: voxel/smooth button. Practice fights follow that button; real fights stay smooth until Alonzo approves. The other three 3D bosses are unchanged.
