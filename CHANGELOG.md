@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: §42 toolbox audit, and v1.34 the Kite Knight's smaller file (test)
+- Audit (`docs/TOOLBOX-AUDIT.md`): none of ten outside tools is worth adding now. Alonzo then approved one proof: "Run the test" (shrink the Kite Knight's file).
+- Result: 426 KB before, 222 KB with our own repack, 215 KB with meshoptimizer 1.3.0 plus an 8 KB decoder. The tool didn't earn its place and was not added.
+- The small file (`kite3d_rp.bin`) is used only in the Cast lineup and practice fights. A File button in the lineup flips to the original. Real fights are unchanged, and the original loads if the small one fails.
+- Tested at 844x390 and 390x844: lineup in both looks, all five moves in a practice fight, a real fight, a missing small file. No errors. Not seen on a phone; load time there not measured.
+- §41 and the §40c/§40d/§41a run order named in the brief are not in the repo. Rollback tag: `pre-repack-test`.
+
 ## 2026-12-27: v1.33 the Kite Knight's greatsword; the fight approved
 - Alonzo: "Fight feels good, sword looks like a steak so we need to give it more of a sword feel". The fight (v1.31) is accepted as it is.
 - New blade: long, straight and tapered to a point, bright ground edges, dark flats, a black fuller with the lightning in it, a swept crossguard and a wrapped grip. Same reach, so no move, damage or timing changed.

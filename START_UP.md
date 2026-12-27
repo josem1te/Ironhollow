@@ -7,6 +7,8 @@ Last updated: 2026-12-27 (Exit)
 - **Restate the look rule.** `RULES_CARD.md` says "Look: 2D / HD-2D pixel art; 3D is retired" (2026-12-15), but four bosses are live 3D (Warden, Oath, Gravedigger, Kite Knight) and the design pillars say "dimensional bosses". Claude hasn't reworded it. (flagged 2026-12-27)
 - **Push `main`** in GitHub Desktop. GitHub has everything up to v1.30 and the Kite Knight brief (`191d6fb`); the Kite Knight's model, fight and voxel test and the design pillars are not there yet. Each push updates https://josem1te.github.io/Ironhollow/ in about a minute. (updated 2026-12-27)
 - Check the Kite Knight's new greatsword (v1.33) on the phone. (added 2026-12-27)
+- **Compare the Kite Knight's small and original files** (v1.34): Cast lineup, the File button. If they look the same, the same repack can shrink the other three 3D bosses, one at a time. (added 2026-12-27)
+- Send §41 and the §40c/§40d/§41a run order if they exist; they aren't in the repo. (added 2026-12-27)
 - Optional: connect Meshy to Claude (Customize, Connectors, Add custom connector, https://mcp.meshy.ai/mcp). (added 2026-12-27)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
@@ -21,7 +23,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.33** on `main` (2026-12-27); the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.34** on `main` (2026-12-27); the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** a test on the Kite Knight only. Real fights stay smooth until Alonzo approves (`KVOX.all`).
 - **Descent:** all six chapters and the finale can be played. Every side path is built except the Slag Hound's, so six of the seven fragments can be found and the Last Bell can't be reached yet.

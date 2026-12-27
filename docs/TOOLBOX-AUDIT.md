@@ -112,4 +112,18 @@ Three.js r149 (MIT) and the Meshy models should be credited in the same file bef
 - Repos: [Wicked Engine](https://github.com/turanszkij/WickedEngine), [Jolt Physics](https://github.com/jrouwe/JoltPhysics), [Effekseer](https://github.com/effekseer/Effekseer), [Terrain3D](https://github.com/TokisanGames/Terrain3D), [Voxel Tools](https://github.com/Zylann/godot_voxel), [Material Maker](https://github.com/RodZill4/material-maker), [Recast Navigation](https://github.com/recastnavigation/recastnavigation), [ozz-animation](https://github.com/guillaumeblanc/ozz-animation), [meshoptimizer](https://github.com/zeux/meshoptimizer), [FastNoise Lite](https://github.com/Auburn/FastNoiseLite)
 - Web versions: [JoltPhysics.js](https://github.com/jrouwe/JoltPhysics.js), [EffekseerForWebGL](https://github.com/effekseer/EffekseerForWebGL), [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js), [gltfpack README](https://github.com/zeux/meshoptimizer/blob/v1.3/gltf/README.md)
 
-**STOP: no install or proof pass until Alonzo approves one.**
+## Result of proof 1 (2026-12-27, v1.34; Alonzo: "Run the test")
+**meshoptimizer fails and is not added.** Both versions were packed from the same rounded data by `art/pipeline/kite_pack.html`:
+
+| Kite Knight, gz | Size |
+|---|---|
+| Today | 426 KB |
+| Our own repack, no library | **222 KB** |
+| meshoptimizer 1.3.0 | 215 KB, plus an 8 KB decoder |
+| meshoptimizer, best settings tried (its rotation filter) | about 207 KB by adding up the parts, plus the decoder |
+
+- The repack came out better than the 281 KB estimate, because bones that never move in a clip are now stored once. The literal "240 KB or less" line was met by both, but the point of that line was to beat the repack by 15%, and meshoptimizer beats it by about 3% with its decoder counted.
+- The repack is in the game for the lineup and practice fights, with a File button in the lineup to flip to the original. Colours, bone weights and part ranges are identical; the worst point in any clip moves 0.0045 units on a 5-unit-tall boss.
+- Still open: Alonzo's phone check. The CLAUDE.md and CREDITS drafts above are not needed.
+
+**STOP: Effekseer (shortlist 2) and any rollout to the other bosses need their own approval.**

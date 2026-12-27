@@ -281,7 +281,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 .btn{background:rgba(32,22,36,.95);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:12px 20px;min-height:46px;font-weight:700}
 .btn.pri{background:var(--gold);border-color:var(--gold);color:#241800}
 </style>
-<div id="castui" hidden><div class="castbar"><button class="btn" id="castBack">Back</button><button class="btn" id="castMode">Bosses</button><span id="castLbl"></span><button class="btn" id="castP2" hidden>Phase 2</button><button class="btn" id="castVox" hidden>Look: voxel</button><button class="btn" id="castTurn" hidden>Turn</button><button class="btn" id="castBoss" hidden>Boss ›</button><button class="btn pri" id="castNext">Next</button></div></div>
+<div id="castui" hidden><div class="castbar"><button class="btn" id="castBack">Back</button><button class="btn" id="castMode">Bosses</button><span id="castLbl"></span><button class="btn" id="castP2" hidden>Phase 2</button><button class="btn" id="castVox" hidden>Look: voxel</button><button class="btn" id="castPak" hidden>File: small</button><button class="btn" id="castTurn" hidden>Turn</button><button class="btn" id="castBoss" hidden>Boss ›</button><button class="btn pri" id="castNext">Next</button></div></div>
 <div id="forge"><div class="fg"><b>Forging…</b><div class="fbar"><i id="fbi"></i></div><span id="fgl">Heroes</span></div></div>
 <div class="ov" id="menu"><div class="in">
   <div class="top"><div class="ttl"><i class="art" role="img" aria-label="Vael, the fallen knight, swinging his greatsword"></i><h1>Ironhollow</h1></div><div class="row"><span class="ech" id="mech"></span><button class="tog gear" id="setbtn" aria-label="Settings">Settings</button></div></div>
@@ -3477,7 +3477,26 @@ const W3M=(()=>{const rows={};let n=0;for(const [v] of W3D.views)for(const [r,c]
 // art/pipeline/warden3d_bake.html (game/warden3d.png, warden3d2.png; same rows and views as W3M, 1x frames). false = the code golem.
 const W3D_MODEL=true,W3MM=Object.assign({},W3M,{FW:W3D.px,FH:W3D.ph,ax:W3D.px/2,ay:W3D.feet,wsc:2.5,file:'warden3d',w3d:0,sfStep:1});
 const w3dMeta=()=>W3D_MODEL?W3MM:W3M;
-function w3lLoad(Z=W3L){if(Z.st)return;Z.st=1;fetch(Z.file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const s=atob(j.b64),buf=new ArrayBuffer(s.length),u8=new Uint8Array(buf);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);
+// v1.34 pack test (§42, awaiting approval): kite3d_rp.bin is the Kite Knight repacked by art/pipeline/kite_pack.html without any library, about half the
+// download. Only the lineup and practice fights use it; real fights load the original (KPAK.all=true once approved). The lineup's File button swaps them.
+// Anything wrong with the small file falls back to the original. KPAK.ok=false removes the test.
+const KPAK={ok:typeof DecompressionStream==='function',all:false,on:true,file:'kite3d_rp.bin',keep:{},ms:0};try{KPAK.on=localStorage.getItem('ih134-kpak')!=='0'}catch(e){}
+const kpWant=()=>KPAK.ok&&KPAK.on&&(UI==='cast'||KPAK.all||!!(FOE&&FOE.test));
+// swaps the loaded model; both stay in memory once seen, so the lineup can flip between them at once
+function kpSync(Z){const w=kpWant();if(!!Z.pk===w)return;if(Z.st&&!Z.ready)return;const F=['st','ready','data','dur','g','mat','om','ring','bones','hip','fit','eyeM','wb','eyes','boltM','bolt','top','smooth','vox'];
+ if(Z.st){const k={};for(const n of F)k[n]=Z[n];KPAK.keep[Z.pk?'s':'o']=k;if(Z.g)Z.g.visible=false}
+ const k=KPAK.keep[w?'s':'o'];for(const n of F)Z[n]=k?k[n]:n==='st'?0:n==='ready'?false:null;Z.pk=w;if(!k)Z.cur=null}
+function kpUnpack(u){const t0=performance.now(),dv=new DataView(u.buffer,u.byteOffset),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),k=H.pk,nv=H.nv,nb=H.bones.length;let o=4+hl;
+ const next=n=>{o=(o+3)&~3;const a=u.subarray(o,o+n);if(a.length!==n)throw new Error('short file');o+=n;return a};
+ const s16=(n,ch,f)=>{const a=next(n*ch*2);for(let c=0,w=0;c<ch;c++,w+=n*2){let p=0;for(let i=0;i<n;i++){const z=a[w+i]|a[w+n+i]<<8;p=(p+((z>>>1)^-(z&1)))&65535;f(i,c,p)}}},s8=(ch,fill)=>{const a=next(nv*ch),d=new Uint8Array(nv*4).fill(fill);for(let c=0;c<ch;c++){let p=0;for(let i=0;i<nv;i++)d[i*4+c]=p=(p+a[c*nv+i])&255}return d};
+ const pos=new Float32Array(nv*3);s16(nv,3,(i,c,v)=>{pos[i*3+c]=k.lo[c]+v*k.sc});const col=s8(3,255),si=s8(4,0),sw=s8(4,0),ia=next(H.ni*2),idx=new(H.big?Uint32Array:Uint16Array)(H.ni);let hw=0;for(let i=0;i<H.ni;i++){const c=ia[i]|ia[H.ni+i]<<8;idx[i]=hw-c;if(!c)hw++}
+ const D={H,pos,col,si,sw,idx,Q:[],HP:[],ci:{}};H.clips.forEach((c,ci)=>{const e=k.c[ci],nf=c.nf,F=new Float32Array(nf*nb*4),hp=new Float32Array(nf*3);
+  for(let j=0;j<e.st.length;j+=5)for(let t=0;t<nf;t++)for(let q=0;q<4;q++)F[(t*nb+e.st[j])*4+q]=e.st[j+1+q];
+  s16(nf*e.mv.length,4,(i,q,v)=>{const m=i/nf|0;F[((i-m*nf)*nb+e.mv[m])*4+q]=v<<16>>16});
+  for(let i=0;i<F.length;i+=4){const l=Math.hypot(F[i],F[i+1],F[i+2],F[i+3])||1;for(let q=0;q<4;q++)F[i+q]/=l}
+  s16(nf,3,(i,q,v)=>{hp[i*3+q]=e.hl+v*e.hs});D.Q.push(F);D.HP.push(hp);D.ci[c.n]=ci});KPAK.ms=performance.now()-t0;return D}
+function kpLoad(Z){Z.st=1;fetch(KPAK.file).then(r=>{if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).then(b=>{const D=kpUnpack(new Uint8Array(b));Z.dur={};D.H.clips.forEach(c=>Z.dur[c.n]=c.d);Z.data=D;w3lBuild(Z);Z.ready=true}).catch(e=>{console.warn(KPAK.file,e);KPAK.ok=false;if(Z.g){S.remove(Z.g);Z.g=null}Z.pk=false;Z.st=0;w3lLoad(Z)})}
+function w3lLoad(Z=W3L){if(Z.st)return;if(Z.pk){kpLoad(Z);return}Z.st=1;fetch(Z.file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const s=atob(j.b64),buf=new ArrayBuffer(s.length),u8=new Uint8Array(buf);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);
  const dv=new DataView(buf),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),al=x=>(x+3)&~3;let o=al(4+hl);
  const take=(T,n)=>{o=al(o);const a=new T(buf,o,n);o+=n*T.BYTES_PER_ELEMENT;return a},nv=H.nv,nb=H.bones.length;
  const D={H,pos:take(Float32Array,nv*3),col:take(Uint8Array,nv*4),si:take(Uint8Array,nv*4),sw:take(Uint8Array,nv*4),idx:take(H.big?Uint32Array:Uint16Array,H.ni),Q:[],HP:[],ci:{}};
@@ -3719,7 +3738,7 @@ function g3lDraw(V,b,dt,tt,run,fl,tc){const Z=G3L,on=g3lOn()&&BD&&BD.id==='grave
 // Drawn over the hidden Toll Collector sprite like the Gravedigger. The wings and cape have their own bones, which every clip leaves at rest: k3Wings moves
 // them (keep it in step with poseWings on the bake page). The lightning is the end of the index, drawn unlit and without the outline.
 const KITE3D=true,K3L={file:'kite3d_v2.json',on:true,sc:1.02,lit:2.7,blend:.16,out:.02,eye:0xbfe0ff,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0,lift:0,ph:0,wg:{open:.9,flap:.3,rate:5,up:0,wind:.3}};
-const k3lOn=()=>KITE3D&&K3L.on;function k3lReady(){if(!k3lOn())return true;w3lLoad(K3L);if(K3L.ready&&K3L.g&&!K3L.bolt)k3lSetup();return K3L.ready}
+const k3lOn=()=>KITE3D&&K3L.on;function k3lReady(){if(!k3lOn())return true;kpSync(K3L);w3lLoad(K3L);if(K3L.ready&&K3L.g&&!K3L.bolt)k3lSetup();return K3L.ready}
 const K3R={kcut0:{c:'thrust',s:.1,ap:.17,im:.24,e:.29,D:.21},kcut1:{c:'thrust',s:.3,ap:.43,im:.51,e:.61,D:.24},kcut2:{c:'attack',s:.05,ap:.24,im:.4,e:.78,D:.28}};
 // returns [clip, seconds, lift, wings {open,flap,rate,up,wind}]
 function k3Pick(b,run,tt,dt,sp){const Z=K3L,du=Z.dur,W=(open,flap,rate,up,wind)=>({open,flap,rate,up:up||0,wind:wind==null?.3:wind}),L=(c,l,w,t)=>[c,(t==null?tt:t)%du[c],l,w],C=(c,f,l,w)=>[c,Math.max(0,Math.min(.999,f))*du[c],l,w],AIR=W(.92,.34,5.5),LOW=W(.28,.06,2.2,0,.15);
@@ -3786,7 +3805,8 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,s=KVOX.size,cut=H.parts.bolt[0]*3;
 // the Kite Knight in the Cast lineup: his moves in turn, or walking round all eight directions with the Turn button
 const CASTK=[['Standing','idle',0,1,2.8,[.5,.08,2.2,.1,.15]],['Hovering','hover',0,2,3.4,[.92,.34,5.5]],['Passing cut','swoop',0,2,2.6,[1,.1,9,.08,1]],['Falling blade','attack',.05,.5,2.6,[.55,.1,4,.3]],['Storm cut','thrust',.1,.61,2.6,[.5,.08,4,.15]],['Walking, wing torn','walk',0,1,3.6,[.28,.06,2.2,0,.15],1],['Death','dead',.05,.98,2.6,[.35,.04,2,-.15,.1]]];
 $('castVox').addEventListener('click',()=>{KVOX.on=!KVOX.on;try{localStorage.setItem('ih132-kvox',KVOX.on?'1':'0')}catch(e){}});
-function castKite(dt,tt){const cv=$('castVox');cv.hidden=!KVOX.ok;cv.textContent='Look: '+(KVOX.on?'voxel':'smooth');const V=getBSpr(0,false,'toll'),Z=K3L;w3lLoad(Z);castBT+=dt;const T=CASTK[castTurn?0:castBI%CASTK.length],[nm,c,a,e,hold,w,torn]=T;if(!castTurn&&castBT>hold){castBT=0;castBI++}
+$('castPak').addEventListener('click',()=>{KPAK.on=!KPAK.on;try{localStorage.setItem('ih134-kpak',KPAK.on?'1':'0')}catch(e){}});
+function castKite(dt,tt){const cv=$('castVox');cv.hidden=!KVOX.ok;cv.textContent='Look: '+(KVOX.on?'voxel':'smooth');const V=getBSpr(0,false,'toll'),Z=K3L;{const p=$('castPak');p.hidden=!KPAK.ok;p.textContent='File: '+(KPAK.on?'small':'original')}kpSync(Z);w3lLoad(Z);castBT+=dt;const T=CASTK[castTurn?0:castBI%CASTK.length],[nm,c,a,e,hold,w,torn]=T;if(!castTurn&&castBT>hold){castBT=0;castBI++}
  const ok=Z.ready&&!!Z.g;V.sp.visible=ok;V.sp.position.set(0,0,.6);V.mat.opacity=1;V.flip=false;
  if(ok){const du=Z.dur[c],loop=c==='hover'||c==='swoop'||c==='walk'||c==='idle',t=loop?tt%du:du*(a+(e-a)*Math.min(1,castBT/(hold*.72)));Z.cast={p:[c,t,c==='hover'?.45:c==='swoop'?.5:0,{open:w[0],flap:w[1],rate:w[2],up:w[3]||0,wind:w[4]==null?.3:w[4]}],torn,f:castTurn?Math.floor(castBT/1.1)*PI/4:PI/4}}
  k3lDraw(V,null,dt,tt,false,0,null);bContact.visible=ok;bContact.position.set(0,.03,.6);bContact.scale.setScalar(1.1);$('castP2').hidden=true;
@@ -5758,7 +5778,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
  if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82);o3lDraw(V,b,dt,tt,run,sc,sp)}
-function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){$('castVox').hidden=true;K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
+function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){$('castVox').hidden=$('castPak').hidden=true;K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
  if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);
