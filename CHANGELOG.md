@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: The Gravedigger approved; the Kite Knight is next
+Alonzo: "Feels good, start on the Kite Knight next".
+- The Gravedigger's fight (v1.27) is accepted as it is.
+- Kite Knight brief written: `docs/KITE-KNIGHT-3D-DESIGN.md`. Alonzo makes the armoured body in Meshy with empty hands and no wings or cape; Claude builds the wings (with their own bones), cape and greatsword in code.
+- The fight in the brief is a proposal: height, a tether that an earth wall can cut, a wing torn off at low health. Awaiting Alonzo's OK.
+- No game changes.
+
 ## 2026-12-27: v1.30, a plain Developer mode button
 Alonzo: "just add a button that says developer mode, the taps are glitchy". Tag `pre-dev-button`.
 - The seven taps are gone. "Developer mode: off/on" is the first button in Settings, with "Open the fight map" beside it while on. Everyone with the game can see it until `DEV.ok=false`.
