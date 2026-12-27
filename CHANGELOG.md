@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.28, developer mode
+Alonzo: fighting through everyone to test is exhausting; the climb stays for the release, but for now a developer mode. Tag `pre-dev-mode`.
+- Settings, Developer: "Developer mode" (off by default, `ih128-dev`) opens every built fight on the Descent map, the finale included. "Open the fight map" jumps straight there.
+- Fights the save hasn't reached have a dashed border and say "practice": no embers, fragments, grades or progress, and nothing lost on death. Fights already reached count as normal. Their end screen offers "Back to the map".
+- Practice fights no longer note a knight's omen in the journal.
+- The hidden hold on the word Settings is off (`GRAVE_TEST=false`); this replaces it.
+- **Before release:** set `DEV.ok=false`; the setting disappears.
+- Tested on an almost-new save: the Storm Wyrm, Ser Dain, the Oath and the Gravedigger from the map at 844x390, the map at 390x844, save unchanged after each win, locks back with it off. No errors. Not seen on a phone.
+
 ## 2026-12-27: v1.27, the Gravedigger with Alonzo's clips, on the map
 Alonzo sent six Meshy clips. Tag `pre-gravedigger-clips`.
 - **Used:** Idle_12 (idle, head lifted so his green eyes show), Weapon_Combo_1 (slam: its leap and plunge), Thrust_Slash (sweeps; after the coffin breaks, its two cuts play in order), mage_soell_cast_8 (Open Graves), Dead (death and stagger). Casual_Walk stays. Not used: Roll_Dodge_1 (too nimble for him).
