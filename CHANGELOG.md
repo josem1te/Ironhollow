@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.38 the Oath's voxel look (Cast lineup only, awaiting approval)
+- The Oath Unbroken is in the Cast lineup for the first time (after the Kite Knight): seven poses, Phase 2, Turn, and a Look button. About 6,200 cubes. The finale is unchanged until approval (`KVOX.oLive=true`).
+- Tuned: the dark iron is lifted so shoulders, legs and cape separate; the gold is left alone. The greatsword stays a clean blade, brighter and slightly thicker in this look only (reach unchanged).
+- Tested at 844x390 and 390x844: every pose but Guard and Lunge, both phases, both looks; the finale's opening (still smooth); the Warden in the lineup. No errors. Not seen on a phone, nor under the finale's own light.
+- Comparison: `art/reference/oath-voxel-compare.jpg`.
+
 ## 2026-12-27: v1.37 the Warden's voxel look in real fights
 - Alonzo: "Approve the Warden". Every Warden fight now uses it (`KVOX.wLive=true`). Look only: moves, damage and timing are unchanged. The lineup's Look button still switches to smooth.
 - The cubes are built when the model loads, not mid-fight.
