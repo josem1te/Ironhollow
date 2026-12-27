@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.48 the Slag Hound Alpha in the Cast lineup (awaiting approval)
+- New lineup boss after the Gravedigger, in the Molten Deep. Lineup only: the map still says "art to come", and it has no fight yet.
+- Built by `art/pipeline/hound_build.py` (Blender's bpy, build-time only) from the rigged Meshy model: body thinned to 10,000 triangles, cold grey-blue stone, a real lower jaw (Meshy's jaw bones bend the whole snout), a 34-link chain, an iron tag with the miner's tally, eyes, throat, and the cracks as their own thin strips.
+- Nine clips: Meshy's walk and run, plus idle, bite (two snaps), pounce, tail sweep, howl, stun and death posed in code with the paws planted. The howl wasn't in the brief; it could open the fight or start Run the Ring.
+- In the game: the tag is a weight on a string and swings by itself; the cracks stay dim and flare ember orange from the wind-up to the hit; Phase 2 shows the hide cracked open. In the voxel look the cubes a crack runs through light up.
+- 8,695 cubes. Files: 135 KB packed (`slaghound3d_rp.bin`), 689 KB original kept only as the fallback. `HOUND3D=false` hides the model.
+- Tested: every pose at 844x390, some at 390x844, all eight directions, smooth and voxel, small file missing; the Warden, Oath and Gravedigger in the lineup; the Gravedigger and Kite Knight fights (844x390) and the finale (390x844). No game errors. Not seen on a phone. 0 more Meshy credits (44 of 60).
+- Meshy's four-legged rig worked, so the UniRig test from the tools audit isn't needed.
+
 ## 2026-12-27: v1.47 the thinned Warden in real fights; Blender proof passed
 - Alonzo compared small and thinned on his phone: "Thinned looks the same". The Warden's real fights now load the thinned file (217 KB to 154 KB). To go back: `tl:false` on `W3L`.
 - Blender (as the Python package bpy, build-time only) is adopted for thinning. `CREDITS.md` added with Blender; the other tools still need their entries. The other three bosses stay as they are: they have separate parts (coffin, swords, lightning) that `thin_mesh.py` refuses to touch.
