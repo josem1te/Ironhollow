@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: Kite Knight 3D model built (not in the game yet)
+- Alonzo sent the body from Meshy (`art/models/kite-attack.fbx`: rigged, one two-handed attack, no texture). Verdict: usable, no redo.
+- `art/pipeline/kite3d_bake.html` colours the armour and adds the greatsword, two torn wings with their own bones, the cape, blue-white lightning and the eyes. `poseWings` moves wings and cape over any clip.
+- Clips: his attack; idle, walk, thrust and death borrowed from the Oath and the Gravedigger; hover and swoop posed in code.
+- Preview: `art/reference/kite-knight-3d-preview.jpg`. Nothing in `game/` changed. The fight still needs Alonzo's OK.
+
 ## 2026-12-27: The Gravedigger approved; the Kite Knight is next
 Alonzo: "Feels good, start on the Kite Knight next".
 - The Gravedigger's fight (v1.27) is accepted as it is.

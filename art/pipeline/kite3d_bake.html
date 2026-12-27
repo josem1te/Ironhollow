@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Kite Knight 3D bake</title>
+<!-- Builds the Kite Knight (Alonzo's Meshy model, art/models/kite-attack.fbx) for the game's live 3D draw. The body comes from Meshy; the armour colours,
+     greatsword, wings, torn cape and lightning are made here. Wings and cape have their own bones, added to the Mixamo rig: every clip leaves them at rest
+     and poseWings() moves them, so they can beat, fold, spread and tear over any body clip. (The game needs the same function: keep the two in step.)
+     Run art/pipeline/bake_server.py, open http://127.0.0.1:8769/art/pipeline/kite3d_bake.html, wait for "ready";
+     check with B.strip([[clip,fraction,angle,{wing options}],...]), then B.exportLive(). -->
+<style>body{margin:0;background:#2a2a33;color:#ddd;font:12px monospace}#o{padding:4px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.149.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.149.0/examples/jsm/"}}</script>
+</head><body><div id="o">loading</div>
+<script type="module">
+import * as THREE from 'three';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+const o=document.getElementById('o'),V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
+const FILES={attack:'kite-attack'};// his own clips: key -> file in art/models
+// borrowed clips, carried over bone by bone: key -> [clip file, file whose rest pose that rig uses]
+const BORROW={idle:['oath-death','oath-death'],walk:['oath-walk','oath-death'],thrust:['gravedigger-thrust','gravedigger-walk'],dead:['gravedigger-dead','gravedigger-walk']};
+const AIM={};// extra turn per clip, radians
+const HGT=5.0,SHAPE={belly:.86,hips:.93,arm:1.06,leg:1.0};
+const COL={plate:[.105,.108,.125],edge:[.36,.38,.44],horn:[.2,.19,.2],cloth:[.085,.082,.1],clothE:[.17,.165,.2],spar:[.17,.165,.185],blade:[.2,.21,.25],bladeE:[.5,.54,.62],grip:[.12,.1,.1],bolt:[.55,.78,1],void:[.01,.01,.015]};
+const B=window.B={THREE};
+const cache={},ld=f=>cache[f]||(cache[f]=new Promise((res,rej)=>new FBXLoader().load('../models/'+f+'.fbx',res,null,rej)));
+const hash=(a,b=0,c=0)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)};
+const mul=(c,k)=>c.map(x=>Math.min(1,x*k)),mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
+// wing layout, left wing, in units from the shoulder joint: x out, y up. The right wing is mirrored.
+const WG={root:V3(.26,.34,-.42),wrist:V3(1.3,1.2,-.25),f:[[V3(1.75,.75,0),V3(3.35,.35,-.1)],[V3(1.7,-.35,0),V3(3.1,-1.35,-.1)],[V3(1.15,-1.15,0),V3(1.95,-2.75,-.08)],[V3(.35,-1.5,0),V3(.45,-3.2,-.05)]]};
+(async()=>{
+ const m=(await ld(FILES.attack));let sk;m.traverse(c=>{if(c.isSkinnedMesh)sk=c});m.updateMatrixWorld(true);
+ const g=sk.geometry,P=g.attributes.position,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight,n=P.count;
+ const bones=sk.skeleton.bones.slice(),bn=bones.map(b=>b.name.replace('mixamorig','')),bi=x=>bn.indexOf(x),nBody=bones.length;
+ const rest=()=>{const r=[];for(let i=0;i<n;i++){const t=V3().fromBufferAttribute(P,i);sk.boneTransform(i,t);r.push(t.applyMatrix4(sk.matrixWorld))}return r};
+ let W=rest();const box=new THREE.Box3().setFromPoints(W),s=HGT/(box.max.y-box.min.y);m.scale.multiplyScalar(s);m.updateMatrixWorld(true);
+ W=rest();box.setFromPoints(W);const ct=box.getCenter(V3());m.position.x-=ct.x;m.position.z-=ct.z;m.position.y-=box.min.y;m.updateMatrixWorld(true);W=rest();
+ const J={};bones.forEach((b,i)=>J[bn[i]]=b.getWorldPosition(V3()));
+ const radial=(a,b,k)=>{const d=b.clone().sub(a).normalize();return p=>{const q=a.clone().addScaledVector(d,p.clone().sub(a).dot(d));return q.add(p.clone().sub(q).multiplyScalar(k))}},about=(c,k)=>p=>V3(c.x+(p.x-c.x)*k,p.y,c.z+(p.z-c.z)*k);
+ const SF=bn.map(k=>{const S=/^Left/.test(k)?'Left':'Right';if(/(Left|Right)Arm$/.test(k))return radial(J[S+'Arm'],J[S+'ForeArm'],SHAPE.arm);if(k==='Spine'||k==='Spine1')return about(J.Spine1,SHAPE.belly);if(k==='Hips')return about(J.Hips,SHAPE.hips);return p=>p.clone()});
+ const NP=W.map((p,i)=>{const q=V3();let tw=0;for(let j=0;j<4;j++){const w=SW.array[i*4+j];if(w>0){q.addScaledVector(SF[SI.array[i*4+j]](p),w);tw+=w}}return q.multiplyScalar(1/tw)});
+ // extra bones, placed in the rest pose with their axes along the model's (x left, y up, z front)
+ const addBone=(name,par,at)=>{const b=new THREE.Bone();b.name=name;b.position.copy(at);m.updateMatrixWorld(true);m.parent&&m.parent.updateMatrixWorld(true);b.updateMatrixWorld(true);bones[bi(par)].attach(b);bones.push(b);bn.push(name);J[name]=at.clone();return b};
+ for(const [S,x] of [['L',1],['R',-1]]){const mir=v=>V3(v.x*x,v.y,v.z),root=J.Spine2.clone().add(mir(WG.root)),wr=root.clone().add(mir(WG.wrist));addBone(S+'W0','Spine2',root);addBone(S+'W1',S+'W0',wr);
+  WG.f.forEach(([a],i)=>{addBone(S+'F'+i,S+'W1',wr.clone());addBone(S+'T'+i,S+'F'+i,wr.clone().add(mir(a)))})}
+ const capeY=J.Spine2.y+.42,capeZ=-.46;for(let c=0;c<3;c++){const x=(c-1)*.5;addBone('C'+c+'a','Spine2',V3(x,capeY,capeZ));addBone('C'+c+'b','C'+c+'a',V3(x,capeY-1.25,capeZ-.12))}
+ m.updateMatrixWorld(true);
+ // ---- exported mesh, built straight into indexed arrays
+ const X={pos:[],col:[],si:[],sw:[],idx:[]},vert=(p,c,I,w)=>{const q=X.pos.length/3;X.pos.push(p.x,p.y,p.z);X.col.push(...c);let t=w.reduce((a,b)=>a+b,0)||1,r=w.map(x=>Math.round(x/t*255));r[r.indexOf(Math.max(...r))]+=255-r.reduce((a,b)=>a+b,0);X.si.push(...I);X.sw.push(...r);return q};
+ {// body: weld by place, then colour by how proud each point stands, so plate edges look worn to bare steel
+  const map=new Map(),id=[],wp=[];for(let i=0;i<n;i++){const p=NP[i],k=[p.x,p.y,p.z].map(x=>Math.round(x*2e3)).join(',');let q=map.get(k);if(q==null){q=wp.length;map.set(k,q);wp.push({p,i,nb:new Set(),nn:V3()})}id.push(q)}
+  const f=g.index?[...g.index.array]:[...Array(n).keys()],F=[];for(let i=0;i<f.length;i+=3){const a=id[f[i]],b=id[f[i+1]],c=id[f[i+2]];if(a===b||b===c||a===c)continue;F.push([a,b,c]);const nn=wp[b].p.clone().sub(wp[a].p).cross(wp[c].p.clone().sub(wp[a].p));for(const [x,y,z] of [[a,b,c],[b,c,a],[c,a,b]]){wp[x].nb.add(y).add(z);wp[x].nn.add(nn)}}
+  // loose chips left by the generator: tiny separate shells keep the plate colour, so they do not sparkle
+  const isl=new Int32Array(wp.length).fill(-1),isz=[];wp.forEach((v,i)=>{if(isl[i]>=0)return;const st=[i],id2=isz.length;isl[i]=id2;let c=0;while(st.length){c++;wp[st.pop()].nb.forEach(q=>{if(isl[q]<0){isl[q]=id2;st.push(q)}})}isz.push(c)});B.isl=isz.slice().sort((a,b)=>a-b);
+  const V=wp.map((v,vi)=>{const chip=isz[isl[vi]]<60;v.nn.normalize();let c=0,l=0;v.nb.forEach(q=>{const d=wp[q].p.clone().sub(v.p);c-=d.dot(v.nn);l+=d.length()});const e=v.nb.size?c/l:0,p=v.p,hd=[0,1,2,3].some(j=>bn[SI.array[v.i*4+j]]==='Head'&&SW.array[v.i*4+j]>.5);
+   const horn=hd&&(Math.abs(p.x)>.36||p.y>J.Head.y+.62);let col=horn?mul(COL.horn,.8+.5*hash(Math.round(p.y*14),1)):mix(COL.plate,COL.edge,chip?0:Math.max(0,Math.min(1,(e-.12)*2.4)));if(!horn)col=mul(col,.8+.4*hash(Math.round(p.x*6),Math.round(p.y*6),Math.round(p.z*6)));
+   return vert(p,col,[0,1,2,3].map(j=>SI.array[v.i*4+j]),[0,1,2,3].map(j=>SW.array[v.i*4+j]))});F.forEach(t=>X.idx.push(...t.map(q=>V[q])))}
+ const parts={body:[0,X.idx.length/3]};
+ const add=(geo,M,bone,cf)=>{const q=geo.index?geo.toNonIndexed():geo,p=q.attributes.position,b=bi(bone);for(let i=0;i<p.count;i+=3){const v=[0,1,2].map(j=>V3().fromBufferAttribute(p,i+j)),c=v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1/3),nn=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize(),k=cf(c,nn);X.idx.push(...v.map(x=>vert(x.applyMatrix4(M),k,[b,0,0,0],[1,0,0,0])))}};
+ const T=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(V3(x,y,z),Q().setFromEuler(new THREE.Euler(rx,ry,rz)),V3(1,1,1)),mott=(c,a)=>p=>mul(c,1-a/2+a*hash(Math.round(p.x*9),Math.round(p.y*7),Math.round(p.z*9)));
+ // darkness inside the helm
+ {const G=new THREE.SphereGeometry(.2,8,6);G.scale(1,1.15,1);add(G,T(J.Head.x,J.Head.y+.3,J.Head.z+.1),'Head',()=>COL.void)}
+ // ---- greatsword: its axis is read from the attack clip, where both hands hold the grip
+ const mixer=new THREE.AnimationMixer(m),own=m.animations[0],RL0=bones.map(b=>({p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()})),toRest=()=>bones.forEach((b,i)=>{b.position.copy(RL0[i].p);b.quaternion.copy(RL0[i].q);b.scale.copy(RL0[i].s)});
+ const rh=bones[bi('RightHand')],RHr=rh.matrixWorld.clone(),ax=V3();{mixer.clipAction(own).play();const l=V3(),r=V3();for(let i=0;i<24;i++){mixer.setTime(own.duration*i/24);m.updateMatrixWorld(true);bones[bi('LeftHandMiddle1')].getWorldPosition(l);bones[bi('RightHandMiddle1')].getWorldPosition(r);const d=l.sub(r);if(d.length()<.9)ax.add(d.applyQuaternion(rh.getWorldQuaternion(Q()).invert()).normalize())}mixer.stopAllAction();toRest();m.updateMatrixWorld(true)}
+ {const rq=Q();RHr.decompose(V3(),rq,V3());const Y=ax.clone().normalize().applyQuaternion(rq).negate(),arm=J.RightHand.clone().sub(J.RightForeArm).normalize(),Xx=arm.clone().addScaledVector(Y,-arm.dot(Y)).normalize(),Z=Xx.clone().cross(Y).normalize();
+  const palm=J.RightHand.clone().lerp(J.RightHandMiddle1,.85).addScaledVector(V3(0,1,0),-.06),M=new THREE.Matrix4().makeBasis(Xx,Y,Z).setPosition(palm),A=(geo,l,cf)=>add(geo,M.clone().multiply(l),'RightHand',cf);
+  A(new THREE.CylinderGeometry(.06,.07,1.25,7,4),T(0,-.35,0),mott(COL.grip,.5));A(new THREE.OctahedronGeometry(.13),T(0,-1.04,0),mott(COL.edge,.3));
+  for(const sx of [1,-1]){const c=new THREE.ConeGeometry(.09,.62,5);A(c,T(sx*.3,.36,0,0,0,sx*-1.05),mott(COL.edge,.35))}A(new THREE.BoxGeometry(.3,.22,.2),T(0,.3,0),mott(COL.plate,.4));
+  // blade: a broad curve, notched on the back edge, with a dark fuller for the lightning
+  const sh=new THREE.Shape(),cv=y=>.13*y*y*.55;const fr=[],bk=[];for(let i=0;i<=14;i++){const y=i/14*3.5,k=y<2.5?.24+.09*y/2.5:.33*(1-Math.pow((y-2.5)/1,1.6));fr.push([cv(y)+k,y+.4]);bk.push([cv(y)-k*.75-(i%4===3&&i<12?.06:0),y+.4])}sh.moveTo(...bk[0]);fr.forEach(p=>sh.lineTo(...p));bk.slice().reverse().forEach(p=>sh.lineTo(...p));
+  A(new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:1}),T(0,0,-.025),(p,nn)=>Math.abs(nn.z)>.9?mul(COL.blade,.8+.4*hash(Math.round(p.y*5),Math.round(p.x*8))):COL.bladeE);B.tip=V3(cv(3.5),3.9,0).applyMatrix4(M).applyMatrix4(RHr.clone().invert())}
+ // ---- wings
+ const bolts=[];// [points with skin], drawn as thin bright ribbons
+ for(const [S,x] of [['L',1],['R',-1]]){const wr=J[S+'W1'],ro=J[S+'W0'],mir=v=>V3(v.x*x,v.y,v.z);
+  // a finger is a bowed line: wrist -> mid joint -> tip
+  const fin=WG.f.map(([a,b],i)=>{const c=new THREE.QuadraticBezierCurve3(wr.clone(),wr.clone().add(mir(a)).add(V3(0,.12,0)),wr.clone().add(mir(b)));return u=>c.getPoint(u)}),kT=u=>THREE.MathUtils.smoothstep(u,.3,.68);
+  const spine=u=>V3(J.Spine2.x+x*.2,THREE.MathUtils.lerp(ro.y,J.Hips.y-.1,u),ro.z-.06);
+  // arm and spars
+  const tube=(pt,r0,r1,seg,skin,col)=>{const N=5,ring=[];for(let i=0;i<=seg;i++){const u=i/seg,p=pt(u),d=pt(Math.min(1,u+.02)).sub(pt(Math.max(0,u-.02))).normalize(),a=V3(0,0,1).cross(d).normalize(),b=d.clone().cross(a),r=r0+(r1-r0)*u;ring.push([...Array(N).keys()].map(k=>{const t=k/N*Math.PI*2,sk=skin(u);return vert(p.clone().addScaledVector(a,Math.cos(t)*r).addScaledVector(b,Math.sin(t)*r),mul(col,.75+.5*hash(i,k,u*9)),sk[0],sk[1])}))}
+   for(let i=0;i<seg;i++)for(let k=0;k<N;k++){const a=ring[i][k],b=ring[i][(k+1)%N],c=ring[i+1][k],d=ring[i+1][(k+1)%N];X.idx.push(a,b,d,a,d,c)}};
+  const w0=bi(S+'W0'),w1=bi(S+'W1'),F=i=>bi(S+'F'+i),Tb=i=>bi(S+'T'+i),sp=bi('Spine2');
+  tube(u=>ro.clone().lerp(wr,u).add(V3(0,-.16*Math.sin(u*Math.PI),0)),.15,.1,6,()=>[[w0,0,0,0],[1,0,0,0]],COL.spar);
+  fin.forEach((f,i)=>tube(f,.085-.008*i,.014,9,u=>[[F(i),Tb(i),0,0],[1-kT(u),kT(u),0,0]],COL.spar));
+  {const c=new THREE.ConeGeometry(.085,.62,6);add(c,T(wr.x-x*.08,wr.y+.27,wr.z,0,0,x*.35),S+'W1',mott(COL.edge,.4));add(new THREE.IcosahedronGeometry(.14,0),T(wr.x,wr.y,wr.z),S+'W1',mott(COL.spar,.4))}
+  // cloth between the spars: scalloped and torn along the outer edge, with a few holes; drawn as two thin sheets so both sides light properly
+  const panel=(A,Bp,skA,skB,seed,NU=9,NV=6)=>{const len=v=>{const jag=hash(Math.round(v*NV*1),seed,x)*.2;return 1-.3*Math.sin(v*Math.PI)-(v>0&&v<1?jag:0)},grid=[[],[]],at=(u,v)=>{const l=len(v),p=A(u*l).lerp(Bp(u*l),v);p.z-=.16*Math.sin(v*Math.PI)*Math.sin(u*Math.PI*.8);return p};
+   const eps=.01;for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const u=.03+.97*i/NU,v=j/NV,p=at(u,v),a=skA(u*len(v)),b=skB(u*len(v)),I=[a[0],a[1],b[0],b[1]],w=[a[2]*(1-v),a[3]*(1-v),b[2]*v,b[3]*v],e=Math.pow(i/NU,3),c=mul(mix(COL.cloth,COL.clothE,e),.75+.5*hash(i,j,seed));
+     for(const q of [0,1]){const o2=p.clone();o2.z+=(q?-1:1)*eps;(grid[q][i]=grid[q][i]||[])[j]=vert(o2,q?mul(c,.8):c,I,w)}}
+   for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){if(i>NU*.45&&hash(i*3.1,j*1.7,seed+x*5)<.13+.3*(i===NU-1))continue;for(const q of [0,1]){const G=grid[q],a=G[i][j],b=G[i+1][j],c=G[i+1][j+1],d=G[i][j+1];(q?1:0)^(x>0?1:0)?X.idx.push(a,b,c,a,c,d):X.idx.push(a,c,b,a,d,c)}}
+   return{at,sk:(u,v)=>{const a=skA(u*len(v)),b=skB(u*len(v));return[[a[0],a[1],b[0],b[1]],[a[2]*(1-v),a[3]*(1-v),b[2]*v,b[3]*v]]}}};
+  const sF=i=>u=>[F(i),Tb(i),1-kT(u),kT(u)],PN=[panel(fin[0],fin[1],sF(0),sF(1),1),panel(fin[1],fin[2],sF(1),sF(2),2),panel(fin[2],fin[3],sF(2),sF(3),3)];
+  // the inner panel joins the last spar to the arm and the back
+  const inner=u=>u<.3?wr.clone().lerp(ro,u/.3):spine((u-.3)/.7),sI=u=>u<.3?[w0,sp,1,0]:[w0,sp,Math.max(0,1-(u-.3)/.25),Math.min(1,(u-.3)/.25)];PN.push(panel(fin[3],inner,sF(3),sI,4,9,5));
+  PN.slice(0,3).forEach((pn,i)=>{for(let k=0;k<2;k++){const pts=[];let v=.15+.55*hash(i,k,x+3);for(let j=0;j<=9;j++){const u=.42+.56*j/9;v=Math.max(.04,Math.min(.96,v+(hash(i*7+j,k,x)-.5)*.3));const p=pn.at(u,v),sk=pn.sk(u,v);pts.push([p,...sk])}bolts.push(pts)}})}
+ // ---- torn cape
+ {const NU=10,NV=9,wd=u=>.62+.5*u,grid=[[],[]],at=(u,v)=>{const a=(v-.5)*2;return V3(a*wd(u),capeY-u*(2.75+.55*hash(Math.round(v*NV),4)*(u>.8?1:0)),capeZ-.3*u-.12*Math.cos(a*Math.PI*2.5)*u+.16*a*a)};
+  for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){const u=i/NU,v=j/NV,p=at(u,v),c=v*2,c0=Math.min(1,Math.floor(c)),k=c-c0,t=THREE.MathUtils.smoothstep(u,.25,.65),I=[bi('C'+c0+'a'),bi('C'+c0+'b'),bi('C'+(c0+1)+'a'),bi('C'+(c0+1)+'b')],w=[(1-k)*(1-t),(1-k)*t,k*(1-t),k*t],cl=mul(mix(COL.cloth,COL.clothE,u*u*u),.75+.5*hash(i,j,8));
+   for(const q of [0,1]){const p2=p.clone();p2.z+=q?-.01:.01;(grid[q][i]=grid[q][i]||[])[j]=vert(p2,cl,I,w)}}
+  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){if(i>6&&hash(i*2.3,j*4.1,6)<.12+.35*(i===NU-1))continue;for(const q of [0,1]){const G=grid[q],a=G[i][j],b=G[i+1][j],c=G[i+1][j+1],d=G[i][j+1];q?X.idx.push(a,c,b,a,d,c):X.idx.push(a,b,c,a,c,d)}}}
+ // ---- lightning, its own stretch of the index: the game draws it unlit and flickers it
+ parts.bolt=[X.idx.length/3];
+ for(const pts of bolts)for(const zz of [.035,-.035]){let pv=null;pts.forEach(([p,I,w],j)=>{const r=.022*(1-.5*j/pts.length),d=(pts[Math.min(pts.length-1,j+1)][0]).clone().sub(pts[Math.max(0,j-1)][0]).normalize(),sd=V3(-d.y,d.x,0).multiplyScalar(r),a=vert(p.clone().add(sd).add(V3(0,0,zz)),COL.bolt,I,w),b=vert(p.clone().sub(sd).add(V3(0,0,zz)),COL.bolt,I,w);if(pv){const [c,e]=pv;X.idx.push(c,e,b,c,b,a,c,b,e,c,a,b)}pv=[a,b]})}
+ {// and down the blade
+  const b=bi('RightHand'),M=RHr.clone(),t=B.tip.clone().applyMatrix4(M),h0=J.RightHand.clone().lerp(J.RightHandMiddle1,.85),d=t.clone().sub(h0),nrm=d.clone().normalize(),sd=nrm.clone().cross(V3(0,0,1)).normalize(),fr=nrm.clone().cross(sd).normalize();for(const z of [.095,-.095]){let pv=null;for(let j=0;j<=12;j++){const u=.17+.74*j/12,p=h0.clone().addScaledVector(d,u).addScaledVector(sd,(hash(j,z>0?1:2)-.5)*.2).addScaledVector(fr,z),a=vert(p.clone().addScaledVector(sd,.022),COL.bolt,[b,0,0,0],[1,0,0,0]),c=vert(p.clone().addScaledVector(sd,-.022),COL.bolt,[b,0,0,0],[1,0,0,0]);if(pv)X.idx.push(pv[0],pv[1],c,pv[0],c,a,pv[0],c,pv[1],pv[0],a,c);pv=[a,c]}}}
+ parts.bolt.push(X.idx.length/3);
+ // eyes: two cold slits deep in the helm
+ const eyes=new THREE.Group();for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),new THREE.MeshBasicMaterial({color:0xbfe0ff}));e.position.set(sx*.08,0,0);e.scale.set(1.7,.42,.5);e.rotation.z=sx*.3;eyes.add(e)}
+ {let ez=-9;NP.forEach(p=>{if(Math.abs(p.x-J.Head.x)<.16&&Math.abs(p.y-J.Head.y-.3)<.06&&p.z>ez)ez=p.z});B.ez=ez;const w=V3(J.Head.x,J.Head.y+.33,ez-.02);m.add(eyes);m.updateMatrixWorld(true);eyes.position.copy(m.worldToLocal(w));eyes.scale.setScalar(1.2/m.getWorldScale(V3()).x);eyes.quaternion.copy(m.getWorldQuaternion(Q()).invert());m.updateMatrixWorld(true);bones[bi('Head')].attach(eyes)}
+ m.updateMatrixWorld(true);const RW=bones.map(b=>b.matrixWorld.clone()),RL=bones.map(b=>({p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()}));
+ // ---- clips
+ // the sword hand stays closed on the grip in every clip: finger angles taken from the attack
+ const grip={};{mixer.clipAction(own).play();mixer.setTime(own.duration*.1);bn.forEach((x,i)=>{if(/^RightHand./.test(x))grip[i]=bones[i].quaternion.clone()});mixer.stopAllAction();bones.forEach((b,i)=>{b.position.copy(RL[i].p);b.quaternion.copy(RL[i].q);b.scale.copy(RL[i].s)});m.updateMatrixWorld(true)}
+ const clips={},hips=bones[bi('Hips')],set=new Set(bones.map(b=>b.name)),RQ=RW.map(w=>{const q=Q();w.decompose(V3(),q,V3());return q}),Hr=V3().setFromMatrixPosition(RW[bi('Hips')]),par=hips.parent,pq=par.getWorldQuaternion(Q()),pinv=par.matrixWorld.clone().invert(),pix=bones.map(b=>bones.indexOf(b.parent));
+ const bake=(name,nf,Wf,Hy)=>{const Tm=[],val=bones.map(()=>[]),hp=[];for(let f=0;f<nf;f++){Tm.push(f/30);const wq=Wf(f);for(let i=0;i<nBody;i++){const p=pix[i]>=0?wq[pix[i]]:pq,q=grip[i]?grip[i].clone():p.clone().invert().multiply(wq[i]),v=val[i],l=v.length;if(l&&v[l-4]*q.x+v[l-3]*q.y+v[l-2]*q.z+v[l-1]*q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);v.push(q.x,q.y,q.z,q.w)}hp.push(...V3(0,Hy(f),0).applyMatrix4(pinv).toArray())}
+  const tr=[];for(let i=0;i<nBody;i++)tr.push(new THREE.QuaternionKeyframeTrack(bones[i].name+'.quaternion',Tm,val[i]));tr.push(new THREE.VectorKeyframeTrack(hips.name+'.position',Tm,hp));return clips[name]=new THREE.AnimationClip(name,(nf-1)/30,tr)};
+ const fixTracks=(a,names)=>{a.tracks.forEach(t=>{const [nm,pr]=t.name.split('.');if(!names.has(nm)&&names.has('mixamorig'+nm))t.name='mixamorig'+nm+'.'+pr});a.tracks=a.tracks.filter(t=>names.has(t.name.split('.')[0])&&!/scale$/.test(t.name));return a};
+ {const a=clips.attack=fixTracks(own,set);a.name='attack';const pi=par.matrixWorld.clone(),v=V3();a.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name))for(let i=0;i<t.values.length;i+=3){v.fromArray(t.values,i).applyMatrix4(pi);v.x=v.z=0;v.applyMatrix4(pinv).toArray(t.values,i)}})}
+ const key=x=>x.replace('mixamorig','');
+ for(const k in BORROW){const [cf,rf]=BORROW[k],so=await ld(rf),a0=(await ld(cf)).animations[0];let ss;so.traverse(c=>{if(c.isSkinnedMesh)ss=c});so.updateMatrixWorld(true);const sb=ss.skeleton.bones,ix=bn.map(x=>sb.findIndex(b=>key(b.name)===x)),SR=ss.skeleton.boneInverses.map(a=>{const q=Q(),p=V3();a.clone().invert().decompose(p,q,V3());return{q,p}});
+  const a=fixTracks(a0.clone(),new Set(sb.map(b=>b.name))),mx=new THREE.AnimationMixer(so);mx.clipAction(a).play();const nf=Math.round(a.duration*30)+1,hi=sb.findIndex(b=>/Hips$/.test(b.name)),he=sb.findIndex(b=>/Head$/.test(b.name)),fr=[];
+  // limbs rest at different angles on the two rigs: swing each onto the source's rest direction before applying its motion
+  const AL=bones.map((b,i)=>{const M=/^(Left|Right)(Arm|ForeArm|Hand|UpLeg|Leg)$/.exec(bn[i]);if(!M)return Q();const c=M[1]+{Arm:'ForeArm',ForeArm:'Hand',Hand:'HandMiddle1',UpLeg:'Leg',Leg:'Foot'}[M[2]],a1=bi(c),q0=ix[i],q2=ix[a1];if(a1<0||q0<0||q2<0)return null;return Q().setFromUnitVectors(V3().setFromMatrixPosition(RW[a1]).sub(V3().setFromMatrixPosition(RW[i])).normalize(),SR[q2].p.clone().sub(SR[q0].p).normalize())});
+  AL.forEach((q,i)=>{if(!q)AL[i]=AL[pix[i]]});const up=V3().subVectors(SR[he].p,SR[hi].p).normalize(),ry=Math.abs(up.y)>.6?'y':'z',h0=Math.abs(SR[hi].p[ry]);
+  for(let f=0;f<nf;f++){mx.setTime(Math.min(a.duration-1e-4,f/30));so.updateMatrixWorld(true);fr.push({q:sb.map(b=>b.getWorldQuaternion(Q())),y:sb[hi].getWorldPosition(V3()).y})}mx.stopAllAction();mx.uncacheRoot(so);
+  bake(k,nf,f=>{const w=[];for(let i=0;i<nBody;i++){const j=ix[i];w[i]=j<0?(pix[i]>=0?w[pix[i]].clone().multiply(RL[i].q):RQ[i].clone()):fr[f].q[j].clone().multiply(SR[j].q.clone().invert()).multiply(AL[i]).multiply(RQ[i])}return w},f=>Hr.y*fr[f].y/h0)}
+ // ---- poses made in code from the idle: hover (legs trailing) and swoop (flat out, sword arm back)
+ {const kids=i=>{const r=[i];for(let k=0;k<nBody;k++)if(k!==i){let q=pix[k];while(q>=0&&q!==i)q=pix[q];if(q===i)r.push(k)}return r},K={};['Hips','Spine','Neck','Head','LeftUpLeg','LeftLeg','RightUpLeg','RightLeg','LeftFoot','RightFoot','RightArm','LeftArm','RightForeArm'].forEach(x=>K[x]=kids(bi(x)));
+  const frames=[];{mixer.stopAllAction();mixer.clipAction(clips.idle).play();for(let f=0;f<=60;f++){mixer.setTime(Math.min(clips.idle.duration-1e-4,clips.idle.duration*.5*(1-Math.cos(f/60*Math.PI*2))));m.updateMatrixWorld(true);frames.push({w:bones.slice(0,nBody).map(b=>b.getWorldQuaternion(Q())),y:hips.getWorldPosition(V3()).y})}mixer.stopAllAction()}
+  const make=(name,A)=>bake(name,61,f=>{const w=frames[f].w.map(q=>q.clone()),ph=f/60*Math.PI*2,a=V3(),l=V3(1,0,0).applyQuaternion(w[bi('Hips')].clone().multiply(RQ[bi('Hips')].clone().invert())).setY(0).normalize();
+   for(const [b,ang,amp,off] of A){const q=Q().setFromAxisAngle(l,ang+(amp||0)*Math.sin(ph+(off||0)));K[b].forEach(i=>w[i].premultiply(q))}return w},f=>frames[f].y*1.02+.07*Math.sin(f/60*Math.PI*2));
+  make('hover',[['Hips',.3,.03],['LeftUpLeg',.12,.07,1],['RightUpLeg',.38,.07,2],['LeftLeg',.45,.08,1.5],['RightLeg',.6,.08,2.5],['LeftFoot',.6],['RightFoot',.6],['Head',-.28]]);
+  make('swoop',[['Hips',1.02,.03],['LeftUpLeg',.2,.05,1],['RightUpLeg',.4,.05,2],['LeftLeg',.25,.05],['RightLeg',.3,.05],['LeftFoot',.6],['RightFoot',.6],['Head',-.8]])}
+ const yawOf=()=>{m.updateMatrixWorld(true);const a=bones[bi('LeftUpLeg')].getWorldPosition(V3()).sub(bones[bi('RightUpLeg')].getWorldPosition(V3()));return Math.atan2(-a.z,a.x)};
+ const reset=()=>{mixer.stopAllAction();bones.forEach((b,j)=>{b.position.copy(RL[j].p);b.quaternion.copy(RL[j].q);b.scale.copy(RL[j].s)})};
+ for(const k in clips){reset();mixer.clipAction(clips[k]).play();mixer.setTime(0);clips[k].userData={yaw:-yawOf()+(AIM[k]||0)}}reset();
+ // ---- wing and cape motion. o: t seconds, open 0 folded..1 spread, flap amount, rate, up (extra lift), wind (cape lift), tear 1 = left wing gone
+ const E=new THREE.Euler(),QE=Q(),bq=(nm,x,y,z)=>{const i=bi(nm);bones[i].quaternion.copy(RL[i].q).multiply(QE.setFromEuler(E.set(x,y,z)))};
+ const poseWings=B.poseWings=(o={})=>{const t=o.t||0,op=o.open==null?1:o.open,fl=o.flap==null?.3:o.flap,rt=o.rate||4,up=o.up||0,wd=o.wind==null?.3:o.wind,c=1-op;
+  for(const [S,x] of [['L',1],['R',-1]]){const a=Math.sin(t*rt)*fl,b=Math.sin(t*rt-.8)*fl;bq(S+'W0',0,x*(.12+.75*c+a*.25),x*(a*.8+up-.25*c));bq(S+'W1',0,x*(.1+.35*c+b*.3),x*(b*.35-.55*c));
+   for(let i=0;i<4;i++){const d=Math.sin(t*rt-1.2-i*.15)*fl;bq(S+'F'+i,0,x*d*.18,x*(-(3-i)*.36*c));bq(S+'T'+i,0,x*(d*.45+.12),x*(d*.1-.12*c))}
+   if(o.tear&&x>0)for(let i=0;i<4;i++)bones[bi('LF'+i)].scale.setScalar(.001);}
+  for(let i=0;i<3;i++){const s1=Math.sin(t*3.1+i*.9);bq('C'+i+'a',wd*.75+.05*s1,0,(i-1)*.06*wd);bq('C'+i+'b',wd*.5+.1*Math.sin(t*3.1+i*.9-1),0,(i-1)*.1*wd+.04*s1)}};
+ // ---- preview, drawn from the exported data
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(X.pos,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(X.col,3));pg.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(X.si,4));pg.setAttribute('skinWeight',new THREE.Float32BufferAttribute(X.sw.map(w=>w/255),4));pg.setIndex(X.idx);pg.computeVertexNormals();
+ pg.addGroup(0,parts.bolt[0]*3,0);pg.addGroup(parts.bolt[0]*3,(parts.bolt[1]-parts.bolt[0])*3,1);
+ const pm=new THREE.SkinnedMesh(pg,[new THREE.MeshLambertMaterial({vertexColors:true}),new THREE.MeshBasicMaterial({color:0x9fd0ff})]);pm.bind(new THREE.Skeleton(bones,RW.map(w=>w.clone().invert())),new THREE.Matrix4());pm.frustumCulled=false;sk.visible=false;
+ const S=new THREE.Scene();S.background=new THREE.Color(0x4a4f5e);S.add(m,pm);S.add(new THREE.HemisphereLight(0xc8d0e4,0x24222c,1.5));const kl=new THREE.DirectionalLight(0xf0f0ff,1.9);kl.position.set(-4,7,6);S.add(kl);
+ const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.appendChild(R.domElement);R.setScissorTest(true);
+ // B.strip([[clip|null, fraction, angle, wing options], ...], cell width, cell height, camera pitch, distance)
+ B.strip=(L,w=300,h=360,pitch=.12,D=19)=>{R.setSize(w*L.length,h);L.forEach(([k,f,a,wo],i)=>{reset();if(k){mixer.clipAction(clips[k]).play();mixer.setTime(clips[k].duration*f);a-=clips[k].userData.yaw}poseWings(wo);m.updateMatrixWorld(true);R.setViewport(i*w,0,w,h);R.setScissor(i*w,0,w,h);const c=new THREE.PerspectiveCamera(30,w/h,.1,100);c.position.set(Math.sin(a)*Math.cos(pitch)*D,2.9+Math.sin(pitch)*D,Math.cos(a)*Math.cos(pitch)*D);c.lookAt(0,2.9,0);R.render(S,c)})};
+ // sword-tip path through a clip: [fraction, x, y, z] facing forward
+ B.trace=(k,nn=24)=>{const r=[];for(let i=0;i<=nn;i++){reset();mixer.clipAction(clips[k]).play();mixer.setTime(clips[k].duration*Math.min(.999,i/nn));m.updateMatrixWorld(true);const p=B.tip.clone().applyMatrix4(rh.matrixWorld).applyAxisAngle(V3(0,1,0),clips[k].userData.yaw);r.push([+(i/nn).toFixed(3),...p.toArray().map(v=>+v.toFixed(1))].join(' '))}reset();return r};
+ Object.assign(B,{parts,X,RW,RL,bones,bn,eyes,clips,mixer,hips,J,reset,info:{nv:X.pos.length/3,tris:X.idx.length/3,bones:bones.length,parts,ax:ax.normalize().toArray().map(v=>+v.toFixed(2)),ez:+B.ez.toFixed(2),head:J.Head.toArray().map(v=>+v.toFixed(2)),sp2:J.Spine2.toArray().map(v=>+v.toFixed(2)),clips:Object.keys(clips)}});
+ B.strip([[null,0,0],[null,0,2.6]]);o.textContent='ready '+JSON.stringify(B.info);
+})().catch(e=>{o.textContent='ERR '+e+' '+(e.stack||'');console.error(e)});
+</script></body></html>
