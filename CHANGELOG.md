@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.30, a plain Developer mode button
+Alonzo: "just add a button that says developer mode, the taps are glitchy". Tag `pre-dev-button`.
+- The seven taps are gone. "Developer mode: off/on" is the first button in Settings, with "Open the fight map" beside it while on. Everyone with the game can see it until `DEV.ok=false`.
+- Tested at 390x844 and 844x390, no errors. Not seen on a phone.
+
 ## 2026-12-27: v1.29, developer mode hidden
 Alonzo: "Hide it behind a secret tap". Tag `pre-dev-hide`.
 - The Developer section no longer shows in Settings. Tap the word Settings at the top 7 times quickly to reveal it; it stays on that device (`ih129-devsee`). 7 more taps hide it and turn developer mode off.
