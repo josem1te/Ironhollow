@@ -7,6 +7,17 @@ The owner is Alonzo. He designs and playtests on his phone; you build. Treat you
 
 Read `docs/FIRST-TASKS.md` first: eleven fixes from Alonzo's phone playtest and a review pass, in order. Then `docs/ROADMAP.md`.
 
+## Design pillars (Alonzo, 2026-12-27)
+Check every pass against these keywords. If a change fights a keyword, flag it before building. If it serves three or more, it's probably right.
+
+- **THE LOOK:** voxel-layered, pixel-baked, blackened iron, one accent color per character, silhouette-first, phone-readable, scanlines across the body, strong outline, painted hub, dimensional bosses.
+- **THE FEEL:** weighty, parry-driven, telegraphed, punishing-but-fair, hit-stop, every hit lands, death teaches and never wastes time.
+- **THE WORLD:** cathedral, eclipse, bell, ash, oath, redemption, fallen brothers, counterfeit glory, sacred dread, the king who would not fall.
+- **THE STRUCTURE:** descent, gatekeeper -> fog gate -> boss, hub that fills with redeemed souls, inheritance (armor OR weapon), one pass at a time, approval before rollout, Cast lineup approval first.
+- **THE TONE:** cryptic, mournful, environmental storytelling, dying lines, ~70% of the truth shown, names carry lore.
+- **ANTI-KEYWORDS (never):** generic knight, red-on-red (telegraphs own saturated red, nothing else), smooth-and-clean, UI pills over the world, scope creep (no stamina/open world/crafting/multiplayer), stacked passes, inventing systems instead of reporting them.
+- **THE GOAL:** unrecognizable in a couple months, by transformation in one direction, not accumulation in five. Every pass makes the game more itself: darker, weightier, more readable, more redeemed.
+
 ## Product
 Mobile Souls-style boss rush, aiming to ship. "Throwback but new": 16-bit-style dark pixel art, HD-2D (2D sprites in a lit isometric three.js arena).
 The signature hook we're building toward (see docs/ROADMAP.md):

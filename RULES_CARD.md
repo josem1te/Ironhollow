@@ -16,6 +16,7 @@ Must-not-miss rules. Alonzo's standing decisions are quoted in his words, with t
 - Be a co-developer: "if I miss something or you have an idea you'd like to add let's do it" (2026-12-17). Aim high, iterate: "perfection isn't the goal just yet, but I do want us to work at this with the highest level of development in mind" (2026-12-17).
 
 ## Game direction
+- Design pillars: check every pass against the keywords in CLAUDE.md, "Design pillars". A change that fights one gets flagged before building. (Alonzo, 2026-12-27)
 - Hub: "the table needs to be a table as well as I the chairs need to feel like chairs rather then just being an image" (2026-12-17).
 - Hub feel: "I'm ok with it looking a bit more arcade like to bring life to the room ... it needs to breathe and I don't want to just run onto tables or have a weird cut off" (2026-12-17).
 - Rooms: "the shrine and the cast line up needs to be designed in the same type of architecture that the hall is in, I love the idea of it being like a mini church. Forge needs more life as well." (2026-12-17)

@@ -2,6 +2,10 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: design pillars added to CLAUDE.md
+- Alonzo: "Check every pass against these keywords. If a change fights a keyword, flag it before building." Added word for word, with a pointer in RULES_CARD.
+- Flagged, nothing changed: stamina already exists; the four live 3D bosses are smooth, have no scanlines and skipped the Cast lineup.
+
 ## 2026-12-27: v1.31 the Kite Knight's fight (Alonzo: "Build the fight")
 - Chapter 6's side path is open: the Kite Knight, live 3D (`game/kite3d.json`), in the Stormcrown Ruins. Winning gives the fragment "A storm-rider's tether", so six of seven can now be found.
 - Moves: Falling blade (shadow follows, sword sticks), Passing cut (parryable), Storm cuts (two, parryable), Wing beat (gust, no damage; roll or stand behind a wall), Kite Line (3 s; a wall across it stuns them, running in close slackens it, or roll the bolt).
