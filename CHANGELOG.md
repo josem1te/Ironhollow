@@ -2,6 +2,10 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.41 the Gravedigger's voxel look in his fights
+- Alonzo: "Approve the Gravedigger". Every Gravedigger fight now uses it (`KVOX.gLive=true`). Look only: moves, damage and timing are unchanged. All four live 3D bosses now share the voxel look with scanlines.
+- Tested through a real fight at 844x390 and 390x844: opening, coffin break, death. The cubes are built before the fight. No errors. Not seen on a phone. To go back: `KVOX.gLive=false`.
+
 ## 2026-12-27: v1.40 the Gravedigger's voxel look (Cast lineup only, awaiting approval)
 - The Gravedigger is in the Cast lineup for the first time (after the Oath): seven poses, Turn, a Look button, and Phase 2 for the broken coffin. About 7,300 cubes. His real and practice fights stay smooth until approval (`KVOX.gLive=true`).
 - Tuned under the Vale's teal light: darker and with more contrast, so he isn't bleached. The spade stays solid; the coffin has its own cubes, so it still breaks away.
