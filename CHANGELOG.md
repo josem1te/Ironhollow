@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.43 the Warden's small file in real fights; the Oath's small file (test)
+- Alonzo compared the Warden's two files on his phone: "Warden looks the same". His real fights now load the small one (401 KB to 217 KB). To go back: `pl:false` on `W3L`.
+- The Oath's file is packed the same way (353 KB to 198 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. The finale still loads the original.
+- Measured on the Oath: identical colours; no sampled point in any of the 6 clips moves more than 0.003 units on a 5-unit-tall boss; 6,214 cubes instead of 6,212 (rounding at cube edges).
+- Tested: the Warden's real fight and the Oath's lineup at 844x390 and 390x844; the finale at 844x390; missing small files (falls back to the original). No errors. The Oath's small file has not been seen on a phone.
+
 ## 2026-12-27: v1.42 the Kite Knight's small file in real fights; the Warden's small file (test)
 - Alonzo compared the Kite Knight's two files on his phone: "Files look the same". Real fights now load the small one (426 KB to 222 KB). The original stays as the fallback. To go back: `pl:false` on `K3L`.
 - The Warden's file is packed the same way (401 KB to 217 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. His real fights still load the original (`pl:true` on `W3L` switches them).
