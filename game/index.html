@@ -3703,7 +3703,7 @@ const OATH3D=true,O3L={file:'oath3d.json',pf:'oath3d_rp.bin',pl:true,vx:{form:.8
 const o3lOn=()=>OATH3D&&O3L.on;function o3lReady(){if(!o3lOn())return true;kpSync(O3L);w3lLoad(O3L);if(O3L.ready&&O3L.g&&!O3L.smooth)o3lVox();return O3L.ready}
 function w3lReady(){if(!W3L.on||!W3D.on||!W3D_MODEL)return true;kpSync(W3L);w3lLoad();if(W3L.ready&&W3L.g&&!W3L.smooth)w3lVox();return W3L.ready}// v1.26 the Gravedigger as a live 3D model (Alonzo's Meshy model, art/pipeline/gravedigger3d_bake.html -> game/gravedigger3d.json). Drawn over the hidden
 // Toll Collector sprite, which only carries his place for the camera. v1.27: Alonzo's own clips (idle, combo, thrust, cast, dead, walk).
-const GRAVE3D=true,G3L={file:'gravedigger3d_v2.json',pf:'gravedigger3d_rp.bin',pl:false,vx:{form:.8,con:1.35,gain:.76,out:.012,lift:20,blade:.3},on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
+const GRAVE3D=true,G3L={file:'gravedigger3d_v2.json',pf:'gravedigger3d_rp.bin',pl:true,vx:{form:.8,con:1.35,gain:.76,out:.012,lift:20,blade:.3},on:true,sc:1.12,lit:1.75,blend:.16,out:.024,eye:0xa8ffa0,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
 const g3lOn=()=>GRAVE3D&&G3L.on;function g3lReady(){if(!g3lOn())return true;kpSync(G3L);w3lLoad(G3L);if(G3L.ready&&G3L.g&&!G3L.smooth)g3lVox();return G3L.ready}
 // {c clip, s start, ap apex, im impact, e end, D swing seconds}; lin = the swing plays at the clip's own speed (his leap); stick = he holds the impact (spade in
 // the ground) until that much recovery is left, then pulls it out from out. gsweep1 is the first of the two cuts once the coffin is gone; gsweep carries on from it.

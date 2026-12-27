@@ -8,7 +8,6 @@ Last updated: 2026-12-27 (Exit)
 - Check the Oath on the phone in the finale: the voxel look (v1.39). (added 2026-12-27)
 - Check the Warden on the phone in a real fight: the voxel look (v1.37), above all whether the face reads. (added 2026-12-27)
 - Check the Kite Knight on the phone in a real fight: the voxel look (v1.35) and the new greatsword (v1.33). (added 2026-12-27)
-- **Compare the Gravedigger's small and original files** (v1.44): Cast lineup, Bosses, Boss › to the Gravedigger, the File button, with Phase 2 on and off. Same look means his real fights get the small one and the rollout is finished. (asked 2026-12-27)
 - Send §41, §43 and the §40c/§40d/§41a/§42b briefs if they exist; they aren't in the repo. (added 2026-12-27)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
@@ -23,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.44** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.45** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all four live 3D bosses (2026-12-27) and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27). A new session may need a fresh login approval.
@@ -35,7 +34,7 @@ Last updated: 2026-12-27 (Exit)
 - **On phones:** the GitHub Pages site can be installed to the home screen and played offline after a first visit. Save codes move a save between devices.
 
 ## Next steps (Claude's recommendation; Alonzo to confirm)
-1. Small boss files, one at a time: the Kite Knight's, the Warden's and the Oath's are live (approved 2026-12-27), the Gravedigger's awaits Alonzo's comparison. (added 2026-12-27)
+1. Small boss files: done for all four 3D bosses (approved 2026-12-27). (added 2026-12-27)
 2. Blender proof on the Warden (approved by Alonzo 2026-12-27; `docs/3D-PIPELINE-AUDIT.md`, Proof 1): Cast lineup only, no MCP server. Run it only after the small-file rollout is settled, and measure it against the small Warden file (217 KB): pass is 174 KB or less. (added 2026-12-27)
 3. The Slag Hound: concept, Cast lineup approval, then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
 4. The original Demon King design, before release. (added 2026-12-27)

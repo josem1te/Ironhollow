@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.45 the Gravedigger's small file in real fights; the small-file rollout is finished
+- Alonzo compared the Gravedigger's two files on his phone: "Gravedigger looks the same". His real fights now load the small one (297 KB to 145 KB). To go back: `pl:false` on `G3L`.
+- All four live 3D bosses now use small files: about 1.48 MB down to 0.78 MB in total. The originals stay as the fallback.
+- Tested: his real fight past the coffin break at 844x390 and 390x844, and with the small file missing. No errors.
+
 ## 2026-12-27: v1.44 the Oath's small file in the finale; the Gravedigger's small file (test)
 - Alonzo compared the Oath's two files on his phone: "Oath looks the same". The finale now loads the small one (353 KB to 198 KB). To go back: `pl:false` on `O3L`.
 - The Gravedigger's file is packed the same way (297 KB to 145 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. His real fights still load the original.
