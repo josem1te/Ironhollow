@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.29, developer mode hidden
+Alonzo: "Hide it behind a secret tap". Tag `pre-dev-hide`.
+- The Developer section no longer shows in Settings. Tap the word Settings at the top 7 times quickly to reveal it; it stays on that device (`ih129-devsee`). 7 more taps hide it and turn developer mode off.
+- Anyone who had already switched it on in v1.28 is back to the normal climb until they do the taps.
+- A save code carries the reveal with it, like every other setting.
+- Tested at 390x844 and 844x390, no errors. Not seen on a phone.
+
 ## 2026-12-27: v1.28, developer mode
 Alonzo: fighting through everyone to test is exhausting; the climb stays for the release, but for now a developer mode. Tag `pre-dev-mode`.
 - Settings, Developer: "Developer mode" (off by default, `ih128-dev`) opens every built fight on the Descent map, the finale included. "Open the fight map" jumps straight there.

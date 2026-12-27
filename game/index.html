@@ -486,7 +486,8 @@ const sqSeen=()=>{const s=descS().squire;return!!(s.squire||s.seen)};
 const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSES.every(b=>descS().boss[b.id]);
 // v1.28 developer mode (Alonzo, for testing): every fight on the Descent map can be picked. A fight the save hasn't reached runs as a practice (trial) fight, so progress
 // never changes. The released game keeps the climb: set DEV.ok=false before release and the setting disappears.
-const DEV={ok:true,on:false};try{DEV.on=DEV.ok&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
+// v1.29: the setting itself is hidden until the word Settings is tapped 7 times quickly (DEV.see, ih129-devsee); 7 more taps hide it and turn it off.
+const DEV={ok:true,see:false,on:false,taps:7};try{DEV.see=DEV.ok&&localStorage.getItem('ih129-devsee')==='1';DEV.on=DEV.see&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
 function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
@@ -4390,8 +4391,10 @@ function lingerFire(x,z,r,life){const g=new THREE.Group();for(let k=0;k<7;k++){c
 // Ashka an ember splash), with BH.hero colours and a sound each (bhStorm, bhFrost, bhEmber).
 const BH={on:true,all:true,o:null,hero:{wren:0x86ffc6,isolde:0xa6e6ff,ashka:0xffb45a},t:0,d:0,dk:0,a:0,h:0,ar:2.6,hr:1.1,x:0,z:0,r:5,dip:.5,cap:9,v:new THREE.Vector3(),c:new THREE.Color(),col:{eclipse:0xa070ff,cleaver:0xffa850,needle:0xd8e8ff},inf:{frost:0x9ae6ff,storm:0xb8a8ff,fire:0xffa850}};
 try{if(localStorage.getItem('ih124-bh')==='0')BH.on=false}catch(e){}
-{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on};lab();
+{const lab=()=>{$('devSec').hidden=!DEV.see;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on};lab();
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
+ if(DEV.ok){const h=$('sheet').querySelector('h2');let n=0,t0=0;h.style.touchAction='manipulation';h.style.userSelect=h.style.webkitUserSelect='none';h.addEventListener('click',()=>{const t=Date.now();n=t-t0<700?n+1:1;t0=t;if(n<DEV.taps)return;n=0;DEV.see=!DEV.see;if(!DEV.see)DEV.on=false;
+  try{localStorage.setItem('ih129-devsee',DEV.see?'1':'0');localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc();if(DEV.see)$('devSec').scrollIntoView({block:'center'});else toast('Developer settings hidden',1800)})}
  $('devgo').addEventListener('click',()=>{if(UI!=='hub')return;$('sheet').hidden=true;if(hubPanel)closeHubPanel();useStation('gate')})}
 {const lab=()=>$('bhbtn').textContent='Big hits: '+(BH.on?'lit':'plain');lab();
  $('bhbtn').addEventListener('click',()=>{BH.on=!BH.on;try{localStorage.setItem('ih124-bh',BH.on?'1':'0')}catch(e){}lab()})}
