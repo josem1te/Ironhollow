@@ -3765,10 +3765,10 @@ function k3Wings(o,t,ph,tear){const Z=K3L,bq=(nm,x,y,z)=>{const e=Z.wb[nm];e.b.q
  for(const [S,x] of [['L',1],['R',-1]]){const a=Math.sin(ph)*fl,b=Math.sin(ph-.8)*fl;bq(S+'W0',0,x*(.12+.75*c+a*.25),x*(a*.8+o.up-.25*c));bq(S+'W1',0,x*(.1+.35*c+b*.3),x*(b*.35-.55*c));
   for(let i=0;i<4;i++){const d=Math.sin(ph-1.2-i*.15)*fl;bq(S+'F'+i,0,x*d*.18,x*(-(3-i)*.36*c));bq(S+'T'+i,0,x*(d*.45+.12),x*(d*.1-.12*c));if(x>0)Z.wb['LF'+i].b.scale.setScalar(tear?.001:1)}}
  for(let i=0;i<3;i++){const s1=Math.sin(t*3.1+i*.9);bq('C'+i+'a',wd*.75+.05*s1,0,(i-1)*.06*wd);bq('C'+i+'b',wd*.5+.1*Math.sin(t*3.1+i*.9-1),0,(i-1)*.1*wd+.04*s1)}}
-// v1.32 KVOX (test, awaiting Alonzo's approval in the Cast lineup): the Kite Knight rebuilt from small cubes plus the painted bosses' scanlines
+// v1.32 KVOX (approved by Alonzo 2026-12-27: "Voxel with scanlines"; v1.35 uses it in real fights): the Kite Knight rebuilt from small cubes plus the painted bosses' scanlines
 // (design pillars: voxel-layered, scanlines across the body). kVox turns the loaded mesh into cubes on the same bones, so every clip still plays.
-// Only the lineup and practice fights use it; real fights stay smooth until it is approved (then set KVOX.all=true). The lineup's Look button switches it.
-const KVOX={ok:true,all:false,on:true,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih132-kvox')!=='0'}catch(e){}
+// Every fight uses it (KVOX.all=false: only the lineup and practice fights). The lineup's Look button still switches to smooth.
+const KVOX={ok:true,all:true,on:true,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0'}catch(e){}
 const kvWant=()=>KVOX.ok&&KVOX.on&&(UI==='cast'||KVOX.all||!!(G&&G.trial)||!!(FOE&&FOE.test));
 // pull = how far (world units) the lightning and the eyes are lifted toward the camera, so the cubes never bury them
 function kvScan(m,pull){m.onBeforeCompile=sh=>{if(pull)sh.vertexShader='uniform float kvOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif(kvOn>.5){vec4 kq=projectionMatrix*vec4(mvPosition.xyz*(1.-'+pull.toFixed(2)+'/length(mvPosition.xyz)),1.);gl_Position.z=kq.z/kq.w*gl_Position.w;}');Object.assign(sh.uniforms,KVOX.U,{sfOn:SFXU.sfOn,sfLine:SFXU.sfLine,sfDk:SFXU.sfDk,sfLift:SFXU.sfLift});
@@ -3804,7 +3804,7 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,s=KVOX.size,cut=H.parts.bolt[0]*3;
  Z.vox[0].castShadow=true;Z.voxI={cubes:nb,verts:bg.attributes.position.count,ms:Math.round(performance.now()-t0)}}
 // the Kite Knight in the Cast lineup: his moves in turn, or walking round all eight directions with the Turn button
 const CASTK=[['Standing','idle',0,1,2.8,[.5,.08,2.2,.1,.15]],['Hovering','hover',0,2,3.4,[.92,.34,5.5]],['Passing cut','swoop',0,2,2.6,[1,.1,9,.08,1]],['Falling blade','attack',.05,.5,2.6,[.55,.1,4,.3]],['Storm cut','thrust',.1,.61,2.6,[.5,.08,4,.15]],['Walking, wing torn','walk',0,1,3.6,[.28,.06,2.2,0,.15],1],['Death','dead',.05,.98,2.6,[.35,.04,2,-.15,.1]]];
-$('castVox').addEventListener('click',()=>{KVOX.on=!KVOX.on;try{localStorage.setItem('ih132-kvox',KVOX.on?'1':'0')}catch(e){}});
+$('castVox').addEventListener('click',()=>{KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
 $('castPak').addEventListener('click',()=>{KPAK.on=!KPAK.on;try{localStorage.setItem('ih134-kpak',KPAK.on?'1':'0')}catch(e){}});
 function castKite(dt,tt){const cv=$('castVox');cv.hidden=!KVOX.ok;cv.textContent='Look: '+(KVOX.on?'voxel':'smooth');const V=getBSpr(0,false,'toll'),Z=K3L;{const p=$('castPak');p.hidden=!KPAK.ok;p.textContent='File: '+(KPAK.on?'small':'original')}kpSync(Z);w3lLoad(Z);castBT+=dt;const T=CASTK[castTurn?0:castBI%CASTK.length],[nm,c,a,e,hold,w,torn]=T;if(!castTurn&&castBT>hold){castBT=0;castBI++}
  const ok=Z.ready&&!!Z.g;V.sp.visible=ok;V.sp.position.set(0,0,.6);V.mat.opacity=1;V.flip=false;

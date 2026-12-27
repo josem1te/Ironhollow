@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.35 the Kite Knight's voxel look in real fights
+- Alonzo chose the look: "Voxel with scanlines". Every Kite Knight fight now uses it (`KVOX.all=true`). Look only: moves, damage and timing are unchanged.
+- The lineup's Look button still switches to smooth. Its saved choice starts again on voxel (`ih135-kvox`), so trying smooth during the test doesn't carry into real fights.
+- The Warden, the Oath and the Gravedigger are unchanged. They get the same look in the Cast lineup, one at a time, for approval.
+- Tested with real fights at 844x390 and 390x844, no game errors. Not seen on a phone. To go back: `KVOX.all=false`.
+- Start Up the same day: `main` was already on GitHub at v1.34 and matched the artifact. Meshy works in the cloud session through its plugin; balance 3,379 credits, nothing spent.
+
 ## 2026-12-27: §42 toolbox audit, and v1.34 the Kite Knight's smaller file (test)
 - Audit (`docs/TOOLBOX-AUDIT.md`): none of ten outside tools is worth adding now. Alonzo then approved one proof: "Run the test" (shrink the Kite Knight's file).
 - Result: 426 KB before, 222 KB with our own repack, 215 KB with meshoptimizer 1.3.0 plus an 8 KB decoder. The tool didn't earn its place and was not added.
