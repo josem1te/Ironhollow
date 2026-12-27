@@ -3,7 +3,9 @@
 Chapter 2's side boss (Molten Deep), the last one missing. Beating it gives the seventh memory fragment and makes the Last Bell ending reachable.
 
 ## Status (2026-12-27)
-**Proposal, awaiting Alonzo's approval.** Nothing is built and no Meshy credits are spent. The concept already exists: `art/reference/gatekeepers/slag-hound-alpha-concept.webp`.
+**Approved by Alonzo, with a limit of 60 Meshy credits.** Spent so far: 9.
+- Step 1, the clean picture: done, `art/reference/slag-hound-meshy-input.webp` (nano-banana-pro, 9 credits). Awaiting Alonzo's yes before the model.
+- Meshy task for the picture: `01a2b9dc-f582-772a-a1c1-3ed105a6e8cb`.
 
 ## What it is (lore bible)
 "The Slag Hound Alpha runs the deep." Its fragment is written: **A miner's tally**, "Scratched in slag: forty days without sun. On the forty-first the forge spoke, and asked what we would give for warmth." No pronoun is set, so the text says "it".
@@ -43,16 +45,18 @@ Balance: 3,379 credits when last checked.
 
 | Step | Credits | How sure |
 |---|---|---|
-| New picture | unknown | Meshy's tool gives no price for it; the real cost is checked first |
-| Textured model | 30 | Meshy's own estimate for this painting (free dry run, 2026-12-27) |
-| Rig check and four-legged rig | about 6 | read through search only, not confirmed |
-| Walk and run | 0 | said to come with the rig; not confirmed |
-| Extra clips | about 3 each | same |
+| New picture | 9 | paid |
+| Textured model | 30 | Meshy's own estimate (free dry run) |
+| Rig check, then the four-legged rig | 1 + 5 | Meshy's docs, read through search |
+| Walk and run | 0 | come with the rig (docs, through search) |
+| Extra clips | about 3 each | not confirmed |
 
-**Proposed limit: 60 credits in all**, asking again before going past it. Each step is shown before the next one is paid for.
+That is 45 in all, leaving 15 for a redo or extra clips.
+
+**Limit: 60 credits in all**, asking again before going past it. Each step is shown before the next one is paid for.
 
 ## The main risk: four legs
-Every other 3D boss uses a two-legged rig. Meshy's docs are said to list a four-legged one, but its installed tool still says "textured humanoid" for rigging. If it fails, Claude builds the skeleton in code, as with the Kite Knight's wings. That costs no credits but takes more passes, and the run would need the most checking on the phone.
+Every other 3D boss uses a two-legged rig. Meshy's docs (through search) say its rigging API takes `animation_type: quadruped`; the installed tool has no switch for it, so it is sent as raw JSON (`--data`). It needs a GLB of at most 380,000 triangles, standing on four clearly separate legs, no base, face toward +Z. The 1-credit check runs first. If the rig fails, Claude builds the skeleton in code, as with the Kite Knight's wings: no credits, more passes.
 
 The pounce and bite will probably be posed in code either way, so that they land exactly when the damage does.
 
