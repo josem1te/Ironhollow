@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.39 the Oath's voxel look in the finale
+- Alonzo: "Approve the Oath". The finale now uses it (`KVOX.oLive=true`). Look only: moves, damage and timing are unchanged. The lineup's Look button still switches to smooth.
+- Checked under the finale's own light: no retuning needed. The cubes are built before the fight, not during it.
+- Tested through the whole fight at 844x390 and 390x844: opening, phase 2, falling floor, death. No errors. Not seen on a phone. To go back: `KVOX.oLive=false`.
+
 ## 2026-12-27: Blender proof approved (not started)
 - Alonzo: "Approve Blender proof". Proof 1 of the §44 audit runs after the Oath's and Gravedigger's looks and the Kite Knight file comparison are settled. Nothing is installed yet. Proof 2 (UniRig) is not approved.
 

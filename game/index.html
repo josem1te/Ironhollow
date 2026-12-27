@@ -3769,7 +3769,7 @@ function k3Wings(o,t,ph,tear){const Z=K3L,bq=(nm,x,y,z)=>{const e=Z.wb[nm];e.b.q
 // (design pillars: voxel-layered, scanlines across the body). kVox turns the loaded mesh into cubes on the same bones, so every clip still plays.
 // Every Kite Knight fight uses it (KVOX.all=false: only the lineup and practice fights). The lineup's Look button still switches to smooth.
 // v1.36: the Warden too (approved by Alonzo 2026-12-27; v1.37 uses it in his fights, KVOX.wLive=false: Cast lineup only). He has his own Look choice.
-const KVOX={ok:true,all:true,on:true,wOk:true,wOn:true,wLive:true,oOk:true,oOn:true,oLive:false,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0';KVOX.wOn=localStorage.getItem('ih136-kvoxw')!=='0';KVOX.oOn=localStorage.getItem('ih138-kvoxo')!=='0'}catch(e){}
+const KVOX={ok:true,all:true,on:true,wOk:true,wOn:true,wLive:true,oOk:true,oOn:true,oLive:true,size:.088,jit:.05,form:.8,con:1.5,U:{kvOn:{value:0}}};try{KVOX.on=localStorage.getItem('ih135-kvox')!=='0';KVOX.wOn=localStorage.getItem('ih136-kvoxw')!=='0';KVOX.oOn=localStorage.getItem('ih138-kvoxo')!=='0'}catch(e){}
 const kvWant=()=>KVOX.ok&&KVOX.on&&(UI==='cast'||KVOX.all||!!(G&&G.trial)||!!(FOE&&FOE.test));
 const kvWantW=()=>KVOX.ok&&KVOX.wOk&&KVOX.wOn&&(UI==='cast'||KVOX.wLive);
 // built once, as soon as the model has loaded (w3lReady), never mid-fight; skipped while the look is off. The eclipse core is lifted out of the cubes; core and bell stay clean shapes
@@ -3777,7 +3777,7 @@ function voxFor(Z,want,fail){const g=Z.g;if(!Z.smooth){if(!want)return;Z.smooth=
   try{kVox(Z)}catch(e){console.warn('kVox',Z.file,e);fail();Z.vox=null}}
  if(Z.vox){KVOX.U.kvOn.value=want?1:0;for(const m of Z.smooth)m.visible=!want;for(const m of Z.vox)m.visible=want}}
 const w3lVox=()=>voxFor(W3L,kvWantW(),()=>{KVOX.wOk=false});
-// v1.38 (awaiting approval): the Oath Unbroken, in the Cast lineup only; KVOX.oLive=true puts it in the finale once approved
+// v1.38, live in the finale since v1.39 (approved): the Oath Unbroken; KVOX.oLive=false limits the cubes to the Cast lineup
 const kvWantO=()=>KVOX.ok&&KVOX.oOk&&KVOX.oOn&&(UI==='cast'||KVOX.oLive),o3lVox=()=>voxFor(O3L,kvWantO(),()=>{KVOX.oOk=false});
 // pull = how far (world units) the lightning and the eyes are lifted toward the camera, so the cubes never bury them
 function kvScan(m,pull){m.onBeforeCompile=sh=>{if(pull)sh.vertexShader='uniform float kvOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif(kvOn>.5){vec4 kq=projectionMatrix*vec4(mvPosition.xyz*(1.-'+pull.toFixed(2)+'/length(mvPosition.xyz)),1.);gl_Position.z=kq.z/kq.w*gl_Position.w;}');Object.assign(sh.uniforms,KVOX.U,{sfOn:SFXU.sfOn,sfLine:SFXU.sfLine,sfDk:SFXU.sfDk,sfLift:SFXU.sfLift});

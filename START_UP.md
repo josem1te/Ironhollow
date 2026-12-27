@@ -4,7 +4,7 @@ Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
 - **Restate the look rule.** `RULES_CARD.md` says "Look: 2D / HD-2D pixel art; 3D is retired" (2026-12-15), but four bosses are live 3D (Warden, Oath, Gravedigger, Kite Knight) and the design pillars say "dimensional bosses". Claude hasn't reworded it. (flagged 2026-12-27)
-- **Approve or change the Oath's voxel look** (v1.38): Cast lineup, Bosses, Boss › to the Oath Unbroken. Picture: `art/reference/oath-voxel-compare.jpg`. The Gravedigger is last. (asked 2026-12-27)
+- Check the Oath on the phone in the finale: the voxel look (v1.39). (added 2026-12-27)
 - Check the Warden on the phone in a real fight: the voxel look (v1.37), above all whether the face reads. (added 2026-12-27)
 - Check the Kite Knight on the phone in a real fight: the voxel look (v1.35) and the new greatsword (v1.33). (added 2026-12-27)
 - **Compare the Kite Knight's small and original files** (v1.34): Cast lineup, the File button. If they look the same, the same repack can shrink the other three 3D bosses, one at a time. (added 2026-12-27)
@@ -22,9 +22,9 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.38** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.39** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
-- **Voxel look:** approved for the Kite Knight and the Warden (2026-12-27) and live in their fights. The Oath's is in the Cast lineup awaiting approval (`KVOX.oLive`). The Gravedigger is still smooth.
+- **Voxel look:** approved for the Kite Knight, the Warden and the Oath (2026-12-27) and live in their fights. The Gravedigger is still smooth.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27). A new session may need a fresh login approval.
 - **Descent:** all six chapters and the finale can be played. Every side path is built except the Slag Hound's, so six of the seven fragments can be found and the Last Bell can't be reached yet.
 - **Developer mode:** the first button in Settings opens every fight as practice. Before release set `DEV.ok=false`.
@@ -34,8 +34,8 @@ Last updated: 2026-12-27 (Exit)
 - **On phones:** the GitHub Pages site can be installed to the home screen and played offline after a first visit. Save codes move a save between devices.
 
 ## Next steps (Claude's recommendation; Alonzo to confirm)
-1. Put the Oath's voxel look into the finale once approved, then show the Gravedigger in the Cast lineup. (added 2026-12-27)
-2. Blender proof on the Warden (approved by Alonzo 2026-12-27; `docs/3D-PIPELINE-AUDIT.md`, Proof 1): Cast lineup only, no MCP server. Run it only after the Oath's and Gravedigger's looks and the Kite Knight file comparison are settled. (added 2026-12-27)
+1. Show the Gravedigger's voxel look in the Cast lineup. (added 2026-12-27)
+2. Blender proof on the Warden (approved by Alonzo 2026-12-27; `docs/3D-PIPELINE-AUDIT.md`, Proof 1): Cast lineup only, no MCP server. Run it only after the Gravedigger's look and the Kite Knight file comparison are settled. (added 2026-12-27)
 3. The Slag Hound: concept, Cast lineup approval, then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
 4. The original Demon King design, before release. (added 2026-12-27)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
