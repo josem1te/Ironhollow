@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.47 the thinned Warden in real fights; Blender proof passed
+- Alonzo compared small and thinned on his phone: "Thinned looks the same". The Warden's real fights now load the thinned file (217 KB to 154 KB). To go back: `tl:false` on `W3L`.
+- Blender (as the Python package bpy, build-time only) is adopted for thinning. `CREDITS.md` added with Blender; the other tools still need their entries. The other three bosses stay as they are: they have separate parts (coffin, swords, lightning) that `thin_mesh.py` refuses to touch.
+- Tested: his real fight at 844x390 and 390x844, the thinned file missing (falls back to the small one), and the lineup. No errors.
+
 ## 2026-12-27: v1.46 Blender proof: a thinned Warden (test, Cast lineup only)
 - `art/pipeline/thin_mesh.py` (bpy 5.3.1, build-time only) halves the Warden's mesh: 20,516 triangles to 10,257, 217 KB to 154 KB packed (29% smaller; the pass line was 174 KB). It thins the game's own `warden3d.json` instead of the FBX, so the skeleton and all 7 clips are copied unchanged.
 - In the lineup the Warden's File button now goes small, thinned, original. Real fights still use the small file; `tl:true` on `W3L` switches them. If the thinned file won't load, the small one is used.

@@ -3,7 +3,6 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
-- **Compare the thinned Warden** (v1.46): Cast lineup, Bosses, the Hollow Warden; File goes small, thinned, original. Compare small with thinned. (asked 2026-12-27)
 - **Restate the look rule.** `RULES_CARD.md` says "Look: 2D / HD-2D pixel art; 3D is retired" (2026-12-15), but four bosses are live 3D (Warden, Oath, Gravedigger, Kite Knight) and the design pillars say "dimensional bosses". Claude hasn't reworded it. (flagged 2026-12-27)
 - Check the Gravedigger on the phone in a real fight: the voxel look (v1.41). (added 2026-12-27)
 - Check the Oath on the phone in the finale: the voxel look (v1.39). (added 2026-12-27)
@@ -23,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.46** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.47** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all four live 3D bosses (2026-12-27) and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27). A new session may need a fresh login approval.
@@ -36,7 +35,7 @@ Last updated: 2026-12-27 (Exit)
 
 ## Next steps (Claude's recommendation; Alonzo to confirm)
 1. Small boss files: done for all four 3D bosses (approved 2026-12-27). (added 2026-12-27)
-2. Blender proof on the Warden: built (v1.46), meets every measured line of the pass bar (154 KB, 10,257 triangles, clips unchanged). Awaits Alonzo's phone comparison; yes = real fights use it, no = delete it (steps in CHANGELOG v1.46). (2026-12-27)
+2. Blender proof on the Warden: passed and live (approved 2026-12-27).
 3. The Slag Hound: concept, Cast lineup approval, then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
 4. The original Demon King design, before release. (added 2026-12-27)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
