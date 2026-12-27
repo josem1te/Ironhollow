@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.44 the Oath's small file in the finale; the Gravedigger's small file (test)
+- Alonzo compared the Oath's two files on his phone: "Oath looks the same". The finale now loads the small one (353 KB to 198 KB). To go back: `pl:false` on `O3L`.
+- The Gravedigger's file is packed the same way (297 KB to 145 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. His real fights still load the original.
+- Measured on the Gravedigger: identical colours; no sampled point in any of the 7 clips moves more than 0.004 units on a 5-unit-tall boss; 7,275 cubes instead of 7,274 (rounding at cube edges).
+- Tested: the finale past half health and the Gravedigger's lineup at 844x390 and 390x844, swapping files with the coffin whole and broken; his real fight past the coffin break at 844x390 with the original and with the small file; missing small files (falls back to the original). No errors. The Gravedigger's small file has not been seen on a phone.
+
 ## 2026-12-27: v1.43 the Warden's small file in real fights; the Oath's small file (test)
 - Alonzo compared the Warden's two files on his phone: "Warden looks the same". His real fights now load the small one (401 KB to 217 KB). To go back: `pl:false` on `W3L`.
 - The Oath's file is packed the same way (353 KB to 198 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. The finale still loads the original.
