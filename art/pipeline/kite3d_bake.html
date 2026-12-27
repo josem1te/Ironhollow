@@ -150,4 +150,18 @@ const WG={root:V3(.26,.34,-.42),wrist:V3(1.3,1.2,-.25),f:[[V3(1.75,.75,0),V3(3.3
  Object.assign(B,{parts,X,RW,RL,bones,bn,eyes,clips,mixer,hips,J,reset,info:{nv:X.pos.length/3,tris:X.idx.length/3,bones:bones.length,parts,ax:ax.normalize().toArray().map(v=>+v.toFixed(2)),ez:+B.ez.toFixed(2),head:J.Head.toArray().map(v=>+v.toFixed(2)),sp2:J.Spine2.toArray().map(v=>+v.toFixed(2)),clips:Object.keys(clips)}});
  B.strip([[null,0,0],[null,0,2.6]]);o.textContent='ready '+JSON.stringify(B.info);
 })().catch(e=>{o.textContent='ERR '+e+' '+(e.stack||'');console.error(e)});
+// export: same layout as oath3d_bake.html's exportLive
+B.exportLive=async()=>{B.reset();const {X,RW,RL,bones,mixer,hips}=B,nb=bones.length,nv=X.pos.length/3,ni=X.idx.length,big=nv>65535,ix=b=>bones.indexOf(b);
+ const col=new Uint8Array(nv*4);for(let i=0;i<nv;i++){for(let k=0;k<3;k++)col[i*4+k]=Math.round(X.col[i*3+k]*255);col[i*4+3]=255}
+ bones.forEach((b,i)=>{b.position.copy(RL[i].p);b.quaternion.copy(RL[i].q);b.scale.copy(RL[i].s)});
+ const H={nv,ni,big,h:HGT,rootM:hips.parent.matrixWorld.toArray(),bones:bones.map((b,i)=>({n:b.name.replace('mixamorig',''),p:ix(b.parent),lp:RL[i].p.toArray(),lq:RL[i].q.toArray(),ls:RL[i].s.toArray()})),inv:RW.map(m=>m.clone().invert().toArray()),hip:ix(hips),clips:[]};
+ const e=B.eyes;H.eyes={b:ix(e.parent),p:e.position.toArray(),q:e.quaternion.toArray(),s:e.scale.toArray()};
+ const anim=[];H.parts=B.parts;for(const cn of Object.keys(B.clips)){const c=B.clips[cn],nf=Math.max(2,Math.round(c.duration*30)+1),Q=new Int16Array(nf*nb*4),HP=new Float32Array(nf*3);mixer.stopAllAction();mixer.clipAction(c).play();
+  for(let f=0;f<nf;f++){mixer.setTime(Math.min(c.duration-1e-4,f/30));for(let b=0;b<nb;b++){const q=bones[b].quaternion;Q.set([q.x,q.y,q.z,q.w].map(x=>Math.round(x*32767)),(f*nb+b)*4)}HP.set(hips.position.toArray(),f*3)}
+  H.clips.push({n:cn,d:c.duration,nf,yaw:c.userData.yaw});anim.push(Q,HP)}mixer.stopAllAction();
+ const hj=new TextEncoder().encode(JSON.stringify(H)),al=x=>(x+3)&~3,parts=[new Float32Array(X.pos),col,new Uint8Array(X.si),new Uint8Array(X.sw),big?new Uint32Array(X.idx):new Uint16Array(X.idx),...anim];
+ let len=al(4+hj.length);for(const a of parts)len=al(len)+a.byteLength;len=al(len);const buf=new ArrayBuffer(len),u8=new Uint8Array(buf);new DataView(buf).setUint32(0,hj.length,true);u8.set(hj,4);let o2=al(4+hj.length);
+ for(const a of parts){o2=al(o2);u8.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o2);o2+=a.byteLength}
+ let bs='';for(let i=0;i<u8.length;i+=8192)bs+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+ const res=await fetch('/save?name=kite3d.json',{method:'POST',body:JSON.stringify({v:1,b64:btoa(bs)})});return{nv,ni,bytes:len,status:res.status}};
 </script></body></html>

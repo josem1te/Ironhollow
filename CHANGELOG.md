@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.31 the Kite Knight's fight (Alonzo: "Build the fight")
+- Chapter 6's side path is open: the Kite Knight, live 3D (`game/kite3d.json`), in the Stormcrown Ruins. Winning gives the fragment "A storm-rider's tether", so six of seven can now be found.
+- Moves: Falling blade (shadow follows, sword sticks), Passing cut (parryable), Storm cuts (two, parryable), Wing beat (gust, no damage; roll or stand behind a wall), Kite Line (3 s; a wall across it stuns them, running in close slackens it, or roll the bolt).
+- At 45% health a wing tears off: no more flying, faster, three-cut chains that leave sparks, and a short leap in place of the dive.
+- Tested at 844x390 and 390x844: every move with Vael, free-running fights with all four heroes, a real win, death over a pit, no errors. Not played on a phone; difficulty is a first guess.
+- Rollback tag: `pre-kite-knight`.
+
 ## 2026-12-27: Kite Knight 3D model built (not in the game yet)
 - Alonzo sent the body from Meshy (`art/models/kite-attack.fbx`: rigged, one two-handed attack, no texture). Verdict: usable, no redo.
 - `art/pipeline/kite3d_bake.html` colours the armour and adds the greatsword, two torn wings with their own bones, the cape, blue-white lightning and the eyes. `poseWings` moves wings and cape over any clip.
