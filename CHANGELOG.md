@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-27: v1.42 the Kite Knight's small file in real fights; the Warden's small file (test)
+- Alonzo compared the Kite Knight's two files on his phone: "Files look the same". Real fights now load the small one (426 KB to 222 KB). The original stays as the fallback. To go back: `pl:false` on `K3L`.
+- The Warden's file is packed the same way (401 KB to 217 KB) and used in the Cast lineup only, with the File button, until Alonzo compares it. His real fights still load the original (`pl:true` on `W3L` switches them).
+- The saved File choice starts again on small, so a leftover "original" from testing doesn't carry into fights.
+- Measured on the Warden: identical colours and cube count; no sampled point in any of the 7 clips moves more than 0.0017 units on a 5-unit-tall boss. The packing page still reproduces the approved Kite Knight file byte for byte.
+- Tested: the Warden's lineup and the Kite Knight's real fight at 844x390 and 390x844; the Warden's real fight at 844x390; both small files missing (falls back to the original). No errors. The Warden's small file has not been seen on a phone.
+
 ## 2026-12-27: v1.41 the Gravedigger's voxel look in his fights
 - Alonzo: "Approve the Gravedigger". Every Gravedigger fight now uses it (`KVOX.gLive=true`). Look only: moves, damage and timing are unchanged. All four live 3D bosses now share the voxel look with scanlines.
 - Tested through a real fight at 844x390 and 390x844: opening, coffin break, death. The cubes are built before the fight. No errors. Not seen on a phone. To go back: `KVOX.gLive=false`.

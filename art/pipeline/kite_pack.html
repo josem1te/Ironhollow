@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Kite Knight pack test</title>
-<!-- §42 proof: packs game/kite3d_v2.json two smaller ways from the SAME rounded data, so the comparison is fair:
-     rp = our own repack (no library), mo = meshoptimizer 1.3.0. Both are gzipped inside the file.
+<html><head><meta charset="utf-8"><title>Boss file pack</title>
+<!-- Packs a live 3D boss into the small file the game reads (rp = our own repack, no library, gzipped inside the file).
+     ?m=warden3d (default kite3d_v2) picks the model. mo = meshoptimizer 1.3.0, the §42 comparison that lost: K.run(1) only.
      Run art/pipeline/bake_server.py, open http://127.0.0.1:8769/art/pipeline/kite_pack.html, wait for "ready", then K.run() for sizes and K.save().
      The matching decoder is kpUnpack in game/index.html. -->
 </head><body><pre id="o">loading</pre>
 <script type="module">
-import {MeshoptEncoder as ME} from 'https://cdn.jsdelivr.net/npm/meshoptimizer@1.3.0/meshopt_encoder.js';
+let ME;const M=new URLSearchParams(location.search).get('m')||'kite3d_v2';
 const K=window.K={},al=x=>(x+3)&~3,QB=4095;// QB: rotation steps per unit (about .03 degrees)
 const gz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
-const j=await (await fetch('/game/kite3d_v2.json')).json(),s=atob(j.b64),buf=new Uint8Array(s.length);for(let i=0;i<s.length;i++)buf[i]=s.charCodeAt(i);
+const j=await (await fetch('/game/'+M+'.json')).json(),s=atob(j.b64),buf=new Uint8Array(s.length);for(let i=0;i<s.length;i++)buf[i]=s.charCodeAt(i);
 const hl=new DataView(buf.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(buf.subarray(4,4+hl)));let o=al(4+hl);
 const take=(T,n)=>{o=al(o);const a=new T(buf.buffer,o,n);o+=n*T.BYTES_PER_ELEMENT;return a},nv=H.nv,ni=H.ni,nb=H.bones.length;
 const pos=take(Float32Array,nv*3),col=take(Uint8Array,nv*4),si=take(Uint8Array,nv*4),sw=take(Uint8Array,nv*4),idx=take(H.big?Uint32Array:Uint16Array,ni),clips=H.clips.map(c=>({c,q:take(Int16Array,c.nf*nb*4),hp:take(Float32Array,c.nf*3)}));
@@ -32,7 +32,7 @@ const pI=()=>{const u=new Uint8Array(ni*2);let hw=0;for(let i=0;i<ni;i++){const 
 const u8=a=>new Uint8Array(a.buffer,a.byteOffset,a.byteLength);
 K.rp=()=>join(head('rp'),[p16(P,4,3),p8(C,3),p8(SI,4),p8(SW,4),pI(),...CL.flatMap(c=>[p16(c.tr,4,4),p16(c.hp,3,3)])]);
 K.mo=()=>{const V=(a,sz)=>ME.encodeVertexBufferLevel(u8(a),a.byteLength/sz,sz,3,1),L=[V(P,8),V(C,4),V(SI,4),V(SW,4),ME.encodeIndexBuffer(u8(ix),ni,4),...CL.flatMap(c=>[c.tr.length?V(c.tr,8):new Uint8Array(0),p16(c.hp,3,3)])];return join(head('mo',{len:L.map(a=>a.length)}),L)};
-K.run=async()=>{await ME.ready;const r={now:(await gz(new TextEncoder().encode(JSON.stringify(j)))).length};for(const k of ['rp','mo']){const b=K[k]();K[k+'z']=await gz(b);r[k]={raw:b.length,gz:K[k+'z'].length}}r.info={nv,n2,moving:CL.reduce((a,c)=>a+c.mv.length,0),of:nb*CL.length};return r};
-K.save=async()=>{const r=[];for(const k of ['rp','mo'])r.push((await fetch('/save?name=kite3d_'+k+'.bin',{method:'POST',body:K[k+'z']})).status);return r};
+K.run=async(cmp)=>{if(cmp){ME=(await import('https://cdn.jsdelivr.net/npm/meshoptimizer@1.3.0/meshopt_encoder.js')).MeshoptEncoder;await ME.ready}const r={now:(await gz(new TextEncoder().encode(JSON.stringify(j)))).length};for(const k of cmp?['rp','mo']:['rp']){const b=K[k]();K[k+'z']=await gz(b);r[k]={raw:b.length,gz:K[k+'z'].length}}r.info={nv,n2,moving:CL.reduce((a,c)=>a+c.mv.length,0),of:nb*CL.length};return r};
+K.save=async()=>(await fetch('/save?name='+M.replace(/_v\d+$/,'')+'_rp.bin',{method:'POST',body:K.rpz})).status;
 document.getElementById('o').textContent='ready';
 </script></body></html>
