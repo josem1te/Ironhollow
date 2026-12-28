@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.81 the new Vael (Cast lineup only, waiting for approval)
+Alonzo asked whether the character designs hold up. The heroes were the weakest art next to the 3D bosses, so he saw three drawings (`art/reference/vael-redesign-options.webp`) and chose the mix: "Let's do ur mix".
+- **Look:** wide spiked shoulders, fur collar, thicker limbs, a much broader greatsword, a pale broken crown on the cape, and bone instead of red on the visor, sword and hem. Rendering only: same poses, reach, speed and damage.
+- **Where:** the Cast lineup, which now opens on the back view you see in fights. "Vael: new / today" compares, "Weapon" steps through all his weapons. Fights, hub and Armory still show today's Vael (`VNEW.live=false`).
+- Tested: every move front and back, all 14 weapons, all helms and capes, both phone layouts, trial shots against three bosses. The knights, Squire and Oath share his drawing and came out identical to before. Not tested: a real phone.
+- Next if approved: `VNEW.live=true`, then Wren, Isolde and Ashka one at a time.
+
 ## 2026-12-28: v1.80 how each main boss answers your walls (test, Developer mode only)
 Alonzo: "Keep it hard" (three walls stay hard to trigger on the Warden) and "Start boss answers". Step 3, first half, from the approved brief. Players see no change.
 - **Demon King, earth (new attack):** he tears a stone wall near him out of the floor, lifts it over his head and throws it down a red line. 26 base damage, can't be parried, about once every 11 seconds at most. Another stone or ice wall in its way stops it. Staggering him first makes him drop it.
