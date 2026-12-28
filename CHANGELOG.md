@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.54 opening panel 4, as a test
+- Alonzo approved the opening brief. Panel 4 (Vael kneels behind the King under the ring of light) is drawn in code, no credits. Open it with Settings, Developer mode, "Opening test: panel 4". Players don't see it.
+- Fixed: the background loader crashed on the Oath, who has no picture sheet, so the Gravedigger, the Slag Hound and the six souls were never loaded ahead of time. They still loaded when needed, only later. Found while testing the panel.
+- Tested at 844x390, 740x360 and 390x844, turning the phone while it's open, closing it, the whole background load, half the lineup, and the Slag Hound's and Kite Knight's fights. No game errors. About 1 ms a frame on a PC. Not seen on a phone.
+
 ## 2026-12-28: v1.53 the placeholder Demon King is gone
 - Alonzo: "Remove the old art". Deleted `game/demon.png`, `game/demon2.png` (1.56 MB), `art/pipeline/demon.py` and `art/reference/demon-king-PLACEHOLDER.webp`. That release blocker is cleared. They remain in the git history (tag `pre-demon-art-removal`, local only).
 - If his 3D files can't load, small stills of the new model stand in: `game/beast_still.png` (63 KB, 16 poses for each phase), made by `art/pipeline/demon_stills.js` and `demon_stills_pack.py`. They always face front. The same sheet now gives the fight camera his size.

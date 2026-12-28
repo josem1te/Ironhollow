@@ -1,6 +1,6 @@
 # The opening panels: brief
 
-Status: **waiting for Alonzo's approval** (written 2026-12-28). Nothing is built.
+Status: **approved by Alonzo** (2026-12-28). Step 1, panel 4, is built (v1.54) and awaiting review.
 
 ## What it's for
 A new player lands in the Squire's fight without knowing who Vael is, what he swore, or why the squire is his. Six short panels fix that. They follow the order in the approved lore bible.
