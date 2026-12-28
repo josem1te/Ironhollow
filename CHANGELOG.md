@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.82 the new Vael is in the game
+Alonzo: "Approve the new Vael". `VNEW.live=true`: fights, hub, Armory and his Echo all use him. The lineup's "Vael: new / today" button still compares.
+- **Sitting fix (all heroes):** in the two chairs with their backs to the camera, the seated hero was drawn scrambled (the cape ripple and the firelight edge read the unfolded picture). Both now follow the fold. The new Vael also sits higher in the chairs facing the camera, so his chest shows.
+- Tested: hub, Forge, Shrine, chairs (also today's Vael and Wren), Armory with all 13 color sets, his Echo, fights and the finale, in portrait and landscape. The opening pictures are separate drawings and still show his old build. Not tested: a real phone.
+- Next: Wren, then Isolde, then Ashka, one at a time, each approved in the lineup first.
+
 ## 2026-12-28: v1.81 the new Vael (Cast lineup only, waiting for approval)
 Alonzo asked whether the character designs hold up. The heroes were the weakest art next to the 3D bosses, so he saw three drawings (`art/reference/vael-redesign-options.webp`) and chose the mix: "Let's do ur mix".
 - **Look:** wide spiked shoulders, fur collar, thicker limbs, a much broader greatsword, a pale broken crown on the cape, and bone instead of red on the visor, sword and hem. Rendering only: same poses, reach, speed and damage.
