@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.54** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.55** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -55,6 +55,6 @@ Last updated: 2026-12-27 (Exit)
 - The fight smoke test can't run on this PC (Playwright not installed); node isn't installed for the syntax check either. (added 2026-12-17)
 - Small inpainting smudges where the knights were removed (Shrine altar corner, Forge floor). (added 2026-12-17)
 - Credits: name Meshy for the four 3D models before release. (added 2026-12-27)
-- Story: opening panels (brief approved; panel 4 is in Developer mode as a test, waiting for Alonzo's approval since 2026-12-28), and the world after an ending. (added 2026-12-16)
+- Story: opening panels (all six with sound, Skip and title are in Developer mode as a test, waiting for Alonzo's approval since 2026-12-28; then turn it on for new saves and add the Journal button), and the world after an ending. (added 2026-12-16)
 - Offline fallback for three.js (FIRST-TASKS task 11). Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)
 - Heroes are chunkier code-drawn art and don't match the painted bosses. Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)

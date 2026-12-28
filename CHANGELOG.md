@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.55 the whole opening, as a test
+- Alonzo on panel 4: "Looks good for now". The other five panels are drawn in the same style, no credits: bell towers at sunset, the eclipse, the King walking away past the Order's lamps, the great bell, the boy with the lamp among the fallen.
+- It now plays as a whole: "Tap to begin", six panels that move on by themselves or on a tap, Skip from the start, then the title. About 41 seconds (the brief said about 35).
+- Sound: ringing bells that stop as the sun goes out, cold wind, one toll for the great bell. The hub is silent and not drawn underneath, and its music starts again afterwards.
+- Still Developer mode only: Settings, Developer mode, "Watch the opening (test)". New saves still start straight in the Squire's fight.
+- Tested: the whole opening at 844x390 and 390x844; taps, double taps, Skip, turning the phone and keys at 740x360 and 390x844; a new save; a side boss fight. No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.54 opening panel 4, as a test
 - Alonzo approved the opening brief. Panel 4 (Vael kneels behind the King under the ring of light) is drawn in code, no credits. Open it with Settings, Developer mode, "Opening test: panel 4". Players don't see it.
 - Fixed: the background loader crashed on the Oath, who has no picture sheet, so the Gravedigger, the Slag Hound and the six souls were never loaded ahead of time. They still loaded when needed, only later. Found while testing the panel.
