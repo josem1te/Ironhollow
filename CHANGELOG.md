@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: brief written, the drowned forest (no code)
+Alonzo loved the living storm and asked for "a forest battle where the trees break in half and the boss can use it as a weapon". Brief: `docs/DROWNED-FOREST-BRIEF.md`, rough plan `art/reference/drowned-forest-plan.png`. Waiting for his approval and four decisions (the boss, Wren's sister, where it opens, the order). The Drowned Hart and the link to her sister are proposals, not lore. No credits spent.
+
 ## 2026-12-28: v1.96 the living storm (test, on in the Wyrm's fight)
 Alonzo, after playing v1.95: "Smooth, i like the way he looks. I will say a bit more flare could be good!", then "fire falls from the sky type stuff, like physics in a game". Looks and sound only: nothing here deals damage or blocks anyone.
 - **Loose stones with real physics** (84 at most): they fall, bounce, roll, knock into each other, stop against raised walls and drop off the edge. Wing beats, landings, breath, lightning, and the hero's and Wyrm's feet push them. A raised wall that breaks falls apart into them.

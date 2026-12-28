@@ -1,0 +1,86 @@
+# The drowned forest: brief
+
+Status: **written 2026-12-28, waiting for Alonzo's approval. Nothing is built and no credits are spent.** From his idea: "a forest battle where the trees break in half and the boss can use it as a weapon".
+
+Picture: `art/reference/drowned-forest-plan.png` (rough plan of how the trees work, not the final look).
+
+## In one line
+A flooded dead forest where every tree can be broken, and whoever breaks it first gets to use it.
+
+## Why it belongs here
+- **It shapes the battlefield**, which is Ironhollow's signature. Today you raise walls. Here the cover is already standing, and both sides spend it.
+- **It is already in the story.** The approved lore says Wren hunted in the river woods, the storm drowned the forests, and her sister was taken in the first storm.
+- **It fits the bargain.** Nobody in Ironhollow can die, so these trees drowned and are still standing.
+
+## The place
+- Black trunks in ankle-deep, still water. Fog between them, and pale light from the eclipse. Roots, a sunken hunters' shrine, old hunting charms hanging from branches.
+- Water doesn't slow you. It shows ripples where things move, including the boss in the fog.
+- **One accent colour:** a pale yellow-green rot-glow (foxfire). No other boss has it. Attack warnings stay the only red.
+
+## The trees
+Nine trunks stand on the floor. The rest of the forest is scenery beyond the edge and can't be broken.
+
+| | Rule (first numbers, to be tuned by play) |
+|---|---|
+| **What breaks one** | One charged heavy, two normal heavies, or one boss charge. Light attacks only chip bark. |
+| **Which way it falls** | The way it was hit, so you choose. |
+| **Warning** | A red line shows where it will land, for 0.9 seconds. |
+| **It lands on you** | 20 damage. Rolling avoids it. |
+| **It lands on the boss** | He is pinned for 2.5 seconds, at most once every 12 seconds. |
+| **Afterwards** | The top half lies there as cover for 12 seconds, then sinks. The stump stays as a low block. |
+| **Cover** | A lying trunk stops a charge and thrown things. You can roll over it, so you can never be boxed in. |
+
+The falling and rolling use the same kind of physics as the storm's stones. **What decides a hit is always the red line, never the loose physics.** That keeps it fair and the same every time.
+
+## The boss uses them
+1. **Rip:** he hooks a trunk or a broken half and tears it free. It takes 1.2 seconds. Hit him hard enough during it and he drops it.
+2. **Sweep:** two wide swings with the trunk. Long reach, slow, and safe right beside him.
+3. **Throw:** he hurls it along a red line. It breaks whatever tree it hits, and that one falls too.
+4. **Charge:** antlers down. Stand in front of a tree and step aside, and he brings it down on himself.
+
+**Phase 2: the forest won't stay dead.** He drives his antlers into the water, and four stumps grow back, thorned and glowing. So breaking everything early isn't free, and the fight never runs out of trees. A thorned trunk pins him for longer and hurts you more.
+
+## The boss
+**My proposal, not lore yet: the Drowned Hart.** A stag the size of a cart, long dead and still walking, with a tree grown up through its antlers. Water runs from it all the time, and foxfire glows in its ribs and eyes. It is an animal, so it isn't cruel: it guards the last wood because nobody told it to stop.
+
+Shape for the phone: a tall, wide crown of branches on thin legs. No other boss has that outline. It also echoes Wren's own antlers, so the two look like they come from the same place.
+
+## Seeing the fight
+This is the biggest risk, because our camera looks down from an angle and trees are tall.
+- On the fighting floor the trunks are bare and snapped off at about twice the hero's height. No leaves, no crowns.
+- Any trunk between the camera and you, or the boss, fades to a thin outline.
+- Trunks stand at least four steps apart, so there is always room to roll.
+- Tall trees only at the back, behind the fight.
+
+## Where it goes
+- **A hunt, outside the six chapters.** It opens on the map after the Storm Wyrm is redeemed: the storm that drowned the forest is gone, so the water has sunk enough to walk in.
+- It doesn't count toward either ending, and it isn't one of the seven fragments. Both already work, and this shouldn't lock anyone out.
+- Any hero can go. Wren gets a line or two of her own.
+- **Reward:** a bow for Wren made from its antler. It would be her first weapon won from a hunt of her own. It does nothing for a player who never uses her, so the hunt also pays embers like a side boss.
+
+## Left out on purpose
+Swimming, stealth, burning the forest with the fire path, more than one creature, climbing, and breakable trees in the other arenas. Any of these can come later if the forest works.
+
+## Build order
+Each step stops for your approval.
+
+1. **Tree test.** Grey trunks on a plain floor in Developer mode, with the Slag Hound standing in as the boss. No credits. **If breaking trees isn't fun here, we stop, and nothing else was spent.**
+2. **The forest.** The arena, water, fog and sound. All made in code, no credits.
+3. **The Hart.** Picture, model, skeleton, then the Cast lineup. The last two four-legged bosses cost 44 and 53 Meshy credits, so I'd set the same limit as the Wyrm: **75**. Asked for separately when we get there.
+4. **The fight**, with rip, sweep, throw and phase 2.
+5. **The map, the lines and the reward.** All new story text comes to you first.
+
+This is the biggest single addition since the Descent. It should not run beside another big pass.
+
+## What I'll test
+- Every attack can be avoided by every hero, with all nine trees up and with none.
+- You can't be trapped between trunks, stumps and the edge.
+- Both phone layouts, with trees in front of you and the boss.
+- Smoothness with every tree broken at once. A real phone check is yours.
+- Echoes: a ghost can fight here and be taken by a falling tree.
+
+## Decisions for you
+1. **The boss.** The Drowned Hart, or another creature? *I recommend the Hart.*
+2. **Wren's sister.** (a) The Hart carries her hunting bow tangled in its antlers, and nobody explains it. (b) The Hart *is* her. (c) No link. *I recommend (a): it hurts more when the player works it out, and it leaves her fate open.*
+3. **Where it opens.** After the Wyrm, or earlier? *I recommend after the Wyrm, because the story gives it a reason.*
+4. **The order.** The falling fire in the Wyrm's arena first, or this first? *I recommend the falling fire first. It is small, and it proves that things falling on you feel fair before a whole fight depends on it.*
