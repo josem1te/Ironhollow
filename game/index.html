@@ -78,7 +78,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div id="pills"><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
   <button id="quit">Pause</button><div id="ech"></div><div id="runt"></div>
 </div>
-<div id="pau" hidden><div class="pin"><h2>Paused</h2><p id="pauS">The fight waits for you.</p><button class="btn pri" id="pRes">Resume</button><button class="btn" id="pSnd">Sound: on</button><button class="btn" id="pFs" hidden>Full screen: off</button><button class="btn" id="pPath" hidden>Wall button: earth</button><button class="btn" id="pLook" hidden>Fire look</button><button class="btn" id="pQuit">Leave the fight</button></div></div><div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
+<div id="pau" hidden><div class="pin"><h2>Paused</h2><p id="pauS">The fight waits for you.</p><button class="btn pri" id="pRes">Resume</button><button class="btn" id="pSnd">Sound: on</button><button class="btn" id="pFs" hidden>Full screen: off</button><button class="btn" id="pPath" hidden>Wall button: earth</button><button class="btn" id="pQuit">Leave the fight</button></div></div><div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
 
 <style>
 #ctl{display:none}#ctl.on{display:block}#ctl{transition:opacity .35s}#ctl.intro{opacity:0;pointer-events:none}#ctl.intro *{pointer-events:none}
@@ -313,7 +313,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="pathbtn" hidden>Building path (test): earth</button><button class="tog" id="lookbtn" hidden>Fire look</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="pathbtn" hidden>Building path (test): earth</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -492,8 +492,6 @@ const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSE
 const DEV={ok:true,on:false};try{DEV.on=DEV.ok&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
 // v1.73 the building path under test (see BUILDING PATHS further down)
 const PATH={ok:true,fire:false,cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null};try{PATH.fire=localStorage.getItem('ih173-path')==='1'}catch(e){}
-// v1.75 three designs for the fire wall, for Alonzo to choose from (0 = the v1.73 fence). Looks only: every one has the same size, burn and limit.
-PATH.looks=['old fence','chapel arches','iron thorns','fire curtain'];PATH.look=1;try{const k=+(localStorage.getItem('ih175-fence')||1);if(PATH.looks[k])PATH.look=k}catch(e){}
 function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
@@ -662,6 +660,7 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'hurt':tn(t,.22,{f:220,f2:90,type:'sawtooth',lp:900,g:.18});nz(t,.16,{type:'lowpass',f:1400,g:.4});break;
  case 'boom':tn(t,.9,{f:72,f2:26,g:.75});nz(t,.7,{type:'lowpass',f:500,f2:80,g:.55,brown:1});break;
  case 'crack':for(let i=0;i<4;i++)nz(t+i*.04,.08,{type:'highpass',f:2500,g:.25});tn(t,.4,{f:60,f2:35,g:.4});break;
+ case 'twist':nz(t,3.1,{type:'bandpass',f:240,f2:900,q:.8,g:.5,brown:1});nz(t+.2,2.6,{type:'bandpass',f:520,f2:1500,q:2.4,g:.12});break;
  case 'fire':nz(t,.45,{type:'lowpass',f:500,f2:2600,g:.28});break;
  case 'explode':tn(t,.7,{f:90,f2:30,g:.55});nz(t,.6,{type:'lowpass',f:2200,f2:200,g:.6});break;
  case 'ice':for(let i=0;i<4;i++)nz(t+i*.03,.05,{type:'highpass',f:4500,g:.22});tn(t,.25,{f:1900,f2:1400,g:.08});break;
@@ -5129,9 +5128,8 @@ const OPCUE={bells:[[.1,220,.2],[.9,330,.11],[1.5,277,.13],[2.1,440,.07],[2.5,22
 function opSound(o){const c=SND.ctx;(OPCUE[o.k]||[]).forEach((q,i)=>{if(o.t>q[0]&&!o.cue[i]){o.cue[i]=1;if(!o.busy&&o.t<q[0]+.6)opBell(q[1],q[2],o.k==='boy'?1.6:4)}});if(o.k==='bell'&&o.t>1.45&&!o.cue.b){o.cue.b=1;if(!o.busy)bellToll(1)}if(o.air&&c&&o.cue.a!==1){o.cue.a=1;o.air.g.gain.setTargetAtTime(OPAIR[o.k]||0,c.currentTime,1.2)}}
 addEventListener('resize',opSize);$('opn').addEventListener('click',opTap);$('opnS').addEventListener('click',e=>{e.stopPropagation();opEnd()});
 addEventListener('keydown',e=>{if(!OPN||OPN.end)return;if(e.code==='Tab')return;e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape'){e.preventDefault();opEnd()}else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();au();const c=SND.ctx;if(c&&c.state==='suspended')c.resume();if(document.activeElement===$('opnS'))opEnd();else opTap()}},true);
-{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+(PATH.fire?'fire':'earth');$(k).classList.toggle('fire',PATH.fire)}for(const k of ['lookbtn','pLook']){$(k).hidden=!DEV.on||!PATH.ok||!PATH.fire;$(k).textContent='Fire look (test): '+PATH.looks[PATH.look]}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
- for(const k of ['lookbtn','pLook'])$(k).addEventListener('click',()=>{PATH.look=(PATH.look+1)%PATH.looks.length;try{localStorage.setItem('ih175-fence',PATH.look)}catch(e){}lab();if(G)fenceClear()});
- for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.fire=!PATH.fire;try{localStorage.setItem('ih173-path',PATH.fire?'1':'0')}catch(e){}lab();toast(PATH.fire?'Fire is on, for every hero and every fight. The wall button now says Raise fire.':'Earth path: the wall as it always was.',4000)});
+{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+(PATH.fire?'fire':'earth');$(k).classList.toggle('fire',PATH.fire)}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
+ for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.fire=!PATH.fire;try{localStorage.setItem('ih173-path',PATH.fire?'1':'0')}catch(e){}lab();toast(PATH.fire?'Fire is on, for every hero and every fight. Raise three fire walls around the boss for a tornado.':'Earth path: the wall as it always was.',4000)});
  $('dawnbtn').addEventListener('click',()=>{if(UI!=='hub'||!paintOn()){toast('Open this from the painted hub.',3000);return}DAWN.force=DAWN.force==='dawn'?'night':DAWN.force?null:'dawn';lab();$('sheet').hidden=true});
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
  $('devgo').addEventListener('click',()=>{if(UI!=='hub')return;$('sheet').hidden=true;if(hubPanel)closeHubPanel();useStation('gate')})}
@@ -5209,86 +5207,102 @@ function mkTele(kind,a,b,pts,col){
 function killTele(){if(B&&B.tel){S.remove(B.tel);B.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});B.tel=null}}
 function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of u.fills){if(u.kind==='stripes')f.scale.x=Math.max(.01,k);else if(u.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}for(const o of u.outs)if(u.kind!=='line'&&u.kind!=='stripes')o.material.opacity=.55+.35*Math.sin(G.t*18)}
 
-// v1.73 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode. The wall button raises a low black iron fence with pale gold fire on it. It isn't solid and never hurts the hero; a boss that crosses
-// it burns (step share of his health each time, cap over the whole fight, never the killing blow). Fences live in their own list, so the earth
-// walls and everything that reads them are untouched. Its fire is pale gold and upright because orange on the floor and red are the boss's.
-// touch = how near his middle must come, in body radii. life = seconds a fence burns, uses = crossings before it goes out, gap = seconds before the same fence can burn him again.
-let fences=[];const FEN={};
-// v1.74: every hero, every fight. v1.73 allowed only Vael against the Demon King and quietly raised the earth wall for anyone else, which is all Alonzo ever saw.
+// v1.76 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode. The wall button raises
+// two chapel windows of black iron with pale gold fire standing in them (Alonzo picked the arches from three designs in v1.75). The wall isn't solid
+// and never hurts the hero; a foe that crosses it burns (hit = share of his health each time, cap over the whole fight, never the killing blow).
+// Fire walls live in their own list, so the earth walls and everything that reads them are untouched. The fire is pale gold and upright because
+// orange on the floor and red are the boss's. touch = how near his middle must come, in body radii. life = seconds a wall burns, uses = crossings
+// before it goes out, gap = seconds before the same wall can burn him again.
+let fences=[],husks=[];const FEN={};
+// every hero, every fight while the test switch is on
 const pathFire=()=>PATH.ok&&PATH.fire&&DEV.on&&!!G;
-function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.tip=new THREE.ConeGeometry(.1,.34,4);FEN.iron=M(0x17151b,{roughness:.55,metalness:.5});FEN.fire=new THREE.MeshBasicMaterial({color:0xffffff});FEN.ir2=M(0x2c2c3a,{roughness:.8,metalness:.1,emissive:0x07080d});FEN.hot=new THREE.MeshBasicMaterial({color:0xffe9b0});
- // three frames of a hard-edged flame, pale at the heart, with a thin dark edge so it reads on bright floors too
- FEN.tex=[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=12;c.height=20;const x=c.getContext('2d');
-  for(let y=0;y<20;y++){const u=y/19,w=u<.72?.7+4.6*Math.pow(u/.72,1.5):5.3*Math.sqrt(Math.max(0,1-Math.pow((u-.72)/.34,2))),cx=6+Math.sin(u*5+k*2.1)*2.2*(1-u);
-   for(let i=0;i<12;i++){const d=Math.abs(i+.5-cx);if(d>w)continue;const q=d/w;x.fillStyle=q>.78&&u>.3?'#7a5a2c':u<.3?'#d8a850':u>.62&&q<.5?'#fffbe6':q<.6?'#ffe6a0':'#e6b860';x.fillRect(i,y,1,1)}}
-  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;return t})}
+const FCOL=[0xfffbe6,0xffefb4,0xffdc8a,0xf0bc5c,0xb07c34,0x4a3018].map(c=>new THREE.Color(c));
+function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.iron=M(0x2c2c3a,{roughness:.8,metalness:.1,emissive:0x07080d});FEN.fire=new THREE.MeshBasicMaterial({color:0xffffff});FEN.hot=new THREE.MeshBasicMaterial({color:0xffe9b0})}
+// iron and spire flames are instanced boxes; the fire is instanced cubes (like the 3D bosses) that climb to H(u,t), pale at the root, dark at the tip
+function fenceLook(g){
+ const iron=[],hot=[],o=new THREE.Object3D(),bx=(L,x,y,z,w,h,d,rz,ry)=>L.push([x,y,z,w,h,d,rz||0,ry||0]),n=150,sz=.23,dz=.08;
+ for(let i=0;i<3;i++){const x=(i-1)*1.6;bx(iron,x,1.05,0,.22,2.1,.26);bx(iron,x,.16,0,.46,.32,.46);bx(iron,x,2.15,0,.4,.14,.4);bx(iron,x,2.5,0,.16,.6,.16,0,.78);bx(hot,x,2.95,0,.13,.34,.13,0,.78)}
+ for(let a=0;a<2;a++){const c=(a-.5)*1.6;for(const q of[-1,1])for(let i=0;i<6;i++){const px=u=>c+q*.76*Math.cos(u*PI*.5),py=u=>1.5+1.5*Math.sin(u*PI*.42),x0=px(i/6),x1=px((i+1)/6),h0=py(i/6),h1=py((i+1)/6);bx(iron,(x0+x1)/2,(h0+h1)/2,0,.17,Math.hypot(x1-x0,h1-h0)+.08,.22,-Math.atan2(x1-x0,h1-h0))}
+  bx(iron,c,1.4,.1,.08,2.6,.08);bx(iron,c,3.25,0,.1,.62,.1);bx(iron,c,3.32,0,.36,.1,.1)}
+ bx(iron,0,1.2,.1,3.2,.08,.08);
+ const H=(u,t)=>{const c=u<0?-.8:.8,d=Math.abs(u-c)/.74;return(2.75-1.5*d*d)*(.88+.12*Math.sin(t*5+c*4))};
+ const mk=(L,m)=>{const q=new THREE.InstancedMesh(FEN.box,m,L.length);q.frustumCulled=false;L.forEach((v,i)=>{o.position.set(v[0],v[1],v[2]);o.scale.set(v[3],v[4],v[5]);o.rotation.set(0,v[7],v[6]);o.updateMatrix();q.setMatrixAt(i,o.matrix)});g.add(q);return q};
+ const ms=[mk(iron,FEN.iron),mk(hot,FEN.hot)];ms[0].castShadow=true;
+ const f=new THREE.InstancedMesh(FEN.box,FEN.fire,n),c=[];f.frustumCulled=false;for(let i=0;i<n;i++){c.push([((i+.5)/n*2-1)*1.55,Math.random(),.75+Math.random()*.6,(Math.random()-.5)*2*dz,.7+Math.random()*.6]);f.setColorAt(i,FCOL[0])}
+ g.add(f);ms.push(f);
+ const tick=(t,kk)=>{for(let i=0;i<n;i++){const a=c[i],q=(a[1]+t*a[2]*.95)%1,h=H(a[0],t)*kk*(.72+.4*a[4]*.7),s=sz*a[4]*(q<.1?.5+q*5:1.08-.86*q)*(.7+.3*kk);
+   o.position.set(a[0]+Math.sin(t*4+a[1]*20+q*5)*.09*q,.08+q*h,a[3]*(1-q*.5));o.rotation.set(0,a[1]*6+t,0);o.scale.set(s,s*1.35,s);o.updateMatrix();f.setMatrixAt(i,o.matrix);f.setColorAt(i,FCOL[Math.min(5,Math.floor(q*7.2+Math.abs(a[3])/dz*.5))])}
+  f.instanceMatrix.needsUpdate=true;f.instanceColor.needsUpdate=true};
+ tick(0,.1);return{ms,tick}}
 function fenceBuild(){
- if(P.st<PATH.cost){toast('Not enough stamina for a fence',1200);return}
+ if(P.st<PATH.cost){toast('Not enough stamina for a fire wall',1200);return}
  fenceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
  for(const dd of [2.2,3.2]){
   const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd;
-  if(!onGround(x,z,1))continue;// unlike a wall it may rise right under him: with the wall's distance rule it could hardly ever be raised in sword range
+  if(!onGround(x,z,1))continue;// unlike an earth wall it may rise right under him: with that distance rule it could hardly ever be raised in sword range
   if(fences.some(w=>Math.hypot(w.x-x,w.z-z)<1.4))continue;
   if(fences.length>=PATH.max)fenceOut(fences[0]);
-  const px=Math.cos(f),pz=-Math.sin(f),g=new THREE.Group(),lk=PATH.look?fenceLook(PATH.look,g):null,im=lk?null:new THREE.InstancedMesh(FEN.box,FEN.iron,9),tp=lk?null:new THREE.InstancedMesh(FEN.tip,FEN.iron,7),o=new THREE.Object3D(),fl=[];
-  if(!lk){im.frustumCulled=tp.frustumCulled=false;im.castShadow=true;
-  for(let i=0;i<7;i++){const u=(i-3)*.5,h=(i%3===0?1.12:.86)+Math.random()*.06;o.position.set(u,h/2,0);o.rotation.set(0,0,(Math.random()-.5)*.08);o.scale.set(.085,h,.085);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(u,h+.14,0);o.scale.set(1,1,1);o.updateMatrix();tp.setMatrixAt(i,o.matrix)}
-  o.rotation.set(0,0,0);[.24,.68].forEach((y,i)=>{o.position.set(0,y,0);o.scale.set(3.3,.075,.11);o.updateMatrix();im.setMatrixAt(7+i,o.matrix)});g.add(im,tp);
-  for(let i=0;i<6;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:FEN.tex[i%3],transparent:true,depthWrite:false,alphaTest:.3}));m.center.set(.5,0);m.position.set((i-2.5)*.5+(Math.random()-.5)*.12,.3,(i%2?.08:-.08));m.userData={p:Math.random()*9,s:.85+Math.random()*.35};g.add(m);fl.push(m)}}
-  const gl=glow(0xffe6b0,3.4,.3);gl.position.y=.7;g.add(gl);
-  g.position.set(x,-1.5,z);g.rotation.y=f;S.add(g);
-  fences.push({x,z,m:g,lk,fl,gl,im,tp,rise:0,t:0,n:PATH.uses,cd:0,fz:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6});
+  const px=Math.cos(f),pz=-Math.sin(f),g=new THREE.Group(),lk=fenceLook(g),gl=glow(0xffe6b0,3.4,.16);gl.position.y=.7;g.add(gl);
+  g.position.set(x,-3.2,z);g.rotation.y=f;S.add(g);
+  fences.push({x,z,m:g,lk,gl,rise:0,t:0,n:PATH.uses,cd:0,fz:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6});
   useSt(PATH.cost);sfx('wall',.45);sfx('fire',.9);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
   G.shake=Math.max(G.shake,.14);burst(x,.3,z,0xffe2a0,10,3,.4,false,.5,2);return;
  }
 }
-// v1.75 the designs. Iron is one instanced box mesh, fire is one instanced mesh of small cubes (like the 3D bosses), pale at the root and dark at the tip.
-// Every fire cube climbs from u (along the wall) to the height hot(u,t) gives it, shrinking on the way; curl bends the tips over.
-const FCOL=[0xfffbe6,0xffefb4,0xffdc8a,0xf0bc5c,0xb07c34,0x4a3018].map(c=>new THREE.Color(c));
-function fenceLook(k,g){
- const iron=[],hot=[],o=new THREE.Object3D(),bx=(L,x,y,z,w,h,d,rz,ry)=>L.push([x,y,z,w,h,d,rz||0,ry||0]);
- let n=110,H,curl=0,sz=.2,dz=.16,y0=.08;
- if(k===1){// two tall chapel windows of black iron, the fire standing in them like lit glass, small flames on the spires
-  for(let i=0;i<3;i++){const x=(i-1)*1.6;bx(iron,x,1.05,0,.22,2.1,.26);bx(iron,x,.16,0,.46,.32,.46);bx(iron,x,2.15,0,.4,.14,.4);bx(iron,x,2.5,0,.16,.6,.16,0,.78);bx(hot,x,2.95,0,.13,.34,.13,0,.78)}
-  for(let a=0;a<2;a++){const c=(a-.5)*1.6;for(const q of[-1,1])for(let i=0;i<6;i++){const px=u=>c+q*.76*Math.cos(u*PI*.5),py=u=>1.5+1.5*Math.sin(u*PI*.42),x0=px(i/6),x1=px((i+1)/6),h0=py(i/6),h1=py((i+1)/6);bx(iron,(x0+x1)/2,(h0+h1)/2,0,.17,Math.hypot(x1-x0,h1-h0)+.08,.22,-Math.atan2(x1-x0,h1-h0))}
-   bx(iron,c,1.4,.1,.08,2.6,.08);bx(iron,c,3.25,0,.1,.62,.1);bx(iron,c,3.32,0,.36,.1,.1)}
-  bx(iron,0,1.2,.1,3.2,.08,.08);
-  H=(u,t)=>{const c=u<0?-.8:.8,d=Math.abs(u-c)/.74;return(2.75-1.5*d*d)*(.88+.12*Math.sin(t*5+c*4))};sz=.23;dz=.08;n=150}
- else if(k===2){// hooked iron thorns torn up through the floor, white-hot at the root, fire licking up them
-  const T=[[-1.3,2.3,-.62],[-.75,3.3,-.3],[-.1,3.9,.14],[.55,2.7,-.34],[.95,3.4,.34],[1.4,2.1,.7]];
-  T.forEach(([x,h,l],i)=>{let X=x,Y=-.05;const z=(i%2?.14:-.14),m=5;for(let j=0;j<m;j++){const a=l*(.25+j*.42),L=h/m,w=.46*(1-j/m*.85);const nx=X+Math.sin(a)*L,ny=Y+Math.cos(a)*L;bx(iron,(X+nx)/2,(Y+ny)/2,z,w,L*1.16,w,-a);if(j<3)bx(hot,(X+nx)/2,(Y+ny)/2,z+w*.42,w*.3,L*.8,w*.34,-a);if(j===2||j===3)bx(iron,(X+nx)/2+Math.sign(l)*-.2,(Y+ny)/2,z,.42,.11,.11,-a+.6*Math.sign(l));X=nx;Y=ny}});
-  for(let i=0;i<9;i++)bx(iron,(i-4)*.4,.06,(i%2-.5)*.5,.36,.2,.32,.2*(i%3-1),i);
-  H=(u,t)=>.8+.95*Math.pow(.5+.5*Math.sin(u*5.4+t*2.1),2)+.15*Math.sin(t*6+u*9);sz=.2;dz=.36;n=90}
- else{// a curtain of fire out of a glowing crack: no iron at all, a wave runs along it and its crest curls over
-  let x=-1.6;for(let i=0;i<9;i++){const y=(i%2?.09:-.09);bx(hot,x+.18,.04,y,.4,.07,.13,0,i%2?.5:-.5);x+=.355}
-  for(let i=0;i<10;i++)bx(iron,(i-4.5)*.36,.07,(i%2?.34:-.34),.3,.2,.26,.25*(i%3-1),i*1.3);
-  H=(u,t)=>2.1+1.15*Math.sin(u*2.3-t*3)+.3*Math.sin(u*6+t*5);curl=1.1;sz=.27;dz=.16;n=190}
- const mk=(L,m)=>{const q=new THREE.InstancedMesh(FEN.box,m,L.length);q.frustumCulled=false;L.forEach((v,i)=>{o.position.set(v[0],v[1],v[2]);o.scale.set(v[3],v[4],v[5]);o.rotation.set(0,v[7],v[6]);o.updateMatrix();q.setMatrixAt(i,o.matrix)});g.add(q);return q};
- const ms=[mk(iron,FEN.ir2)];ms[0].castShadow=true;if(hot.length)ms.push(mk(hot,FEN.hot));
- const f=new THREE.InstancedMesh(FEN.box,FEN.fire,n),c=[];f.frustumCulled=false;for(let i=0;i<n;i++){c.push([((i+.5)/n*2-1)*1.55,Math.random(),.75+Math.random()*.6,(Math.random()-.5)*2*dz,.7+Math.random()*.6]);f.setColorAt(i,FCOL[0])}
- g.add(f);ms.push(f);
- const tick=(t,kk)=>{for(let i=0;i<n;i++){const a=c[i],q=(a[1]+t*a[2]*.95)%1,h=H(a[0],t)*kk*(.72+.4*a[4]*.7),e=q*q,s=sz*a[4]*(q<.1?.5+q*5:1.08-.86*q)*(.7+.3*kk);
-   o.position.set(a[0]+Math.sin(t*4+a[1]*20+q*5)*.09*q,y0+q*h,a[3]*(1-q*.5)+curl*e*e);o.rotation.set(0,a[1]*6+t,0);o.scale.set(s,s*1.35,s);o.updateMatrix();f.setMatrixAt(i,o.matrix);f.setColorAt(i,FCOL[Math.min(5,Math.floor(q*7.2+Math.abs(a[3])/dz*.5))])}
-  f.instanceMatrix.needsUpdate=true;f.instanceColor.needsUpdate=true};
- tick(0,.1);return{ms,tick}}
-function fenceDrop(w){S.remove(w.m);if(w.lk){for(const m of w.lk.ms)m.dispose();w.gl.material.dispose();return}for(const m of w.fl)m.material.dispose();w.gl.material.dispose();w.im.dispose();w.tp.dispose()}
-function fenceOut(w){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);fenceDrop(w);smoke(w.x,.6,w.z,5,0x3a3638,.8);burst(w.x,.5,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
-function fenceClear(){for(const w of fences)fenceDrop(w);fences=[]}
+function fenceDrop(w){S.remove(w.m);for(const m of w.lk.ms)m.dispose();w.gl.material.dispose()}
+// a spent wall: the fire is gone, the cold iron stands for hold seconds, then sinks back into the floor. It does nothing and isn't counted.
+function fenceOut(w,hold){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);w.lk.ms[1].visible=w.lk.ms[2].visible=w.gl.visible=false;husks.push({w,t:-(hold||.25)});smoke(w.x,1,w.z,5,0x3a3638,.8);burst(w.x,1.2,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
+function fenceClear(){for(const w of fences)fenceDrop(w);for(const h of husks)fenceDrop(h.w);fences=[];husks=[];twistClear()}
 // one crossing: a share of his health, never over the fight's cap and never the killing blow
-function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=BD.resist==='fire'?0:BD.weak==='fire'?1.3:1,n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(b.fnD||0)),b.hp-1);
- w.cd=PATH.gap;w.fz=1;w.n--;sfx('fire',.8);const x=b.pos.x,z=b.pos.z;burst(x,1.1,z,0xffe2a0,12,3.6,.42,false,.6,3);flash(x,1.4,z,0xffe2a0,3);
- if(!mul)num(x,3.6,z,'No burn','crit');
+function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=fireMul(BD),n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(b.fnD||0)),b.hp-1);
+ w.cd=PATH.gap;w.fz=1;w.n--;sfx('fire',.8);const x=b.pos.x,z=b.pos.z;burst(x,1.1,z,0xffe2a0,12,3.6,.42,false,.6,3);flash(x,1.4,z,0xffe2a0,3);if(!mul)num(x,3.6,z,'No burn','crit');
  if(n>0){b.hp-=n;b.fnD=(b.fnD||0)+n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(x,3.6,z,n,'fence')}}
-function upFences(dt){if(!fences.length)return;const spent=(B.fnD||0)>=Math.floor(B.max*PATH.cap);
+const fireMul=d=>d.resist==='fire'?0:d.weak==='fire'?1.3:1;
+function upFences(dt){
+ for(const h of husks.slice()){h.t+=dt;h.w.m.position.y=h.t>0?-3.4*h.t*h.t*1.6:0;if(h.t>.8){husks.splice(husks.indexOf(h),1);fenceDrop(h.w)}}
+ twistTick(dt);if(!fences.length)return;const spent=(B.fnD||0)>=Math.floor(B.max*PATH.cap);
  for(const w of fences.slice()){w.t+=dt;w.cd-=dt;w.fz=Math.max(0,w.fz-dt*2.2);
-  if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6);w.m.position.y=-1.5+1.5*Math.min(1.06,Math.sin(w.rise*PI*.6)*1.08);if(w.rise>=1)w.m.position.y=0}
-  if(w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w);continue}
+  if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6);w.m.position.y=-3.2+3.2*Math.min(1.04,Math.sin(w.rise*PI*.6)*1.06);if(w.rise>=1)w.m.position.y=0}
+  if(G.over||w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w,G.over?1.5:0);continue}
   if(!G.over&&w.rise>=.5)duoBoth(()=>{const b=B;if(!b.dead&&w.cd<=0&&w.n>0&&!gone()&&!b.fly&&(b.y||0)<1&&segD(b.pos.x,b.pos.z,w).d<b.r*PATH.touch)fenceBurn(w,b)});// both Choir knights burn, each with her own cap
   // it burns lower as it is used up, in its last seconds, and once the fight's share of fire damage is spent
   const k=Math.min(1,w.rise*1.2)*(.55+.45*Math.max(0,w.n)/PATH.uses)*Math.min(1,.35+(PATH.life-w.t)/4)*(spent?.6:1)*(1+w.fz*.8);
-  w.fl.forEach((m,i)=>{const u=m.userData,q=w.t*7+u.p,h=(1.4+.32*Math.sin(q*1.7)+.18*Math.sin(q*3.1))*u.s*k;m.scale.set(.7*u.s*(.75+.25*k),h,1);m.material.map=FEN.tex[Math.floor(q)%3]});
-  if(w.lk)w.lk.tick(w.t+w.x,k);
-  w.gl.material.opacity=(w.lk?.16:.3)*k;w.gl.scale.setScalar(3.4*(.8+.2*k));if(Math.random()<dt*3)burst(w.x+(Math.random()-.5)*2,1.1,w.z+(Math.random()-.5)*2,0xffe2a0,1,.5,.16,false,.9,-1.6)}}
+  w.lk.tick(w.t+w.x+200,k)/* never negative: a wall left of the middle gave a negative step and threw (v1.75 bug) */;w.gl.material.opacity=.16*k;w.gl.scale.setScalar(3.4*(.8+.2*k));if(Math.random()<dt*3)burst(w.x+(Math.random()-.5)*2,1.6,w.z+(Math.random()-.5)*2,0xffe2a0,1,.5,.16,false,.9,-1.6)}
+ if(!G.over&&!TW&&TWIST.ok)duoBoth(()=>{if(!TW&&twistReady(B))twistStart(B)})}
+// v1.76 THE FIRE TORNADO (Alonzo: "if you make 3 fire walls around the boss it should almost turn into a tornado of fire that deals a decent amount
+// of damage"). Three burning walls with him inside the triangle they make (near is enough) are used up: their fire is torn out and spins round him.
+// It never hurts the hero and never lands the killing blow. Once per half of his health. The empty iron is left standing, then sinks.
+// near = how far outside the triangle still counts, reach = furthest a wall may stand from him, area = smallest triangle (three in a row don't count),
+// life = seconds, hold = seconds he can't walk, dmg = share of his health over the whole spin, step = seconds between burns.
+const TWIST={ok:true,near:1.1,reach:6,area:1.6,life:3,hold:1,dmg:.1,step:.5,n:360};let TW=null;
+const twistHalf=b=>b.p2||b.hp<=b.max*.5?2:1;
+function twistReady(b){if(b.dead||b.air||b.under||b.fly||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='stun'))return false;
+ const f=fences;if(f.length<3||f.some(w=>w.rise<1||w.n<=0||Math.hypot(w.x-b.pos.x,w.z-b.pos.z)>TWIST.reach))return false;
+ const [a,c,d]=f,ar=(c.x-a.x)*(d.z-a.z)-(d.x-a.x)*(c.z-a.z);if(Math.abs(ar)/2<TWIST.area)return false;
+ const x=b.pos.x,z=b.pos.z,s=Math.sign(ar);let inside=true,near=99;for(const [u,v] of [[a,c],[c,d],[d,a]]){if(((v.x-u.x)*(z-u.z)-(x-u.x)*(v.z-u.z))*s<0)inside=false;near=Math.min(near,segD(x,z,{ax:u.x,az:u.z,bx:v.x,bz:v.z}).d)}
+ if(!inside&&near>TWIST.near)return false;
+ if((b.twN||0)>=twistHalf(b)){if(!G.twTip){G.twTip=1;toast(twistHalf(b)===1?'The tornado will answer once more, when he is weaker.':'The tornado is spent for this fight.',2600)}return false}
+ return true}
+function twistStart(b){fenceKit();const N=TWIST.n,f=new THREE.InstancedMesh(FEN.box,FEN.fire,N),src=fences.slice(),c=[];f.frustumCulled=false;
+ for(let i=0;i<N;i++){const w=src[i%3],u=Math.random();f.setColorAt(i,FCOL[0]);c.push([Math.random(),Math.random(),Math.random(),w.ax+(w.bx-w.ax)*u,.2+Math.random()*2.4,w.az+(w.bz-w.az)*u])}
+ const gl=glow(0xffdf9a,6,0);S.add(f,gl);
+ TW={b,f,gl,c,t:0,nx:TWIST.step,k:0,mul:fireMul(BD),x:b.pos.x,z:b.pos.z,left:Math.round(b.max*TWIST.dmg*fireMul(BD)),r:Math.max(1.5,b.r*1.25),h:Math.max(4.6,Math.min(7,3+b.r*2.2)),o:new THREE.Object3D()};
+ TW.per=TW.left/Math.floor(TWIST.life/TWIST.step);b.twN=twistHalf(b);G.twC=(G.twC||0)+1;for(const w of src)fenceOut(w,3.4);
+ if(b.s!=='stun'){b.s='rec';b.t=Math.max(b.t,TWIST.hold)}b.twH=TWIST.hold;
+ sfx('fire',1);sfx('twist');buzz([30,30,60]);G.shake=Math.max(G.shake,.55);shock(b.pos.x,b.pos.z,4,0xffe2a0,.4);num(b.pos.x,4.6,b.pos.z,'Fire tornado','crit big');if(!TW.mul)num(b.pos.x,3.6,b.pos.z,'No burn','crit')}
+function twistClear(){if(!TW)return;S.remove(TW.f,TW.gl);TW.f.dispose();TW.gl.material.dispose();TW=null}
+function twistTick(dt){const w=TW;if(!w)return;const b=w.b,T=TWIST;w.t+=dt;const off=b.air||b.under||b.fly,end=w.t>T.life||G.over||b.dead;
+ w.k=end?w.k-dt*2.2:Math.min(1,w.k+dt*2.4);if(end&&w.k<=0){twistClear();return}
+ if(!b.dead&&!off){const e=1-Math.exp(-7*dt);w.x+=(b.pos.x-w.x)*e;w.z+=(b.pos.z-w.z)*e}
+ if(!end||w.t<=T.life+dt)while(w.t>=w.nx&&w.nx<=T.life+.001){w.nx+=T.step;if(off||b.dead||G.over)continue;
+  const n=Math.min(Math.round(w.per),b.hp-1);if(n>0){b.hp-=n;G.twD=(G.twD||0)+n;b.flash=Math.max(b.flash,.08);num(b.pos.x,3.8,b.pos.z,n,'fence')}
+  sfx('fire',.6);burst(b.pos.x,1.4,b.pos.z,0xffe2a0,8,4,.4,false,.6,4);G.shake=Math.max(G.shake,.16)}
+ // the cubes fly from the three walls into four ribbons that wind upward; open between the ribbons so he can still be read
+ const N=T.n,o=w.o,t=w.t,j=Math.min(1,t/.55),J=j*j*(3-2*j),out=end?1-w.k:0;
+ for(let i=0;i<N;i++){const c=w.c[i],arm=i%4,q=(c[0]+t*.36)%1,y=.1+q*w.h,rad=(w.r+(w.r*1.05)*Math.pow(q,1.5))*(1+out*.5)+(c[1]-.5)*.3,a=arm*PI/2-t*6.2+q*6.4+(c[2]-.5)*.62,sz=.3*(1.12-.55*q)*(.6+c[1]*.7)*(end?w.k:.5+.5*J);
+  const x=w.x+Math.cos(a)*rad+Math.sin(t*2.4)*q*.45,z=w.z+Math.sin(a)*rad;
+  o.position.set(c[3]+(x-c[3])*J,c[4]+(y-c[4])*J,c[5]+(z-c[5])*J);o.scale.set(sz*1.8,sz*.8,sz);o.rotation.set(0,-a+PI/2,0);o.updateMatrix();w.f.setMatrixAt(i,o.matrix);w.f.setColorAt(i,FCOL[Math.min(5,Math.floor(q*4+Math.abs(c[2]-.5)*3.4+out*3))])}
+ w.f.instanceMatrix.needsUpdate=true;w.f.instanceColor.needsUpdate=true;w.gl.position.set(w.x,1.2,w.z);w.gl.material.opacity=.22*w.k*(OPTS.rf?.5:1)}
 // ---------- earthbending walls
 function build(){
  if(pathFire()){fenceBuild();return}
@@ -5612,6 +5626,7 @@ function upBoss(dt){
  }else if(b.s==='act')actUpdate(dt,spd,tele);
  else if(b.t<=0){b.stunType='';b.s='chase';b.t=(.45+Math.random()*.7)*T.rec/spd}
  else if(b.s==='rec'&&b.recT0>0&&b.t<b.recT0*FOOT.recTail){b.face=lerpAng(b.face,toP,1-Math.exp(-3*dt));footwork(b,dt,dx,dz,d,spd,FOOT.recMul)}
+ if(b.twH>0){b.twH-=dt;if(b.s==='chase'||b.s==='rec'){b.pos.x=ox;b.pos.z=oz}}// the fire tornado holds him in place
  if(b.s!==b.ps){b.ps=b.s;b.recT0=b.s==='rec'?b.t:0}
  if(!gone()&&!b.fly){collide(b.pos,b.r,false);if(!onGround(b.pos.x,b.pos.z,b.r*.45)){b.pos.x=ox;b.pos.z=oz;if(b.s==='chase'||b.s==='rec')b.sd=-(b.sd||1);if(b.s==='act'&&(b.atk==='charge'||b.atk==='dash')){b.s='rec';b.t=.9*T.rec;G.shake=Math.max(G.shake,.25)}}}
 }
@@ -6901,6 +6916,7 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upFences(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
+ else if(G&&G.over&&(TW||fences.length||husks.length))upFences(gd);// after the last blow the fire dies down instead of freezing in the air
  if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }

@@ -100,12 +100,12 @@ Free-form building, stairs, multi-story arenas, the lightning path, mixing two p
 
 **Next after this:** the falling floor (the arena breaks at phase 2 and the fight drops one level). It gets its own brief.
 
-## Fire tornado (Alonzo's idea, 2026-12-28; rules below are suggestions, not approved)
+## Fire tornado (Alonzo's idea, 2026-12-28; built in v1.76 with these rules after he said "then the tornado")
 His words: "if you make 3 fire walls around the boss it should almost turn into a tornado of fire that deals a decent amount of damage."
 - **Trigger:** three fire walls up, close around him on different sides. Generous on purpose, since he keeps moving; a perfect triangle isn't needed.
 - **What happens:** the three walls are used up, their fire is pulled in, and it spins around him for about 3 seconds.
 - **Damage:** about 10% of his health over those seconds, on top of the walls' own 8% limit. Never the killing blow. It holds him in place for the first second only.
-- **Limit:** once per phase, so at most twice a fight.
+- **Limit:** once in each half of his health, so at most twice a fight.
 - **Cost:** three walls cost 66 of 100 stamina, so it is already a commitment.
-- **Foes that resist fire:** the Colossus and the Seraph need their own answer (for example it holds them but doesn't burn).
+- **Foes that resist fire:** the Colossus and the Seraph are held but don't burn.
 - **Looks:** pale gold, open ribbons of fire, so the boss and the red warnings stay visible through it.

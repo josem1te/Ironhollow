@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.76 chapel arches and the fire tornado (test, Developer mode only)
+Alonzo: "Finish the chapel arches first, then the tornado". Players see no change.
+- The fire wall is now the chapel arches. The other two designs, the old fence and the "Fire look" switch are gone (they stay in git before v1.76). A spent wall loses its fire first, then the cold iron sinks into the floor.
+- **Fire tornado:** three burning walls with the foe inside the triangle they make (or just outside it) are used up, and their fire spins round him for 3 seconds. He can't walk for the first second. It does about 10% of his health (13% if weak to fire), on top of the walls' own 8%. It never lands the killing blow and never hurts the hero. Once in each half of his health, so at most twice a fight.
+- Three walls in a row don't count. A foe that resists fire (the Colossus, the Seraph) is held but takes no damage. While a foe is underground or in the air the fire keeps spinning but doesn't burn him.
+- **Fixed a v1.75 bug:** a fire wall raised on the left half of an arena threw errors for its first seconds, which could freeze the fight. It was in the test path only.
+- Fixed before shipping: the fire froze in the air when a foe died inside the tornado. It now dies down.
+- Tested in 844x390 and 390x844: the Demon King, Warden, Colossus, Wraith (burrowing), Storm Wyrm (flying), Choir of Two and Aldric; damage, the hold, the once-per-half limit, no kill at 6 health, warnings readable through the fire, deaths inside the tornado, the Settings and pause switches, and the plain earth wall. A scripted player who only circled the boss set it off with 4 to 5 walls in about 12 seconds of fighting. No game errors. Not tried on a real phone.
+- Also: his graphics audit prompt (section 45) was reviewed, not run. Agreed order: this first, then a shorter audit that goes to a rim light test on the Warden.
+
 ## 2026-12-28: v1.75 three fire wall designs to choose from (test, Developer mode only)
 Alonzo: "I like it, definitely need to redesign the firewall! ... give me a couple fire wall designs and we will go from there". Looks only: size, burn and limit are unchanged. Players see no change.
 - "Fire look (test)" in Settings and the pause menu, shown while the wall button raises fire: chapel arches (two black iron windows with fire standing in them), iron thorns (hooked spikes, white-hot at the root), fire curtain (no iron, a wave of fire out of a crack in the floor), and the old fence.
