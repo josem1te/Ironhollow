@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.84 the new Wren is in the game
+Alonzo: "Approve the new Wren". `WNEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Wren: new / today" button still compares.
+- Tested: hub, Forge, Shrine, chairs and stools, the Armory by tapping (helm on and off, Twin fangs), her Echo waiting and fighting, and fights with the Warden, Branna, the Demon King and the Storm Wyrm, in portrait and landscape. Her Echo has the antlers but not the sparks. Not tested: a real phone.
+- Next: Isolde, then Ashka.
+
 ## 2026-12-28: v1.83 the new Wren (Cast lineup only, waiting for approval)
 Alonzo saw three drawings (`art/reference/wren-redesign-options.webp`) and chose "Antlered with storm".
 - **Look:** bone antlers, fur collar, muted moss cloak, a taller bone bow. Blue sparks build between her antlers while she draws a charged shot and join into a bright bolt when it is full. Another helm replaces the antlers (and the sparks). Rendering only: same reach, speed and damage.
