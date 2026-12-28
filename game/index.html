@@ -4196,35 +4196,46 @@ function castSeraph(dt,tt){const Z=E3L,ok=e3lReady()&&e3lOn()&&!!Z.g,cv=$('castV
  const g=Z.g,du=Z.dur[c],u=a==null?0:Math.min(1,castBT/du),t=a==null?(tt/e)%du:Math.min(du-.01,du*u);e3lVox();const T=Z.dbg;if(T)w3lApply(T[0],T[1],9,Z);else w3lApply(c,t,dt,Z);const f=T?T[2]:castTurn?Math.floor(castBT/1.1)*PI/4:PI/4-.30;Z.vf=T||Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));
  g.position.set(.3,0,.3);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(Z.sc);g.visible=true;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=false;m.opacity=1}{const C=T?T[0]:c,tq=T?T[1]:t;e3Lean(C==='dive'?0:1)}bContact.position.set(.3,.03,.3);bContact.scale.setScalar(2);
  {const C=T?T[0]:c,q=(T?T[1]:t)/Z.dur[C];e3Parts(T?9:dt,tt,castP2?1:0,0,C==='death'?Math.max(0,Math.min(1,(q-.62)/.25)):0)}Z.mat.emissive.setRGB(.030,.028,.034)}
-// v1.93 the Storm Wyrm (Meshy's four-legged body; wings, names, lightning and every pose built by art/pipeline/wyrm_build.py). So far only his wings are
-// ready to judge, so he is in the Cast lineup only: his fight still uses the painted sheets. Index ranges: body and wings, then bolt (names, lightning, eyes, unlit),
+// v1.93 the Storm Wyrm (Meshy's four-legged body; wings, names, lightning and every pose built by art/pipeline/wyrm_build.py). Until Alonzo approves
+// his look he is in the Cast lineup only: his fight still uses the painted sheets. Index ranges: body and wings, then bolt (names, lightning, eyes, unlit),
 // whose vertex colours are codes, not colours (see the builder). Y3L.dbg=[clip,time,facing] holds a pose for tests
 const WYRM3D=true,Y3L={file:'wyrm3d.json',pf:'wyrm3d_rp.bin',pl:true,live:false,vx:{size:.060,jit:.05,form:.8,con:1.05,gain:1,out:.02},on:true,sc:1.45,lit:.62,blend:.16,out:.014,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:2.9,vf:null,wp:0,op:0};
 const y3lOn=()=>WYRM3D&&Y3L.on;function y3lReady(){if(!y3lOn())return true;kpSync(Y3L);w3lLoad(Y3L);if(Y3L.ready&&Y3L.g&&!Y3L.smooth)y3lVox();return Y3L.ready}
 KVOX.yOk=true;KVOX.yOn=true;try{KVOX.yOn=localStorage.getItem('ih193-kvoxy')!=='0'}catch(e){}
-const YFX={U:{yT:{value:0},yP:{value:0},yF:{value:0},yO:{value:1}},gl:null,v:new THREE.Vector3()};
-function y3Hide(){Y3L.g.visible=false;if(YFX.gl)YFX.gl.visible=false}
+const YFX={U:{yT:{value:0},yP:{value:0},yF:{value:0},yO:{value:1},yM:{value:0},yD:{value:0}},arc:null,v:new THREE.Vector3(),w:new THREE.Vector3()};
+function y3Hide(){Y3L.g.visible=false;if(YFX.arc)YFX.arc.visible=false}
 // one light for all of it: the names he has eaten (a few lit, the rest barely there until phase 2 wakes them), the lightning on spine and wings, the eyes
 function y3Glow(){const m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});kvScan(m,.12);const f=m.onBeforeCompile;
- m.onBeforeCompile=sh=>{f(sh);Object.assign(sh.uniforms,YFX.U);sh.fragmentShader='#define YL '+Math.min(1,Y3L.lit).toFixed(3)+'\nuniform float yT,yP,yF,yO;\n'+sh.fragmentShader.replace('#include <color_fragment>',`{float id=vColor.r/YL,k=vColor.g/YL,h=fract(sin(id*91.7)*4375.5),e=0.;vec3 pale=vec3(.70,.87,1.);
+ m.onBeforeCompile=sh=>{f(sh);Object.assign(sh.uniforms,YFX.U);sh.fragmentShader='#define YL '+Math.min(1,Y3L.lit).toFixed(3)+'\nuniform float yT,yP,yF,yO,yM,yD;\n'+sh.fragmentShader.replace('#include <color_fragment>',`{float id=vColor.r/YL,k=vColor.g/YL,h=fract(sin(id*91.7)*4375.5),e=0.;vec3 pale=vec3(.70,.87,1.);
  if(k<.1){float s=floor(yT*11.),a=fract(sin(s*.37+id*47.)*917.3);e=(id<.001?1.:mix(.34,.62,yP)+.75*step(mix(.80,.55,yP),a));}
- else if(k<.4)e=1.35;
+ else if(k<.32)e=1.35;
+ else if(k<.45)e=.10+1.5*yM;
  else if(k<.6)e=1.05+.18*sin(yT*1.6+h*6.3);
  else if(k<.9){float s=floor(yT*13.),a=fract(sin(s*.71+id*23.)*631.1);e=yP*(.35+.9*step(.45,a));}
  else{float w=smoothstep(h*.7,h*.7+.3,yP);e=.20+w*(.52+.20*sin(yT*2.1+h*6.3));}
- diffuseColor=vec4(pale*e*(1.+.6*yF)*yO,1.);}`)};m.customProgramCacheKey=()=>'y3g';return m}
+ bool nm=k>.45&&(k<.6||k>.9);float q=clamp(yD*1.7-h*.7,0.,1.);e=nm?mix(e,1.05,smoothstep(0.,.12,q))*(1.-q*q):e*yO;
+ diffuseColor=vec4(pale*e*(1.+.6*yF),1.);}`);
+  // when he dies the names come off his wings, one after another, and drift up out of sight
+  sh.vertexShader='#define YL '+Math.min(1,Y3L.lit).toFixed(3)+'\nuniform float yD,yT;\n'+sh.vertexShader.replace('#include <project_vertex>',`{float id=color.r/YL,k=color.g/YL,h=fract(sin(id*91.7)*4375.5);if(k>.45&&(k<.6||k>.9)){float q=clamp(yD*1.7-h*.7,0.,1.);transformed.y+=q*q*4.2+q*.5;transformed.x+=sin(yT*1.3+h*20.)*.45*q;transformed.z+=cos(yT*1.1+h*31.)*.35*q;}}
+#include <project_vertex>`)};m.customProgramCacheKey=()=>'y3g';return m}
 function y3lVox(){const Z=Y3L,g=Z.g,want=KVOX.ok&&KVOX.yOk&&KVOX.yOn;if(!Z.hd){const pt=Z.data.H.parts,ms=[];g.traverse(o=>{if(o.isSkinnedMesh)ms.push(o)});
   const g0=ms[0].geometry,x=new THREE.BufferGeometry(),gm=y3Glow();for(const k in g0.attributes)x.setAttribute(k,g0.attributes[k]);x.setIndex(g0.index);x.setDrawRange(pt.bolt[0]*3,(pt.bolt[1]-pt.bolt[0])*3);g0.setDrawRange(0,pt.bolt[0]*3);const e=new THREE.SkinnedMesh(x,gm);e.bind(ms[0].skeleton,ms[0].bindMatrix);e.frustumCulled=false;g.add(e);Z.hd={gm,e}}
  voxFor(Z,want,()=>{KVOX.yOk=false});Z.hd.e.visible=true;
  for(const m of [Z.om,Z.om2])if(m&&!m.y3){m.y3=1;const f=m.onBeforeCompile;m.onBeforeCompile=sh=>{f(sh);sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec4 eq=projectionMatrix*vec4(mvPosition.xyz*(1.+.9/length(mvPosition.xyz)),1.);gl_Position.z=eq.z/eq.w*gl_Position.w;}')};m.customProgramCacheKey=()=>'y3o'+(m===Z.om?0:1);m.needsUpdate=true}}
-// op 0..1 = phase 2 (every name wakes), fl 0..1 = flare before a blow, out 0..1 = the light leaves him
-function y3Parts(dt,tt,op,fl,out){const Z=Y3L,U=YFX.U;Z.op+=(op-Z.op)*(1-Math.exp(-1.8*dt));U.yT.value=tt%600;U.yP.value=Z.op;U.yF.value=fl;U.yO.value=1-out}
-const CASTY=[['Standing','idle',null,1,4.5],['Wings closed','shut',null,1,3.5],['Wings opening','spread',0,1,3.6],['Beating','hover',null,1,5]];
+// op 0..1 = phase 2 (every name wakes), fl 0..1 = flare before a blow, th 0..1 = light in his throat, out 0..1 = his own light goes out, gone 0..1 = the names lift off and leave
+function y3Parts(dt,tt,op,fl,th,out,gone){const Z=Y3L,F=YFX,U=F.U,e=1-Math.exp(-9*dt);Z.op+=(op-Z.op)*(1-Math.exp(-1.8*dt));U.yT.value=tt%600;U.yP.value=Z.op;U.yF.value+=(fl-U.yF.value)*e;U.yM.value+=(th-U.yM.value)*e;U.yO.value=1-out;U.yD.value=gone;
+ // phase 2: now and then lightning jumps from wing tip to wing tip, a line one pixel wide
+ if(!F.arc){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(17*3),3));F.arc=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.95}));F.arc.frustumCulled=false;S.add(F.arc)}
+ const s=Math.floor(tt*13),rn=i=>{const q=Math.sin(s*12.9898+i*78.233)*43758.5453;return q-Math.floor(q)};F.arc.visible=Z.op>.6&&!out&&rn(99)>.62&&Math.sin(tt*1.9)+Math.sin(tt*.83)>-.2;
+ if(F.arc.visible&&F.as!==s){F.as=s;Z.g.updateMatrixWorld(true);const T=F.tp&&F.tg===Z.g?F.tp:(F.tg=Z.g,F.tp=['L','R'].map(k=>{const b=Z.bones.find(b=>b.name==='w'+k+'0a1'),q=new THREE.Object3D();q.position.set(k==='L'?1.55:-1.55,0,.1);b.add(q);return q}));
+  const a=T[0].getWorldPosition(F.v),b=T[1].getWorldPosition(F.w),p=F.arc.geometry.attributes.position,l=a.distanceTo(b);for(let i=0;i<17;i++){const u=i/16,m=Math.sin(PI*u);p.setXYZ(i,a.x+(b.x-a.x)*u+(rn(i)-.5)*.10*l*m,a.y+(b.y-a.y)*u+m*l*.16+(rn(i+30)-.5)*.13*l*m,a.z+(b.z-a.z)*u+(rn(i+60)-.5)*.10*l*m)}p.needsUpdate=true}}
+// label, clip, from, to, seconds shown, [when the names start to flare, when the hit lands], turn
+const CASTY=[['Standing','idle',null,1,4],['Walking','walk',null,1,4],['Bite','bite',0,1,2.2,[.1,.44]],['Tail sweep','tail',0,1,2.4,[.1,.5],2.5],['Breath','breath',0,1,4.6,[.05,.78]],['Calling the storm','storm',0,1,3,[.1,.55]],['Wing blast','buffet',0,1,2.3,[.1,.6]],['Lightning rings','ring',0,1,2.6,[.1,.55]],['Taking off','rise',0,1,1.6],['Flying','hover',null,1,3.6],['Gliding','glide',null,1,3.4],['Braking','flare',null,1,2.2],['Strafing run','strafe',null,1,2.4],['Landing','land',0,1,2],['Vanishing','shut',null,1,1.8],['Stunned','stun',null,1,3],['Arriving','arrive',0,1,4],['The names leave','death',0,1,7.5]];
 function castWyrm(dt,tt){const Z=Y3L,ok=y3lReady()&&y3lOn()&&!!Z.g,cv=$('castVox');cv.hidden=!(ok&&KVOX.ok&&KVOX.yOk);cv.textContent='Look: '+(KVOX.yOn?'voxel':'smooth');kpBtn(null);for(const k in BSPR)BSPR[k].sp.visible=false;
- castBT+=dt;const [nm,c,a,e,hold]=CASTY[castTurn?0:castBI%CASTY.length];if(!castTurn&&castBT>hold){castBT=0;castBI++}bContact.visible=ok;$('castP2').hidden=false;$('castLbl').textContent='The Storm Wyrm'+(castP2?' (phase 2)':'')+' · '+(ok?(castTurn?'turning':nm):'loading');if(!ok){castBT=0;return}
- const g=Z.g,du=Z.dur[c],u=a==null?0:Math.min(1,castBT/du),t=a==null?(tt/e)%du:Math.min(du-.01,du*u);y3lVox();const T=Z.dbg;if(T)w3lApply(T[0],T[1],9,Z);else w3lApply(c,t,dt,Z);const f=T?T[2]:castTurn?Math.floor(castBT/1.1)*PI/4:PI/4-.45;Z.vf=T||Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));
+ castBT+=dt;const [nm,c,a,e,hold,fw,tn]=CASTY[castTurn?0:castBI%CASTY.length];if(!castTurn&&castBT>hold){castBT=0;castBI++}bContact.visible=ok;$('castP2').hidden=false;$('castLbl').textContent='The Storm Wyrm'+(castP2?' (phase 2)':'')+' · '+(ok?(castTurn?'turning':nm):'loading');if(!ok){castBT=0;return}
+ const g=Z.g,du=Z.dur[c],u=a==null?0:Math.min(1,castBT/du),t=a==null?(tt/e)%du:Math.min(du-.01,du*u);y3lVox();const T=Z.dbg;if(T)w3lApply(T[0],T[1],9,Z);else w3lApply(c,t,dt,Z);const f=T?T[2]:castTurn?Math.floor(castBT/1.1)*PI/4:PI/4-.45+(tn||0);Z.vf=T||Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));
  g.position.set(.2,0,.2);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(Z.sc*(innerWidth<innerHeight?.82:.9));g.visible=true;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=false;m.opacity=1}bContact.position.set(.2,.03,.2);bContact.scale.setScalar(3);
- y3Parts(T?9:dt,tt,castP2?1:0,0,0);Z.mat.emissive.setRGB(.026,.030,.046)}
+ {const C=T?T[0]:c,q=(T?T[1]:t)/Z.dur[C],D=C==='death';y3Parts(T?9:dt,tt,castP2?1:0,fw&&u>fw[0]&&u<fw[1]?1:0,C==='breath'?(q>.08&&q<.76?1:0):C==='strafe'?1:/bite|storm|arrive/.test(C)?.45:0,D?Math.max(0,Math.min(1,(q-.50)/.2)):0,D?Math.max(0,Math.min(1,(q-.56)/.44)):0)}Z.mat.emissive.setRGB(.026,.030,.046)}
 // v1.70 the Pale Wraith (Alonzo's hooded "monster nun" from Meshy; robe, lid, scythe, tears, ribs and poses built by art/pipeline/wraith_build.py). He
 // approved her look 2026-12-28, so she is in her real fight. v1.72: her old sheets are gone; if her 3D files can't load, small stills of the same model stand in (wraith_still.png, art/pipeline/wraith_stills.js). live:false shows only the stills. Index ranges: body, sword (scythe and ribs, clean mesh), bolt (tears, eyes, blade edge, unlit), crack (the light behind her ribs).
 const WRAITH3D=true,R3L={file:'wraith3d.json',pf:'wraith3d_rp.bin',pl:true,live:true,vx:{size:.044,jit:.03,form:.85,con:1.12,gain:1,out:.008},on:true,sc:1.92,lit:1.3,blend:.16,out:.014,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:2.9,vf:null,wp:0,op:0,ds:0,fl:0,dz:0};
@@ -5884,6 +5895,7 @@ function duoRender(dt,tt,run){bContact2.visible=false;if(!DUO||!FORGED||UI==='ca
  bContact2.visible=!o.dead;bContact2.position.set(o.pos.x,.03,o.pos.z);bContact2.scale.setScalar(o.r||1)}
 function upBoss(dt){
  const b=B,p=P,T=G.T,ox=b.pos.x,oz=b.pos.z;
+ if(b.dead)return;// v1.94: a blow that killed him earlier in this same frame used to let him act once more, and win() had already cleared the giant and the flight he reached for
  const dx=p.pos.x-b.pos.x,dz=p.pos.z-b.pos.z,d=Math.hypot(dx,dz),toP=Math.atan2(dx,dz);
  b.flash=Math.max(0,b.flash-dt);b.t-=dt;b.since+=dt;if(b.since>2.5)b.poise=Math.min(b.maxPoise,b.poise+14*dt);
  if(b.burn>0){b.burn-=dt;b.bt-=dt;if(b.bt<=0){b.bt=.5;const v=Math.round(4*(BD.weak==='fire'?1.3:1));b.hp-=v;num(b.pos.x+(Math.random()-.5),3.4,b.pos.z,v,'burn');burst(b.pos.x,2,b.pos.z,0xff7a2a,3,2,.5);if(b.hp<=0){b.hp=0;if(DUO&&DUO.alive){duoFall();return}win();return}}}

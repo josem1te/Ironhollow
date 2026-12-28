@@ -2,7 +2,7 @@
 usage: python wyrm_build.py <repo root> <out.json>
 Reads art/models/wyrm-rigged.glb (Meshy's four-legged rig) and -150k.glb (colours). Made here: the wings (arched struts, torn skin, the names),
 the lightning, the bigger head, and every pose. The names and lightning are one index range (bolt) whose vertex colours are not colours:
-r = the mark's own number, g = what it is (0 always lit, .5 a name lit from the start, 1 a name that wakes in phase 2, .75 lightning that wakes in phase 2), b = place along it.
+r = the mark's own number, g = what it is (0 spine lightning, .25 eyes, .375 throat, .5 a name lit from the start, 1 a name that wakes in phase 2, .75 lightning that wakes in phase 2), b = place along it.
 Then pack with kite_pack.html?m=wyrm3d."""
 import bpy,sys,json,math,struct,base64
 import numpy as np
@@ -54,6 +54,9 @@ for i,p in enumerate(P):
 print('body',len(T),'triangles',n,'points, bone-coloured',int((C[:,0]>120).sum()),'one cube',round(U,4))
 # a slightly bigger head (it reads on a phone), grown about the back of the skull
 HV=J('neck2');HS=.22;hw=W0[:,B('neck2')]+W0[:,B('head')];P=HV+(P-HV)*(1+HS*np.clip(hw,0,1))[:,None]
+cx=-.03;MAW=bone('maw','neck2',np.array([cx,-.775,.300]))
+W0=np.c_[W0,np.zeros(n)];y_,z_=P[:,1],P[:,2];ln_=np.where(y_<-.95,.226,.226+(y_+.95)*.58);low=sm(.004,-.010,z_-ln_)*sm(-.735,-.835,y_)*(np.abs(P[:,0]-cx)<.115)
+m=low*np.clip(hw,0,1);W0[:,MAW]=m;W0[:,:MAW]*=(1-m)[:,None];print('jaw points',int((m>.5).sum()))
 pk=KDTree(n);[pk.insert(p,i) for i,p in enumerate(P)];pk.balance()
 # ---------- the wings. At rest each lies flat and open, level with his back, exactly one cube thick; the bones raise and fold them
 ZW=(math.floor((.150-H0)*SC/CUBE)+.5)*CUBE/SC+H0;WS=.90
@@ -148,7 +151,8 @@ for sx in(-1,1):
         ids=np.where(np.abs(P[:,1]-y)<.03)[0];xc=float(np.median(P[ids,0])) if len(ids) else 0;top=ids[np.argmax(P[ids,2])] if len(ids) else 0;xc=float(P[top,0]);z_,w_=surf(y,xc+sx*(.040+.034*rz.rand()));L_.append((z_,w_))
     zig([a for a,_ in L_],[b for _,b in L_],.42*U,0,8+sx,[(0,0,.0001)])
 hd=P[hw>.6];HB=(hd.min(0),hd.max(0));print('head box',np.round(HB,3).tolist())
-cx=-.03
+for sx in(1,):# his throat: a light deep in the mouth, that swells before the breath
+    v,f=tube([[cx,-.800,.285],[cx,-.845,.262],[cx,-.885,.238]],[.020,.034,.012],7,1.25);part('lit',v,f,[0,96,128],one[B('neck2')]*.5+one[MAW]*.5)
 for sx in(-1,1):
     k=pk.find([cx+sx*.13,-.895,.335])[1];e=P[k];nn=np.array([sx*.8,-.45,.35]);nn/=np.linalg.norm(nn);v,f=tube([e+nn*.004+np.array([-sx*.004,.034,.006]),e+nn*.012,e+nn*.004+np.array([sx*-.02,-.034,-.010])],[.006,.017,.005],6);part('lit',v,f,[0,64,128],one[B('neck2')])
 AP=np.r_[P,np.concatenate(XP)];AC=np.r_[C,np.concatenate(XC)];AW=np.r_[W,np.concatenate(XW)]
@@ -181,7 +185,7 @@ def pose(p):
     g=lambda k,d=0:p.get(k,d);D={i:np.eye(3) for i in range(nb)};D[root]=R(g('rx'),g('ry'),g('rz'))
     for i in SPL:D[i]=R(g('sp')/4,g('sy')/4,g('sz')/4)
     for i in NK:D[i]=R(g('n')/3,0,g('nz')/3)
-    D[HEAD]=R(g('h'),g('hy'),g('hz')+4)
+    D[HEAD]=R(g('h'),g('hy'),g('hz')+4);D[MAW]=R(g('j'))
     for k,i in enumerate(TAIL):D[i]=R(TX[k]+g('t')/7,0,TZ[k]+g('tz')*(.10+.05*k))
     wings(D,p)
     def fw(X,only=None):
@@ -210,8 +214,8 @@ def pose(p):
         fw(X,SUB[k])
     return X
 HALF=(40,6,.62,6,0);SHUT=(26,4,1,0,0);OPEN=(34,-6,0,-4,-8)
-ST=dict(z=-.012,n=-16,h=8,w=HALF,FL=(.01,-.03,0),FR=(-.01,.04,0),RL=(.015,.03,0),RR=(-.015,-.05,0))
-FLY=dict(air=.62,rx=-14,sp=-4,n=4,h=16,t=16,ik=0,kFL=(38,-62,20),kFR=(30,-54,16),kRL=(46,-20,16),kRR=(38,-12,12))
+ST=dict(z=-.012,n=-16,h=8,j=-13,w=HALF,FL=(.01,-.03,0),FR=(-.01,.04,0),RL=(.015,.03,0),RR=(-.015,-.05,0))
+FLY=dict(air=.62,rx=-14,sp=-4,n=4,h=16,t=5,ik=0,kFL=(38,-62,20),kFR=(30,-54,16),kRL=(46,-20,16),kRR=(38,-12,12))
 def mix(a,b,u):
     o={}
     for k in set(a)|set(b):
@@ -228,14 +232,41 @@ S_=lambda **k:{**ST,**k}
 si=lambda t,d,ph=0:math.sin(2*math.pi*(t/d)+ph)
 def beat(t,d,a0,a1):# down fast, up slowly, the tips always a little late
     u=(t/d)%1;w_=u/.42*.5 if u<.42 else .5+(u-.42)/.58*.5;c=math.cos(2*math.pi*w_);l=math.sin(2*math.pi*w_);return (a0+a1)/2+(a0-a1)/2*c,l
-def hover(t):
-    a,l=beat(t,1.2,58,-26);return {**FLY,'air':.62-.05*math.cos(2*math.pi*t/1.2+.5),'w':(a,-2+6*max(0,-l),.16*max(0,-l),-30*l,-6),'t':16+5*l,'n':4-3*l,'tz':6*si(t,2.4)}
+def air(tm,d,a0,a1,**k):# wings beating, the body rising and sinking against them
+    a,l=beat(tm,d,a0,a1);o=dict(FLY);o.update(k);o['air']=o['air']-.05*math.cos(2*math.pi*tm/d+.5);o['w']=(a,k.get('sw',-2)+6*max(0,-l),k.get('cl',0)+.16*max(0,-l),-30*l*abs(a0-a1)/84,k.get('tw',-6));o['t']=o['t']+5*l;o['n']=o['n']-3*l;o['tz']=6*si(tm,d*2);return o
+# walking: four beats, a hind foot then the fore foot on the same side; the planted foot goes straight back at the speed he moves
+WT,WA,WD=1.2,.165,.66
+def walk(t):
+    o=dict(ST);u0=t/WT
+    for k,ph in(('RL',0),('FL',.25),('RR',.5),('FR',.75)):
+        u=(u0+ph)%1
+        if u<WD:y,z=-WA+2*WA*u/WD,0
+        else:v=(u-WD)/(1-WD);e=v*v*(3-2*v);y,z=WA-2*WA*e,.085*math.sin(math.pi*v)
+        o[k]=(.01 if k[1]=='L' else -.01,y,z);o['p'+k]=26*math.sin(math.pi*max(0,(u-WD)/(1-WD)))
+    o.update(z=-.03+.010*si(t,WT/2),sy=0,ry=2.5*si(t,WT,.6),rz=2.5*si(t,WT),sz=-5*si(t,WT,.3),n=-15+2.5*si(t,WT/2,1),h=7-2*si(t,WT/2,.4),nz=4*si(t,WT,.8),tz=13*si(t,WT,-.8),w=(38+3*si(t,WT/2,-.5),6,.66,6,0));return o
+UPW=(74,8,.05,-22,-10);DNW=(-16,-26,0,24,-4)
 CL={
 'idle':(3.0,lambda t:S_(z=-.012+.005*si(t,3),n=-16+2*si(t,3,-.6),h=8-1.5*si(t,3,-1),hz=3*si(t,3,1),tz=8*si(t,3),w=(40+2.5*si(t,3,-.4),6,.62-.02*si(t,3,-.4),6,0))),
 'shut':(3.0,lambda t:S_(z=-.012+.005*si(t,3),n=-16+2*si(t,3,-.6),h=8-1.5*si(t,3,-1),tz=8*si(t,3),w=(26+1.5*si(t,3,-.4),4,1,0,0))),
 'spread':(3.0,keys([(0,S_(w=SHUT),'s'),(.35,S_(z=-.05,n=2,h=2,w=SHUT),'s'),(1.0,S_(z=.0,rx=-5,n=-20,h=14,w=(46,-14,0,-16,-14),t=-8),'o'),(1.3,S_(z=.0,rx=-4,n=-18,h=14,w=OPEN,t=-6),'s'),(2.2,S_(z=.0,rx=-4,n=-19,h=14,w=(37,-7,0,-1,-8),t=-6),'s'),(3.0,S_(w=SHUT),'s')])),
-'hover':(2.4,hover),
+'walk':(WT,walk),
+'bite':(1.6,keys([(0,S_(),'s'),(.45,S_(y=.09,z=-.03,rx=-3,n=-44,h=34,j=12,t=-4,w=(52,2,.45,0,0)),'o'),(.55,S_(y=.10,z=-.04,rx=-4,n=-48,h=36,j=17,t=-5,w=(54,2,.42,0,0)),'l'),(.65,S_(y=-.13,z=-.06,rx=6,n=26,h=-20,j=17,t=8,w=(30,12,.6,14,0),FR=(-.01,-.16,0)),'i'),(.70,S_(y=-.16,z=-.07,rx=7,n=30,h=-14,j=-17,t=9,w=(28,12,.6,10,0),FR=(-.01,-.17,0)),'i'),(.95,S_(y=-.15,z=-.07,rx=6,n=24,h=-6,hy=14,j=-15,t=7,FR=(-.01,-.17,0)),'s'),(1.6,S_(),'s')])),
+'tail':(1.7,keys([(0,S_(),'s'),(.50,S_(z=-.06,rz=-15,sz=-16,nz=-18,hz=-8,tz=-46,t=4,w=(46,0,.5,0,0)),'o'),(.60,S_(z=-.065,rz=-17,sz=-18,nz=-20,hz=-8,tz=-50,t=4,w=(46,0,.5,0,0)),'l'),(.74,S_(z=-.05,rz=8,sz=8,nz=12,tz=20,t=1,j=6,w=(36,4,.5,10,0)),'i'),(.90,S_(z=-.05,rz=16,sz=17,nz=18,hz=6,tz=54,t=1,j=8,w=(34,6,.5,6,0)),'o'),(1.7,S_(),'s')])),
+'breath':(4.0,keys([(0,S_(),'s'),(.80,S_(y=.09,z=.0,rx=-9,n=-46,h=30,j=-13,t=-6,nz=-22,hz=-14,sz=-7,w=(54,-4,.30,-6,-6)),'s'),(1.0,S_(y=.10,z=.0,rx=-10,n=-50,h=32,j=-6,t=-7,nz=-26,hz=-16,sz=-8,w=(56,-4,.28,-6,-6)),'l'),(1.14,S_(y=-.06,z=-.05,rx=4,n=2,h=6,j=17,t=6,nz=-32,hz=-17,sz=-9,w=(44,-8,.25,8,-6),FR=(-.02,-.08,0),FL=(.02,-.08,0)),'i'),(3.0,S_(y=-.06,z=-.05,rx=4,n=2,h=6,j=17,t=6,nz=32,hz=17,sz=9,w=(44,-8,.25,8,-6),FR=(-.02,-.08,0),FL=(.02,-.08,0)),'l'),(3.3,S_(y=-.03,z=-.03,n=-6,h=0,j=0,nz=22,hz=10,sz=5),'s'),(4.0,S_(),'s')])),
+'storm':(2.4,keys([(0,S_(),'s'),(.30,S_(z=-.09,y=.05,rx=3,n=0,h=0,w=SHUT),'s'),(.95,S_(y=.10,z=.07,rx=-25,sp=-6,n=-34,h=20,j=17,t=17,w=(60,-10,0,-14,-14),FL=(.06,-.10,.30),FR=(-.06,-.02,.24),pFL=35,pFR=35),'o'),(1.12,S_(y=.10,z=.075,rx=-26,sp=-6,n=-37,h=18,j=17,t=18,w=(64,-10,0,-14,-14),FL=(.06,-.10,.31),FR=(-.06,-.02,.25),pFL=38,pFR=38),'l'),(1.25,S_(y=-.04,z=-.09,rx=5,n=16,h=-8,j=10,t=8,w=(8,-20,0,16,-4),FL=(.05,-.12,0),FR=(-.05,-.08,0)),'i'),(1.55,S_(y=-.03,z=-.10,rx=4,n=10,h=-4,j=2,t=6,w=(14,-10,.15,8,0),FL=(.05,-.12,0),FR=(-.05,-.08,0)),'o'),(2.4,S_(),'s')])),
+'buffet':(1.7,keys([(0,S_(),'s'),(.55,S_(y=.08,z=-.05,rx=-7,n=-26,h=16,t=-5,w=UPW),'o'),(.80,S_(y=.09,z=-.055,rx=-8,n=-28,h=17,t=-6,w=(78,10,.05,-24,-10)),'l'),(.92,S_(y=-.07,z=-.04,rx=5,n=10,h=-6,j=14,t=8,w=(4,-30,0,30,-8)),'i'),(1.05,S_(y=-.07,z=-.04,rx=5,n=8,h=-4,j=12,t=8,w=DNW),'o'),(1.7,S_(),'s')])),
+'ring':(2.0,keys([(0,S_(),'s'),(.70,S_(y=.05,z=.02,rx=-10,n=-30,h=26,t=8,w=(56,-4,.2,-8,-8),FR=(-.06,-.12,.26),pFR=40),'o'),(.88,S_(y=.05,z=.025,rx=-11,n=-32,h=26,t=9,w=(58,-4,.18,-8,-8),FR=(-.06,-.12,.28),pFR=42),'l'),(1.0,S_(y=-.05,z=-.07,rx=5,n=10,h=-4,j=6,t=4,w=(26,-6,.25,14,0),FR=(-.05,-.18,0)),'i'),(1.35,S_(y=-.05,z=-.08,rx=5,n=6,h=0,j=0,t=3,w=(28,-4,.3,8,0),FR=(-.05,-.18,0)),'o'),(2.0,S_(),'s')])),
+'rise':(1.4,keys([(0,S_(),'s'),(.42,S_(y=.04,z=-.15,rx=2,n=-2,h=4,t=10,w=UPW),'o'),(.50,S_(y=.04,z=-.155,rx=1,n=-4,h=4,t=10,w=(80,10,0,-24,-10)),'l'),(.68,{**FLY,'air':.18,'rx':-20,'n':-6,'j':8,'t':9,'w':(-24,-8,0,24,-4),'kRL':(20,-6,0),'kRR':(20,-6,0)},'i'),(1.0,{**FLY,'air':.45,'rx':-16,'w':(20,4,.12,14,-6)},'o'),(1.4,air(0,1.2,58,-26),'s')])),
+'hover':(2.4,lambda t:air(t,1.2,58,-26)),
+'glide':(3.2,lambda t:air(t,1.6,26,4,rx=0,t=4,n=2,h=6,air=.55,tw=-2)),
+'flare':(1.0,lambda t:air(t,1.0,62,8,rx=-30,sp=-6,n=22,h=14,t=13,j=2,tw=-16,sw=-10,kFL=(10,-30,0),kFR=(4,-24,0),kRL=(-20,14,0),kRR=(-26,18,0))),
+'strafe':(1.0,lambda t:air(t,1.0,14,-2,rx=10,n=-6,h=14,j=17,t=-4,air=.5,sw=16,cl=.34,tw=4)),
+'land':(1.5,keys([(0,{**FLY,'air':.10,'rx':-20,'n':10,'h':14,'t':9,'w':(60,-8,0,-16,-14),'kRL':(-10,6,0),'kRR':(-10,6,0)},'s'),(.12,S_(y=-.02,z=-.15,rx=6,n=12,h=-4,j=6,t=4,w=(2,-14,0,22,-6),FL=(.05,-.08,0),FR=(-.05,-.04,0)),'i'),(.45,S_(y=-.02,z=-.12,rx=4,n=4,h=0,t=8,w=(22,-6,.1,8,-4),FL=(.05,-.08,0),FR=(-.05,-.04,0)),'o'),(1.5,S_(),'s')])),
+'arrive':(3.4,keys([(0,{**air(0,1.0,62,8,rx=-26,n=20,h=14,t=11),'air':1.5},'s'),(.45,{**air(.42,1.0,62,8,rx=-28,n=20,h=14,t=12),'air':1.0},'l'),(.90,{**air(0,1.0,62,8,rx=-28,n=20,h=14,t=12),'air':.45},'l'),(1.15,S_(y=-.02,z=-.16,rx=6,n=14,h=-4,j=4,t=4,w=(0,-14,0,24,-6),FL=(.05,-.08,0),FR=(-.05,-.04,0)),'i'),(1.5,S_(y=0,z=-.10,rx=2,n=0,h=4,t=6,w=(30,-8,.1,0,-6)),'o'),(2.0,S_(y=.05,z=.0,rx=-7,n=-34,h=16,j=17,t=-4,w=(52,-14,0,-10,-14)),'s'),(2.75,S_(y=.05,z=.0,rx=-7,n=-36,h=15,j=17,t=-4,w=(48,-14,0,-6,-14)),'l'),(3.4,S_(),'s')])),
+'stun':(2.4,lambda t:S_(z=-.13+.010*si(t,1.2),x=.015*si(t,2.4),rx=5,ry=4*si(t,2.4),n=26+4*si(t,1.2,1),h=4,hz=14*si(t,2.4,.6),nz=8*si(t,2.4),j=2+4*si(t,1.2),t=10,tz=8*si(t,2.4,-1),w=(2+4*si(t,1.2,.5),16,.42,18,0),FL=(.06,-.08,0),FR=(-.06,.02,0),RL=(.04,.05,0),RR=(-.04,-.03,0))),
+'death':(5.6,keys([(0,S_(),'s'),(.55,S_(y=.08,z=.03,rx=-16,sp=-6,n=-44,h=14,j=17,t=10,w=(66,-10,0,-14,-14),FL=(.05,-.06,.16),FR=(-.05,0,.10),pFL=25,pFR=20),'o'),(1.1,S_(y=.06,z=.02,rx=-14,sp=-6,n=-46,h=12,hy=8,j=15,t=10,w=(58,-8,.05,-8,-12),FL=(.05,-.06,.15),FR=(-.05,0,.09),pFL=25,pFR=20),'s'),(1.6,S_(y=-.05,z=-.17,rx=9,n=6,h=2,j=6,t=6,w=(24,6,.25,14,0),FL=(.09,-.14,0),FR=(-.09,-.08,0)),'i'),(2.1,S_(y=-.05,z=-.15,rx=8,n=-8,h=8,j=2,nz=10,t=6,w=(28,4,.22,10,0),FL=(.09,-.14,0),FR=(-.09,-.08,0)),'s'),(3.0,S_(y=-.06,z=-.25,rx=2,ry=4,n=34,h=-10,j=-4,nz=16,hz=8,hy=10,t=3,w=(-8,2,.12,12,0),FL=(.13,-.16,0),FR=(-.13,-.12,0),RL=(.07,-.02,0),RR=(-.07,-.06,0)),'s'),(3.6,S_(y=-.06,z=-.27,rx=1,ry=5,n=44,h=-20,j=-10,nz=20,hz=10,hy=14,t=2,w=(-12,2,.10,14,0),FL=(.14,-.17,0),FR=(-.14,-.13,0),RL=(.08,-.02,0),RR=(-.08,-.06,0)),'o'),(5.6,S_(y=-.06,z=-.275,rx=1,ry=5,n=45,h=-21,j=-11,nz=20,hz=10,hy=15,t=2,w=(-13,2,.10,14,0),FL=(.14,-.17,0),FR=(-.14,-.13,0),RL=(.08,-.02,0),RR=(-.08,-.06,0)),'s')])),
 }
+print('walk covers',round(2*WA/WD/WT*SC,3),'of his units a second')
 # ---------- everything into the game's space (y up, facing +z), feet on the ground
 oy=-.12;gx=0.
 AX=np.array([[1,0,0],[0,0,1],[0,-1,0]],float)

@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.94 the rest of the Storm Wyrm (Cast lineup only), and a crash fix
+Alonzo: "Approve the wings". No credits spent (53 of 75). His real fight still uses the painted Wyrm.
+- **Body:** a jaw that opens, a light in his throat that swells before the breath, and new poses: walk, bite, tail sweep, breath, calling the storm, wing blast, lightning rings, take-off, glide, braking, strafing run, landing, stunned, arriving, death (18 entries in the lineup).
+- **Death:** he falls, his wings settle, his own light goes out, then the names lift off his wings one after another and drift away.
+- **Phase 2:** lightning sometimes jumps from wing tip to wing tip.
+- **Crash fix (all bosses):** a blow that killed a boss let him act once more in that same frame. If the Seraph died while calling her giant, this threw an error. `upBoss` now stops at once for a dead boss. Reproduced twice before the fix, clean twice after it. The Wyrm in flight has the same weak spot in the code; the guard covers him, but a kill in mid-flight was not reproduced.
+- Tested: front, side and back views, both screen shapes, the lineup's own buttons, small file missing, both files missing (the painted Wyrm stands in), full Seraph fight, short Wyrm fight, Slag Hound climb. Not tested: a real phone. Wing tips still leave the top of the screen in landscape in the lineup when he calls the storm.
+
 ## 2026-12-28: v1.93 the Storm Wyrm's wings (Cast lineup only)
 Alonzo: "Build the wings". No credits spent (53 of 75). His real fight is unchanged and still uses the painted Wyrm.
 - `art/pipeline/wyrm_build.py` builds him: near-black hide, bone horns and spines, a head 22% bigger, a raised neck, a straightened tail, and two wings with arched struts, torn skin and claws at the wrist.
