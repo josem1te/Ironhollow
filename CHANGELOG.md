@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.97 falling fire (test, Developer mode only) and the forest brief approved
+Alonzo: "Approve the forest brief", with its four recommendations. The order puts the falling fire first. **A gameplay change**, so it is a test: only with Developer mode on, only in the Storm Wyrm's fight. Switch "Falling fire (test)".
+- A burning stone falls where the hero stands. A red circle warns for 1.7 to 1.35 seconds by difficulty; a few steps or a roll avoid it. 18 damage before difficulty.
+- **It hurts the Wyrm too:** 2.5% of his health and over half his balance, at most 15% of his health per fight. It can knock him out of the air ("Grounded").
+- About every 13 to 9.5 seconds; in phase 2 more often, three in a row. Never during his storm, or on top of an attack already on its way. It breaks a raised wall it lands on.
+- It replaces the arena's lightning strikes on the higher difficulties while on. The harmless burning stones then only fall past the rim, so everything that lands is announced.
+- What hits is decided by the circle, never by the loose stones.
+- Checked in both phone layouts: standing in it, walking out, rolling, leading it onto him on the ground and in the air, the damage cap, a wall, phase 2, his death, dying to it (the recap names it), the ghost on the next try, the off switch, Fenwick's and the Warden's fights. No errors. Not checked: a real phone, and `tests/smoke_fights.py` (Python's Playwright isn't installed in the cloud session).
+
 ## 2026-12-28: brief written, the drowned forest (no code)
 Alonzo loved the living storm and asked for "a forest battle where the trees break in half and the boss can use it as a weapon". Brief: `docs/DROWNED-FOREST-BRIEF.md`, rough plan `art/reference/drowned-forest-plan.png`. Waiting for his approval and four decisions (the boss, Wren's sister, where it opens, the order). The Drowned Hart and the link to her sister are proposals, not lore. No credits spent.
 

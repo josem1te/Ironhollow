@@ -1,6 +1,6 @@
 # The drowned forest: brief
 
-Status: **written 2026-12-28, waiting for Alonzo's approval. Nothing is built and no credits are spent.** From his idea: "a forest battle where the trees break in half and the boss can use it as a weapon".
+Status: **approved by Alonzo 2026-12-28 with all four recommendations** (the Drowned Hart; it carries her sister's bow, unexplained; it opens after the Storm Wyrm; the falling fire first). The falling fire is built as a test (v1.97). The forest itself isn't started; step 1 waits for his verdict on the fire. The 75-credit limit still needs its own yes at step 3. From his idea: "a forest battle where the trees break in half and the boss can use it as a weapon".
 
 Picture: `art/reference/drowned-forest-plan.png` (rough plan of how the trees work, not the final look).
 
@@ -41,7 +41,7 @@ The falling and rolling use the same kind of physics as the storm's stones. **Wh
 **Phase 2: the forest won't stay dead.** He drives his antlers into the water, and four stumps grow back, thorned and glowing. So breaking everything early isn't free, and the fight never runs out of trees. A thorned trunk pins him for longer and hurts you more.
 
 ## The boss
-**My proposal, not lore yet: the Drowned Hart.** A stag the size of a cart, long dead and still walking, with a tree grown up through its antlers. Water runs from it all the time, and foxfire glows in its ribs and eyes. It is an animal, so it isn't cruel: it guards the last wood because nobody told it to stop.
+**The Drowned Hart** (approved 2026-12-28). A stag the size of a cart, long dead and still walking, with a tree grown up through its antlers. Water runs from it all the time, and foxfire glows in its ribs and eyes. It is an animal, so it isn't cruel: it guards the last wood because nobody told it to stop.
 
 Shape for the phone: a tall, wide crown of branches on thin legs. No other boss has that outline. It also echoes Wren's own antlers, so the two look like they come from the same place.
 
