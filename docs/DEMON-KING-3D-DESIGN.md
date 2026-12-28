@@ -3,7 +3,9 @@
 Chapter 4's main boss (Lantern Street). His current art is a placeholder that has to go before release. This replaces how he looks; his fight stays as it is.
 
 ## Status (2026-12-28)
-**Draft, awaiting Alonzo's approval.** No credits spent.
+**Brief approved by Alonzo as suggested** ("Make em the way u suggested and we will review it"): the design, violet-white, the hand in the ribs, and a limit of 75 Meshy credits. Spent so far: 9.
+- Picture 1: `art/reference/demon-king-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2b9fa-0cc0-77e8-8fb5-2680c55d7d9d`). Awaiting review. Claude's view: right character, wrong scale. At phone size it covers about 40% of the area the placeholder does and reads as a robed skeleton. For picture 2: shoulders and mantle about twice as wide, hands about twice as big, crown horns twice as tall and thick, a deeper stoop, taller open ribs, thicker legs.
+- A second picture uses the 9 credits kept for a back view.
 
 ## Who he is (lore bible, approved)
 "The King Who Came Home. What walked back from the dark wore the King's crown. The lamps gutter when he passes: something in his chest is still burning, and it is not a heart."

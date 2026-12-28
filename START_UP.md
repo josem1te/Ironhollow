@@ -12,7 +12,7 @@ Last updated: 2026-12-27 (Exit)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
 - **Phone check, the Slag Hound** (v1.50): is there time to raise a wall against the pounce, is the ring's gap easy to spot, and can its attacks be told apart head-on? (asked 2026-12-28)
-- **Approve the Demon King brief** (`docs/DEMON-KING-3D-DESIGN.md`): the design, violet-white in place of red, the hand in the ribs (yes or no), and a limit of 75 Meshy credits. It replaces the placeholder art, a release blocker. (asked 2026-12-28; concept wanted since 2026-12-15)
+- **Review the Demon King's first picture** (`art/reference/demon-king-picture-1.webp`): Claude suggests a second, bulkier one for 9 credits before making the model. Brief approved; 9 of 75 Meshy credits spent. (asked 2026-12-28)
 - Play with sound on the phone and say what to change: the arenas and boss themes into phase 2, the Shrine organ, the Forge's anvil song, the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Mage outfit designs (front, and back if possible) for Isolde and Ashka. (added 2026-12-16)
 - Side and back reference art for the Seraph, Wraith, Demon King and Wyrm. (added 2026-12-16)
@@ -37,7 +37,7 @@ Last updated: 2026-12-27 (Exit)
 1. Small boss files: done for all four 3D bosses (approved 2026-12-27). (added 2026-12-27)
 2. Blender proof on the Warden: passed and live (approved 2026-12-27).
 3. The Slag Hound: done, on the map since v1.50. Only difficulty tuning from phone play is left. (added 2026-12-27)
-4. The original Demon King, before release: brief written, awaiting approval. (added 2026-12-27)
+4. The original Demon King, before release: brief approved, picture under review. (added 2026-12-27)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
