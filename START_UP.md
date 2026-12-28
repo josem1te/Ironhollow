@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.61** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.62** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -41,6 +41,7 @@ Last updated: 2026-12-27 (Exit)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
+- **Review of 2026-12-28 (seen in test pictures; nothing built, Alonzo picks the order):** (1) ground warnings use each boss's colour, not red: teal on the Wraith's teal floor, orange on the Colossus's lava arena, though the pillars say warnings own red; (2) in portrait the boss starts half off the right edge for the first seconds; (3) in portrait the tip box covers the boss, worst on the Demon King; (4) Settings shows about a dozen test switches to players; (5) the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses; (6) small: the map's Back button touches its title and its labels are 9px, the old menu still says "Prototype v0.27", the Oath still uses Aldric's bell attack in the finale; (7) release: `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
 - Unverified from v1.32: the cubes and scanlines on a real phone screen. (added 2026-12-27)
 - Unverified from v1.31: the Kite Knight with the three heroes other than Vael (short automatic runs only). (added 2026-12-27)
 - Unverified from v1.30: the Developer mode button on the phone. (added 2026-12-27)
@@ -56,6 +57,6 @@ Last updated: 2026-12-27 (Exit)
 - Small inpainting smudges where the knights were removed (Shrine altar corner, Forge floor). (added 2026-12-17)
 - Credits: name Meshy for the four 3D models before release. (added 2026-12-27)
 - Phone check of the opening (on for new saves since v1.56): sound levels, reading pace, the last panel. (added 2026-12-28)
-- Story: the world after an ending (brief approved 2026-12-28). Step 1, the hall at dawn, is approved. Step 2, the Long Night hall, is approved. Step 3 (other rooms, music, Journal) is on for players since v1.60; it still needs Alonzo's phone check. The Shrine's far bell is silent since v1.61. Open question: the great-bell sound also plays in the Warden's eclipse attack and in Ser Aldric's omen ("Below, a bell answers his."), but the story says the bell hasn't rung since the bargain. (added 2026-12-16)
+- Story: the world after an ending (brief approved 2026-12-28). Step 1, the hall at dawn, is approved. Step 2, the Long Night hall, is approved. Step 3 (other rooms, music, Journal) is on for players since v1.60; it still needs Alonzo's phone check. The Shrine's far bell is silent since v1.61. The Warden's eclipse and Ser Aldric's omen use a stone groan since v1.62. (added 2026-12-16)
 - Offline fallback for three.js (FIRST-TASKS task 11). Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)
 - Heroes are chunkier code-drawn art and don't match the painted bosses. Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)

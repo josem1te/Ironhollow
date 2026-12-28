@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.62 stone answers instead of the bell
+- Alonzo: "Replace them". The Warden's eclipse and Ser Aldric's omen now play a deep stone groan at the same moment the bell used to. The omen's line is "He rings. Below, only stone answers." Damage and timing are unchanged. `STONE_GROAN=false` brings the bell back.
+- Measured in the game: the groan peaks about as loud as the Warden's roar. Not heard on a phone.
+- Reviewed the six main bosses, some side fights and the menus at phone size; the findings are in START_UP.md. Nothing from the review is built yet.
+
 ## 2026-12-28: v1.61 the Shrine's far bell is silent
 - Alonzo: "Silence the Shrine bell". The story says the bell hasn't rung since the King's bargain. `SHR_BELL=true` brings it back.
 - Left alone: the same bell sound in Ser Aldric's bell attack and omen, and in the Warden's eclipse attack. The last two are an open question.

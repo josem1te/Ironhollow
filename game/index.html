@@ -648,6 +648,7 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'bhKill':tn(t,1.6,{f:70,f2:22,g:.8*v});tn(t,.4,{f:290,f2:70,g:.45*v});nz(t,1.2,{type:'lowpass',f:1900,f2:90,g:.5*v,brown:1});nz(t+.05,.9,{f:900,f2:300,q:2,g:.14*v});[440,660,987].forEach((f,i)=>tn(t+.03,2.2-i*.4,{f,type:'triangle',g:(.09-i*.02)*v}));break;
  case 'hitBig':nz(t,.25,{type:'lowpass',f:1800,f2:250,g:.6});tn(t,.35,{f:120,f2:32,g:.6});break;
  case 'clang':[1240,1873,2490,3310].forEach((f,i)=>tn(t,.9-i*.15,{f,type:i?'sine':'triangle',g:(.2-i*.035)*v}));nz(t,.06,{type:'highpass',f:3000,g:.5*v});break;
+ case 'groan':tn(t,1.7,{f:128,f2:74,g:.34*v,type:'sawtooth'});tn(t+.05,1.5,{f:191,f2:112,g:.16*v,type:'triangle'});nz(t,1.8,{type:'bandpass',f:340,f2:150,q:3,g:.5*v,a:.05,brown:1});nz(t,.12,{type:'lowpass',f:900,f2:200,g:.4*v});for(let i=0;i<7;i++)nz(t+.1+i*.2+Math.random()*.12,.05,{type:'bandpass',f:700+Math.random()*900,q:4,g:.12*v});break;// v1.62 old stone shifting under a great weight (STONE_GROAN)
  case 'door':tn(t,.28,{f:95,f2:52,g:.3*v});nz(t,.35,{type:'lowpass',f:520,f2:140,g:.32*v,brown:1});nz(t+.02,.04,{type:'highpass',f:2200,g:.1*v});nz(t+.18,.05,{type:'bandpass',f:900,q:3,g:.08*v});break;
  case 'visceral':nz(t,.55,{type:'lowpass',f:900,f2:150,g:.75});tn(t,.6,{f:90,f2:28,g:.7});nz(t+.08,.35,{f:380,q:3,g:.45});break;
  case 'dodge':nz(t,.28,{f:520,f2:220,q:1,g:.18});break;
@@ -5896,7 +5897,7 @@ const SIGB={grab:b=>grabExec(b),
  eclipse(b,e){// Hollow Warden: the eclipse closes in; only a lit circle near the hero is safe (e: Aldric's lesser echo, v1.00)
   let x=P.pos.x,z=P.pos.z;for(let tr=0;tr<12;tr++){const a=Math.random()*PI*2,r=2.5+Math.random()*2;const nx=P.pos.x+Math.cos(a)*r,nz=P.pos.z+Math.sin(a)*r;if(onGround(nx,nz,1)){x=nx;z=nz;break}}
   const R=e?3.2:2.6,dk=new THREE.Mesh(new THREE.RingGeometry(R,60,64).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x05030a,transparent:true,opacity:0,depthWrite:false,depthTest:false}));dk.position.set(x,.08,z);dk.renderOrder=18;S.add(dk);
-  const lit=glow(0xfff0c8,R*2.4,.5);lit.position.set(x,.3,z);S.add(lit);bellToll(.5);num(b.pos.x,5,b.pos.z,'Eclipse','crit');
+  const lit=glow(0xfff0c8,R*2.4,.5);lit.position.set(x,.3,z);S.add(lit);STONE_GROAN?sfx('groan'):bellToll(.5);num(b.pos.x,5,b.pos.z,'Eclipse','crit');
   hzCirc([{x,z}],R,e?3.2:2.6,0,q=>{S.remove(dk);dk.geometry.dispose();dk.material.dispose();S.remove(lit);sfx('boom');flash(x,1,z,0xfff0c8,6,.3);G.shake=Math.max(G.shake,.4);
    if(!P.dead&&P.inv<=0&&Math.hypot(P.pos.x-x,P.pos.z-z)>R+.2){burst(P.pos.x,1,P.pos.z,0x2a1a3a,16,4,.6);hurt(e?9:22,{x:b.pos.x,z:b.pos.z},true)}},0xfff0c8);
   hzs[hzs.length-1].dark=dk;hzs[hzs.length-1].lit=lit},
@@ -5933,7 +5934,8 @@ const SIGB={grab:b=>grabExec(b),
  e_eclipse:b=>{omenSeen();SIGB.eclipse(b,1)},e_slagx:b=>{omenSeen();SIGB.slagx(b,1)},e_cross:b=>{omenSeen();SIGB.cross(b,1)},e_judg:b=>{omenSeen();SIGB.judg(b,1)},e_thring:b=>{omenSeen();SIGB.thring(b,1)},
  e_brand(b){omenSeen();sfx('roar');flash(b.pos.x,3,b.pos.z,0xff3a2a,4,.25);if(!(BRAND&&BRAND.g===G)){burst(P.pos.x,1.2,P.pos.z,0xff3a2a,10,4,.5);brandStart();BRAND.t=BRAND.d=3.6;BRAND.dm=11}}
 };
-const OMEN_ON=true,OMEN={aldric:{m:'e_eclipse',s:()=>bellToll(.6),c:0xfff0c8,l:'Below, a bell answers his.'},
+const STONE_GROAN=true;// v1.62 the Warden's eclipse and Aldric's omen use a stone groan: the great bell hasn't rung since the bargain
+const OMEN_ON=true,OMEN={aldric:{m:'e_eclipse',s:()=>STONE_GROAN?sfx('groan'):bellToll(.6),c:0xfff0c8,l:STONE_GROAN?'He rings. Below, only stone answers.':'Below, a bell answers his.'},
  branna:{m:'e_slagx',s:()=>sfx('roar'),c:0xff8a2a,l:'The floor cracks. Something vast is burning below.'},
  caspian:{m:'e_cross',s:()=>sfx('whisper'),c:0x7ff0e0,l:'The dead start whispering his name, and yours.'},
  dain:{m:'e_brand',s:()=>sfx('roar'),c:0xb79cff,l:'Somewhere down the street, a king roars for his hounds.'},
