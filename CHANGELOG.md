@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.60 the after-ending hub is on for players
+- Alonzo: "Turn it on". `AFTER_LIVE=true`. Reaching an ending now changes the whole hub; saves that already finished get the best ending they've seen, and the Journal's Endings part can change it or bring back the old hub.
+- Saves without an ending see no difference.
+- Tested both endings reached for the first time, finished, half-finished and new saves, the Journal choice kept after a reload, and an unclaimed inheritance taken from a keepsake (844x390, 740x360, 390x844, not every case at every size). No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.59 the whole hub after an ending, as a test
 - Alonzo on the Long Night hall: "It's amazing, let's go ahead and start 3". Step 3 is built, but only Developer mode shows it (`AFTER_LIVE`). The button is now "After the end (test)" and changes every room.
 - Last Bell: morning light in every room, candles and the furnace out, the First Smith gone, his sword finished on the anvil ("Finished."). Any forged weapon he still owed is handed over there. The war table says "Remember the Descent". After about 18 seconds of wind and birds the Hollow motif plays once in major.

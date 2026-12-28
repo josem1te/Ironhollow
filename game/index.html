@@ -2232,7 +2232,7 @@ function sitEnd(){const s=LV.sit;if(!s)return;LV.sit=null;const V=SPR[HEROES[sel
 // gold shafts, gold dust, a thread of smoke, birds instead of music. KEEP: the one thing each of them left behind.
 // v1.58 step 2, the Long Night (the other ending): DAWN.want is false (as always), 'dawn' or 'night'. hub_hall_longnight.webp comes from the
 // same tool: a low cold fire, dark windows, every other candle out; the knights stay and each has one line (NIGHT_LINES).
-const AFTER_ON=true,AFTER_LIVE=false;// v1.59 AFTER_ON=false: the hub never changes. AFTER_LIVE=false: only Developer mode sees it
+const AFTER_ON=true,AFTER_LIVE=true;// v1.59 AFTER_ON=false: the hub never changes. AFTER_LIVE=false: only Developer mode sees it
 const DAWN={want:false,on:false,test:false,force:null,tex:{},bad:{},load:0,keep:null,bird:3},DAWN_IMG={dawn:'hub_hall_dawn.webp',night:'hub_hall_longnight.webp'};
 const NIGHT_LINES={aldric:'Still quiet up there. I only asked for one ring.',branna:'I keep feeding the fire. It doesn’t take.',caspian:'You said the vows again. I heard them from here.',dain:'I told you not to sit in it.',elian:'I’ve gone back to the first verse. There isn’t a last one now.',fenwick:'You climbed with pieces missing. Go back for them.'};
 const NIGHT_LI=[4,7,9,11,13,14],NIGHT_FX=[0,1,3,5,7,8,10];// candles that are out: their lights and their glows
