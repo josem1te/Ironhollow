@@ -1,8 +1,9 @@
 # The Crimson Seraph: 3D model brief
 
 ## Status (2026-12-28)
-**Approved by Alonzo ("Approve with the stain")**, with the crimson detail in her story and a limit of 75 Meshy credits. Spent so far: 9. Sketch: `art/reference/seraph-recolour-sketch.webp` (his approved concept, recoloured for free, and the same colours in her real fight).
+**Approved by Alonzo ("Approve with the stain")**, with the crimson detail in her story and a limit of 75 Meshy credits. Spent so far: 18. Sketch: `art/reference/seraph-recolour-sketch.webp` (his approved concept, recoloured for free, and the same colours in her real fight).
 - Picture 1: `art/reference/seraph-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2be32-cd81-7232-945f-1601bf07f895`). Awaiting review. Right build for a model: legs apart, arms and hands clear, nothing on her back. Claude's view: she reads as an ordinary knight (one of the project's "never" words): bat-like helm crests look demonic, shoulders and waist are too broad, and little of it says cathedral or angel. For a second picture: slimmer and taller, a pointed helm like the concept's, iron feathers on the shoulders and skirt, cathedral tracery, more gold edging.
+- Picture 2: `art/reference/seraph-picture-2.webp` (9 credits, Meshy task `01a2be3d-a82d-7109-8fc6-e728acc2bd63`), asked for by Alonzo ("Try a second picture"): slim, iron feathers on shoulders, collar and skirt, a cathedral window carved in the breastplate, a pointed visored helm. The helm came out too tall, so `seraph-picture-2-helm.webp` shortens it (free edit); that is the one to turn into a model. Awaiting review. To handle in the build, no credits: the two thin feathers on the helm are uneven and may not survive (redo or drop them); her legs are close together and the skirt hangs to the knees, so its cloth weights need checking against the legs, though in fights ribbons hide most of it.
 
 Chapter 5's main boss (Sanctum of Embers). She is still a flat painted sprite. This changes how she looks. Her fight stays as it is.
 
