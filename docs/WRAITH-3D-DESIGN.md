@@ -1,8 +1,10 @@
 # The Pale Wraith: 3D model brief
 
 ## Status (2026-12-28)
-**Approved by Alonzo ("Let's do the wraith")**, with the tomb lid and a limit of 75 Meshy credits. Spent so far: 9.
+**Approved by Alonzo ("Let's do the wraith")**, with the tomb lid and a limit of 75 Meshy credits. Spent so far: 18.
 - Picture 1: `art/reference/wraith-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2bb50-38b3-7033-a702-056dda46693e`). Awaiting review. Right build for a model: legs apart, arms clear, veil off the arms. On her own she covers 38% of today's sprite at phone size; with the lid, scythe and strips sketched in, about 88%. Claude's view: too calm and clean, reads as a marble statue. For a second picture: a hollow, cracked mask, a deeper veil, more ragged layers, a slight stoop, bigger hands.
+- Alonzo's direction: "more hooded, almost feels like a monster nun and I'm here for it, she's gonna be like a ghosty ish figure so let's shoot for that".
+- Picture 2: `art/reference/wraith-picture-2.webp` (9 credits, Meshy task `01a2bb5b-7c6f-7739-a4c6-5f8b7e9d75c5`): nun's hood and collar, cracked hollow-eyed bone mask, bare ribs, clawed hands. Awaiting review. Claude's view: use it. Meshy cut her off at the shins, so `wraith-picture-2-feet.webp` adds the feet from picture 1 (no credits); that is the one to turn into a model. With the lid, scythe and strips sketched in she covers about 80% of today's sprite. To handle in the build, no credits: darken the inside of the hood so the mask sinks into shadow; the hood's wide points sit just above the arms and need their own bones; claws may need thickening; the lower body fades to teal mist. The ribs already show, so phase 2 has to go further (light inside them, the cloth torn wide).
 
 Chapter 3's main boss (Vale of the Dead). She is still a flat painted sprite, met right after the voxel Colossus. This changes how she looks. Her fight stays as it is.
 
