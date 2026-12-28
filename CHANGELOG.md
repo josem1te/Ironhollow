@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.78 the Ice path (test, Developer mode only)
+Alonzo: "Fire is perfect" (don't change it), and he wants ice made the same way. Players see no change.
+- The test switch in Settings and the pause menu now goes earth, fire, ice. The button says "Raise ice".
+- **Look:** frost runs along the floor from the middle, then a row of ice spikes stabs up. Only ice, no frame. It bursts into splinters and leaves frost that fades.
+- **Rules (from the approved brief):** costs 16 stamina instead of 22, up to three. It's solid, but any one hit breaks it: one projectile, one swing, the Wyrm's breath. It can rise closer to the boss than earth.
+- **A boss that walks into it** breaks it and is chilled: 20% slower for 3 seconds (4.5 if weak to frost). **One that charges, dashes or pounces into it slips:** he slides on, turning, and recovers slower. At most one slip every 8 seconds; in between, a charge breaks through. No damage.
+- Tested in 844x390 and 390x844: the Warden's charge (and a second one inside 8 seconds), walking in, a swing, the Wraith's orbs, the Wyrm's breath, Fenwick's bolt and dash, the Slag Hound's pounce, a win while splinters fly, the real buttons, two longer scripted fights; the tornado and the earth wall again. No game errors. Not tested: the Kite Knight's line against ice, or a real phone.
+- Not built yet: how each boss answers ice, the upgrades, Earth's bounce.
+
 ## 2026-12-28: v1.77 a wall of pure fire (test, Developer mode only)
 Alonzo: "The tornado is perfect... the issue I have is the wall coming out of the ground." He wants it "more like summoning it from the ground, but it's straight fire", the same for ice, and earth left as it is.
 - The chapel arches are gone. The fire wall is now only fire: it catches in the middle, runs along the floor, then nine tongues of flame leap up, taller than the hero. No iron, and nothing solid rises. The stone grinding sound is gone too.
