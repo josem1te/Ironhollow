@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.98 environment layers in Stormcrown (test)
+Alonzo on the falling fire: "It's good, I feel like texture and environment wise we need to fine tune it, give some layers you know?" Looks only, in the Wyrm's arena first (also Fenwick's and the Kite Knight's fights). Floor shape, pits, colliders and timings unchanged. On for everyone, like v1.96; switch "Environment layers (test)".
+- **Ground:** every slab has its own tone, worn edges, chips, hairline cracks and damp; lichen creeps in from the rim and the pits; seams are gravel and moss instead of black lines. Quieter puddles.
+- **Stone:** pillars, arches and stumps have joints, rain streaks and wet, darker feet. The cliff has strata.
+- **Depth:** two broken terraces step down past the edge, three sheets of mist drift between them with the wind, and storm grass bends along the rim and pits. The round grey clouds are hidden while it is on.
+- No image files: it is all drawn in code. Draws slightly fewer objects than before (100 against 105 in portrait).
+- Checked: before and after in both layouts, his breath, storm, rings and falling fire on the new floor, phase 2, his death, two long fights, the Warden's and Wraith's arenas unchanged. No page errors. Not checked: a real phone, where the extra detail per pixel could cost speed.
+
 ## 2026-12-28: v1.97 falling fire (test, Developer mode only) and the forest brief approved
 Alonzo: "Approve the forest brief", with its four recommendations. The order puts the falling fire first. **A gameplay change**, so it is a test: only with Developer mode on, only in the Storm Wyrm's fight. Switch "Falling fire (test)".
 - A burning stone falls where the hero stands. A red circle warns for 1.7 to 1.35 seconds by difficulty; a few steps or a roll avoid it. 18 damage before difficulty.
