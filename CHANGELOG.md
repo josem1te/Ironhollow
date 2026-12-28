@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.75 three fire wall designs to choose from (test, Developer mode only)
+Alonzo: "I like it, definitely need to redesign the firewall! ... give me a couple fire wall designs and we will go from there". Looks only: size, burn and limit are unchanged. Players see no change.
+- "Fire look (test)" in Settings and the pause menu, shown while the wall button raises fire: chapel arches (two black iron windows with fire standing in them), iron thorns (hooked spikes, white-hot at the root), fire curtain (no iron, a wave of fire out of a crack in the floor), and the old fence.
+- The fire is now made of small cubes, like the 3D bosses, in the same pale gold.
+- His idea, not built yet: three fire walls around the boss turn into a tornado of fire that does a decent amount of damage. A mock-up was made for the picture only; suggested rules are in `docs/BUILDING-PATHS-BRIEF.md`.
+- Tested: each design in a full fight (844x390 or 390x844: Demon King, Warden, Wraith), the damage limit, no kill at 3 health, hero unhurt, and the new button tapped in Settings and the pause menu. No game errors. Not tried on a real phone.
+
 ## 2026-12-28: v1.74 the Fire path works for everyone (test, Developer mode only)
 Alonzo: "Tried to raise fire but it kept being a wall or earth". Players see no change.
 - Reproduced with real taps: v1.73 allowed fire only for Vael against the Demon King and quietly raised the earth wall for any other hero or foe. The message that said so appeared behind the Settings sheet, so he couldn't have seen it.
