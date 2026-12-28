@@ -95,3 +95,4 @@ Her two sheets are 1.45 MB today. The other 3D bosses are 134 to 222 KB each, pl
 4. Her real fight, tested in both layouts.
 5. The old sheets are removed.
 - v1.90, Alonzo's pick ("D white then soaked"): her wings are clean in phase 1 and the crimson climbs through them in phase 2. This replaces the stained tips in phase 1 described above.
+- v1.91: approved and in her real fight. Picture: `art/reference/seraph-fight-preview.png`. Left: removing the old sheets.

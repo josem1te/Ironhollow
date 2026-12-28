@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.91 the 3D Seraph is in her real fight
+Alonzo: "Approve the Seraph". Rendering only: damage, reach and timing are unchanged.
+- **Entrance:** she comes down closed like a tomb carving and opens as she lands. **Phase 2:** she throws her wings open and the crimson climbs. **Death:** the wings close round her and the halo goes out, then the redemption scene.
+- **Her giant double** is a see-through gold copy of her own model with its own skeleton; its sword comes down when the warning line runs out. The first size (4.1) covered the health bars, so it is 2.75.
+- **Bug fixed (it was there before):** staggering her while the giant was out left it standing. It now fades.
+- Tested: every move timed to its blow, freezing, stagger, phase 2, death and redemption, both phone layouts, her small file missing (backup loads) and both missing (old art shows), a Wraith fight, the lineup. Not tested: a real phone. The old sheets are still in the game until Alonzo has seen the fight.
+
 ## 2026-12-28: v1.90 the Seraph starts white, then soaked (Cast lineup)
 Alonzo asked to change the crimson stain and picked "D white then soaked" from four versions (less, more, brighter, white then soaked).
 - Her wings are clean in phase 1; only her robe shows some crimson. In phase 2 the dark red starts at the lowest feather tips and climbs through all six wings.

@@ -4115,9 +4115,9 @@ function castCol(dt,tt){const Z=C3L,ok=c3lReady()&&c3lOn()&&!!Z.g,cv=$('castVox'
  const g=Z.g,du=Z.dur[c],u=a==null?0:Math.min(1,castBT/du);c3lVox();w3lApply(c,a==null?(tt/e)%du:du*u,dt,Z);const f=castTurn?Math.floor(castBT/1.1)*PI/4:PI/4-.30;Z.vf=Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));
  g.position.set(.3,0,.3);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(Z.sc);g.visible=true;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=false;m.opacity=1}bContact.position.set(.3,.03,.3);bContact.scale.setScalar(2.9);
  const out=c==='death'?Math.max(0,Math.min(1,(u-.45)/.4)):0;c3Parts(dt,tt,castP2?1:0,fw&&u>fw[0]&&u<fw[1]?1:0,out);Z.mat.emissive.setRGB(.030,.024,.024)}
-// v1.89 the Crimson Seraph (Meshy's armoured body; wings, halo, sword, ribbons and every pose built by art/pipeline/seraph_build.py). Cast lineup only until Alonzo approves
-// her look: her real fight still uses the old sheets. SERAPH3D=false removes her. Index ranges: body (with wings and ribbons), sword (clean mesh), bolt (halo, eyes, the blade's line of light, unlit). E3L.dbg=[clip,time,facing] holds a pose for tests
-const SERAPH3D=true,E3L={file:'seraph3d.json',pf:'seraph3d_rp.bin',pl:true,vx:{size:.044,jit:.05,form:.8,con:1.05,gain:1,out:.024},on:true,sc:1.75,lit:1.3,blend:.16,out:.012,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:2.9,vf:null,wp:0,op:0};
+// v1.89 the Crimson Seraph (Meshy's armoured body; wings, halo, sword, ribbons and every pose built by art/pipeline/seraph_build.py). He approved
+// her look 2026-12-28, so she is in her real fight (v1.91). live:false brings back the old sheets, SERAPH3D=false removes her. Index ranges: body (with wings and ribbons), sword (clean mesh), bolt (halo, eyes, the blade's line of light, unlit). E3L.dbg=[clip,time,facing] holds a pose for tests
+const SERAPH3D=true,E3L={file:'seraph3d.json',pf:'seraph3d_rp.bin',pl:true,live:true,vx:{size:.044,jit:.05,form:.8,con:1.05,gain:1,out:.024},on:true,sc:1.75,lit:1.3,blend:.16,out:.012,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:2.9,vf:null,wp:0,op:0};
 const e3lOn=()=>SERAPH3D&&E3L.on;function e3lReady(){if(!e3lOn())return true;kpSync(E3L);w3lLoad(E3L);if(E3L.ready&&E3L.g&&!E3L.smooth)e3lVox();return E3L.ready}
 KVOX.eOk=true;KVOX.eOn=true;try{KVOX.eOn=localStorage.getItem('ih189-kvoxe')!=='0'}catch(e){}
 const EFX={U:{eSt:{value:0}},q:new THREE.Quaternion(),v:new THREE.Vector3(),z:new THREE.Vector3(0,0,1),y:new THREE.Vector3(0,1,0),gl:null};
@@ -4141,6 +4141,55 @@ function e3Parts(dt,tt,op,fl,out){const Z=E3L,h=Z.hd,F=EFX;Z.op+=(op-Z.op)*(1-Ma
 const EWG=[28,44,78],_eq=new THREE.Quaternion(),_ex=new THREE.Vector3(1,0,0);
 function e3Lean(w){const Z=E3L;if(Z.wb!==undefined&&Z.wbg===Z.g){}else{Z.wbg=Z.g;Z.wb=[];{const m=new THREE.Matrix4().fromArray(Z.data.H.inv[Z.bones.indexOf(Z.bones.find(b=>b.name==='Spine'))]);_ex.set(1,0,0).transformDirection(m)}for(let i=0;i<3;i++)for(const s of 'LR')Z.wb.push([Z.bones.find(b=>b.name==='w'+s+i+'h'),EWG[i]*PI/180])}
  const cx=cam.position.x-Z.g.position.x,cz=cam.position.z-Z.g.position.z,l=Math.hypot(cx,cz)||1,d=(Math.sin(Z.g.rotation.y)*cx+Math.cos(Z.g.rotation.y)*cz)/l,k=Math.max(0,Math.min(1,(.35-d)/.9)),q=k*k*(3-2*k)*w;if(q>.001)for(const [b,a] of Z.wb)b.quaternion.premultiply(_eq.setFromAxisAngle(_ex,a*q))}
+const E3W=3.0,e3Live=()=>e3lOn()&&E3L.live&&E3L.ready&&!!E3L.g;// E3W: ground speed (units a second) at which her drift plays at its own pace
+// v1.91 her fight: which clip, at which moment. Every blow in a clip lands when the wind-up ends
+function e3Pick(b,run,tt,dt,sp){const Z=E3L,s=b&&b.s,k=b&&b.atk,C=(c,t)=>[c,Math.max(0,Math.min(Z.dur[c]-.01,t))],L=(c,t)=>[c,(t==null?tt:t)%Z.dur[c]],mix=(a,e,u)=>a+(e-a)*Math.max(0,Math.min(1,u));
+ if(Z.dbg)return C(Z.dbg[0],Z.dbg[1]);// test hook: hold a pose
+ if(!run||!b)return L('idle');
+ if(b.dead){Z.dd=(Z.dd||0)+dt;return C('death',Z.dd*1.35)}Z.dd=0;
+ if(G.intro>0){Z.pp=b.p2;Z.rage=9;Z.ps=null;return C('descend',3.2-G.intro)}// she comes down closed like a tomb carving, and opens as she lands
+ if(b.p2&&!Z.pp)Z.rage=0;Z.pp=b.p2;Z.rage+=dt;
+ const nw=s==='wind'&&(Z.ps!=='wind'||k!==Z.ak||b.t>Z.pt+.02);Z.pt=b.t;if(nw&&k==='swipe'){Z.n=(Z.n||0)+1;Z.side=Z.n%2?'swipe':'swipe2'}
+ if(s!==Z.ps||k!==Z.ak||nw){Z.imp=0;Z.ps=s;Z.ak=k}else Z.imp+=dt;
+ if(s==='stun')return L('stun');
+ if(Z.rage<1.15&&s==='rec')return C('nova',.62+Z.rage*.9);// phase 2: she throws her wings open and the stain climbs
+ const sw=Z.side||'swipe',i=Z.imp;
+ if(s==='wind'){const q=1-Math.max(0,b.t)/Math.max(.01,b.wt),e=q*q*(3-2*q),J=(c,m,h)=>C(c,q<h?mix(0,m[0],e/(h*h*(3-2*h))):mix(m[0],m[1],(q-h)/(1-h)));
+  if(k==='swipe')return J(sw,[.43,.54],.78);if(k==='dash')return J('dash',[.47,.62],.85);if(k==='swords')return J('swords',[.88,1],.88);if(k==='ring')return J('ring',[.78,.90],.86);
+  if(/judg/.test(k))return J('judg',[.95,1.08],.86);if(k==='fly')return C('rise',.60*q);if(k==='avatar')return C('pray',.55*q);return J('nova',[.80,.92],.86)}
+ if(s==='act'){if(k==='fly')return b.ph===0?(b.at<.4?C('rise',.60+b.at):L('hover')):b.ph===1?L('hover'):b.ph===2&&b.at/b.wt<.8?L('aim'):L('dive');
+  if(k==='dash')return C('dash',mix(.62,.98,b.trav/16));if(k==='avatar')return C('pray',.55+Math.min(2.05,i*.55));
+  if(k==='ring')return C('ring',i<.26?.9+i*.6:i<.6?mix(.78,.90,Math.pow((i-.26)/.34,2)):.9+(i-.6)*.6)}
+ if(s==='rec'){if(k==='swipe'&&i<.75)return C(sw,.54+i);if(k==='dash'&&i<.42)return C('dash',.98+i);if(k==='nova'&&i<.78)return C('nova',.92+i);if(k==='swords'&&i<.9)return C('swords',1+i);if(k==='ring'&&i<.62)return C('ring',1.28+i);
+  if(/judg/.test(k||'')&&i<1.02)return C('judg',1.08+i);if(k==='fly'&&i<1.4)return C('land',i);if(k==='avatar'&&i<.6)return C('pray',2.6+i)}
+ if(sp>.35){Z.wp+=dt*Math.min(1.5,Math.max(.6,sp/E3W));return L('move',Z.wp)}return L('idle')}
+function e3Init(){const Z=E3L;if(Z.fitS===Z.g)return;Z.fitS=Z.g;const B=n=>Z.bones.find(b=>b.name===n),h=B('Head'),o=new THREE.Object3D(),iv=new THREE.Matrix4().fromArray(Z.data.H.inv[Z.bones.indexOf(h)]);o.name='HeadTop_End';o.position.setFromMatrixPosition(iv.clone().invert());o.position.y+=.45;o.position.applyMatrix4(iv);h.add(o);Z.fit=[B('Hips'),B('rb0c'),B('rb4c'),o]}
+function e3lDraw(V,b,dt,tt,run,fl,tc){const Z=E3L,on=e3lOn()&&Z.live&&UI!=='cast';if(on){kpSync(Z);w3lLoad(Z)}const live=on&&Z.ready&&!!Z.g;V.mat.visible=!live;if(!live)return;const g=Z.g;e3lVox();e3Init();
+ const px=b?b.pos.x:0,pz=b?b.pos.z:0,mx=Z.lx==null?0:px-Z.lx,mz=Z.lx==null?0:pz-Z.lz,sp=Math.hypot(mx,mz)/Math.max(dt,1e-3);Z.lx=px;Z.lz=pz;Z.sp=(Z.sp||0)+((sp>40?0:sp)-(Z.sp||0))*Math.min(1,dt*10);
+ const ice=run&&frozen(b)&&Z.cur,[c,t]=e3Pick(b,run,tt,dt,Z.sp);w3lApply(c,t,dt,Z);const fa=run&&b?b.face:0;Z.vf=Z.vf==null?fa:lerpAng(Z.vf,fa,1-Math.exp(-(b&&(b.s==='act'||b.s==='wind')?16:8)*dt));
+ const s=Z.sc*(G&&G.T?G.T.sc:1);g.position.copy(V.sp.position);g.position.y-=.35;g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(s);g.visible=V.sp.visible;
+ const op=V.mat.opacity;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=op<.99;m.opacity=op}
+ Z.ln=(Z.ln==null?1:Z.ln)+((c==='dive'?0:1)-(Z.ln==null?1:Z.ln))*(1-Math.exp(-12*dt));
+ // her halo flares before and during a blow, a second warning; it goes out as the wings close round her
+ const w=run&&b&&!b.dead&&G.intro<=0,q=w&&b.s==='wind'?1-Math.max(0,b.t)/b.wt:0,f=w&&(q>.12||b.s==='act'||Z.rage<1.15)?1:0,dead=run&&b&&b.dead?Math.max(0,Math.min(1,(Z.dd*1.35-3.1)/1.2)):0;Z.fl=(Z.fl||0)+(f-(Z.fl||0))*(1-Math.exp(-(f>(Z.fl||0)?9:5)*dt));
+ if(ice){if(EFX.gl)EFX.gl.visible=g.visible}else{e3Lean(Z.ln);e3Parts(dt,tt,run&&b&&b.p2?1:0,Z.fl,Math.max(dead,1-op));if(!g.visible)EFX.gl.visible=false}g.updateMatrixWorld(true);
+ if(c==='idle'||c==='move'||c==='descend'){Z.fit[3].getWorldPosition(_pv);Z.ih=Math.max(Z.ih,(_pv.y-g.position.y)/s+.45)}
+ Z.mat.emissive.setRGB(.030+(tc?tc.r:0)+fl*.42,.028+(tc?tc.g:0)+fl*.38,.034+(tc?tc.b:0)+fl*.30);if(run&&b&&b.av)e3Giant(b.av,b,dt)}
+// the giant she calls: her own model again, see-through gold light, with its own skeleton. First a pass that only fills the depth, so the inner blocks don't show through.
+// It hangs under mkAvatar's group, whose place and aim still decide the blow
+const EGI={g:null,src:null};
+function e3Giant(av,b,dt){const Z=E3L,u=av.userData,D=Z.data,nb=Z.bones.length,vx=!!(Z.vox&&Z.vox.some(m=>m.visible)),key=vx?Z.vox:Z.smooth||Z.g;let E=EGI;
+ if(E.src!==key){E.src=key;const g=new THREE.Group(),rg=new THREE.Group(),H=D.H;rg.matrixAutoUpdate=false;rg.matrix.fromArray(H.rootM);g.add(rg);const bones=H.bones.map(d=>{const o=new THREE.Bone();o.position.fromArray(d.lp);o.quaternion.fromArray(d.lq);o.scale.fromArray(d.ls);return o});H.bones.forEach((d,i)=>(d.p>=0?bones[d.p]:rg).add(bones[i]));
+  const sk=new THREE.Skeleton(bones,H.inv.map(a=>new THREE.Matrix4().fromArray(a))),dm=new THREE.MeshBasicMaterial({colorWrite:false,transparent:true,side:THREE.DoubleSide}),lm=new THREE.MeshBasicMaterial({vertexColors:true,color:0xffc860,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),ms=[];
+  Z.g.traverse(o=>{if(o.isSkinnedMesh&&o.visible&&o.material.side!==THREE.BackSide&&!ms.includes(o))ms.push(o)});
+  for(const o of ms)for(const [m,n] of [[dm,15],[lm,16]]){const x=new THREE.SkinnedMesh(o.geometry,m);x.bind(sk,o.bindMatrix);x.frustumCulled=false;x.renderOrder=n;g.add(x)}
+  Object.assign(E,{g,bones,hip:bones[H.hip],lm,q:new THREE.Quaternion(),r:new THREE.Quaternion()})}
+ const nu=!u.e3;if(nu){u.e3=1;for(const c of av.children)c.visible=false;av.add(E.g);E.op=0;E.ry=av.rotation.y}
+ // the same raised blade and fall as her sword call: down exactly when the line's warning runs out
+ const act=b.s==='act'&&b.atk==='avatar',q=act&&b.ph===1?b.at/b.wt:0,t=act&&b.ph===1?(q<.86?.88*Math.min(1,q/.6):.88+.12*(q-.86)/.14):act&&(b.ph===2||b.n)?1+Math.min(.75,b.at):0,to=act&&b.ph===0&&b.n?1:Math.max(0,u.k),ci=D.ci.swords,Q=D.Q[ci],P3=D.HP[ci],f=Math.max(0,Math.min(D.H.clips[ci].nf-1.001,t*30)),f0=f|0,e=nu?1:1-Math.exp(-(q>.86||t>=1?40:9)*dt);
+ for(let i=0;i<nb;i++){E.q.fromArray(Q,(f0*nb+i)*4);E.r.fromArray(Q,((f0+1)*nb+i)*4);E.q.slerp(E.r,f-f0);E.bones[i].quaternion.slerp(E.q,e)}
+ E.r.set(P3[f0*3],P3[f0*3+1],P3[f0*3+2],0);E.hip.position.x+=(E.r.x-E.hip.position.x)*e;E.hip.position.y+=(E.r.y-E.hip.position.y)*e;E.hip.position.z+=(E.r.z-E.hip.position.z)*e;
+ E.op+=(to-E.op)*(1-Math.exp(-10*dt));E.lm.opacity=.40*E.op;E.g.visible=E.op>.02;E.ry=lerpAng(E.ry,av.rotation.y,1-Math.exp(-9*dt));E.g.rotation.y=E.ry-av.rotation.y;E.g.scale.setScalar(2.75)}
 const CASTE=[['Floating','idle',null,1,4],['Drifting','move',null,1,3.6],['Sword','swipe',0,1,2.1],['Sword, back again','swipe2',0,1,2.1],['Thrust','dash',0,1,2.2],['Wings thrown open','nova',0,1,2.5],['Falling swords','swords',0,1,2.8],['Sword in the floor','ring',0,1,2.7],['Judgment','judg',0,1,2.9],['Taking off','rise',0,1,1.4],['Hovering','hover',null,1,3],['Taking aim','aim',null,1,2],['Dive','dive',null,1,1.4],['Landing','land',0,1,2.1],['Calling the giant','pray',0,1,3.6],['Stunned','stun',null,1,3],['Arriving','descend',0,1,3.8],['Relieved','death',0,1,6.4]];
 function castSeraph(dt,tt){const Z=E3L,ok=e3lReady()&&e3lOn()&&!!Z.g,cv=$('castVox');cv.hidden=!(ok&&KVOX.ok&&KVOX.eOk);cv.textContent='Look: '+(KVOX.eOn?'voxel':'smooth');kpBtn(null);for(const k in BSPR)BSPR[k].sp.visible=false;
  castBT+=dt;const [nm,c,a,e,hold]=CASTE[castTurn?0:castBI%CASTE.length];if(!castTurn&&castBT>hold){castBT=0;castBI++}bContact.visible=ok;$('castP2').hidden=false;$('castLbl').textContent='The Crimson Seraph'+(castP2?' (phase 2)':'')+' · '+(ok?(castTurn?'turning':nm):'loading');if(!ok){castBT=0;return}
@@ -4322,7 +4371,7 @@ function k3lDraw(V,b,dt,tt,run,fl,tc){const Z=K3L,ck=UI==='cast'&&Z.cast,on=k3lO
  g.visible=V.sp.visible&&!(run&&b&&b.y>11);const op=V.mat.opacity;Z.mat.transparent=Z.om.transparent=Z.boltM.transparent=op<.99;Z.mat.opacity=Z.om.opacity=Z.boltM.opacity=op;
  const hot=run&&b&&!b.dead&&(b.s==='wind'||b.atk==='kline'&&b.s==='act')?1:0,fk=.62+.2*Math.sin(tt*7)+.18*Math.sin(tt*23+Math.sin(tt*5)*2)+hot*.35;if(run&&b&&b.dead&&Z.dd>.9)Z.bolt.visible=false;else Z.bolt.visible=true;Z.boltM.color.setRGB(.5*fk,.8*fk,1.15*fk);
  Z.mat.emissive.setRGB(.035+(tc?tc.r*.3:0)+fl*.4,.042+(tc?tc.g*.3:0)+fl*.45,.062+(tc?tc.b*.3:0)+fl*.55)}
-const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(id!=='grave'||g3lReady())&&(id!=='slag'||s3lReady())&&(id!=='beast'||d3lReady())&&(id!=='colossus'||!C3L.live||c3lReady())&&(id!=='wraith'||!R3L.live||r3lReady())&&(id!=='kite'||k3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
+const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(id!=='grave'||g3lReady())&&(id!=='slag'||s3lReady())&&(id!=='beast'||d3lReady())&&(id!=='colossus'||!C3L.live||c3lReady())&&(id!=='wraith'||!R3L.live||r3lReady())&&(id!=='seraph'||!E3L.live||e3lReady())&&(id!=='kite'||k3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
@@ -6898,16 +6947,16 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if
  // hit flash and status tints mirror the 3D emissive feedback
  const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';const U=V.U||BSU;U.flash.value=HIT_TINT?(run&&b.flash>.04?(b.flash-.04)/.08:0):(run&&b.flash>0?.65:0);
  const tc=U.tint.value;if(ice)tc.setRGB(.05,.18,.3);else if(stun)tc.setRGB(.12+.08*Math.sin(tt*10),.1+.06*Math.sin(tt*10),0);else if(run&&b.burn>0)tc.setRGB(.16+.08*Math.sin(tt*14),.06,0);else if(run&&(b.fb>0||b.ch>0))tc.setRGB(0,.08,.16);else if(run&&b.s==='wind')tc.setRGB(...V.b.fx.map(x=>x*.07*(.5+.5*Math.sin(tt*16))));else tc.setRGB(0,0,0);
- if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='grave')g3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='slag'&&UI!=='cast')s3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='beast')d3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='colossus')c3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='wraith')r3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='kite')k3lDraw(V,b,dt,tt,run,U.flash.value,tc);
+ if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='grave')g3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='slag'&&UI!=='cast')s3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='beast')d3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='colossus')c3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='wraith')r3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='seraph')e3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='kite')k3lDraw(V,b,dt,tt,run,U.flash.value,tc);
  // shed feathers on the Seraph's silent dive
- if(run&&V.id==='seraph'&&V.row==='dive'&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);
+ if(run&&V.id==='seraph'&&(e3Live()?b.fly&&b.ph===3:V.row==='dive')&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,e3Live()?(b.p2&&Math.random()<.6?0x6a1a26:0xe8dcc4):Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);
 }
 // entrances: each boss arrives in its own way while the intro card plays
 function bossIntro(V,b,dt,tt){const k=1-G.intro/3.2,id=V.id,LF=(r,f)=>[r,Math.floor(tt*f)%V.b.rows[r].length];V.ifx=V.ifx||0;
  if(id==='dragon'){if(k<.42){const u=1-k/.42;V.sp.position.y+=26*u*u;bContact.scale.setScalar(b.r*(1-u*.7));return LF('flap',9)}
   if(V.ifx<1){V.ifx=1;sfx('thunder');sfx('boom');bolt(b.pos.x,b.pos.z,0x6a9aff);bolt(b.pos.x+1.5,b.pos.z-1,0x9ac0ff);flash(b.pos.x,3,b.pos.z,0x8ab4ff,12,.35);shock(b.pos.x,b.pos.z,6,0x8ab4ff,.4);burst(b.pos.x,.3,b.pos.z,0x9a9088,30,8,.9,true,.7,4);G.shake=1}
   return k<.55?['land',Math.min(2,Math.floor((k-.42)/.045))]:['w_cast',2]}
- if(id==='seraph'){if(k<.55){const u=1-k/.55;V.sp.position.y+=15*Math.pow(u,1.4);if(Math.random()<dt*20)burst(b.pos.x,b.y+3+15*u,b.pos.z,Math.random()<.5?0xc4261a:0xf0c040,1,2,1.6,true,.5,2);return LF('hover',8)}
+ if(id==='seraph'){if(k<.55){const u=1-k/.55;V.sp.position.y+=15*Math.pow(u,1.4);if(Math.random()<dt*20)burst(b.pos.x,b.y+3+15*u,b.pos.z,Math.random()<.5?(e3Live()?0xe8dcc4:0xc4261a):0xf0c040,1,2,1.6,true,.5,2);return LF('hover',8)}
   if(V.ifx<1){V.ifx=1;sfx('holy');shock(b.pos.x,b.pos.z,5,0xf0c040,.4);flash(b.pos.x,2,b.pos.z,0xffe08a,8,.3);G.shake=.5}return k<.68?['land',Math.min(2,Math.floor((k-.55)/.045))]:['w_cast',2]}
  if(id==='beast'){if(k<.5){const u=1-k/.5,f=b.face;V.sp.position.x-=Math.sin(f)*4*u;V.sp.position.z-=Math.cos(f)*4*u;V.mat.opacity=1-u;if(Math.random()<dt*14)smoke(V.sp.position.x,.6,V.sp.position.z,2,0x2a2632,2.2);return LF('move',7)}
   if(V.ifx<1){V.ifx=1;sfx('roar');smoke(b.pos.x,1,b.pos.z,14,0x2a2632,2.8);G.shake=.6}return['a_howl',Math.min(2,Math.floor((k-.5)/.1))]}
@@ -7064,7 +7113,7 @@ function animModels(dt,tt){
  if(bm.tail&&bm!==BM[5])bm.tail.forEach((t,i)=>{t.rotation.y=Math.sin(tt*1.6-i*.6)*.18;t.rotation.x=-.08})
  if(bm.head){const ha=b.breathA!=null&&run?angDiff(b.face,b.breathA):0;bm.head.rotation.y+=(ha-bm.head.rotation.y)*Math.min(1,dt*10);if(bm.mouth)bm.mouth.material.opacity=b.breathA!=null&&run?1:.4+.2*Math.sin(tt*5)}
  if(b.spin>0){b.spin=Math.max(0,b.spin-dt*2.6);bmm.rotation.y=(1-b.spin)*PI*2}else bmm.rotation.y=0;
- if(b.av){const u=b.av.userData;u.mt.opacity=.55*u.k;u.armG.rotation.x+=(u.arm-u.armG.rotation.x)*Math.min(1,dt*14)}
+ if(b.av){const u=b.av.userData;if(!(b.s==='act'&&b.atk==='avatar')&&(u.k-=dt*2)<=0){S.remove(b.av);b.av=null}/* v1.91: a stagger mid-call used to leave the giant standing */u.mt.opacity=u.e3?0:.55*Math.max(0,u.k);u.armG.rotation.x+=(u.arm-u.armG.rotation.x)*Math.min(1,dt*14)}
  if(UI==='armory'||UI==='cast'||hubm){bm.g.visible=false;bShadow.visible=false;bContact.visible=false}
  bossSprite(dt,tt,run);duoRender(dt,tt,run);
  const cp=1+Math.sin(tt*(b.p2?7:3))*.15;bm.core.scale.set(2.4*cp,2.4*cp,1);
