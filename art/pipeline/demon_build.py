@@ -323,6 +323,20 @@ CL={
 'stun':(1.8,lambda t:S_(z=-.26+.012*si(t,.9),x=.02*si(t,1.8),rx=9,ry=5*si(t,1.8),sx=4,n=0+5*si(t,.9,1),nz=12*si(t,1.8,.6),j=8+4*si(t,.9),AL=(.0,-.20,-.10),AR=(-.02,-.24,-.08),cL=8,cR=8,FL=(.10,-.16,0),FR=(.10,.10,0))),
 'death':(3.4,keys([(0,S_(),'s'),(.35,S_(rx=-8,sx=-22,z=-.05,n=26,j=24,AL=(.30,.06,.30),AR=(.26,.02,.36),cL=-28,cR=-28),'o'),(1.0,S_(rx=10,sx=16,z=-.22,n=-6,j=10,AL=(-.30,-.42,.40),AR=(-.30,-.42,.36),cL=10,cR=10,FL=(.08,-.12,0),FR=(.08,.10,0)),'s'),(1.45,S_(rx=10,sx=10,z=-.46,y=.04,n=2,j=6,AL=(-.26,-.36,.34),AR=(-.10,-.30,-.02),cL=10,cR=4,FL=(.10,-.10,0),FR=(.12,.26,.02),pR=48),'i'),(2.1,S_(rx=11,sx=12,z=-.49,y=.03,n=0,j=4,AL=(-.10,-.22,.12),AR=(-.02,-.26,.04),cL=6,cR=4,FL=(.12,-.10,0),FR=(.12,.27,.02),pR=50),'s'),(2.9,S_(rx=12,sx=15,z=-.50,y=.02,n=-6,j=0,AL=(.02,-.16,.12),AR=(.0,-.20,.10),cL=2,cR=2,FL=(.12,-.10,0),FR=(.12,.27,.02),pR=50),'s'),(3.4,S_(rx=12,sx=16,z=-.50,y=.02,n=-8,j=0,AL=(.02,-.16,.12),AR=(.0,-.20,.10),cL=0,cR=0,FL=(.12,-.10,0),FR=(.12,.27,.02),pR=50),'l')])),
 }
+def mirror(f):# the same pose with left and right swapped: every second claw swipe in a combo
+    def g(t):
+        d=dict(f(t));o=dict(d)
+        for a,b in(('AL','AR'),('cL','cR'),('FL','FR'),('pL','pR'),('HL','HR')):
+            for x,y in((a,b),(b,a)):
+                if y in d:o[x]=d[y]
+                else:o.pop(x,None)
+        for k in('HL','HR'):
+            if k in o:o[k]=(o[k][0],-o[k][1],-o[k][2])
+        for k in('rz','sz','nz','ry','x'):
+            if k in d:o[k]=-d[k]
+        return o
+    return g
+CL['swipe2']=(CL['swipe'][0],mirror(CL['swipe'][1]))
 # ---------- robe: hanging chains, pushed off the legs and the floor, simulated into every clip
 SEG=[(a,b,r) for a_,b_,r in[('UpLeg','Leg',.115),('Leg','Foot',.075)] for a,b in[('Left'+a_,'Left'+b_),('Right'+a_,'Right'+b_)]]+[('Hips',CH,.15)]
 def robe_sim(Xs,loop,wind):

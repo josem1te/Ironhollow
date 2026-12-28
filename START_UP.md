@@ -12,7 +12,7 @@ Last updated: 2026-12-27 (Exit)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
 - **Phone check, the Slag Hound** (v1.50): is there time to raise a wall against the pounce, is the ring's gap easy to spot, and can its attacks be told apart head-on? (asked 2026-12-28)
-- **Approve the Demon King's look** in the Cast lineup (v1.51): Phase 2, Turn and Look buttons. If approved, Claude puts him in his real fight with the same moves, damage and timing. 53 of 75 Meshy credits spent; no more needed so far. (asked 2026-12-28)
+- **Phone check, the Demon King's fight** (v1.52): do his hits look like hits, can the attacks be told apart, does it run smoothly? If it's good, Claude removes the placeholder art (saves about 1.5 MB of loading). (asked 2026-12-28)
 - Play with sound on the phone and say what to change: the arenas and boss themes into phase 2, the Shrine organ, the Forge's anvil song, the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Mage outfit designs (front, and back if possible) for Isolde and Ashka. (added 2026-12-16)
 - Side and back reference art for the Seraph, Wraith, Demon King and Wyrm. (added 2026-12-16)
@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.51** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.52** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -37,7 +37,7 @@ Last updated: 2026-12-27 (Exit)
 1. Small boss files: done for all four 3D bosses (approved 2026-12-27). (added 2026-12-27)
 2. Blender proof on the Warden: passed and live (approved 2026-12-27).
 3. The Slag Hound: done, on the map since v1.50. Only difficulty tuning from phone play is left. (added 2026-12-27)
-4. The original Demon King, before release: in the Cast lineup, look under review; then his real fight, then remove the placeholder art. (added 2026-12-27)
+4. The original Demon King: in his real fight since v1.52. Left: remove the placeholder art before release. (added 2026-12-27)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items

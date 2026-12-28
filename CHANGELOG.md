@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.52 the original Demon King in his real fight
+- Alonzo: "Approve the Demon King". Chapter 4's boss is now the new model in every fight. His moves, damage, timing and hit area are unchanged.
+- Each blow lands on the frame its damage does. The fire in his ribs flares before and during every attack. Phase 2 plays a howl as the ribs open. In a claw combo he now alternates arms (new mirrored clip, `swipe2`).
+- His accent is violet-white instead of red, as the brief approved: sparks, shock rings, the grab, his map colour, lamp and redemption light. Attack warnings and the brand's mark stay red.
+- Model files are now `demonking3d_v2.json` (788 KB, used only if the small one fails) and `demonking3d_v2_rp.bin` (175 KB), so phones don't mix them with v1.51's.
+- The placeholder sheets are still in the game as the fallback, and still load. Removing them saves about 1.5 MB and is the next step.
+- Tested in his real fight: intro, claw combo, last blow of the Rending combo, lunge, leap, grab, phase 2, kill and redemption at 844x390; intro, phase 2, howl and Hellbrand at 390x844; each missing-file case; Ser Dain's and the Wraith's fights; all 19 lineup entries. No game errors. Not seen on a phone. To undo: `DEMON_FIGHT=false`.
+
 ## 2026-12-28: v1.51 the original Demon King in the Cast lineup (look awaiting approval)
 - Alonzo approved his walk and run ("Looks good, let's run it"). He is in the Cast lineup only; his real fight still uses the placeholder art.
 - Built in code from the rigged model, no credits: robe, jaw, finger and rib bones, hip cloth, the pale hand with its ring, the violet-white fire, and ten posed clips (the walk and run are Meshy's, with smaller arm swings). Phase 2 opens the ribs, withdraws the hand, lights the crown and burns the long robe away.
