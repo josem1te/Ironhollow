@@ -1,6 +1,6 @@
 # The drowned forest: brief
 
-Status: **approved by Alonzo 2026-12-28 with all four recommendations** (the Drowned Hart; it carries her sister's bow, unexplained; it opens after the Storm Wyrm; the falling fire first). The falling fire is built as a test (v1.97). The forest itself isn't started; step 1 waits for his verdict on the fire. The 75-credit limit still needs its own yes at step 3. From his idea: "a forest battle where the trees break in half and the boss can use it as a weapon".
+Status: **approved by Alonzo 2026-12-28 with all four recommendations** (the Drowned Hart; it carries her sister's bow, unexplained; it opens after the Storm Wyrm; the falling fire first). The falling fire is built as a test (v1.97). Step 1, the tree test, is built (v2.00, Developer mode) and waits for his playtest; nothing after it is started. The 75-credit limit still needs its own yes at step 3. From his idea: "a forest battle where the trees break in half and the boss can use it as a weapon".
 
 Picture: `art/reference/drowned-forest-plan.png` (rough plan of how the trees work, not the final look).
 

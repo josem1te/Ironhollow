@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v2.00 the tree test (Developer mode only)
+Alonzo: "Start with the forest!" Step 1 of `docs/DROWNED-FOREST-BRIEF.md`: nine plain grey trunks on a plain floor, the Slag Hound standing in for the Drowned Hart. No credits. Start it from Settings, Developer mode, "Start the tree test". It is a practice fight: nothing earned or lost.
+- **You:** a charged heavy fells a trunk the way you hit it (lined up for you if the boss is near that way). The third light hit or a firebomb cuts it half through; other light hits only chip bark. The red line warns for 0.9 s. It does 20 damage to you, or pins him for 2.5 s (once every 12 s). Then it lies there as cover for 12 s. Rolling passes over logs and stumps.
+- **He:** a pounce into a trunk brings it down on his own back. He tears trunks up (1.2 s; enough damage makes him let go), swings one twice (safe right beside him) or throws it. A standing trunk or a raised wall stops the swing and the throw. The swing can be parried.
+- **At 45% health** four stumps grow back, and later again if fewer than two trunks are left.
+- **Added beyond the brief:** a falling trunk knocks over the next one in its path. The "two normal heavies" rule became the third light hit, because the game has only one heavy.
+- **Not in this test:** water, fog, sound, thorned trunks, Echoes (practice fights never have one).
+- **Checked:** all four heroes, both phone layouts, 30 s fights, pause, death, retry, and the Slag Hound's, Warden's and Colossus's normal fights. Not checked: a real phone.
+
 ## 2026-12-28: v1.99 every arena has its layers
 Alonzo: "Approve the layers, do the other arenas". Looks only: floor shape, pits, colliders and timings unchanged. The finale's sky arena is not included. Switch: "Environment layers (test)".
 - **Warden, Eclipse Cathedral:** pale ash, soot, a path worn down the nave, dry thorns at the rim.
