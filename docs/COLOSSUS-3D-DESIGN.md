@@ -1,0 +1,81 @@
+# The Magma Colossus: 3D model brief
+
+Status: **waiting for Alonzo's approval.** Nothing is built and no credits are spent.
+
+Chapter 2's main boss (Molten Deep). He is still a flat, code-drawn sprite standing right after the voxel Warden. This changes how he looks. His fight stays as it is.
+
+## Who he is (lore bible, approved)
+"The Hearth That Would Not Cool. The kingdom's Forgemaster, who fed himself to the fires so the deep would stay warm." He was the First Smith's student: the Smith gave the fire one arm, his student gave it everything. Branna: "He kept us warm for a hundred winters. Someone should have let him stop sooner."
+
+So he should read as **a man who became a furnace**, tired and still working. Not a lava monster.
+
+## What's wrong today
+- A round lump with a glowing ball in its chest: close to the Warden, who also has a round core.
+- Orange cracks in black rock, which the Slag Hound now does better, in the same arena.
+- Nothing about him says smith, or that he was ever a person.
+
+## The design
+One line: **a walking forge in a smith's apron, with one small hammer he can no longer hold.**
+
+- **Body:** huge, wide and hunched, built of riveted black iron plates over slag. Belly like a furnace. Short, thick, separate legs.
+- **Chest:** a square furnace door with iron bars, white-hot behind them. Square, because the Warden's core is round and the Demon King's ribs are tall and narrow.
+- **Horns:** they stay, because the statue in Alonzo's Cast gallery painting has them. They become two bent iron chimney pipes that smoke, and roar when he attacks.
+- **Face:** a riveted smith's mask sunk between the shoulders, with two small lights.
+- **Arms:** long and heavy, with fists like anvils. The fingers must open, because he has a grab.
+- **Apron:** a smith's leather apron gone stiff as iron, from the belt to the knees. It ties him to the First Smith.
+
+### Colour
+White-gold fire in the door, eyes and pipes, on blackened iron, with a thin edge of pale ash on top. His arena is orange, so an orange boss sinks into it. The ash edge is what lifts him off the lava. Attack warnings stay the only red.
+
+### Phase 2
+The furnace door bursts open and hangs from one hinge, the fire climbs out of the pipes, and the iron plates glow at the seams.
+
+### One detail that needs a yes: the hammer
+An ordinary smith's hammer hangs from his belt, the size of one of his fingers. It is the one he used when he was a man. It says who he was without a word of text. It is new story, so it goes in only if Alonzo wants it.
+
+## The fight: no changes
+Same moves, damage, timing and lava. The model has to cover: slam, swipe, charge, geyser, leap, fireballs, ring, slag lines, grab, stun and death. The hit area stays the same, so the model has to fill it.
+
+## Who makes what
+| Part | Who | Why |
+|---|---|---|
+| Body, arms, mask, pipes, closed door, apron | Meshy | needs a proper sculpt |
+| Skeleton, walk and run | Meshy's two-legged rig | worked for four bosses |
+| Attacks | Claude, posed in code | timed to the hits, as on the Demon King |
+| Fire, smoke, glowing seams, the door opening, the hammer | Claude, in code | must change with each attack and phase |
+
+## The picture Meshy needs
+> Full body character, a huge wide hunched iron giant, a walking blacksmith's furnace, thick riveted blackened iron plates over dark slag rock, a square furnace door with thick iron bars set in the chest and belly, a small riveted iron smith's mask sunk between massive shoulders, two thick bent iron chimney pipes rising from the shoulders and curving like bull horns, very heavy long arms held away from the body, large hands with thick separate fingers, a stiff cracked leather apron from the belt to the knees, standing upright on two short thick clearly separated legs, front view. Pale ash dusted on the top surfaces. No weapon, no fire, no lava, no glow, no cape. Plain grey background, even lighting, no ground.
+
+Check before making the model: legs apart, hands clear of the body, pipes thick enough to survive thinning, door square, and about as wide as today's Colossus at phone size.
+
+## Cost
+Balance checked 2026-12-28: **3,282 credits.**
+
+| Step | Credits | How sure |
+|---|---|---|
+| Picture | 9 | paid this for the last two bosses |
+| Second picture, if the first misses | 9 | same; the Demon King needed one |
+| Textured model | 30 | paid this for the last two bosses |
+| Two-legged rig, with a walk and a run | 5 | paid this for the Demon King |
+| **Expected** | **44 to 53** | |
+
+**Limit: 75 credits in all.** Each step is shown before the next one is paid for. These are the prices already paid, not a new quote.
+
+## Risks
+- **Wide body, thick arms:** the rig may push the arms through the belly. If so, the poses are fixed in code.
+- **Short legs:** Meshy's walk may look like a shuffle. That may suit him.
+- **Too much like the First Smith or the Slag Hound:** judged side by side in Molten Deep before he goes into the fight.
+- **Smoothness:** one more live 3D boss, never on screen with another. Not measured on a phone.
+
+## Loading
+His two sheets are 522 KB today. The other 3D bosses are 134 to 222 KB each. As with the Demon King, a small still would replace the sheets.
+
+## Order of work
+1. Alonzo approves this brief and the hammer.
+2. The picture, then the model, then the rig, each shown first.
+3. Cast lineup with the voxel look and a small file. **Approval.**
+4. His real fight, tested in both layouts.
+5. The old sheets are removed, with a rollback tag.
+
+Wraith, Seraph and Storm Wyrm come after, one at a time, each with its own brief.
