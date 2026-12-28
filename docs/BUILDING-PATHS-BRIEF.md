@@ -17,7 +17,7 @@ You walk one path at a time, chosen at the Shrine. Same button, same limit of th
 
 | | Earth | Fire | Ice |
 |---|---|---|---|
-| **You raise** | A stone wall | A low iron fence with fire along it | A tall, thin sheet of ice |
+| **You raise** | A stone wall | A wall of pure fire, summoned from the floor (Alonzo, v1.77) | A sheet of pure ice, summoned the same way |
 | **Solid?** | Yes | No, everyone can cross it | Yes, but any hit breaks it |
 | **Stamina** | 22 | 22 | 16 |
 | **Stops projectiles** | Yes | No | One |
@@ -61,7 +61,7 @@ Starting numbers, to tune by playing:
 - Echoes don't build.
 
 ## How it looks and sounds
-- **Red and strong orange still mean danger.** Your fire is pale gold, upright and on a black iron fence. Boss fire is flat on the ground and orange. The Molten Deep is the hard test.
+- **Red and strong orange still mean danger.** Your fire is pale gold, and upright. Boss fire is flat on the ground and orange. The Molten Deep is the hard test.
 - Ice is pale blue-white with a dark edge, so it can't be taken for the Wraith's teal attacks.
 - Attack warnings always draw on top.
 - Each path has its own rise and break: stone grinds, fire catches, ice rings and cracks.

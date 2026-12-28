@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.77 a wall of pure fire (test, Developer mode only)
+Alonzo: "The tornado is perfect... the issue I have is the wall coming out of the ground." He wants it "more like summoning it from the ground, but it's straight fire", the same for ice, and earth left as it is.
+- The chapel arches are gone. The fire wall is now only fire: it catches in the middle, runs along the floor, then nine tongues of flame leap up, taller than the hero. No iron, and nothing solid rises. The stone grinding sound is gone too.
+- When it's spent it burns down and leaves a scorch mark that fades. The tornado tears the fire away and leaves the scorch marks.
+- The tornado itself, damage, limits, cost and timing are unchanged.
+- Decided for later: the ice path is summoned the same way, as pure ice and frost. Earth stays as it is.
+- Tested in 844x390 and 390x844 (Demon King, Warden, Colossus, Wraith, Seraph, Choir, Aldric): burns, limits, tornado, a death inside it, red warnings through the flames, the switches, the plain earth wall. No game errors. Three walls cost about 0.4 ms a frame here; not measured on a phone. A scripted circling player set the tornado off in two of three runs across v1.76 and v1.77, so it isn't guaranteed.
+
 ## 2026-12-28: v1.76 chapel arches and the fire tornado (test, Developer mode only)
 Alonzo: "Finish the chapel arches first, then the tornado". Players see no change.
 - The fire wall is now the chapel arches. The other two designs, the old fence and the "Fire look" switch are gone (they stay in git before v1.76). A spent wall loses its fire first, then the cold iron sinks into the floor.

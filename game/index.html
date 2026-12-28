@@ -5208,7 +5208,7 @@ function killTele(){if(B&&B.tel){S.remove(B.tel);B.tel.traverse(o=>{if(o.geometr
 function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of u.fills){if(u.kind==='stripes')f.scale.x=Math.max(.01,k);else if(u.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}for(const o of u.outs)if(u.kind!=='line'&&u.kind!=='stripes')o.material.opacity=.55+.35*Math.sin(G.t*18)}
 
 // v1.76 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode. The wall button raises
-// two chapel windows of black iron with pale gold fire standing in them (Alonzo picked the arches from three designs in v1.75). The wall isn't solid
+// a wall of nothing but fire, summoned out of the floor (v1.77, Alonzo: "it's straight fire"; no gate, no iron, nothing solid rises). The wall isn't solid
 // and never hurts the hero; a foe that crosses it burns (hit = share of his health each time, cap over the whole fight, never the killing blow).
 // Fire walls live in their own list, so the earth walls and everything that reads them are untouched. The fire is pale gold and upright because
 // orange on the floor and red are the boss's. touch = how near his middle must come, in body radii. life = seconds a wall burns, uses = crossings
@@ -5217,23 +5217,24 @@ let fences=[],husks=[];const FEN={};
 // every hero, every fight while the test switch is on
 const pathFire=()=>PATH.ok&&PATH.fire&&DEV.on&&!!G;
 const FCOL=[0xfffbe6,0xffefb4,0xffdc8a,0xf0bc5c,0xb07c34,0x4a3018].map(c=>new THREE.Color(c));
-function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.iron=M(0x2c2c3a,{roughness:.8,metalness:.1,emissive:0x07080d});FEN.fire=new THREE.MeshBasicMaterial({color:0xffffff});FEN.hot=new THREE.MeshBasicMaterial({color:0xffe9b0})}
-// iron and spire flames are instanced boxes; the fire is instanced cubes (like the 3D bosses) that climb to H(u,t), pale at the root, dark at the tip
+function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.ash=new THREE.MeshBasicMaterial({color:0x0d0a0c});FEN.fire=new THREE.MeshBasicMaterial({color:0xffffff})}
+// the fire is instanced cubes, like the tornado's: nine tongues in a row, each with its own height and sway, over a glowing seam in the scorched floor.
+// tick(t,k,ig): t above 0, k = how high it burns, ig 0..1 = catching (it runs along the floor from the middle, then each tongue leaps up)
+const FTON=[2.1,3.3,2.5,4.2,3.1,4.5,2.7,3.6,2.2];
 function fenceLook(g){
- const iron=[],hot=[],o=new THREE.Object3D(),bx=(L,x,y,z,w,h,d,rz,ry)=>L.push([x,y,z,w,h,d,rz||0,ry||0]),n=150,sz=.23,dz=.08;
- for(let i=0;i<3;i++){const x=(i-1)*1.6;bx(iron,x,1.05,0,.22,2.1,.26);bx(iron,x,.16,0,.46,.32,.46);bx(iron,x,2.15,0,.4,.14,.4);bx(iron,x,2.5,0,.16,.6,.16,0,.78);bx(hot,x,2.95,0,.13,.34,.13,0,.78)}
- for(let a=0;a<2;a++){const c=(a-.5)*1.6;for(const q of[-1,1])for(let i=0;i<6;i++){const px=u=>c+q*.76*Math.cos(u*PI*.5),py=u=>1.5+1.5*Math.sin(u*PI*.42),x0=px(i/6),x1=px((i+1)/6),h0=py(i/6),h1=py((i+1)/6);bx(iron,(x0+x1)/2,(h0+h1)/2,0,.17,Math.hypot(x1-x0,h1-h0)+.08,.22,-Math.atan2(x1-x0,h1-h0))}
-  bx(iron,c,1.4,.1,.08,2.6,.08);bx(iron,c,3.25,0,.1,.62,.1);bx(iron,c,3.32,0,.36,.1,.1)}
- bx(iron,0,1.2,.1,3.2,.08,.08);
- const H=(u,t)=>{const c=u<0?-.8:.8,d=Math.abs(u-c)/.74;return(2.75-1.5*d*d)*(.88+.12*Math.sin(t*5+c*4))};
- const mk=(L,m)=>{const q=new THREE.InstancedMesh(FEN.box,m,L.length);q.frustumCulled=false;L.forEach((v,i)=>{o.position.set(v[0],v[1],v[2]);o.scale.set(v[3],v[4],v[5]);o.rotation.set(0,v[7],v[6]);o.updateMatrix();q.setMatrixAt(i,o.matrix)});g.add(q);return q};
- const ms=[mk(iron,FEN.iron),mk(hot,FEN.hot)];ms[0].castShadow=true;
- const f=new THREE.InstancedMesh(FEN.box,FEN.fire,n),c=[];f.frustumCulled=false;for(let i=0;i<n;i++){c.push([((i+.5)/n*2-1)*1.55,Math.random(),.75+Math.random()*.6,(Math.random()-.5)*2*dz,.7+Math.random()*.6]);f.setColorAt(i,FCOL[0])}
- g.add(f);ms.push(f);
- const tick=(t,kk)=>{for(let i=0;i<n;i++){const a=c[i],q=(a[1]+t*a[2]*.95)%1,h=H(a[0],t)*kk*(.72+.4*a[4]*.7),s=sz*a[4]*(q<.1?.5+q*5:1.08-.86*q)*(.7+.3*kk);
-   o.position.set(a[0]+Math.sin(t*4+a[1]*20+q*5)*.09*q,.08+q*h,a[3]*(1-q*.5));o.rotation.set(0,a[1]*6+t,0);o.scale.set(s,s*1.35,s);o.updateMatrix();f.setMatrixAt(i,o.matrix);f.setColorAt(i,FCOL[Math.min(5,Math.floor(q*7.2+Math.abs(a[3])/dz*.5))])}
+ const o=new THREE.Object3D(),n=360,ns=16,K=FTON.length,c=[],put=(m,i,x,y,z,a,b,d,ry)=>{o.position.set(x,y,z);o.scale.set(a,b,d);o.rotation.set(0,ry,0);o.updateMatrix();m.setMatrixAt(i,o.matrix)};
+ const ash=new THREE.InstancedMesh(FEN.box,FEN.ash,22),A=[],f=new THREE.InstancedMesh(FEN.box,FEN.fire,n+ns),flip=Math.random()<.5?1:-1;ash.frustumCulled=f.frustumCulled=false;
+ for(let i=0;i<22;i++)A.push([((i+.5)/22*2-1)*1.75,(Math.random()-.5)*.3,.2+Math.random()*.22,.25+Math.random()*.5,Math.random()*.6]);
+ for(let i=0;i<n+ns;i++)f.setColorAt(i,FCOL[0]);
+ for(let i=0;i<n;i++){const T=i%K;c.push([T,Math.random(),.8+Math.random()*.5,Math.random()*2-1,Math.random()*2-1,.7+Math.random()*.6])}
+ const sm=e=>e<=0?0:e>=1?1:1+2.4*Math.pow(e-1,3)+1.4*Math.pow(e-1,2);// leaps a little past its height, then settles
+ const scorch=e=>{A.forEach((v,i)=>{const q=Math.max(0,Math.min(1,e*1.6-Math.abs(v[0])*.34));put(ash,i,v[0],.02,v[1],v[2]*q+.001,.03,v[3]*q+.001,v[4])});ash.instanceMatrix.needsUpdate=true};
+ const tick=(t,k,ig)=>{ig=ig===undefined?1:ig;const L=[];for(let T=0;T<K;T++){const x=(T-(K-1)/2)*.38,e=sm(ig*1.9-Math.abs(x)*.55);L.push([x*flip,FTON[T]*(.84+.12*Math.sin(t*7.3+T*2.1)+.08*Math.sin(t*12.7+T*4.4))*k*e,e])}
+  for(let i=0;i<n;i++){const a=c[i],l=L[a[0]],q=(a[1]+t*a[2]*1.15)%1,w=(.36*Math.pow(1-q,.8)+.03),s=.25*a[5]*(1.15-.8*q)*Math.min(1,.35+k)*Math.min(1,l[2]*1.5)+.0001;
+   put(f,i,l[0]+a[3]*w+Math.sin(t*5+a[0]*1.7-q*3.6)*.2*q,.06+q*l[1],a[4]*.2*(1-q*.6),s,s*1.55,s,a[1]*6);f.setColorAt(i,FCOL[Math.max(0,Math.min(5,Math.floor(q*4.3+Math.abs(a[3])*1.7+(a[5]-1)*2.4+(1-Math.min(1,k))*1.2+.25)))])}
+  for(let i=0;i<ns;i++){const x=((i+.5)/ns*2-1)*1.72,e=Math.max(0,Math.min(1,ig*3-Math.abs(x)*1.1))*Math.min(1,k*2);put(f,n+i,x,.05,Math.sin(i*2.3)*.09,.26*e+.0001,.05,(.09+.05*Math.sin(t*6+i))*e+.0001,Math.sin(i*1.7)*.3);f.setColorAt(n+i,FCOL[(i+Math.floor(t*5))%4?0:2])}
   f.instanceMatrix.needsUpdate=true;f.instanceColor.needsUpdate=true};
- tick(0,.1);return{ms,tick}}
+ g.add(ash,f);scorch(0);tick(1,.1,0);return{ms:[ash,f],tick,scorch}}
 function fenceBuild(){
  if(P.st<PATH.cost){toast('Not enough stamina for a fire wall',1200);return}
  fenceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
@@ -5243,15 +5244,15 @@ function fenceBuild(){
   if(fences.some(w=>Math.hypot(w.x-x,w.z-z)<1.4))continue;
   if(fences.length>=PATH.max)fenceOut(fences[0]);
   const px=Math.cos(f),pz=-Math.sin(f),g=new THREE.Group(),lk=fenceLook(g),gl=glow(0xffe6b0,3.4,.16);gl.position.y=.7;g.add(gl);
-  g.position.set(x,-3.2,z);g.rotation.y=f;S.add(g);
+  g.position.set(x,0,z);g.rotation.y=f;S.add(g);
   fences.push({x,z,m:g,lk,gl,rise:0,t:0,n:PATH.uses,cd:0,fz:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6});
-  useSt(PATH.cost);sfx('wall',.45);sfx('fire',.9);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
-  G.shake=Math.max(G.shake,.14);burst(x,.3,z,0xffe2a0,10,3,.4,false,.5,2);return;
+  useSt(PATH.cost);sfx('fire',1);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
+  G.shake=Math.max(G.shake,.08);burst(x,.3,z,0xffe2a0,14,3.4,.34,false,.7,-1);return;
  }
 }
 function fenceDrop(w){S.remove(w.m);for(const m of w.lk.ms)m.dispose();w.gl.material.dispose()}
-// a spent wall: the fire is gone, the cold iron stands for hold seconds, then sinks back into the floor. It does nothing and isn't counted.
-function fenceOut(w,hold){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);w.lk.ms[1].visible=w.lk.ms[2].visible=w.gl.visible=false;husks.push({w,t:-(hold||.25)});smoke(w.x,1,w.z,5,0x3a3638,.8);burst(w.x,1.2,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
+// a spent wall gutters out (torn away at once when the tornado takes it) and leaves its scorch on the floor for a moment. It does nothing and isn't counted.
+function fenceOut(w,torn){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);w.gl.visible=false;if(torn)w.lk.ms[1].visible=false;husks.push({w,t:0,k:w.k||.5,d:torn?.01:.5});if(!torn)smoke(w.x,1,w.z,4,0x3a3638,.8);burst(w.x,.8,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
 function fenceClear(){for(const w of fences)fenceDrop(w);for(const h of husks)fenceDrop(h.w);fences=[];husks=[];twistClear()}
 // one crossing: a share of his health, never over the fight's cap and never the killing blow
 function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=fireMul(BD),n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(b.fnD||0)),b.hp-1);
@@ -5259,19 +5260,20 @@ function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=fireMul(BD),n=Math.min(Math
  if(n>0){b.hp-=n;b.fnD=(b.fnD||0)+n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(x,3.6,z,n,'fence')}}
 const fireMul=d=>d.resist==='fire'?0:d.weak==='fire'?1.3:1;
 function upFences(dt){
- for(const h of husks.slice()){h.t+=dt;h.w.m.position.y=h.t>0?-3.4*h.t*h.t*1.6:0;if(h.t>.8){husks.splice(husks.indexOf(h),1);fenceDrop(h.w)}}
+ for(const h of husks.slice()){h.t+=dt;const q=1-h.t/h.d;h.w.lk.ms[1].visible=q>0;if(q>0)h.w.lk.tick(h.w.t+h.t+h.w.x+200,h.k*q);if(h.t>1.4)h.w.lk.scorch(1-(h.t-1.4)/.7);if(h.t>2.1){husks.splice(husks.indexOf(h),1);fenceDrop(h.w)}}
  twistTick(dt);if(!fences.length)return;const spent=(B.fnD||0)>=Math.floor(B.max*PATH.cap);
  for(const w of fences.slice()){w.t+=dt;w.cd-=dt;w.fz=Math.max(0,w.fz-dt*2.2);
-  if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6);w.m.position.y=-3.2+3.2*Math.min(1.04,Math.sin(w.rise*PI*.6)*1.06);if(w.rise>=1)w.m.position.y=0}
-  if(G.over||w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w,G.over?1.5:0);continue}
+  if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6)}
+  const ig=Math.min(1,w.t/.42);if(w.ig!==1){w.ig=ig;w.lk.scorch(ig)}// only the look: it can burn him as soon as before
+  if(G.over||w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w);continue}
   if(!G.over&&w.rise>=.5)duoBoth(()=>{const b=B;if(!b.dead&&w.cd<=0&&w.n>0&&!gone()&&!b.fly&&(b.y||0)<1&&segD(b.pos.x,b.pos.z,w).d<b.r*PATH.touch)fenceBurn(w,b)});// both Choir knights burn, each with her own cap
   // it burns lower as it is used up, in its last seconds, and once the fight's share of fire damage is spent
-  const k=Math.min(1,w.rise*1.2)*(.55+.45*Math.max(0,w.n)/PATH.uses)*Math.min(1,.35+(PATH.life-w.t)/4)*(spent?.6:1)*(1+w.fz*.8);
-  w.lk.tick(w.t+w.x+200,k)/* never negative: a wall left of the middle gave a negative step and threw (v1.75 bug) */;w.gl.material.opacity=.16*k;w.gl.scale.setScalar(3.4*(.8+.2*k));if(Math.random()<dt*3)burst(w.x+(Math.random()-.5)*2,1.6,w.z+(Math.random()-.5)*2,0xffe2a0,1,.5,.16,false,.9,-1.6)}
+  const k=w.k=(.55+.45*Math.max(0,w.n)/PATH.uses)*Math.min(1,.35+(PATH.life-w.t)/4)*(spent?.6:1)*(1+w.fz*.35);
+  w.lk.tick(w.t+w.x+200,k,ig)/* never negative: a wall left of the middle gave a negative step and threw (v1.75 bug) */;w.gl.material.opacity=.16*k*ig;w.gl.scale.setScalar(3.4*(.8+.2*k));if(Math.random()<dt*3)burst(w.x+(Math.random()-.5)*2,1.6,w.z+(Math.random()-.5)*2,0xffe2a0,1,.5,.16,false,.9,-1.6)}
  if(!G.over&&!TW&&TWIST.ok)duoBoth(()=>{if(!TW&&twistReady(B))twistStart(B)})}
 // v1.76 THE FIRE TORNADO (Alonzo: "if you make 3 fire walls around the boss it should almost turn into a tornado of fire that deals a decent amount
 // of damage"). Three burning walls with him inside the triangle they make (near is enough) are used up: their fire is torn out and spins round him.
-// It never hurts the hero and never lands the killing blow. Once per half of his health. The empty iron is left standing, then sinks.
+// It never hurts the hero and never lands the killing blow. Once per half of his health. Only their scorch marks are left.
 // near = how far outside the triangle still counts, reach = furthest a wall may stand from him, area = smallest triangle (three in a row don't count),
 // life = seconds, hold = seconds he can't walk, dmg = share of his health over the whole spin, step = seconds between burns.
 const TWIST={ok:true,near:1.1,reach:6,area:1.6,life:3,hold:1,dmg:.1,step:.5,n:360};let TW=null;
@@ -5287,7 +5289,7 @@ function twistStart(b){fenceKit();const N=TWIST.n,f=new THREE.InstancedMesh(FEN.
  for(let i=0;i<N;i++){const w=src[i%3],u=Math.random();f.setColorAt(i,FCOL[0]);c.push([Math.random(),Math.random(),Math.random(),w.ax+(w.bx-w.ax)*u,.2+Math.random()*2.4,w.az+(w.bz-w.az)*u])}
  const gl=glow(0xffdf9a,6,0);S.add(f,gl);
  TW={b,f,gl,c,t:0,nx:TWIST.step,k:0,mul:fireMul(BD),x:b.pos.x,z:b.pos.z,left:Math.round(b.max*TWIST.dmg*fireMul(BD)),r:Math.max(1.5,b.r*1.25),h:Math.max(4.6,Math.min(7,3+b.r*2.2)),o:new THREE.Object3D()};
- TW.per=TW.left/Math.floor(TWIST.life/TWIST.step);b.twN=twistHalf(b);G.twC=(G.twC||0)+1;for(const w of src)fenceOut(w,3.4);
+ TW.per=TW.left/Math.floor(TWIST.life/TWIST.step);b.twN=twistHalf(b);G.twC=(G.twC||0)+1;for(const w of src)fenceOut(w,1);
  if(b.s!=='stun'){b.s='rec';b.t=Math.max(b.t,TWIST.hold)}b.twH=TWIST.hold;
  sfx('fire',1);sfx('twist');buzz([30,30,60]);G.shake=Math.max(G.shake,.55);shock(b.pos.x,b.pos.z,4,0xffe2a0,.4);num(b.pos.x,4.6,b.pos.z,'Fire tornado','crit big');if(!TW.mul)num(b.pos.x,3.6,b.pos.z,'No burn','crit')}
 function twistClear(){if(!TW)return;S.remove(TW.f,TW.gl);TW.f.dispose();TW.gl.material.dispose();TW=null}
