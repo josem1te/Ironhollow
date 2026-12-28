@@ -635,6 +635,8 @@ function sfx(n,v){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;con
  case 'shing':nz(t,.4,{type:'highpass',f:6500,f2:3200,g:.05*v,a:.06});tn(t+.02,1,{f:2637,g:.022*v,a:.01});tn(t+.06,.8,{f:3951,g:.014*v,a:.01});break;// v0.67 light running along a blade
  case 'rune':tn(t,2.4,{f:73.4,g:.12*v,a:.6,vib:.5,vd:1});tn(t,2.2,{f:110,g:.06*v,a:.7});nz(t,2,{type:'bandpass',f:300,q:2,g:.06*v,a:.6,brown:1});break;
  case 'crumble':nz(t,.9,{type:'lowpass',f:420,f2:120,g:.22*v,a:.04,brown:1});for(let i=0;i<5;i++)nz(t+.15+Math.random()*.7,.04,{type:'bandpass',f:1400+Math.random()*1800,q:2,g:.09*v});break;// v0.68 stone dust and pebbles falling from the arches
+ case 'ecWake':nz(t,1.1,{f:500,f2:1500,q:1,g:.09*v,a:.4});tn(t+.15,1.6,{f:110,f2:112,g:.2*v,type:'triangle'});tn(t+.35,1.4,{f:220,f2:221,g:.09*v});break;
+ case 'ecFall':nz(t,1.3,{f:1400,f2:320,q:.9,g:.1*v});tn(t,1.3,{f:165,f2:98,g:.14*v,type:'triangle'});break;
  case 'whisper':nz(t,.9,{f:1700,f2:1100,q:1.6,g:.05*v});nz(t+.25,.6,{f:2400,f2:1500,q:2,g:.035*v});break;
  case 'swing':nz(t,.2,{f:1400,f2:350,q:1.4,g:.22*v});break;
  case 'heavy':nz(t,.35,{f:900,f2:180,q:1.2,g:.35});tn(t,.3,{f:110,f2:45,g:.25});break;
@@ -4456,7 +4458,7 @@ const tMat=(o,c)=>new THREE.MeshBasicMaterial({color:c||0xff2a3a,transparent:tru
 const chunkG=[0,1,2].map(()=>jitter(new THREE.BoxGeometry(1.15,2.4,.95,2,3,1),.18,1.1).translate(0,1.2,0));
 const poolG=new THREE.CircleGeometry(1,24).rotateX(-PI/2);
 
-let G=null,P,B,H,BD,BMod,walls=[],orbs=[],rings=[],fxs=[],parts=[],nums=[],shots=[],pools=[],meteors=[];
+let ECH=null;let G=null,P,B,H,BD,BMod,walls=[],orbs=[],rings=[],fxs=[],parts=[],nums=[],shots=[],pools=[],meteors=[];
 const K={},J={id:null,x:0,y:0,ox:0,oy:0};
 
 function resetActors(ti){
@@ -4472,7 +4474,7 @@ function resetActors(ti){
 const gone=()=>B.air||B.under||B.fly;const grounded=()=>!(B.air||B.under);
 function clearWorld(){
  BH.t=BH.d=BH.a=BH.h=0;
- if(RED)redEnd(true);if(B)killTele();kLineOff();duoTel();DUO=null;if(typeof bContact2!=='undefined')bContact2.visible=false;
+ if(ECH)ecClear();if(RED)redEnd(true);if(B)killTele();kLineOff();duoTel();DUO=null;if(typeof bContact2!=='undefined')bContact2.visible=false;
  for(const w of walls)S.remove(w.m);
  for(const o of orbs)S.remove(o.m);for(const r of rings)S.remove(r.m);for(const s of shots)S.remove(s.m);for(const q of pools)S.remove(q.m);for(const q of meteors){S.remove(q.m);S.remove(q.mk)}
  for(const f of fxs){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose()}
@@ -4512,7 +4514,7 @@ function start(ti){
  lagB=1;lagP=1;
  {const rl=BNAME_ROLE?({gk:'Gatekeeper',side:'Side path',squire:'Prologue'})[FOE&&FOE.k]:G.T.n;$('bname').textContent=BD.n+(rl?' · '+rl:'')}$('sn').textContent=HEROES[sel.h].sk.split(' ').pop();
  $('menu').hidden=true;$('end').hidden=true;$('hud').classList.add('on');$('ctl').classList.add('on','intro');
- G.tip=BD.tip;
+ G.tip=BD.tip;ecStart();
 }
 // combat buttons stay hidden under the intro card; the boss tip then shows clear of the fighting area and leaves on the first action
 // v1.03 the boss bar shows the foe's role (Gatekeeper, Side path, Prologue) instead of the difficulty; main bosses and the Oath show just their name. BNAME_ROLE=false brings back the difficulty.
@@ -5043,7 +5045,7 @@ function mkTele(kind,a,b,pts,col){
  if(WARN_RED&&!hc&&col!==WARN_SAFE){const E=(ge,x,z,r)=>{const m=new THREE.Mesh(ge,tMat(.8,0xffe6dc));m.position.set(x||0,0,z||0);if(r)m.rotation.y=r;g.add(m)},side=(x,z,r,mid)=>{for(const s of [-1,1])E(new THREE.PlaneGeometry(.07,b).rotateX(-PI/2).translate(s*(a/2+.03),0,mid?0:b/2),x,z,r)};
   if(kind==='circle')E(new THREE.RingGeometry(a,a+.08,48).rotateX(-PI/2));else if(kind==='cone')E(new THREE.RingGeometry(a,a+.08,28,1,-PI/2-b/2,b).rotateX(-PI/2));
   else if(kind==='line')side();else if(kind==='stripes')for(const p of pts)side(p.x,p.z,p.r,1);else for(const p of pts)E(new THREE.RingGeometry(a,a+.08,28).rotateX(-PI/2),p.x,p.z)}
- g.userData={fills,outs,kind};g.traverse(o=>{if(o.isMesh)o.renderOrder=20});S.add(g);return g;
+ g.userData={fills,outs,kind,a,b,pts};g.traverse(o=>{if(o.isMesh)o.renderOrder=20});S.add(g);return g;
 }
 function killTele(){if(B&&B.tel){S.remove(B.tel);B.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});B.tel=null}}
 function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of u.fills){if(u.kind==='stripes')f.scale.x=Math.max(.01,k);else if(u.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}for(const o of u.outs)if(u.kind!=='line'&&u.kind!=='stripes')o.material.opacity=.55+.35*Math.sin(G.t*18)}
@@ -5667,6 +5669,75 @@ function mkAvatar(x,z){const g=new THREE.Group(),mt=new THREE.MeshBasicMaterial(
  for(const sd of [1,-1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(4,7),mt);w.position.set(sd*2.6,6,-1);w.rotation.z=sd*.5;w.material=mt;g.add(w)}
  g.position.set(x,0,z);S.add(g);return g}
 
+// ---------- v1.64 Echoes of your deaths, step 1 (docs/ECHOES-BRIEF.md): a TEST for Vael against the Warden, Developer mode only, never saved.
+// ecRec watches a fight and keeps the last actions (kind, gap, distance) and how the hero circled. lose() turns that into ECHO.last. In the next try a pale
+// figure kneels near the start; walking over it wakes it (ecWake). It repeats those habits around wherever the boss is now, draws a few of its attacks, and
+// falls to the attack that killed you. Boss hits are still tested on the hero only: an attack aimed at the Echo hurts the hero too if they stand in it.
+// cap = most damage as a share of the boss's health, life = seconds, draw = boss attacks it can draw, by tier (Hollow has none). ECHO.ok=false removes it.
+const ECHO={ok:true,all:false,cap:[.12,.08,0],life:[20,14,0],draw:[3,2,0],op:.66,near:.36,last:null,rec:null,V:null,vk:'',told:false,gMax:84};
+const ecCan=()=>ECHO.ok&&(ECHO.all||DEV.on)&&!!FOE&&FOE.k==='boss'&&BD.id==='warden'&&HEROES[sel.h].id==='vael'&&!RUN&&!TRIAL&&!(G&&G.pur)&&!(AFTER_ON&&worldNow()==='dawn');
+function ecSheet(L){// your own sprite, washed pale; built while the fight loads, never mid-fight
+ if(ECHO.V&&ECHO.vk===L.key)return ECHO.V;if(ECHO.V){const o=ECHO.V;S.remove(o.sp,o.sh,o.trail);o.tex.dispose();o.mat.dispose();o.tg.dispose()}
+ const V=mkSpr('vael',L.cos);V.mat.alphaTest=.02;V.mat.depthWrite=false;V.cosPal=L.pal;const over={},src=V.b.PAL.map((h,i)=>(L.wpal&&L.wpal[i])||(L.pal&&L.pal[i])||h);
+ src.forEach((h,i)=>{if(!h)return;const c=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),l=Math.min(1,Math.pow((c[0]*.3+c[1]*.59+c[2]*.11)/255,.62)*1.08);over[i]='#'+[22+l*190,32+l*206,54+l*200].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')});
+ V.over=over;if(L.wk)wpnSlot(V,L.wk);else sprPaint(V,over);V.trail.visible=false;ECHO.V=V;ECHO.vk=L.key;return V}
+function ecClear(){if(ECH){if(ECH.gl)S.remove(ECH.gl);ECH=null}if(ECHO.V)ECHO.V.sp.visible=ECHO.V.sh.visible=false;ECHO.rec=null}
+function ecStart(){ecClear();if(!ecCan())return;ECHO.rec={a:[],t:0,rd:[],om:0,ot:0,an:null,la:null,ld:null,lp:null};
+ const L=ECHO.last;if(!L||!ECHO.cap[G.ti])return;const V=ecSheet(L),pt=[[-2.5,3.5],[2.5,8.5],[2.6,3.4],[-3.2,6.4]].find(q=>onGround(q[0],q[1],.9))||[-1.8,4.2];
+ const gl=glow(0xa8c8f0,2.4,.4);gl.position.set(pt[0],.7,pt[1]);S.add(gl);
+ ECH={L,V,gl,st:'mark',pos:new THREE.Vector3(pt[0],0,pt[1]),face:PI,age:0,t:0,i:0,nt:.5,bud:ECHO.cap[G.ti]*B.max,done:0,draws:ECHO.draw[G.ti],aim:false,ps:'',cov:false,op:.42,atk:null,dodge:null,parry:null,hurt:0,moving:false,dead:false,fell:0,hold:false,hz:null};
+ if(!ECHO.told){ECHO.told=true;G.tip='Your last try still lingers here. Walk over the pale figure to wake it.'}}
+function ecRec(dt){const R=ECHO.rec;if(!R||P.dead)return;R.t+=dt;const dx=P.pos.x-B.pos.x,dz=P.pos.z-B.pos.z,d=Math.hypot(dx,dz),an=Math.atan2(dx,dz);
+ if(R.an!=null&&d>1&&d<B.r+8){R.om+=angDiff(R.an,an);R.ot+=dt}R.an=an;R.ds=(R.ds||0)-dt;if(R.ds<=0&&!P.atk){R.ds=.25;R.rd.push(d-B.r);if(R.rd.length>80)R.rd.shift()}
+ const add=k=>{R.a.push({k,g:Math.min(3,R.t)});R.t=0;if(R.a.length>40)R.a.shift()};
+ if(P.atk&&P.atk!==R.la&&/light|heavy|skill|kick/.test(P.atk.kind))add(P.atk.kind);R.la=P.atk;if(P.dodge&&P.dodge!==R.ld)add('dodge');R.ld=P.dodge;if(P.parry&&P.parry!==R.lp)add('parry');R.lp=P.parry}
+function ecSave(){const R=ECHO.rec;if(!R||!ecCan())return;const lk=LOOK.vael,W=WPNS.find(w=>w.id===lk.wpn),wk=wkOf(lk.wpn),rd=R.rd.slice().sort((a,b)=>a-b),cos=Object.assign({},cosOf('vael')),pal=cosOver('vael');
+ ECHO.last={cos,pal,wpal:W&&W.look&&W.look.pal,wk:VAEL_WK.includes(wk)?wk:'',a:R.a.some(x=>/light|heavy|skill/.test(x.k))?R.a.slice():[{k:'light',g:.8},{k:'light',g:.3},{k:'dodge',g:.6}],rest:Math.max(1.4,Math.min(6,rd.length?rd[rd.length>>1]:2.5)),om:Math.max(-.9,Math.min(.9,R.ot>1?R.om/R.ot:.3)),kill:P.fell?'fell':G.lastHit?G.lastHit.k:''};
+ ECHO.last.key=JSON.stringify([cos,pal,ECHO.last.wpal&&lk.wpn,ECHO.last.wk])}
+function ecWake(){const e=ECH;e.st='on';e.age=0;e.face=Math.atan2(B.pos.x-e.pos.x,B.pos.z-e.pos.z);G.ec=1;sfx('ecWake');flash(e.pos.x,1.2,e.pos.z,0xcfe2ff,4,.35);burst(e.pos.x,.5,e.pos.z,0xc8dcf8,18,2.6,.4,false,1,-1.6);shock(e.pos.x,e.pos.z,1.8,0xb8d0f0,.4)}
+function ecIn(t,x,z,pad){const u=t.userData,dx=x-t.position.x,dz=z-t.position.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y),lx=dx*c-dz*s,lz=dx*s+dz*c,d=Math.hypot(lx,lz);pad=pad||0;
+ if(u.kind==='circle')return d<u.a+pad;if(u.kind==='cone')return d<u.a+pad&&Math.abs(Math.atan2(lx,lz))<u.b/2;if(u.kind==='line')return Math.abs(lx)<u.a/2+pad&&lz>-pad&&lz<u.b;if(u.kind==='multi')return u.pts.some(q=>Math.hypot(lx-q.x,lz-q.z)<u.a+pad);return false}
+const ecDoomed=e=>e.draws<=1||e.done>=e.bud-1||e.age>ECHO.life[G.ti]-6;
+// the boss's turn, with its aim on the Echo while an attack is drawn. Only aiming is borrowed: the frame a blow lands is always worked out on the hero
+function ecBoss(dt){const e=ECH,b=B;if(!e||e.st!=='on'||e.dead){upBoss(dt);return}
+ if(b.s!==e.ps){if(b.s==='chase'){e.aim=false;e.wt=0;if(e.age>1&&e.draws>0&&(e.draws>1||e.age>4)&&Math.random()<(ecDoomed(e)?.95:.6)){e.aim=true;e.last1=e.draws===1;e.draws--}}else if(b.s!=='wind')e.aim=false;e.ps=b.s}
+ const land=b.s==='wind'&&b.t-dt<=0&&b.atk!=='leap';if(!e.aim||land||!(b.s==='chase'||b.s==='wind')){upBoss(dt);return}
+ const o=P.pos;P.pos=e.pos;try{const k=e.L.kill;if(b.s==='chase'&&b.t-dt<=0&&(e.last1||ecDoomed(e))&&BD.moves.includes(k)&&!SIGB[k]&&MV[k]&&MV[k].t<=G.ti){if(MV[k].c(dist(e.pos,b.pos),b.r,false)){b.chained=false;startMove(k,b.tele*(b.p2?.85:1))}else if((e.wt+=dt)<1.4)b.t=dt*1.5;else upBoss(dt)}else upBoss(dt)}finally{P.pos=o}}
+function ecHit(m){const e=ECH,b=B;if(b.dead||gone()||dist(e.pos,b.pos)-b.r>2.9)return;const n=Math.min(Math.round(e.bud/9*m),Math.floor(e.bud-e.done),b.hp-1);const dx=b.pos.x-e.pos.x,dz=b.pos.z-e.pos.z,l=Math.hypot(dx,dz)||1,x=b.pos.x-dx/l*b.r*.8,z=b.pos.z-dz/l*b.r*.8;
+ burst(x,1.5,z,0xd4e6ff,6,3.6,.38);flash(x,1.5,z,0xb8d4ff,1.6);sfx('hit',.35);if(n>0){b.hp-=n;e.done+=n;b.flash=Math.max(b.flash,.06)}}
+function ecFall(why){const e=ECH;if(e.st!=='on')return;e.st='fall';e.t=0;e.why=why;e.aim=false;e.atk=e.dodge=e.parry=null;e.moving=false;if(why==='kill'){e.dead=true;e.V.dtd=0;sfx('hurt',.4);burst(e.pos.x,1.2,e.pos.z,0xc8dcf8,16,4,.45)}sfx('ecFall')}
+function ecTick(dt){const e=ECH,b=B;if(!P.dead)ecRec(dt);if(!e)return;e.t+=dt;
+ if(e.st==='mark'){if(Math.random()<dt*7)burst(e.pos.x+(Math.random()-.5)*1.1,.2,e.pos.z+(Math.random()-.5)*1.1,0xb8d0f0,1,.4,.22,false,1.2,-1.4);if(!P.dead&&dist(P.pos,e.pos)<1.2)ecWake();return}
+ if(e.st!=='on')return;e.age+=dt;const L=e.L,k=L.kill,dm=ecDoomed(e);if(Math.random()<dt*9)burst(e.pos.x+(Math.random()-.5)*.8,.5+Math.random()*1.4,e.pos.z,0xaebccc,1,.5,.2,false,1,-.8);
+ // does the attack that killed you reach it?
+ const T=b.tel,near=e.killTel;if(T&&T.userData&&T.userData.kind&&b.atk===k&&!/^(charge|dash)$/.test(k)){e.killTel=T;e.cov=ecIn(T,e.pos.x,e.pos.z,.25)}else if(near){e.killTel=null;if(e.cov&&b.s!=='stun'&&b.s!=='wind'&&!(k==='leap'&&b.s==='act')){ecFall('kill');return}}
+ if(/^(charge|dash)$/.test(k)&&b.s==='act'&&b.atk===k&&dist(e.pos,b.pos)<b.r+.9){ecFall('kill');return}
+ if(k==='orbs'&&orbs.some(o=>Math.hypot(o.m.position.x-e.pos.x,o.m.position.z-e.pos.z)<.95)||k==='ring'&&rings.some(r=>Math.abs(Math.hypot(r.x-e.pos.x,r.z-e.pos.z)-r.r)<.5)){ecFall('kill');return}
+ if(e.hz&&!hzs.includes(e.hz)){const z=e.hz,q=z.pts.some(q=>Math.hypot(q.x-e.pos.x,q.z-e.pos.z)<z.R);e.hz=null;if(z.dark?!q:q){ecFall('kill');return}}else if(!e.hz)e.hz=hzs.find(z=>(z.nm||z.kind)===k&&z.pts.length)||null;
+ if(e.age>ECHO.life[G.ti]&&!(e.killTel&&e.cov)){ecFall('time');return}
+ // habits: circle the way you circled, at your distance, away from where the hero stands
+ const dx=e.pos.x-b.pos.x,dz=e.pos.z-b.pos.z,d=Math.hypot(dx,dz)||1,an=Math.atan2(dx,dz),toB=Math.atan2(-dx,-dz),pa=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z),ap=angDiff(pa,an),held=!!e.killTel&&b.s==='wind';
+ let vx=0,vz=0;e.moving=false;const spd=HEROES[sel.h].spd*.95;
+ if(!e.dodge&&!held&&b.s==='wind'&&b.tel&&b.tel.userData&&b.atk!==k&&b.t<.24&&ecIn(b.tel,e.pos.x,e.pos.z,.4)){const s=ap<0?-1:1;e.atk=e.parry=null;e.dodge={t:0,dx:Math.sin(an+s*.7),dz:Math.cos(an+s*.7)};e.face=Math.atan2(e.dodge.dx,e.dodge.dz);sfx('dodge',.4)}
+ if(e.dodge){const D=e.dodge;D.t+=dt;const f=14*(1-D.t/.42*.6);vx=D.dx*f;vz=D.dz*f;if(D.t>=.42)e.dodge=null}
+ else if(e.atk){const a=e.atk;a.t+=dt;if(a.t<.14&&d>b.r+1){vx=Math.sin(e.face)*3;vz=Math.cos(e.face)*3}while(a.hits.length&&a.t>=a.hits[0]){a.hits.shift();if(a.kind!=='kick')ecHit(a.kind==='light'?1:a.kind==='skill'?1:1.8)}if(a.t>=a.dur)e.atk=null}
+ else{if(e.parry){e.parry.t+=dt;if(e.parry.t>.5)e.parry=null}e.nt-=dt;const A=L.a[e.i%L.a.length],sw=/light|heavy|skill|kick/.test(A.k)&&!gone()&&!held;let R=b.r+L.rest;
+  if(dm&&MV[k]&&!MV[k].c(R,b.r,false)){const o=[1.5,3.2,5,7].find(x=>MV[k].c(b.r+x,b.r,false));if(o)R=b.r+o}else if(e.nt<=.35&&sw)R=b.r+1.7;
+  let ta=an+L.om*.7;if(Math.abs(ap)<1)ta=pa+(ap<0?-1:1)*1.25;else if(Math.abs(ap)>2.1)ta=pa+(ap<0?-1:1)*1.9;const tx=b.pos.x+Math.sin(ta)*R,tz=b.pos.z+Math.cos(ta)*R,mx=tx-e.pos.x,mz=tz-e.pos.z,m=Math.hypot(mx,mz);
+  if(!held&&!e.parry&&m>.35){const v=Math.min(spd,m*4);vx=mx/m*v;vz=mz/m*v;e.moving=v>1.2}
+  e.face=lerpAng(e.face,e.moving&&d>b.r+4?Math.atan2(vx,vz):toB,1-Math.exp(-12*dt));
+  if(e.nt<=0&&!held){if(sw){if(d-b.r<2.6||A.w>1.2){A.w=0;e.face=toB;const st=A.k==='light'?(e.step=(e.step||0)%3+1):(e.step=0);e.atk=A.k==='heavy'?{kind:'heavy',t:0,dur:.58,hits:[.18],hits0:.18}:A.k==='skill'?{kind:'skill',t:0,dur:.62,hits:[.15,.4],hits0:.15}:A.k==='kick'?{kind:'kick',t:0,dur:.45,hits:[.16]}:{kind:'light',step:st,t:0,dur:st===3?.55:.4,hits:[.15],hits0:.15};if(A.k!=='kick')sfx('whoosh',.4);ecNext()}else A.w=(A.w||0)+dt}
+   else{if(A.k==='dodge'){const s=L.om<0?-1:1;e.dodge={t:0,dx:Math.sin(an+s*1.4),dz:Math.cos(an+s*1.4)};e.face=Math.atan2(e.dodge.dx,e.dodge.dz);sfx('dodge',.35)}else if(A.k==='parry')e.parry={t:0};ecNext()}}}
+ const nx=e.pos.x+vx*dt,nz=e.pos.z+vz*dt;if(onGround(nx,nz,.5)){e.pos.x=nx;e.pos.z=nz}else{if(e.dodge)e.dodge=null;e.L.om*=-1}
+ const nd=Math.hypot(e.pos.x-b.pos.x,e.pos.z-b.pos.z);if(!gone()&&nd<b.r+.6){const s=(b.r+.6)/(nd||1);const x=b.pos.x+(e.pos.x-b.pos.x)*s,z=b.pos.z+(e.pos.z-b.pos.z)*s;if(onGround(x,z,.4)){e.pos.x=x;e.pos.z=z}}}
+function ecNext(){const e=ECH,L=e.L;e.i++;e.nt=Math.max(.12,Math.min(1.5,L.a[e.i%L.a.length].g-.35))}
+function ecDraw(dt,tt){const e=ECH;if(!e)return;const V=e.V,run=!!(G&&G.run);if(!run){V.sp.visible=V.sh.visible=e.gl.visible=false;return}
+ if(e.st==='on'&&G.over)ecFall('time');const mark=e.st==='mark',fall=e.st==='fall';if(fall&&G.over)e.t+=dt;const h=HEROES[0];
+ let want=mark?(G.over?0:.42+.08*Math.sin(tt*2.2)):fall?0:ECHO.op;if(!mark&&!fall&&dist(e.pos,P.pos)<1.9)want=ECHO.near;if(fall&&e.why==='kill'&&e.t<1.1)want=ECHO.op;
+ e.op+=(want-e.op)*(1-Math.exp(-(fall?3.2:6)*dt));if(fall&&e.op>.06&&(e.why!=='kill'||e.t>1)&&Math.random()<dt*40)burst(e.pos.x+(Math.random()-.5),.3+Math.random()*1.5,e.pos.z,0xb4bcc8,1,.8,.22,false,1.1,-1);
+ const on=e.op>.03;V.sp.visible=V.sh.visible=on;e.gl.visible=on;e.gl.material.opacity=(mark?.4:.2)*e.op/ECHO.op;e.gl.position.set(e.pos.x,mark?.7:1,e.pos.z);if(!on){if(fall){S.remove(e.gl);ECH=null}return}
+ V.sp.position.copy(e.pos);V.sh.position.set(e.pos.x,.035,e.pos.z);V.sh.material.opacity=.25*e.op;V.mat.opacity=e.op;V.mat.color.setRGB(1,1,1);sprFace(V,e.face);
+ let [row,fi]=mark?['death',1]:spriteFrame(V,e,h,true,dt,tt);if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);V.sp.scale.set(V.b.FW*.04,V.b.FH*.04,1)}
 function mkStain(x,z){const g=new THREE.Group();const d=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:0x7a0a14,transparent:true,opacity:.85,depthWrite:false}));d.scale.set(.9,1,.9);d.position.y=.04;g.add(d);const gl=glow(0xff3a3a,2.2,.8);gl.position.y=.6;g.add(gl);g.position.set(x,0,z);S.add(g);stain={g,x,z}}
 function upStain(dt,tt){if(!stain)return;stain.g.children[1].material.opacity=.5+.35*Math.sin(tt*3);if(Math.random()<.25)burst(stain.x+(Math.random()-.5)*.6,.2,stain.z+(Math.random()-.5)*.6,0xff4a4a,1,.4,.3,false,.8,-1.5);
  if(live()&&SAVE.lost&&dist(P.pos,stain)<1.3){const a=SAVE.lost.amt;SAVE.echo+=a;SAVE.lost=null;saveS();sfx('echo');flash(stain.x,1,stain.z,0xffe08a,5);burst(stain.x,1,stain.z,0xffe08a,20,4,.5);toast('Recovered '+a+' embers',2200);S.remove(stain.g);stain=null}}
@@ -6105,11 +6176,11 @@ function soulsTick(dt,tt,on){talkTick(dt);if(SPK&&!on)talkEnd();if(!SOULP){if(!S
   const k=s.a*s.a,ssc=mode==='paint'?.9:1;s.sp.scale.set(s.A.FW*.04*s.A.wsc*ssc,s.A.FH*.04*s.A.wsc*ssc,1);s.sp.position.set(q.x,(1-k)*.6,q.z);mt.opacity=(sit&&q.back?.75:.88)*k;s.gl.position.set(q.x,sit?.9:1.4,q.z);s.gl.material.opacity=(.18+.05*Math.sin(tt*2+s.i))*k+.4*(s.arr?Math.sin(s.a*PI):0);
   s.fl.scale.setScalar(.42+.08*Math.sin(tt*13+s.i*2)+.05*Math.random())}}
 function win(){
- if(G.over)return;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
+ if(G.over)return;if(ecCan())ECHO.last=null;B.fly=false;B.fl=null;if(B.av){S.remove(B.av);B.av=null}mins.forEach(q=>{if(!q.dead)killMin(q,false)});G.over=true;B.dead=true;B.air=false;B.under=false;B.vis=1;B.y=0;killTele();for(const o of orbs)S.remove(o.m);orbs=[];
  burst(B.pos.x,2.5,B.pos.z,0xffe066,30,7,.9);burst(B.pos.x,2.5,B.pos.z,BMod.fx,20,6,.8);G.shake=.9;
  sfx('boom');buzz([0,60,500]);bhKill();setTimeout(()=>sfx('win'),400);G.earn=[250,500,900][G.ti]+(RUN?150*RUN.i:0);if(RUN&&RUN.i===5)G.earn+=[500,1000,2000][G.ti];if(FOE&&FOE.k!=='boss')G.earn=Math.round(G.earn*(FOE.k==='gk'?.5:FOE.k==='squire'?.4:.7));if(G.trial)G.earn=0;else{SAVE.echo+=G.earn;(SAVE.felled||(SAVE.felled={}))[BD.id]=1;if(FOE){if(FOE.k==='boss'&&!descS().boss[BD.id])G.redeem=1;descS()[FOE.k][BD.id]=1}if(FOE&&FOE.k==='squire')descS().frags.f1=1;
     {const dw=Object.keys(WFORGE).find(w=>WFORGE[w]===BD.id&&BD===BOSSES.find(b=>b.id===BD.id));if(dw&&!RUN&&!G.redeem&&Math.random()<DROP.p){const W=WPNS.find(w=>w.id===dw),had=SAVE.own.includes(dw),cur=wabOf(W),ab=rollAb(had?cur:null,dw);if(!had){SAVE.own.push(dw);(SAVE.wr||(SAVE.wr={}))[dw]=ab}G.drop={w:dw,ab,had,cur}}}if(FOE&&FOE.k==='side'&&!descS().frags[BD.id]){descS().frags[BD.id]=1;G.frag=BD.id}
-   G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
+   G.gs=gradeOf(G.t,G.dtk,P.max,G.par,B.max);if(G.ec)G.gs=Math.min(G.gs,ECHO.gMax);const gk=BD.id+G.ti+(G.pur?'p':''),gr=SAVE.gr||(SAVE.gr={});G.gNew=gr[gk]==null||G.gs>gr[gk];if(G.gNew)gr[gk]=G.gs;
    if(RUN){RUN.sc.push(G.gs);RUN.tt+=G.t;RUN.hp=P.hp;RUN.fl=P.flasks;
     if(RUN.i===5){RUN.gs=Math.round(RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length);const pk=RUN.tier+(RUN.hard?'h':''),pg=SAVE.pg||(SAVE.pg={}),o=pg[pk];RUN.gNew=!o||RUN.gs>o.s||(RUN.gs===o.s&&RUN.tt<o.t);if(RUN.gNew)pg[pk]={s:RUN.gs,t:RUN.tt}}}saveS()}if(FOE&&(FOE.k==='gk'||FOE.k==='fin')&&STORY.dying[BD.id]){const d=$('dyl');d.textContent='“'+STORY.dying[BD.id]+'”';d.classList.add('on');setTimeout(()=>d.classList.remove('on'),2600)}else stampOn(BD.n.replace('The ','')+' felled',false);
  const k=HEROES[sel.h].id+BD.id+G.ti+(G.pur?'p':'');if(!G.trial&&(!best[k]||G.t<best[k])){best[k]=G.t;try{localStorage.setItem('ih3-best',JSON.stringify(best))}catch(e){}}
@@ -6123,7 +6194,7 @@ function showRest(){const r=$('rest');r.hidden=false;$('hud').classList.remove('
  $('rs').textContent=`${BD.n.replace('The ','')} felled. +${G.earn} embers. Next: ${nb.n}, ${nb.arena}. ${RUN.hard?`Your wounds stay (${Math.ceil(P.hp)} health) and one flask is refilled.`:'Your health and flasks are restored.'} Run time ${fmt(RUN.tt)}. Take one blessing.`;
  const pool=BOONS.slice().sort(()=>Math.random()-.5).slice(0,3);$('boons').innerHTML=pool.map(o=>`<button class="boon" data-boon="${o.id}"><h2>${o.n}${RUN.boons[o.id]?' '+'I'.repeat(RUN.boons[o.id]+1):''}</h2><p>${o.d}</p></button>`).join('')}
 function stampOn(t,red){const s=$('stamp');s.textContent=t;s.className=red?'red on':'on';setTimeout(()=>s.className=red?'red':'',1700)}
-function lose(){if(G.over)return;G.over=true;if(FOE&&FOE.k==='squire'){descS().squire.seen=1;saveS()}P.dead=true;killTele();duoTel();sfx('die');
+function lose(){if(G.over)return;G.over=true;if(FOE&&FOE.k==='squire'){descS().squire.seen=1;saveS()}P.dead=true;ecSave();killTele();duoTel();sfx('die');
  if(G.trial||(FOE&&FOE.k==='squire')){G.lostOld=false;G.dropped=0}else{G.lostOld=!!SAVE.lost;G.dropped=SAVE.echo;if(SAVE.echo>0){SAVE.lost={amt:SAVE.echo,b:sel.b,x:P.sx??0,z:P.sz??6};SAVE.echo=0}else SAVE.lost=null;saveS()}
  stampOn(FOE&&FOE.k==='squire'?'Not yet':P.fell?'You fell':'Hollowed',true);setTimeout(()=>showEnd(false),1800)}
 const END_FIT=true;// v1.07b: in short landscape the end screen shrinks and puts its buttons above the stats; false = old layout
@@ -6424,7 +6495,7 @@ function animModels(dt,tt){
  for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=false;if(!V0active(k))SPR[k].trail.visible=false}
  npcTick(dt,tt);
  {SPRU.hRim.value.setRGB(0,0,0);const arm=UI==='armory';SPRU.rimCol.value.copy(rim.color);SPRU.rimMix.value=arm?0:.8;if(arm)SPRU.amb.value.setRGB(1,1,1);else{const c=hemi.color,m=Math.max(c.r,c.g,c.b,.01);SPRU.amb.value.setRGB(1,1,1).lerp(_ac.setRGB(c.r/m,c.g/m,c.b/m),.3).multiplyScalar(1.05)}}
- const useV3=h.id==='vael'&&VMODE==='3d',V=spriteOn&&!useV3?SPR[h.id]:null;
+ ecDraw(dt,tt);const useV3=h.id==='vael'&&VMODE==='3d',V=spriteOn&&!useV3?SPR[h.id]:null;
  if(V){wpnLook(V,h);hm.g.visible=false;V.sp.visible=true;V.sh.visible=!p.fell;V.sp.position.copy(hm.g.position);V.sh.position.set(hm.g.position.x,.035,hm.g.position.z);
   const fa=run||hubm?p.face:(UI==='armory'?arYaw+.8:.75);sprFace(V,fa);
   let [row,fi]=spriteFrame(V,p,h,run||hubm,dt,tt);let fl=V.flip;if(run&&p.atk&&p.atk.kind==='skill')fl=Math.floor(p.atk.t/.07)%2===1;
@@ -6572,7 +6643,7 @@ function loop(now){
  const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;if(OPN&&OPN.full)return;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
- else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);upBoss(gd);duoTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
+ else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
  if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }

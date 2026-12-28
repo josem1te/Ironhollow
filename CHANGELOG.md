@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.64 Echoes, step 1 (test, Developer mode only)
+Approved by Alonzo ("Approve the Echoes brief"). Players see no change.
+- With Developer mode on, dying to the Warden as Vael leaves an Echo for the next try: a pale kneeling figure near the start. Walk over it to wake it.
+- It wears your helm, cape and weapon and repeats your last actions, distance and circling around wherever the Warden is now. It draws up to 3 attacks on Initiate, 2 on Knight; the last one is the attack that killed you, if it can use it.
+- Limits: 12% of the Warden's health on Initiate, 8% on Knight, none on Hollow. It can't land the kill, stagger, or give fury, and a win with it grades at most an A.
+- Boss hits are still tested on the hero only, so an attack drawn by the Echo can hit you if you stand in it.
+- Kept in memory only: closing or reloading the game loses it. The Ashkeeper's line waits for step 3.
+- Tested in both layouts with deaths to the swipe, slam and charge (it fell to each), plus no Echo on Hollow, in Purist, against a gatekeeper, after the Last Bell or with Developer mode off: no game errors. Not tested on a phone, nor with orbs, spikes, eclipse, leap or a fall as the death.
+
 ## 2026-12-28: Echoes brief (no game change)
 `docs/ECHOES-BRIEF.md`: your last failed try returns as a ghost ally. Waiting for approval; nothing built.
 
