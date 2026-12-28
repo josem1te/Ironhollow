@@ -77,7 +77,7 @@ No new story text is needed to build this.
 
 ## Steps, each shown before the next
 1. **Test Fire:** step 1 only, Vael against the Demon King, in Developer mode. Fire is the riskiest path: it doesn't block and could be mistaken for danger. The Demon King is where today's wall does least. If fire is fun there, the idea holds.
-2. **Test Ice (built in v1.78, every hero and foe) and Earth's bounce (not yet):** Vael against the Warden and the Wraith, still in Developer mode.
+2. **Test Ice (built in v1.78, every hero and foe) and Earth's bounce (built in v1.79):** Vael against the Warden and the Wraith, still in Developer mode.
 3. **All heroes, all foes, steps 2 and 3,** including gatekeepers and side bosses, plus how each boss answers.
 4. **The Shrine page, unlocks and prices,** then on for players behind one switch.
 
@@ -99,6 +99,11 @@ The old wall stays exactly as it is until step 4.
 Free-form building, stairs, multi-story arenas, the lightning path, mixing two paths in one fight, new currency, crafting.
 
 **Next after this:** the falling floor (the arena breaks at phase 2 and the fight drops one level). It gets its own brief.
+
+## Ice tomb (built in v1.79 after he said "we might as well run both")
+- **Trigger:** three ice walls close around him on different sides, standing or broken in the last 6 seconds.
+- **What happens:** he is frozen solid for 2.2 seconds (2.8 if weak to frost). No damage of its own.
+- **Limit:** once in each half of his health, like the tornado.
 
 ## Fire tornado (Alonzo's idea, 2026-12-28; built in v1.76 with these rules after he said "then the tornado")
 His words: "if you make 3 fire walls around the boss it should almost turn into a tornado of fire that deals a decent amount of damage."

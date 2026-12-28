@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.79 the ice tomb and Earth's bounce (test, Developer mode only)
+Alonzo: "we might as well run both". Players see no change.
+- **Ice tomb:** three ice walls around a foe freeze him solid. A broken ice wall leaves its frost on the floor for 6 seconds and still counts, because he breaks ice by touching it. Three in a row don't count. Frozen for 2.2 seconds (2.8 if weak to frost); he holds his pose, and hits land harder as on any stunned foe. No damage of its own. Once in each half of his health, so at most twice a fight. Then the ice bursts and he is free.
+- **Earth's bounce:** a projectile that hits a stone wall flies back at the boss, pale gold. Each hit is about 1.2% of his health, inside the same 8% limit as fire, never the killing blow, and it can't hurt the hero. The wall still loses one of its three hits per projectile. Only real projectiles bounce, not breath, waves or attacks from the floor.
+- Ice can now rise right in sword range when nowhere else is clear (it breaks on him at once and chills him), and it no longer stops him from walking into it.
+- Tested in 844x390 and 390x844: the tomb on the Warden, Colossus, Wraith, Choir and Fenwick (one freeze per half, a kill while frozen); the bounce with the Wraith's orbs and the Colossus's fireballs, including at 4 health; the charge slip, the tornado and the plain earth wall again. No game errors.
+- A scripted player walking round the boss froze the Wraith twice in 16 seconds and Aldric five times in 22 (limit lifted for the test), but the Warden not once in 19. Fire's tornado missed the Warden in the same way. Not tested: the Kite Knight's line, a real phone.
+
 ## 2026-12-28: v1.78 the Ice path (test, Developer mode only)
 Alonzo: "Fire is perfect" (don't change it), and he wants ice made the same way. Players see no change.
 - The test switch in Settings and the pause menu now goes earth, fire, ice. The button says "Raise ice".

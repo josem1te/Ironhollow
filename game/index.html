@@ -3645,7 +3645,7 @@ function w3lPick(V,b,row,fi,run,tt,dt){const n=(V.b.rows[row]||[0]).length,fr=n>
  if(row==='move')return run?C('Walking',((V.mph||0)%6)/6):L('Walking');
  if(row==='a_charge'||row==='w_charge')return L('Running');
  const m=/^([wa])_(\w+)$/.exec(row);if(!m)return L('Combat_Stance');const R=W3R[m[2]]||W3R.cast;
- return m[1]==='w'?C(R[0],R[1]+(R[2]-R[1])*fr):C(R[0],R[3]+(R[4]-R[3])*fr)}function w3lApply(c,t,dt,Z=W3L){const D=Z.data,ci=D.ci[c],cl=D.H.clips[ci],nb=Z.bones.length,Q=D.Q[ci],HP=D.HP[ci],T=Z.tq;
+ return m[1]==='w'?C(R[0],R[1]+(R[2]-R[1])*fr):C(R[0],R[3]+(R[4]-R[3])*fr)}function w3lApply(c,t,dt,Z=W3L){if(Z.cur&&frozen(B))return;const D=Z.data,ci=D.ci[c],cl=D.H.clips[ci],nb=Z.bones.length,Q=D.Q[ci],HP=D.HP[ci],T=Z.tq;
  const f=Math.max(0,Math.min(cl.nf-1.001,t*30)),f0=f|0,u=f-f0;
  for(let b=0;b<nb;b++)THREE.Quaternion.slerpFlat(T,b*4,Q,(f0*nb+b)*4,Q,((f0+1)*nb+b)*4,u);
  if(c!==Z.cur){if(Z.cur){Z.from.set(Z.now);Z.fh.set(Z.nh);Z.bw=0;Z.y0=Z.yaw;Z.bo=/Attack|Spin|Pound/.test(Z.cur)}else Z.bw=1;Z.cur=c}
@@ -4892,7 +4892,7 @@ const WT=.45;// wall half-thickness
 function segD(px,pz,w){const dx=w.bx-w.ax,dz=w.bz-w.az;let t=((px-w.ax)*dx+(pz-w.az)*dz)/(dx*dx+dz*dz);t=Math.max(0,Math.min(1,t));const cx=w.ax+dx*t,cz=w.az+dz*t;return {d:Math.hypot(px-cx,pz-cz),cx,cz}}
 
 function collide(pos,r,withBoss){
- for(const w of walls){if(w.rise<.5)continue;const sg=segD(pos.x,pos.z,w),m=WT+r;if(sg.d<m){if(sg.d<1e-4){pos.x+=w.nx*m;pos.z+=w.nz*m}else{pos.x=sg.cx+(pos.x-sg.cx)/sg.d*m;pos.z=sg.cz+(pos.z-sg.cz)/sg.d*m}}}
+ for(const w of walls){if(w.rise<.5||w.ice&&!withBoss)continue;const sg=segD(pos.x,pos.z,w),m=WT+r;if(sg.d<m){if(sg.d<1e-4){pos.x+=w.nx*m;pos.z+=w.nz*m}else{pos.x=sg.cx+(pos.x-sg.cx)/sg.d*m;pos.z=sg.cz+(pos.z-sg.cz)/sg.d*m}}}
  for(const w of solids){const sg=segD(pos.x,pos.z,w),m=.12+r;if(sg.d<m){if(sg.d<1e-4){pos.x+=w.nx*m;pos.z+=w.nz*m}else{pos.x=sg.cx+(pos.x-sg.cx)/sg.d*m;pos.z=sg.cz+(pos.z-sg.cz)/sg.d*m}}}
  if(withBoss&&!B.dead&&!gone()){const dx=pos.x-B.pos.x,dz=pos.z-B.pos.z,l=Math.hypot(dx,dz),m=B.r+r;if(l<m&&l>1e-4){pos.x=B.pos.x+dx/l*m;pos.z=B.pos.z+dz/l*m}}
 }
@@ -5129,7 +5129,7 @@ function opSound(o){const c=SND.ctx;(OPCUE[o.k]||[]).forEach((q,i)=>{if(o.t>q[0]
 addEventListener('resize',opSize);$('opn').addEventListener('click',opTap);$('opnS').addEventListener('click',e=>{e.stopPropagation();opEnd()});
 addEventListener('keydown',e=>{if(!OPN||OPN.end)return;if(e.code==='Tab')return;e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape'){e.preventDefault();opEnd()}else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();au();const c=SND.ctx;if(c&&c.state==='suspended')c.resume();if(document.activeElement===$('opnS'))opEnd();else opTap()}},true);
 {const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+PATH.ks[PATH.k];$(k).classList.toggle('fire',PATH.k===1);$(k).classList.toggle('ice',PATH.k===2)}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
- for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.k=(PATH.k+1)%3;try{localStorage.setItem('ih173-path',PATH.k)}catch(e){}lab();toast(['Earth path: the wall as it always was.','Fire is on, for every hero and every fight. Raise three fire walls around the boss for a tornado.','Ice is on, for every hero and every fight. Cheap, quick, and gone in one hit. A boss that charges into it slips.'][PATH.k],4000)});
+ for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.k=(PATH.k+1)%3;try{localStorage.setItem('ih173-path',PATH.k)}catch(e){}lab();toast(['Earth is on. Projectiles that hit your stone wall fly back at the boss.','Fire is on, for every hero and every fight. Raise three fire walls around the boss for a tornado.','Ice is on, for every hero and every fight. Cheap, quick, and gone in one hit. A boss that charges into it slips. Three around him freeze him solid.'][PATH.k],4000)});
  $('dawnbtn').addEventListener('click',()=>{if(UI!=='hub'||!paintOn()){toast('Open this from the painted hub.',3000);return}DAWN.force=DAWN.force==='dawn'?'night':DAWN.force?null:'dawn';lab();$('sheet').hidden=true});
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
  $('devgo').addEventListener('click',()=>{if(UI!=='hub')return;$('sheet').hidden=true;if(hubPanel)closeHubPanel();useStation('gate')})}
@@ -5278,11 +5278,14 @@ function upFences(dt){
 // life = seconds, hold = seconds he can't walk, dmg = share of his health over the whole spin, step = seconds between burns.
 const TWIST={ok:true,near:1.1,reach:6,area:1.6,life:3,hold:1,dmg:.1,step:.5,n:360};let TW=null;
 const twistHalf=b=>b.p2||b.hp<=b.max*.5?2:1;
-function twistReady(b){if(b.dead||b.air||b.under||b.fly||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='stun'))return false;
- const f=fences;if(f.length<3||f.some(w=>w.rise<1||w.n<=0||Math.hypot(w.x-b.pos.x,w.z-b.pos.z)>TWIST.reach))return false;
+// three points round him: he is inside the triangle they make, or near it
+function ringed(b,f){if(f.some(w=>Math.hypot(w.x-b.pos.x,w.z-b.pos.z)>TWIST.reach))return false;
  const [a,c,d]=f,ar=(c.x-a.x)*(d.z-a.z)-(d.x-a.x)*(c.z-a.z);if(Math.abs(ar)/2<TWIST.area)return false;
  const x=b.pos.x,z=b.pos.z,s=Math.sign(ar);let inside=true,near=99;for(const [u,v] of [[a,c],[c,d],[d,a]]){if(((v.x-u.x)*(z-u.z)-(x-u.x)*(v.z-u.z))*s<0)inside=false;near=Math.min(near,segD(x,z,{ax:u.x,az:u.z,bx:v.x,bz:v.z}).d)}
- if(!inside&&near>TWIST.near)return false;
+ if(!inside&&near>TWIST.near)return false;return true}
+function twistReady(b){if(b.dead||b.air||b.under||b.fly||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='stun'))return false;
+ const f=fences;if(f.length<3||f.some(w=>w.rise<1||w.n<=0))return false;
+ if(!ringed(b,f))return false;
  if((b.twN||0)>=twistHalf(b)){if(!G.twTip){G.twTip=1;toast(twistHalf(b)===1?'The tornado will answer once more, when he is weaker.':'The tornado is spent for this fight.',2600)}return false}
  return true}
 function twistStart(b){fenceKit();const N=TWIST.n,f=new THREE.InstancedMesh(FEN.box,FEN.fire,N),src=fences.slice(),c=[];f.frustumCulled=false;
@@ -5310,7 +5313,7 @@ function twistTick(dt){const w=TW;if(!w)return;const b=w.b,T=TWIST;w.t+=dt;const
 // A foe that walks into it breaks it and is chilled (slow = speed, chill = seconds, half as long again if weak to frost). One that charges or dashes
 // into it slips: he slides on, turning, and recovers slower (rec). He can slip once every cd seconds; in between a charge just breaks through.
 // No damage. Pale blue-white with a dark edge, so it can't be taken for the Wraith's teal or a red warning.
-const ICE={cost:16,max:3,chill:3,slow:.8,cd:8,slide:.55,push:9,rec:1.7,geo:null};let icb=[];
+const ICE={cost:16,max:3,chill:3,slow:.8,cd:8,slide:.55,push:9,rec:1.7,stay:6,geo:null};let icb=[],icm=[],IT=null;
 const ISH=[[-1.5,1.5,.3,.2,.1],[-1.18,2.5,.36,.13,-.12],[-.76,1.9,.32,.05,.16],[-.4,3.3,.42,.06,-.06],[.04,2.5,.36,-.02,.16],[.42,3.6,.44,-.05,-.1],[.86,2.2,.35,-.08,.14],[1.2,2.8,.36,-.15,-.06],[1.54,1.4,.28,-.24,.1],[-.95,1,.28,.3,.36],[.2,1.15,.3,-.12,.4],[1,.95,.26,-.28,.36],[-.2,.9,.26,.2,-.36],[.72,1,.27,-.2,-.38]];// x, height, thickness, lean, depth
 function iceKit(){if(ICE.geo)return;const V=[],C=[],L=new THREE.Vector3(.45,.62,.64).normalize(),pal=[0x35618a,0x5f97c0,0xa3cfea,0xd9effb,0xffffff].map(c=>new THREE.Color(c)),n=5,
   rg=(y,q,k)=>new THREE.Vector3(Math.cos((k+.3)/n*PI*2)*q,y,Math.sin((k+.3)/n*PI*2)*q),tip=new THREE.Vector3(.22,1,.1),
@@ -5328,24 +5331,48 @@ function iceLook(g){const o=new THREE.Object3D(),N=ISH.length,mk=(q,m,n)=>{const
 function iceBuild(){
  if(P.st<ICE.cost){toast('Not enough stamina for ice',1200);return}
  iceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
- for(const dd of [2.2,3.2,1.5]){// closer than earth may go: it is the quick one
+ for(const [dd,any] of [[2.2],[3.2],[1.5],[2.2,1],[1.5,1]]){// clear of him if it can; else right under him, where it breaks at once and chills. With earth's distance rule it could hardly rise in sword range
   const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd,px=Math.cos(f),pz=-Math.sin(f),w={x,z,ice:1,hp:1,rise:0,t:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6,nx:fx,nz:fz};
-  let near=false;duoBoth(()=>{if(!B.dead&&!gone()&&segD(B.pos.x,B.pos.z,w).d<B.r+WT+.3)near=true});if(near||!onGround(x,z,1)||walls.some(v=>Math.hypot(v.x-x,v.z-z)<1.4))continue;
+  let near=false;duoBoth(()=>{if(!B.dead&&!gone()&&segD(B.pos.x,B.pos.z,w).d<B.r+WT+.3)near=true});if(near&&!any||!onGround(x,z,1)||walls.some(v=>Math.hypot(v.x-x,v.z-z)<1.4))continue;
   if(walls.length>=ICE.max)breakWall(walls[0]);
-  const g=new THREE.Group();w.m=g;w.lk=iceLook(g);g.position.set(x,0,z);g.rotation.y=f;S.add(g);walls.push(w);
+  const g=new THREE.Group();w.m=g;w.lk=iceLook(g);g.position.set(x,0,z);g.rotation.y=f;S.add(g);walls.push(w);icm.push({x,z,w,t:ICE.stay});
   useSt(ICE.cost);sfx('ice');sfx('chime',.35);P.atk={kind:'build',t:0,dur:.2,hits:[]};P.hold=false;G.icN=(G.icN||0)+1;
   G.shake=Math.max(G.shake,.1);burst(x,.3,z,0xdff2ff,12,3.4,.3,false,.6,2);return;
  }
 }
 function iceDrop(w){S.remove(w.m);for(const m of w.lk.ms)m.dispose()}
-function iceClear(){for(const w of walls)if(w.ice)for(const m of w.lk.ms)m.dispose();for(const b of icb){iceDrop(b.w);S.remove(b.f);b.f.dispose()}icb=[]}
+function iceClear(){for(const w of walls)if(w.ice)for(const m of w.lk.ms)m.dispose();for(const b of icb){if(b.w)iceDrop(b.w);S.remove(b.f);b.f.dispose()}icb=[];icm=[];tombClear()}
 // it bursts into flying splinters; the rime on the floor stays a moment
-function iceBreak(w){w.lk.f.visible=w.lk.e.visible=false;const n=20,f=new THREE.InstancedMesh(ICE.geo,ICE.mat,n),c=[],a=w.m.rotation.y;f.frustumCulled=false;
- for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,q=Math.random()*PI*2,v=1.5+Math.random()*3.5;c.push([w.x+Math.cos(a)*u*1.6,.4+Math.random()*2,w.z-Math.sin(a)*u*1.6,Math.cos(q)*v,2.5+Math.random()*4.5,Math.sin(q)*v,Math.random()*6,(Math.random()-.5)*16,.12+Math.random()*.12,.45+Math.random()*.6])}
- S.add(f);icb.push({w,f,c,t:0,o:new THREE.Object3D()});sfx('ice');sfx('shing',.8);burst(w.x,1.2,w.z,0xe6f5ff,14,4.5,.34,true);G.shake=Math.max(G.shake,.14)}
-function upIce(dt){for(const w of walls)if(w.ice&&w.t<.34){w.t+=dt;const q=Math.min(1,w.t/.34);w.rise=q;w.lk.rime(q);w.lk.tick(q)}else if(w.ice&&Math.random()<dt*1.6)burst(w.x+(Math.random()-.5)*2.4,.5+Math.random()*2,w.z+(Math.random()-.5)*2.4,0xeef8ff,1,.35,.16,false,1.1,.6);
+function iceBits(p,w){const n=p.length,f=new THREE.InstancedMesh(ICE.geo,ICE.mat,n);f.frustumCulled=false;S.add(f);icb.push({w,f,t:0,o:new THREE.Object3D(),c:p.map(v=>v.concat([Math.random()*6,(Math.random()-.5)*16,.12+Math.random()*.12,.45+Math.random()*.6]))})}
+function iceBreak(w){w.lk.f.visible=w.lk.e.visible=false;const n=20,a=w.m.rotation.y,p=[];
+ for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,q=Math.random()*PI*2,v=1.5+Math.random()*3.5;p.push([w.x+Math.cos(a)*u*1.6,.4+Math.random()*2,w.z-Math.sin(a)*u*1.6,Math.cos(q)*v,2.5+Math.random()*4.5,Math.sin(q)*v])}
+ iceBits(p,w);sfx('ice');sfx('shing',.8);burst(w.x,1.2,w.z,0xe6f5ff,14,4.5,.34,true);G.shake=Math.max(G.shake,.14)}
+function upIce(dt){iceTomb(dt);for(const w of walls)if(w.ice&&w.t<.34){w.t+=dt;const q=Math.min(1,w.t/.34);w.rise=q;w.lk.rime(q);w.lk.tick(q)}else if(w.ice&&Math.random()<dt*1.6)burst(w.x+(Math.random()-.5)*2.4,.5+Math.random()*2,w.z+(Math.random()-.5)*2.4,0xeef8ff,1,.35,.16,false,1.1,.6);
  for(const b of icb.slice()){b.t+=dt;const o=b.o,k=Math.min(1,Math.max(0,(1.1-b.t)/.4));b.c.forEach((v,i)=>{v[4]-=17*dt;v[0]+=v[3]*dt;v[1]+=v[4]*dt;v[2]+=v[5]*dt;if(v[1]<.08){v[1]=.08;v[4]=Math.abs(v[4])*.3;v[3]*=.6;v[5]*=.6;v[7]*=.5}v[6]+=v[7]*dt;o.position.set(v[0],v[1],v[2]);o.rotation.set(v[6],i,v[6]*.7);o.scale.set(v[8]*k+.0001,v[9]*k+.0001,v[8]*k+.0001);o.updateMatrix();b.f.setMatrixAt(i,o.matrix)});b.f.instanceMatrix.needsUpdate=true;
-  if(b.t>1.2)b.w.lk.rime(Math.max(0,1-(b.t-1.2)/.6));if(b.t>1.8){icb.splice(icb.indexOf(b),1);iceDrop(b.w);S.remove(b.f);b.f.dispose()}}}
+  if(b.t>1.15)b.f.visible=false;const L=b.used?.3:ICE.stay;if(b.w&&b.t>L)b.w.lk.rime(Math.max(0,1-(b.t-L)/.6));if(b.t>L+.6&&b.t>1.15){icb.splice(icb.indexOf(b),1);if(b.w)iceDrop(b.w);S.remove(b.f);b.f.dispose()}}}
+// v1.79 THE ICE TOMB, the ice path's answer to the fire tornado. Three ice walls round him, standing or broken less than ICE.stay seconds ago (their
+// frost is still on the floor), are used up: the frost runs in along the ground and he is frozen solid. hold = seconds (weak to frost: weak). No damage
+// of its own, but a frozen boss takes stun damage. Once per half of his health. Uses the same ring test as the tornado.
+const TOMB={ok:true,hold:2.2,weak:2.8,n:16,lines:7};
+const frozen=b=>!!(b&&G&&G.run&&!G.over&&b.s==='stun'&&b.stunType==='ice');
+function tombClear(){if(!IT)return;for(const m of IT.ms){S.remove(m);m.dispose()}IT=null}
+function tombPick(b){const icq=icm.filter(m=>m.w.rise>=1||!walls.includes(m.w));for(let i=0;i<icq.length;i++)for(let j=i+1;j<icq.length;j++)for(let k=j+1;k<icq.length;k++){const f=[icq[i],icq[j],icq[k]];if(ringed(b,f))return f}return null}
+function iceTomb(dt){
+ for(const m of icm.slice())if(!walls.includes(m.w)){m.t-=dt;if(m.t<=0)icm.splice(icm.indexOf(m),1)}
+ if(IT){const w=IT,b=w.b;w.t+=dt;if(!frozen(b)){tombBreak();return}tombPose(Math.min(1,w.t/.32))}
+ if(!IT&&TOMB.ok&&!G.over&&icm.length>2)duoBoth(()=>{const b=B;if(IT||b.dead||gone()||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'))return;const f=tombPick(b);if(!f)return;
+  if((b.icN||0)>=twistHalf(b)){if(!G.icTip){G.icTip=1;toast(twistHalf(b)===1?'The ice will take him once more, when he is weaker.':'The ice has taken him all it can this fight.',2600)}return}tombStart(b,f)})}
+function tombStart(b,f){b.icN=twistHalf(b);G.icT=(G.icT||0)+1;for(const m of f){if(walls.includes(m.w))breakWall(m.w);const e=icb.find(q=>q.w===m.w);if(e)e.used=1}icm=[];
+ killTele();b.s='stun';b.stunType='ice';b.t=BD.weak==='frost'?TOMB.weak:TOMB.hold;b.ch=0;b.skT=0;b.zc=0;b.cn=0;b.chained=false;b.vis=1;
+ const c=[],r=b.r,big=Math.max(0,Math.min(1,(r-.95)/.5)),R0=r*(1.08+.45*(1-big)),R1=r*(1.32+.45*(1-big));// small foes: a wider ring that doesn't lean over them
+ for(let i=0;i<TOMB.n;i++){const a=(i+Math.random()*.5)/TOMB.n*PI*2,o=i%2;c.push({x:Math.sin(a)*(o?R1:R0),z:Math.cos(a)*(o?R1:R0),h:(o?.75:1.2)*(.55+r)*(.8+Math.random()*.4)*Math.max(.3,1.3-.95*(Math.sin(a)+Math.cos(a))/1.414-(1-big)*(.45+.3*(Math.sin(a)+Math.cos(a))/1.414)),w:(o?.32:.44)*(.75+r*.25),lx:-Math.sin(a)*(o?-.12:.3*big-.08*(1-big)),lz:-Math.cos(a)*(o?-.12:.3*big-.08*(1-big)),d:.45+Math.random()*.2})}
+ for(const m of f)for(let k=0;k<TOMB.lines;k++){const u=k/TOMB.lines,dx=m.x-b.pos.x,dz=m.z-b.pos.z,l=Math.hypot(dx,dz)||1,q=l-(l-r*1.2)*u;c.push({x:dx/l*q+(Math.random()-.5)*.5,z:dz/l*q+(Math.random()-.5)*.5,h:.35+u*.35+Math.random()*.2,w:.2+u*.06,lx:(Math.random()-.5)*.4,lz:(Math.random()-.5)*.4,d:u*.45})}
+ const mk=m=>{const e=new THREE.InstancedMesh(ICE.geo,m,c.length);e.frustumCulled=false;S.add(e);return e};const Z=w3lZ(),h=Z&&Z.hip&&Z.g&&Z.g.visible?Z.hip.getWorldPosition(new THREE.Vector3()):null,at=h&&Math.hypot(h.x-b.pos.x,h.z-b.pos.z)<2.4?h:b.pos;// where the body is drawn: a frozen pose may lean away from his spot
+ IT={b,c,t:0,x:at.x,z:at.z,ms:[mk(ICE.mat),mk(ICE.edge)],o:new THREE.Object3D(),up:new THREE.Vector3(0,1,0),v:new THREE.Vector3()};tombPose(0);
+ sfx('ice');sfx('crack');sfx('chime',.8);buzz([30,30,60]);G.shake=Math.max(G.shake,.5);G.stop=Math.max(G.stop||0,.08);shock(b.pos.x,b.pos.z,3.6,0xcfe8ff,.35);num(b.pos.x,5,b.pos.z,'Frozen solid','crit big')}
+function tombPose(q){const w=IT,o=w.o;w.c.forEach((c,i)=>{let u=Math.max(0,Math.min(1,(q-c.d*.9)/.4));u=u<=0?0:1+2.7*Math.pow(u-1,3)+1.7*Math.pow(u-1,2);const W=c.w*Math.min(1,u*2)+.0001,h=c.h*u+.0001;o.position.set(w.x+c.x,-.05,w.z+c.z);o.quaternion.setFromUnitVectors(w.up,w.v.set(c.lx,1,c.lz).normalize());
+  o.scale.set(W,h,W);o.updateMatrix();w.ms[0].setMatrixAt(i,o.matrix);const g=u>0?.075:0;o.scale.set(W+g,h+g*1.7,W+g);o.updateMatrix();w.ms[1].setMatrixAt(i,o.matrix)});for(const m of w.ms)m.instanceMatrix.needsUpdate=true}
+function tombBreak(){const w=IT,p=[];for(const c of w.c)for(let k=0;k<(c.h>1.3?2:1);k++)p.push([w.x+c.x,.3+Math.random()*c.h,w.z+c.z,c.x*2.2+(Math.random()-.5)*2,2+Math.random()*4,c.z*2.2+(Math.random()-.5)*2]);tombClear();iceBits(p,null);sfx('ice');sfx('shing');burst(w.x,1.6,w.z,0xe6f5ff,18,6,.4,true);G.shake=Math.max(G.shake,.3)}
 function iceChill(b,q){b.ch=Math.max(b.ch||0,ICE.chill*(BD.weak==='frost'?1.5:1));if(!q)num(b.pos.x,3.8,b.pos.z,'Chilled','crit')}
 // he hit it at speed. Returns false when he slipped too recently: the ice still breaks, he keeps going.
 function iceSkid(b,w,vx,vz){const again=G.t<(b.skN||0);breakWall(w);iceChill(b,!again);if(again)return false;b.skN=G.t+ICE.cd;const l=Math.hypot(vx,vz)||1;b.skx=vx/l;b.skz=vz/l;b.skT=ICE.slide;b.skd=Math.random()<.5?1:-1;b.air=false;b.y=0;b.zc=0;b.cn=0;killTele();b.s='rec';b.t=ICE.rec*G.T.rec;
@@ -5951,12 +5978,20 @@ function mkOrb(x,z,a,spd,c,home,life,dmg){const g=new THREE.Group();g.add(new TH
 function fan(n,fire){const b=B,base=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);b.face=base;const cnt=n===1?4:3;
  for(let i=0;i<cnt;i++){const a=base+(i-(cnt-1)/2)*.32;mkOrb(b.pos.x+Math.sin(a)*b.r,b.pos.z+Math.cos(a)*b.r,a,9*b.spd,fire?0xff7a2a:BMod.fx,0,3,14);if(b.fly)orbs[orbs.length-1].m.position.y=1.6}}
 function phase2(){sfx('roar');buzz(350);const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,BD.id==='beast'?DK_HEX:0xff3a3a,.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);toast(BD.n.replace('The ','The ')+' rages. Phase two.',2500)}
+// v1.79 BUILDING PATHS: Earth's bounce (test, Developer mode with the wall button on earth). A boss's projectile that meets a stone wall flies back at him.
+// It still costs the wall one of its three hits. hit = share of his health, inside the same cap as fire (PATH.cap over a fight), never the killing blow.
+const BNC={ok:true,hit:.012,spd:14,turn:5};
+function orbBounce(o,p){o.back=1;o.a=Math.atan2(B.pos.x-p.x,B.pos.z-p.z);o.spd=BNC.spd;o.l=2.6;o.home=0;const c=o.m.children[0];c.material.color.set(0xffe9c0);c.material.emissive.set(0xffd890);c.scale.setScalar(1.35);if(o.m.children[1]){o.m.children[1].material.color.set(0xffe2a8)}
+ sfx('clang',.45);sfx('crack');G.bnN=(G.bnN||0)+1;G.shake=Math.max(G.shake,.12);burst(p.x,1.5,p.z,0xffe9c0,9,4,.36,false,.4,1)}
+function orbBack(o,p,dt){let hit=false;const want=Math.atan2(B.pos.x-p.x,B.pos.z-p.z);o.a+=Math.max(-BNC.turn*dt,Math.min(BNC.turn*dt,angDiff(o.a,want)));p.y+=((B.y||0)+1.7-p.y)*Math.min(1,dt*5);
+ duoBoth(()=>{const b=B;if(hit||b.dead||b.under||Math.hypot(p.x-b.pos.x,p.z-b.pos.z)>b.r+.45||Math.abs(p.y-(b.y||0)-1.7)>1.6)return;hit=true;const n=Math.min(Math.round(b.max*BNC.hit),Math.floor(b.max*PATH.cap-(b.fnD||0)),b.hp-1);
+  burst(p.x,p.y,p.z,0xffe9c0,12,4,.4,false,.5,3);sfx('boom');G.shake=Math.max(G.shake,.18);if(n>0){b.hp-=n;b.fnD=(b.fnD||0)+n;G.bnD=(G.bnD||0)+n;b.flash=Math.max(b.flash,.1);num(b.pos.x,3.8,b.pos.z,n,'crit')}});return hit}
 function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.position;
- if(o.home){const want=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);o.a+=Math.max(-o.home*dt,Math.min(o.home*dt,angDiff(o.a,want)))}
+ if(o.back){if(orbBack(o,p,dt)){S.remove(o.m);orbs.splice(i,1);continue}}else if(o.home){const want=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);o.a+=Math.max(-o.home*dt,Math.min(o.home*dt,angDiff(o.a,want)))}
  p.x+=Math.sin(o.a)*o.spd*dt;p.z+=Math.cos(o.a)*o.spd*dt;o.l-=dt;o.m.children[0].rotation.x+=dt*6;
  let dead=o.l<=0||Math.hypot(p.x,p.z)>60;
- if(!dead)for(const w of walls)if(w.rise>=.5&&segD(p.x,p.z,w).d<WT+.3){dmgWall(w,1);dead=true;burst(p.x,1.4,p.z,0xffffff,6,3,.5);break}
- if(!dead&&P.inv<=0&&Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<.85){HITK='orbs';hurt(o.dmg,p,false);dead=true}
+ if(!dead)for(const w of walls)if(!o.back&&w.rise>=.5&&segD(p.x,p.z,w).d<WT+.3){const bn=!w.ice&&pathOn(0)&&BNC.ok;dmgWall(w,1);if(bn){orbBounce(o,p);break}dead=true;burst(p.x,1.4,p.z,0xffffff,6,3,.5);break}
+ if(!dead&&!o.back&&P.inv<=0&&Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<.85){HITK='orbs';hurt(o.dmg,p,false);dead=true}
  if(dead){S.remove(o.m);orbs.splice(i,1)}}}
 function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.5*B.spd*dt;r.m.scale.set(r.r,1.2,r.r);
  if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;HITK='ring';hurt(20,{x:r.x,z:r.z},false)}
@@ -6599,7 +6634,7 @@ function bossFrame(V,b,run,dt,tt){const id=V.id,F=b.fl,arch=V.b.arch[b.atk]||'ca
  // landing / emergence one-shots
  const fly=!!(b.fly||(F&&b.y>.2));if(V.wasFly&&!fly&&V.rowI.land!=null)V.landT=.55;V.wasFly=fly;
  if(V.wasUnder&&!b.under&&V.rowI.emerge!=null)V.emT=.45;V.wasUnder=!!b.under;
- if(b.s==='stun')return['stagger',Math.floor(tt*3)%2];
+ if(b.s==='stun')return['stagger',frozen(b)?0:Math.floor(tt*3)%2];
  if(id==='dragon'&&F){const ph=F.ph;if(ph==='glide')return['glide',Math.floor(tt*2)%2];if(ph==='flare')return['flare',F.t<.15?0:1];if(ph==='strafe')return['dive',Math.floor(tt*6)%2];if(ph==='land'&&F.flare>.3)return['land',0];return['flap',Math.floor((((F.phi/(PI*2))%1)+1)%1*6)%6]}
  if(id==='seraph'&&b.atk==='fly'&&b.s==='act'){if(b.ph===3)return['dive',Math.floor(tt*8)%2];if(b.ph===2)return['glide',Math.floor(tt*3)%2];return LF('hover',b.ph===0?14:10)}
  if(V.landT>0){V.landT-=dt;return['land',Math.min(2,Math.floor((.55-V.landT)/.19))]}
@@ -6706,7 +6741,7 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
  let row='idle',fi=Math.floor(tt*5)%NR('idle');
  if(run&&b.dead){V.kd=(V.kd||0)+dt;row='death';fi=Math.min(NR('death')-1,Math.floor(V.kd/.22))}
  else if(run&&G.intro<=0){V.kd=0;
-  if(b.s==='stun'){row='hurt';fi=Math.floor(tt*3)%2}
+  if(b.s==='stun'){row='hurt';fi=frozen(b)?0:Math.floor(tt*3)%2}
   else if(b.s==='wind'){row=sw;fi=0}
   else if(b.s==='act'){row=sw;fi=b.air||A==='kguard'?0:1}
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
@@ -6861,7 +6896,7 @@ function animModels(dt,tt){
  const stun=run&&b.s==='stun'&&!b.dead,ice=stun&&b.stunType==='ice';
  const fl=b.flash>0?.9:(ice?.35:stun?.1+.08*Math.sin(tt*10):b.burn>0?.12+.08*Math.sin(tt*14):0);
  const fbT=run&&(b.fb>0||b.ch>0)&&!(b.flash>0)&&!ice&&!stun?.1:0;for(const mm of bm.mats)mm.emissive.setRGB((ice?fl*.4:fl)+fbT*.3,fl*(ice?1.4:b.burn>0&&!stun&&b.flash<=0?.45:1)+fbT*.9,fl*(ice?2:b.burn>0&&!stun&&b.flash<=0?.1:1.2)+fbT*1.5);
- bm.stars.visible=stun&&!ice;iceShell.visible=ice;if(ice){iceShell.position.set(b.pos.x,b.y,b.pos.z);iceShell.scale.setScalar(b.r/1.6)}bm.stars.rotation.y=tt*4;
+ bm.stars.visible=stun&&!ice;iceShell.visible=ice&&!IT;if(ice){iceShell.position.set(b.pos.x,b.y,b.pos.z);iceShell.scale.setScalar(b.r/1.6)}bm.stars.rotation.y=tt*4;
  if(bm===BM[5]){const F=run?b.fl:null;const wind=run&&b.s==='wind'&&b.atk==='flyrun',kk=wind&&b.wt?1-Math.max(0,b.t)/b.wt:0;
   bm.wings.forEach((w,i)=>{const sd=i?-1:1;let z,y;if(F){z=F.base+Math.sin(F.phi)*F.amp+F.flare*.55-F.fold*.5;y=sd*(F.fold*1.1-F.flare*.25)}else if(wind){z=.9*kk;y=sd*.2*(1-kk)}else{z=-.25+Math.sin(tt*.8+i)*.03;y=sd*.95}
    w.rotation.z+=(sd*z-w.rotation.z)*Math.min(1,dt*(F?16:6));w.rotation.y+=(y-w.rotation.y)*Math.min(1,dt*(F?10:6))});
@@ -6969,7 +7004,7 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upFences(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- else if(G&&G.over&&(TW||fences.length||husks.length||icb.length)){upFences(gd);upIce(gd)}// after the last blow the fire dies down instead of freezing in the air
+ else if(G&&G.over&&(TW||fences.length||husks.length||icb.length||IT)){upFences(gd);upIce(gd)}// after the last blow the fire dies down instead of freezing in the air
  if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
