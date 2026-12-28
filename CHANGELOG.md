@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.59 the whole hub after an ending, as a test
+- Alonzo on the Long Night hall: "It's amazing, let's go ahead and start 3". Step 3 is built, but only Developer mode shows it (`AFTER_LIVE`). The button is now "After the end (test)" and changes every room.
+- Last Bell: morning light in every room, candles and the furnace out, the First Smith gone, his sword finished on the anvil ("Finished."). Any forged weapon he still owed is handed over there. The war table says "Remember the Descent". After about 18 seconds of wind and birds the Hollow motif plays once in major.
+- Long Night: every room colder, windows dark, some candles out. The map says how many fragments are missing.
+- Journal: an Endings part to rewatch endings and choose what the hub shows. Rewatching saves nothing. Finished saves get the best ending they've seen.
+- The Shrine's Watcher, candles and organ are unchanged; its far bell stays silent in both worlds.
+- Fixed: the "Music: off" setting was forgotten on every reload.
+- No new paintings and no credits: the other rooms change in the shader.
+- Tested at 844x390, 740x360 and 390x844 with new, half-finished and finished saves (players' version switched on for the test). No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.58 the Long Night hall, as a test
 - Alonzo on the dawn hall: "Looks good". Step 2 is the hall after the other ending. The Developer mode button is now "Hall after the end (test)" and goes off, Last Bell, Long Night.
 - The bonfire is a small pale flame that doesn't leap when you come near, the hearth is down to embers, the windows are dark and about half the candles are out. Shadows are longer. The painting is relit by the same tool, no credits.

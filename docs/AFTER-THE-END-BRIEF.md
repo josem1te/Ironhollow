@@ -1,6 +1,6 @@
 # The world after an ending: brief
 
-Status: **approved by Alonzo 2026-12-28, with all three story calls.** Step 1 (the hall at dawn, v1.57): "Looks good". Step 2 (the Long Night hall, v1.58) is built as a test in Developer mode and waits for his look. Step 3 isn't started.
+Status: **approved by Alonzo 2026-12-28, with all three story calls.** Step 1 (the hall at dawn, v1.57): "Looks good". Step 2 (the Long Night hall, v1.58): "It's amazing". Step 3 (v1.59) is built in Developer mode and waits for his look before it goes on for players (`AFTER_LIVE`).
 
 ## What it's for
 Today both endings drop the player back into the same hall, with the same fire and the same knights. The Last Bell even says the knights walked into the light, and then there they are. The hub should remember what the player did.
