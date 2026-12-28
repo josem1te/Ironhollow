@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.70 the Pale Wraith in 3D (Cast lineup only)
+Alonzo: "Let's see it". Her real fight is unchanged and still uses the old sprite.
+- Alonzo's hooded "monster nun" from Meshy, in voxels with scanlines: a bone mask in a dark hood, tears of light, a long ragged robe that trails into teal mist, a scythe taller than she is, and the cracked lid of her own tomb behind her head with the King's seal on it.
+- Phase 2: the lid breaks in two and hangs like stone wings, the shroud opens over her ribs with teal light inside, and the tears run faster. Nothing on her is red.
+- Fourteen poses for her moves, including sinking, rising, blinking away in a cloud of cubes, and a death where she lies down on her own lid with a hand on her heart. Turn, Phase 2 and a Look button (voxel or smooth).
+- Changed from the Meshy model so she reads on a phone: bigger head and claws, darker hood, face tilted up to the camera, legs removed (she floats).
+- About 11,800 cubes (the Colossus has about 12,600). File 216 KB packed; the 1.1 MB original is only the fallback.
+- Her boss tip now says "she", not "he".
+- Tested in the lineup at 844x390 and 390x844, every pose, turning, both looks, and with her files blocked (the old sprite stands in); her real fight in both layouts, and short fights with six other bosses. No game errors. Not seen on a phone. To go back: `WRAITH3D=false`.
+
 ## 2026-12-28: v1.69 the old Colossus art is gone
 Alonzo: "Remove the old art". Rendering only.
 - Deleted `game/colossus.png` and `game/colossus2.png` (522 KB). `game/colossus_still.png` (78 KB, both phases) takes their place: small stills of the new model, shown only if his 3D files can't load. It is the size of the old sprite, so the camera and dust behave the same.
