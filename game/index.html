@@ -912,10 +912,10 @@ function onGround(x,z,pad){pad=pad||0;const L=LAY;if(!L)return true;
  for(const b of L.b){const sg=segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]});if(sg.d<b[4]/2-pad)return true}
  return false}
 function platform(g,c,L){
- const R0=L.c[0][2],side=c.lay?layStone(M(c.side,{roughness:1}),'rock'):M(c.side,{roughness:1}),topM=M(c.f[0],{roughness:.95,flatShading:false});if(c.lay)layStone(topM,'seam');
+ const R0=L.c[0][2],side=c.lay?layStone(M(c.side,{roughness:1}),'rock',0,0,c.lay):M(c.side,{roughness:1}),topM=M(c.f[0],{roughness:.95,flatShading:false});if(c.lay)layStone(topM,'seam',0,0,c.lay);
  const p=mesh(new THREE.CylinderGeometry(R0,R0-1.8,2.4,28),side,0,-1.3,0,g);p.receiveShadow=true;
  mesh(jitter(new THREE.ConeGeometry(R0-1.8,11,12,3),1.2,99),M(c.under,{roughness:1}),0,-8,0,g).rotation.x=PI;
- c.f.forEach((col,i)=>{const r=[R0,R0*.68,R0*.3][i];const m=new THREE.Mesh(new THREE.CircleGeometry(r,56).rotateX(-PI/2),M(col,{roughness:.95,flatShading:false}));if(c.lay)layStone(m.material,'seam');m.position.y=-.08+i*.01;m.receiveShadow=true;g.add(m)});
+ c.f.forEach((col,i)=>{const r=[R0,R0*.68,R0*.3][i];const m=new THREE.Mesh(new THREE.CircleGeometry(r,56).rotateX(-PI/2),M(col,{roughness:.95,flatShading:false}));if(c.lay)layStone(m.material,'seam',0,0,c.lay);m.position.y=-.08+i*.01;m.receiveShadow=true;g.add(m)});
  if(!c.plain){const im=M(c.inlay,{emissive:c.inlayE,emissiveIntensity:.5,roughness:.6,flatShading:false,transparent:true,opacity:.55});
   for(const r of [R0*.3,R0*.68,R0*.96]){const m=new THREE.Mesh(new THREE.RingGeometry(r-.13,r+.13,72).rotateX(-PI/2),im);m.position.y=-.045;m.receiveShadow=true;g.add(m)}
   for(let i=0;i<12;i++){const a=i/12*PI*2,sp=new THREE.Mesh(new THREE.PlaneGeometry(.14,R0*.38).rotateX(-PI/2),im);sp.position.set(Math.sin(a)*R0*.49,-.05,Math.cos(a)*R0*.49);sp.rotation.y=a;g.add(sp)}
@@ -969,17 +969,17 @@ const ARENA_ART={mode:'gothic'};try{if(localStorage.getItem('ih34-arena')==='cla
 function buildCathedralGothic(g,ai,L){
  let sd=917;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2];
  const LVA=liveKit(g,{dc:0x8a7c78,p2c:0xff1a2a,dawn:0xffe2b8,dh:6});
- platform(g,{side:0x262029,under:0x1a1520,f:[0x19161c,0x19161c,0x19161c],plain:1,notiles:1},L);
+ platform(g,{side:0x262029,under:0x1a1520,f:[0x19161c,0x19161c,0x19161c],plain:1,notiles:1,lay:'cath'},L);
  const D=new THREE.Object3D(),C=new THREE.Color(),nos=o=>{o.castShadow=false;return o};
  const inst=(geo,mat,n,sh)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
  const put=(m,x,y,z,sx,sy,sz,ry,rx,rz,c)=>{if(m.count>=m.instanceMatrix.count)return;D.position.set(x,y,z);D.rotation.set(rx||0,ry||0,rz||0);D.scale.set(sx,sy,sz);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);if(c)m.setColorAt(m.count,c);m.count++};
  const pitNear=(x,z,p)=>L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+p);
- const stoneM=M(0x4a4452,{roughness:1}),stoneD=M(0x2c2632,{roughness:1}),dark=M(0x16111a,{roughness:1}),iron=M(0x2a2428,{metalness:.5,roughness:.5});
+ const stoneM=layStone(M(0x4a4452,{roughness:1}),'wall',0,0,'cath'),stoneD=M(0x2c2632,{roughness:1}),dark=M(0x16111a,{roughness:1}),iron=M(0x2a2428,{metalness:.5,roughness:.5});
  const blk=inst(new THREE.BoxGeometry(1,1,1),stoneM,140,true),shaft=inst(new THREE.CylinderGeometry(1,1,1,7),stoneM,160,true),
   pin=inst(new THREE.ConeGeometry(1,1,4).rotateY(PI/4),stoneD,40,true),rub=inst(dod(1),stoneM,90,true);
  // flagstone floor: a world-aligned grid (it reads as diamonds from the camera), slabs with seams, a few cracked in two,
  // some missing near the rim with rubble in the hole; the middle is one round sigil stone
- const slab=inst(new THREE.BoxGeometry(1,1,1),M(0xffffff,{roughness:.95}),900),SZ=1.5;
+ const slab=inst(new THREE.BoxGeometry(1,1,1),layStone(M(0xffffff,{roughness:.95}),'floor',R0,L.h,'cath'),900),SZ=1.5;
  const slabCol=()=>{const k=rnd();return C.setHex(k<.06?0x2e2a34:k<.16?0x423b45:0x37323d).multiplyScalar(.94+rnd()*.1)};
  L.c.forEach(([cx,cz,r],ci)=>{for(let x=Math.floor((cx-r)/SZ)*SZ+SZ/2;x<cx+r;x+=SZ)for(let z=Math.floor((cz-r)/SZ)*SZ+SZ/2;z<cz+r;z+=SZ){
   const d=Math.hypot(x-cx,z-cz);if(d>r-1.05||pitNear(x,z,.95)||(ci===0&&d<3.75))continue;const y=-.075+rnd()*.018,ry=(rnd()-.5)*.05;
@@ -991,11 +991,11 @@ function buildCathedralGothic(g,ai,L){
  for(let i=0;i<46;i++){const a=rnd()*PI*2,r=4.2+rnd()*(R0-5.5),x=Math.cos(a)*r,z=Math.sin(a)*r;if(pitNear(x,z,1))continue;let ang=rnd()*PI;
   for(let k=0;k<2+Math.floor(rnd()*2);k++){const l=.5+rnd()*.9;put(crk,x+Math.cos(ang)*l*k*.95,-.0155,z-Math.sin(ang)*l*k*.95,l,1,.045,ang);ang+=(rnd()-.5)*1.2}}
  // the eclipse sigil (replaces the classic star): a carved round stone, a dark disc ringed by a thin burning corona, faint rays
- const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x2e2934,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),layStone(M(0x2e2934,{roughness:.95,flatShading:false}),'sigil',0,0,'cath'));med.position.y=-.075;med.receiveShadow=true;g.add(med);
  const inl=(c,e,o)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.7,roughness:.6,transparent:true,opacity:o});
  const ring=(r0,r1,m,y)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),m);o.position.y=y;o.receiveShadow=true;g.add(o);return o};
  ring(3.28,3.44,READ_FL?inl(0x3e3238,0x0c0608,.55):inl(0x5a2a26,0x2a0604,.55),-.019);ring(3.5,3.58,inl(0x3a2a30,0x100406,.5),-.019);
- const disc=new THREE.Mesh(new THREE.CircleGeometry(1.95,48).rotateX(-PI/2),M(0x26202b,{roughness:.9,flatShading:false}));disc.position.y=-.018;disc.receiveShadow=true;g.add(disc);ring(.9,1.0,inl(0x3a2a30,0x140406,.45),-.0175);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1.95,48).rotateX(-PI/2),layStone(M(0x26202b,{roughness:.9,flatShading:false}),'sigil',0,0,'cath'));disc.position.y=-.018;disc.receiveShadow=true;g.add(disc);ring(.9,1.0,inl(0x3a2a30,0x140406,.45),-.0175);
  const cor=ring(1.95,2.1,READ_FL?inl(0x4a3c44,0x140a0c,.85):inl(0xc83a26,0x8a1406,.85),-.017);
  {const sh=[];for(let i=0;i<24;i++){const a=i/24*PI*2,r1=i%2?2.75:3.15,w=.07,s=new THREE.Shape();s.moveTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);s.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);s.lineTo(Math.cos(a+w)*2.22,Math.sin(a+w)*2.22);s.lineTo(Math.cos(a-w)*2.22,Math.sin(a-w)*2.22);sh.push(s)}
   const ry=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-PI/2),(READ_FL?inl(0x3e3238,0x0c0608,.5):inl(0x7a2a22,0x4a0806,.5)));ry.position.y=-.018;g.add(ry)}
@@ -1062,7 +1062,7 @@ function buildCathedralGothic(g,ai,L){
  mesh(new THREE.BoxGeometry(5,14,4),dark,0,7,0,sgp);mesh(sph(2),dark,0,16,0,sgp);mesh(new THREE.TorusGeometry(3,.25,4,16),dark,0,16.5,-.8,sgp);
  for(let i=0;i<14;i++){const a=i/14*PI*2,sp=mesh(new THREE.ConeGeometry(.25,1.4,4),dark,Math.cos(a)*3.7,16.5+Math.sin(a)*3.7,-.8,sgp);sp.rotation.z=a-PI/2}
  const ec=new THREE.Group();ec.position.set(-70,48,-70);g.add(ec);ec.add(glow(0xff2a1a,46,.9));const eb=new THREE.Mesh(new THREE.CircleGeometry(11,32),new THREE.MeshBasicMaterial({color:0x080406,fog:false}));eb.lookAt(0,0,0);ec.add(eb);
- clouds(g,0x3a2a32,0x1a0a0e);
+ {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x3a2a32,0x1a0a0e);layDepth(g,L,9317,stoneM,'cath')}
  addAmb(g,ai,26,()=>glow(0xff4a2a,.3,.9),'rise',44);addAmb(g,ai,16,()=>glow(0x8a8090,5,.13,true),'fog',50);addAmb(g,ai,20,()=>glow(0xc0a0a0,.16,.6,true),'ash',40);
  for(const m of [blk,shaft,pin,rub,slab,crk,arch]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 }
@@ -1083,7 +1083,7 @@ function gothKit(g,L,seed,o){
   done(){for(const m of all){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}};
  // flagstones on a world grid; midR leaves the middle for the sigil stone. With o.ember a dim glowing layer sits under the slabs so the
  // seams glow, and missing slabs become sunken broken ones instead of holes (a hole would glow like lava and read as a hazard).
- K.floor=(colFn,midR,sz,cap)=>{const slab=inst(new THREE.BoxGeometry(1,1,1),o.lay?layStone(M(0xffffff,{roughness:.95}),'floor',R0,L.h):M(0xffffff,{roughness:.95}),cap||900),SZ=sz||1.5,SS=SZ*.92;
+ K.floor=(colFn,midR,sz,cap)=>{const slab=inst(new THREE.BoxGeometry(1,1,1),o.lay?layStone(M(0xffffff,{roughness:.95}),'floor',R0,L.h,o.lay):M(0xffffff,{roughness:.95}),cap||900),SZ=sz||1.5,SS=SZ*.92;
   if(o.ember)L.c.forEach(([cx,cz,r])=>{const e=new THREE.Mesh(new THREE.CircleGeometry(r-1.0,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:o.ember}));e.position.set(cx,-.072,cz);g.add(e)});
   L.c.forEach(([cx,cz,r],ci)=>{for(let x=Math.floor((cx-r)/SZ)*SZ+SZ/2;x<cx+r;x+=SZ)for(let z=Math.floor((cz-r)/SZ)*SZ+SZ/2;z<cz+r;z+=SZ){
    const d=Math.hypot(x-cx,z-cz);if(d>r-1.05||pitNear(x,z,.95)||(ci===0&&d<midR))continue;const y=-.075+rnd()*.018,ry=(rnd()-.5)*.05;
@@ -1108,15 +1108,15 @@ function gothKit(g,L,seed,o){
 // Molten Deep (Colossus): a drowned foundry-cathedral. Basalt flagstones with ember-lit seams, a bronze forge-wheel sigil, a basalt
 // arcade with chained crucibles, and beyond the far rim a great furnace front pouring two lavafalls into the lava sea.
 function buildMoltenGothic(g,ai,L){
- platform(g,{side:0x221818,under:0x170f0f,f:[0x140e0e,0x140e0e,0x140e0e],plain:1,notiles:1,pit:0xff5a0a},L);
- const stone=M(0x3a302e,{roughness:1}),K=gothKit(g,L,4243,{stone,stoneD:M(0x221a1a,{roughness:1}),ember:0x260803}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ platform(g,{side:0x221818,under:0x170f0f,f:[0x140e0e,0x140e0e,0x140e0e],plain:1,notiles:1,lay:'molten',pit:0xff5a0a},L);
+ const stone=layStone(M(0x3a302e,{roughness:1}),'wall',0,0,'molten'),K=gothKit(g,L,4243,{lay:'molten',stone,stoneD:M(0x221a1a,{roughness:1}),ember:0x260803}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  const LV=liveKit(g,{dc:0x5a4a48,p2c:0xff2a0a,dawn:0xa86a4a,dh:6,dy:3});// v0.69 living arena
- const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xff4a0a}));lava.position.y=-4;g.add(lava);LV.lava=lava.material;
+ const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),layStone(new THREE.MeshBasicMaterial({color:0xff4a0a}),'lava',0,0,'molten'));lava.position.y=-4;g.add(lava);LV.lava=lava.material;
  const crust=K.inst(dod(1),M(0x2a1a16,{roughness:1}),60);for(let i=0;i<46;i++){const a=rnd()*PI*2,r=24+rnd()*40;K.put(crust,Math.cos(a)*r,-4,Math.sin(a)*r,1+rnd()*2.5,.28,1+rnd()*2.5,rnd()*3)}
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.08?0x2a2222:k<.2?0x3a2e2c:0x322827).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x8a2a10}),30);
  // the forge-wheel sigil: basalt disc, bronze rings and eight spokes (dull bronze, not lava orange, so it never reads as a hazard)
- const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x2a2222,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),layStone(M(0x2a2222,{roughness:.95,flatShading:false}),'sigil',0,0,'molten'));med.position.y=-.075;med.receiveShadow=true;g.add(med);
  const brz=M(0x3e3028,{metalness:.3,roughness:.8,flatShading:false});
  const ring=(r0,r1,y)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),brz);o.position.y=y;o.receiveShadow=true;g.add(o)};
  ring(3.2,3.42,-.019);ring(1.05,1.25,-.019);ring(.3,.45,-.019);
@@ -1146,6 +1146,7 @@ function buildMoltenGothic(g,ai,L){
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*18,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),hot,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
  for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l);LV.br.push({l,li:1.5,c:0xff5a1a})}
+ layDepth(g,L,9403,stone,'molten');
  // the lava sea, lavafalls and furnace mouth pulse slowly, run hotter in phase 2 and cool when the Colossus falls
  LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd);L.lava.color.setHex(0xff4a0a).multiplyScalar(k);L.fall.color.setHex(0xff4a0a).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
  addAmb(g,ai,48,i=>glow(i%3?0xff7a2a:0xffc04a,.32,1),'rise',48);addAmb(g,ai,12,()=>glow(0x5a2a1a,6,.14,true),'fog',50);addAmb(g,ai,14,()=>glow(0x6a5a5a,.2,.6,true),'ash',40);
@@ -1154,20 +1155,20 @@ function buildMoltenGothic(g,ai,L){
 // player across this floor and must stay easy to see), carved ledger stones, a bone-white ward circle in place of the star,
 // a cloister arcade with ghost-flame lanterns, graves along the rims, an ossuary chapel front and mausoleums rising from the mist.
 function buildValeGothic(g,ai,L){
- platform(g,{side:0x1c2628,under:0x121a1c,f:[0x26302f,0x26302f,0x26302f],plain:1,notiles:1,pit:0x0a2a28},L);
- const stone=M(0x58625f,{roughness:1}),K=gothKit(g,L,7717,{stone,stoneD:M(0x323b3a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ platform(g,{side:0x1c2628,under:0x121a1c,f:[0x26302f,0x26302f,0x26302f],plain:1,notiles:1,lay:'vale',pit:0x0a2a28},L);
+ const stone=layStone(M(0x58625f,{roughness:1}),'wall',0,0,'vale'),K=gothKit(g,L,7717,{lay:'vale',stone,stoneD:M(0x323b3a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  // v0.69 living arena: phase 2 turns the ghost flames bone-white (never more teal: the Wraith's attacks are teal) and dims the moon;
  // the floor lights barely change (p2l), since the Wraith's shadow must stay easy to see
  const LV=liveKit(g,{dc:0x9aa8a6,p2c:0xe8fff6,dawn:0xffffff,dh:4.5,dy:2.5,p2l:.1});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.1?0x3c4442:k<.25?0x4c5553:0x454e4b).multiplyScalar(.95+rnd()*.08)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2a3230}),36);
  // ledger stones: long grave slabs set into the floor with a carved cross, away from pits and the middle
- const led=K.inst(new THREE.BoxGeometry(1,1,1),M(0x4e5755,{roughness:.9}),14),cut=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x323a38}),50);
+ const led=K.inst(new THREE.BoxGeometry(1,1,1),layStone(M(0x4e5755,{roughness:.9}),'sigil',0,0,'vale'),14),cut=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0x323a38}),50);
  for(let i=0,n=0;i<80&&n<10;i++){const a=rnd()*PI*2,r=5+rnd()*(R0-7.5),x=Math.cos(a)*r,z=Math.sin(a)*r;if(K.pitNear(x,z,2))continue;n++;const ry=Math.round(rnd()*4)*PI/2+PI/4;
   K.put(led,x,-.05,z,1.1,.08,2.3,ry);K.put(cut,x+Math.sin(ry)*.35,-.0095,z+Math.cos(ry)*.35,.08,1,1.1,ry);K.put(cut,x+Math.sin(ry)*.6,-.009,z+Math.cos(ry)*.6,.6,1,.08,ry)}
  // the ward circle: a pale carved stone with a crescent and twelve small grave crosses (carved, not glowing: the Wraith's own
  // attacks are teal, so nothing here glows teal)
- const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x3a4341,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),layStone(M(0x3a4341,{roughness:.95,flatShading:false}),'sigil',0,0,'vale'));med.position.y=-.075;med.receiveShadow=true;g.add(med);
  const bone=M(0x3e4644,{roughness:.9,flatShading:false}),groove=new THREE.MeshBasicMaterial({color:0x1e2524});
  const ring=(r0,r1,m)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),m);o.position.y=-.019;o.receiveShadow=true;g.add(o)};
  ring(3.3,3.45,groove);ring(2.55,2.62,groove);
@@ -1175,7 +1176,7 @@ function buildValeGothic(g,ai,L){
   const m=nos(mesh(new THREE.ShapeGeometry(cr,40).rotateX(-PI/2),bone,0,-.018,0,g));m.rotation.y=PI*.8;m.receiveShadow=true}
  for(let i=0;i<12;i++){const a=i/12*PI*2,x=Math.cos(a)*2.95,z=Math.sin(a)*2.95;K.put(cut,x,-.0175,z,.09,1,.42,-a);K.put(cut,x+Math.cos(a)*.08,-.017,z+Math.sin(a)*.08,.3,1,.09,-a)}
  // gravestones (instanced): rounded headstones and crosses
- const gsM=M(0x6a7470,{roughness:1}),gb=K.inst(new THREE.BoxGeometry(1,1,1),gsM,90,true),gc=K.inst(new THREE.CylinderGeometry(1,1,1,10,1,false,0,PI).rotateX(PI/2).rotateZ(PI/2),gsM,60,true);
+ const gsM=layStone(M(0x6a7470,{roughness:1}),'old',0,0,'vale'),gb=K.inst(new THREE.BoxGeometry(1,1,1),gsM,90,true),gc=K.inst(new THREE.CylinderGeometry(1,1,1,10,1,false,0,PI).rotateX(PI/2).rotateZ(PI/2),gsM,60,true);
  const grave=(x,z,a)=>{const s=.75+rnd()*.45,ry=-a+PI/2+(rnd()-.5)*.5,tz=(rnd()-.5)*.3;
   if(rnd()<.3){K.put(gb,x,.6*s,z,.16*s,1.2*s,.16*s,ry,0,tz);K.put(gb,x,.85*s,z,.62*s,.15*s,.16*s,ry,0,tz)}
   else{K.put(gb,x,.5*s,z,.85*s,1*s,.22,ry,0,tz);K.put(gc,x,1*s,z,.425*s,.22,.425*s,ry,0,tz)}};
@@ -1213,15 +1214,15 @@ function buildValeGothic(g,ai,L){
   mesh(new THREE.BoxGeometry(w,h,w),dark,0,h/2,0,mg2);mesh(new THREE.ConeGeometry(w*.78,3.5,4),dark,0,h+1.7,0,mg2).rotation.y=PI/4;
   nos(mesh(new THREE.PlaneGeometry(1.1,2.4),rnd()<.5?glassT:glassF,0,h-4,w/2+.02,mg2));if(rnd()<.5)tree(Math.cos(a)*(r-4),Math.sin(a)*(r-4),-12,1.8)}
  const moon=glow(0xb8fff0,30,.7);moon.position.set(-60,45,-70);g.add(moon);LV.win.push({m:moon,o:.7,c:0xb8fff0,pk:-.4});const mb=new THREE.Mesh(new THREE.CircleGeometry(6,24),new THREE.MeshBasicMaterial({color:0xdffff6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
- clouds(g,0x2a4a48,0x0a2422);
+ {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x2a4a48,0x0a2422);layDepth(g,L,9511,stone,'vale')}
  addAmb(g,ai,30,i=>glow(i%3?0x6ff0e0:0xb8ff9a,.42,.9),'wisp',44);addAmb(g,ai,22,()=>glow(0x8adad0,6,.12,true),'fog',50);
  K.done()}
 // Lantern Street (Demon King): a gothic old-town square at night. Cobbles, wrought-iron railings with spear finials drawn on exactly
 // the classic railing lines (those railings are colliders, pushed by the classic build; this one adds none), gas lamps where the
 // classic ones stand, a dark iron drain seal in the middle, tall gabled townhouses with lit windows beyond, and a cathedral spire.
 function buildLanternGothic(g,ai,L){
- platform(g,{side:0x2a2628,under:0x1a1618,f:[0x1c1a1c,0x1c1a1c,0x1c1a1c],plain:1,notiles:1},L);
- const stone=M(0x4a4446,{roughness:1}),K=gothKit(g,L,3301,{stone,stoneD:M(0x2a2628,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ platform(g,{side:0x2a2628,under:0x1a1618,f:[0x1c1a1c,0x1c1a1c,0x1c1a1c],plain:1,notiles:1,lay:'lantern'},L);
+ const stone=layStone(M(0x4a4446,{roughness:1}),'wall',0,0,'lantern'),K=gothKit(g,L,3301,{lay:'lantern',stone,stoneD:M(0x2a2628,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  // v0.69 living arena: no arches here, so a big blow shakes sparks from the gas lamps; in phase 2 the town shutters its windows
  const LV=liveKit(g,{dc:0xffa040,add:1,p2c:0xff4a2a,dawn:0xfff0d8,dh:3.3,dy:.3,sp:.35});
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.12?0x302c30:k<.3?0x46404a:0x3c373e).multiplyScalar(.93+rnd()*.12)},1.7,1,1500);
@@ -1267,21 +1268,21 @@ function buildLanternGothic(g,ai,L){
  const rg=glow(0xffb060,9,.3);rg.position.set(0,19,3);ap.add(rg);LV.win.push({m:rg,o:.3,c:0xffb060});
  const moon=glow(0xffe8d8,40,.75);moon.position.set(-66,40,-66);g.add(moon);LV.win.push({m:moon,o:.75,c:0xffe8d8,pk:-.2});
  LV.ext=(L,dt,tt)=>{L.winM.color.setHex(0xffc070).multiplyScalar((1-.7*L.p2)*(.92+.08*Math.sin(tt*.5)))};const mb=new THREE.Mesh(new THREE.CircleGeometry(9,28),new THREE.MeshBasicMaterial({color:0xfff2e6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
- clouds(g,0x2a2830,0x0e0c12);
+ {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x2a2830,0x0e0c12);layDepth(g,L,9601,stone,'lantern')}
  addAmb(g,ai,40,()=>glow(0x9a9090,.25,.8,true),'ash',44);addAmb(g,ai,22,()=>glow(0x7a7a8a,6,.15,true),'fog',50);
  K.done()}
 // Sanctum of Embers (Seraph): the burning choir of a fallen god's church. Warm stone flagstones, a dark carved halo-and-wings sigil
 // (dark, never gold: her light-sword rains and telegraphs are gold), a tall arcade hung with crimson banners, candle clusters where the
 // classic ones stand, a great reredos with the kneeling angel, a west front with gold-lit lancets, and embers drifting up.
 function buildSanctumGothic(g,ai,L){
- platform(g,{side:0x3a2420,under:0x2a1814,f:[0x241614,0x241614,0x241614],plain:1,notiles:1},L);
- const stone=M(0x6a4a40,{roughness:1}),K=gothKit(g,L,5519,{stone,stoneD:M(0x3a2420,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ platform(g,{side:0x3a2420,under:0x2a1814,f:[0x241614,0x241614,0x241614],plain:1,notiles:1,lay:'sanctum'},L);
+ const stone=layStone(M(0x6a4a40,{roughness:1}),'wall',0,0,'sanctum'),K=gothKit(g,L,5519,{lay:'sanctum',stone,stoneD:M(0x3a2420,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  // v0.69 living arena: phase 2 turns the candles and the rose window crimson, away from the Seraph's gold telegraphs
  const LV=liveKit(g,{dc:0x9a7a6a,p2c:0xff3a2a,dawn:0xfff0d0,dh:6.5});
  K.floor(()=>{const k=rnd();return K.C.setHex(READ_FL?(k<.1?0x302a28:k<.25?0x443c38:0x3a3330):(k<.1?0x34241f:k<.25?0x48332c:0x3e2b25)).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x2a1612}),30);
  // the sigil: a dark carved halo with two swept wings of feather grooves
- const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),M(0x3e2a26,{roughness:.95,flatShading:false}));med.position.y=-.075;med.receiveShadow=true;g.add(med);
+ const med=new THREE.Mesh(new THREE.CylinderGeometry(3.62,3.62,.1,56),layStone(M(0x3e2a26,{roughness:.95,flatShading:false}),'sigil',0,0,'sanctum'));med.position.y=-.075;med.receiveShadow=true;g.add(med);
  const groove=new THREE.MeshBasicMaterial({color:0x1e100e}),ring=(r0,r1)=>{const o=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-PI/2),groove);o.position.y=-.019;g.add(o)};
  ring(3.32,3.44);ring(.95,1.08);ring(.4,.48);
  const fth=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),groove,24);
@@ -1296,7 +1297,7 @@ function buildSanctumGothic(g,ai,L){
  K.sideStumps();
  // candle clusters where the classic ones stand (they light the arena)
  const wax=K.inst(new THREE.CylinderGeometry(1,1,1,5),M(0xe8dcc8),60);
- for(let i=0;i<5;i++){const a=i/5*PI*2+.6,x=Math.cos(a)*11.5,z=Math.sin(a)*11.5;for(let k=0;k<6;k++){const h=.3+rnd()*.5,cx=x+(rnd()-.5)*.8,cz=z+(rnd()-.5)*.8;K.put(wax,cx,h/2,cz,.06,h,.06);if(k<3){const f=glow(0xffb050,.5,1);f.position.set(cx,h+.1,cz);g.add(f);LV.br.push({f,s:.5,o:1,c:0xffb050})}}
+ for(let i=0;i<5;i++){let a=i/5*PI*2+.6;while(K.pitNear(Math.cos(a)*11.5,Math.sin(a)*11.5,.7))a+=.08;const x=Math.cos(a)*11.5,z=Math.sin(a)*11.5;for(let k=0;k<6;k++){const h=.3+rnd()*.5,cx=x+(rnd()-.5)*.8,cz=z+(rnd()-.5)*.8;K.put(wax,cx,h/2,cz,.06,h,.06);if(k<3){const f=glow(0xffb050,.5,1);f.position.set(cx,h+.1,cz);g.add(f);LV.br.push({f,s:.5,o:1,c:0xffb050})}}
   if(i%2===0){const l=new THREE.PointLight(READ_FL?0xffc890:0xff9a40,1.3,11,2);l.position.set(x,1.5,z);g.add(l);LV.br.push({l,li:1.3,c:0xff9a40})}}
  // fallen choir stones below the far rim
  for(let i=0,n=0;i<140&&n<20;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
@@ -1319,7 +1320,7 @@ function buildSanctumGothic(g,ai,L){
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*7,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(5+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),rnd()<.5?gold:red,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.4,6,4),dark,0,h+3,0,wg).rotation.y=PI/4}
  const sunG=glow(0xffc070,60,.65);sunG.position.set(-80,22,-80);g.add(sunG);LV.win.push({m:sunG,o:.65,c:0xffc070,pk:0});
- clouds(g,0x6a3a2a,0x3a1408);
+ {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x6a3a2a,0x3a1408);layDepth(g,L,9719,stone,'sanctum')}
  addAmb(g,ai,40,i=>glow(i%2?0xffb050:0xffe0a0,.28,1),'rise',46);addAmb(g,ai,16,()=>glow(0x9a6a5a,6,.14,true),'fog',50);
  K.done()}
 // ---------- v1.98 environment layers (Alonzo: "texture and environment wise we need to fine tune it, give some layers"). Looks only: floor shape, pits and colliders
@@ -1331,53 +1332,87 @@ const LYU={lyO:{value:1},lyT:{value:0},lyW:{value:new THREE.Vector2(1,0)},lyL:{v
 const LYN=`float lyh(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*7.31);}
 float lyn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(lyh(i),lyh(i+vec2(1,0)),f.x),mix(lyh(i+vec2(0,1)),lyh(i+vec2(1,1)),f.x),f.y);}
 `;
-function layStone(m,kind,R0,pits){R0=R0||15;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LYU);
+// v1.99 one theme per arena (LTH). lich = what creeps in from the rim (colour, amount), big = how patchy the floor is, wet/wa = damp or soot, sz = slab size,
+// seam = what fills the joints, top = growth on ledges, fog = the colour stone fades to below the floor, st = streak strength, fx/wx = the arena's own floor and wall
+// detail, terr = the two broken terraces, mist = sheets [height, strength, speed, scale, colour], grow = what stands or lies along the rim.
+const LTH={
+ storm:{lich:'.20,.29,.23',la:.7,big:.36,wet:'.74,.80,.90',wa:.7,sz:1.5,seam:'.13,.19,.15',top:'.17,.22,.20',fog:'.13,.15,.20',st:.38,fx:'',wx:'',terr:[-3.1,-6.6],
+  mist:[[-4.6,.34,.5,.075,0x7c879c],[-8.4,.55,.32,.055,0x616b80],[-13,.9,.2,.04,0x3c4354]],grow:{k:'grass',n:170,w:1,a:'.10,.13,.14',b:'.30,.36,.36',c:'.40,.40,.34'}},
+ // the Warden: a dead nave under ash. Pale ash drifts, soot, and a path worn down the middle by the procession; dry thorns at the rim
+ cath:{lich:'.25,.23,.25',la:.55,big:.34,wet:'.70,.68,.74',wa:.6,sz:1.5,seam:'.16,.145,.16',top:'.27,.25,.27',fog:'.12,.085,.115',st:.44,
+  fx:'float as=smoothstep(.52,.74,lyn(q*.33+40.));c=mix(c,vec3(.27,.25,.27)*(.8+.5*gr),as*.38);c*=1.+.20*smoothstep(2.3,1.5,abs(P.x-P.z)*.707+.5*mid);',wx:'',terr:[-3.1,-6.6],
+  mist:[[-4.6,.34,.22,.075,0x5a4652],[-8.4,.55,.15,.055,0x453440],[-13,.9,.1,.04,0x2a1c26]],grow:{k:'grass',n:110,w:.18,a:'.07,.055,.065',b:'.22,.18,.18',c:'.30,.27,.27'}},
+ // the Colossus: basalt baked by the forge. Soot, slag crust, cracks that still hold a dull heat near the rim, glassy black shards
+ molten:{lich:'.085,.065,.06',la:.75,big:.42,wet:'.62,.58,.58',wa:.7,sz:1.5,seam:'.15,.07,.045',top:'.10,.07,.065',fog:'.20,.07,.03',st:.4,
+  fx:'float gk=abs(lyn(q*.75+60.)-.5);c=mix(c,vec3(.30,.115,.05),step(gk,.022)*smoothstep(6.5,1.5,e)*.8);c=mix(c,vec3(.27,.24,.23),smoothstep(.62,.8,lyn(q*.4+22.))*.35*gr);',
+  wx:'c=mix(c,vec3(.50,.15,.04),smoothstep(-2.4,-4.1,P.y)*.6);',terr:[-3.2,-3.8],mist:[[-3.3,.42,.3,.07,0x1c0d09]],grow:{k:'shard',n:95,w:0,a:'.05,.035,.035',b:'.17,.13,.13',c:'.30,.20,.16'}},
+ // the Wraith: a cemetery the ground is taking back. Grave moss and roots from the rim only: the middle stays even, so her shadow is easy to see
+ vale:{lich:'.225,.335,.235',la:.7,le:4.2,big:.10,wet:'.94,.96,.97',wa:.4,sz:1.5,seam:'.12,.18,.13',top:'.12,.18,.14',fog:'.09,.15,.15',st:.42,
+  fx:'float rt=abs(lyn(q*.5+30.)-.5);c=mix(c,vec3(.17,.135,.10)*(.8+.5*gr),step(rt,.030)*smoothstep(3.6,1.2,e)*.7);',wx:'c=mix(c,vec3(.15,.23,.17),smoothstep(1.6,.1,P.y+lyn(q*.8))*.6);',terr:[-3.1,-6.6],
+  mist:[[-3.4,.40,.16,.07,0x6f8f8a],[-7.4,.6,.11,.05,0x4a6a67],[-13,.9,.08,.04,0x1c3836]],grow:{k:'grass',n:230,w:.3,a:'.07,.10,.085',b:'.24,.30,.24',c:'.40,.42,.32'}},
+ // the Demon King: a street nobody sweeps. Small worn cobbles, soot, mud and straw in the joints, weeds under the railings, yellow fog in the lanes below
+ lantern:{lich:'.17,.15,.11',la:.65,big:.40,wet:'.66,.68,.80',wa:.75,sz:1,seam:'.15,.13,.10',top:'.19,.18,.15',fog:'.11,.10,.11',st:.46,
+  fx:'float sw=step(.955,lyh(floor(P.xz*vec2(9.,4.))))*smoothstep(.45,.6,lyn(q*.5+12.));c=mix(c,vec3(.36,.30,.18),sw*.75);c*=1.-.16*smoothstep(1.2,.2,abs(abs(P.x-P.z)*.707-1.5));',wx:'c*=1.-.25*smoothstep(1.4,.2,P.y);',terr:[-3.1,-6.6],
+  mist:[[-4.4,.34,.2,.07,0x6a6156],[-8.2,.55,.14,.055,0x4c4642],[-13,.9,.1,.04,0x262329]],grow:{k:'grass',n:80,w:.22,a:'.07,.08,.06',b:'.20,.23,.15',c:'.30,.28,.18'}},
+ // the Seraph: a choir after the fire. Scorched stone, drifted ash, worn gold leaf in the joints, and feathers lying where they fell
+ sanctum:{lich:'.12,.095,.09',la:.7,big:.36,wet:'.62,.57,.55',wa:.65,sz:1.5,seam:'.125,.105,.095',top:'.30,.27,.25',fog:'.22,.11,.07',st:.44,
+  fx:'float as=smoothstep(.55,.76,lyn(q*.36+51.));c=mix(c,vec3(.33,.30,.28)*(.8+.4*gr),as*.4);c=mix(c,vec3(.36,.27,.13),step(.992,lyh(q*3.3))*step(.4,mid)*.5);',wx:'c*=1.-.35*smoothstep(3.4,.6,P.y+lyn(q*.6)*2.);',terr:[-3.1,-6.6],
+  mist:[[-4.6,.32,.24,.075,0x8a5a48],[-8.4,.5,.16,.055,0x6a3c2c],[-13,.85,.1,.04,0x3e1c12]],grow:{k:'feather',n:110,w:0,a:'.30,.27,.26',b:'.62,.58,.54',c:'.46,.40,.37'}}};
+function layStone(m,kind,R0,pits,th){R0=R0||15;const T=LTH[th]||LTH.storm;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LYU);
  sh.vertexShader='varying vec3 lyP,lyQ;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 lyw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nlyw=instanceMatrix*lyw;\n#endif\nlyP=(modelMatrix*lyw).xyz;lyQ=position;');
  const pit=(pits||[]).map(h=>`e=min(e,length(P.xz-vec2(${h[0].toFixed(2)},${h[1].toFixed(2)}))-${h[2].toFixed(2)});`).join('');
  const B={floor:`vec3 P=lyP;vec2 q=floor(P.xz*9.)/9.;float d=length(P.xz),e=${R0.toFixed(1)}-d;if(d>${(R0+.2).toFixed(1)})e=3.;${pit}
   float big=lyn(q*.17+3.),mid=lyn(q*.62),gr=lyh(q*9.);
-  c*=1.02+.36*big;c*=.92+.15*gr;vec2 sl=floor(P.xz/1.5);float so=lyh(sl+.5);c*=.86+.24*so;c=mix(c,c*vec3(1.05,1.0,.93),step(.72,so)*.8);// every slab its own stone
-  float lich=smoothstep(.56,.72,mid)*smoothstep(7.,1.,e);c=mix(c,vec3(.20,.29,.23)*(.8+.6*gr),lich*.7);// lichen creeping in from the edges
-  float wet=smoothstep(.50,.22,big+.10*(gr-.5));c=mix(c,c*vec3(.74,.80,.90),wet*.7);
+  c*=${(1.2-T.big/2).toFixed(3)}+${T.big.toFixed(2)}*big;c*=.92+.15*gr;vec2 sl=floor(P.xz/${T.sz.toFixed(1)});float so=lyh(sl+.5);c*=.86+.24*so;c=mix(c,c*vec3(1.05,1.0,.93),step(.72,so)*.8);// every slab its own stone
+  float lich=smoothstep(.56,.72,mid)*smoothstep(${(T.le||7).toFixed(1)},1.,e);c=mix(c,vec3(${T.lich})*(.8+.6*gr),lich*${T.la});// lichen creeping in from the edges
+  float wet=smoothstep(.50,.22,big+.10*(gr-.5));c=mix(c,c*vec3(${T.wet}),wet*${T.wa});${T.fx}
   c*=.62+.38*smoothstep(0.,3.,e);
   float cr=abs(lyn(q*.9+17.)-.5)+.5*abs(lyn(q*2.7)-.5);c*=1.-.38*step(cr,.035);
   if(lyQ.y>.45){vec2 k=abs(lyQ.xz);float ed=max(k.x,k.y);c*=1.-.20*step(.452,ed)*step(lyh(q*5.),.8);c*=1.+.22*step(.43,-min(lyQ.x,lyQ.z))*step(ed,.5)*(1.-wet*.4);c*=1.-.30*step(.92,lyh(q*4.5+7.))*step(.40,ed);}`,
- seam:`vec3 P=lyP;vec2 q=floor(P.xz*9.)/9.;float g=lyh(q*9.),m=lyn(q*.62);c=mix(c*(1.15+.7*g),vec3(.13,.19,.15)*(.7+.9*g),smoothstep(.45,.62,m)*.85);`,
+ seam:`vec3 P=lyP;vec2 q=floor(P.xz*9.)/9.;float g=lyh(q*9.),m=lyn(q*.62);c=mix(c*(1.15+.7*g),vec3(${T.seam})*(.7+.9*g),smoothstep(.45,.62,m)*.85);`,
  sigil:`vec3 P=lyP;vec2 q=floor(P.xz*9.)/9.;c*=.74+.42*lyn(q*.55+5.);c*=.92+.15*lyh(q*9.);c*=1.-.3*step(abs(lyn(q*1.1+9.)-.5),.022);c*=.8+.2*smoothstep(3.6,3.1,length(P.xz));`,
  wall:`vec3 P=lyP;vec3 N=normalize(cross(dFdx(P),dFdy(P)));float up=abs(N.y);float u=abs(N.x)>abs(N.z)?P.z:P.x;vec2 q=floor(vec2(u,P.y)*9.)/9.;
   if(up<.6){float row=floor(P.y/.95),fy=fract(P.y/.95)*.95,fx=fract(u/1.7+row*.5)*1.7;float j=max(step(fy,.09),step(fx,.08));c*=.84+.26*lyh(vec2(row,floor(u/1.7+row*.5)));c*=1.-.42*j;c*=1.+.20*step(.09,fy)*step(fy,.20);
-   float st=lyn(vec2(q.x*2.6,q.y*.22));c*=1.-.38*smoothstep(.55,.75,st);}
-  else{c*=1.12;float l=lyn(P.xz*1.3);c=mix(c,vec3(.17,.22,.20),.55*smoothstep(.5,.7,l));}
+   float st=lyn(vec2(q.x*2.6,q.y*.22));c*=1.-${T.st}*smoothstep(.55,.75,st);}
+  else{c*=1.12;float l=lyn(P.xz*1.3);c=mix(c,vec3(${T.top}),.55*smoothstep(.5,.7,l));}
   c*=.90+.18*lyh(q*9.);c*=mix(.62,1.,smoothstep(-.2,2.2,P.y));
-  if(P.y<-.3)c=mix(c*1.05,vec3(.13,.15,.20),smoothstep(-.6,-9.,P.y));`,
+  if(P.y<-.3)c=mix(c*1.05,vec3(${T.fog}),smoothstep(-.6,-9.,P.y));${T.wx}`,
  rock:`vec3 P=lyP;vec3 N=normalize(cross(dFdx(P),dFdy(P)));float u=abs(N.x)>abs(N.z)?P.z:P.x;vec2 q=floor(vec2(u,P.y)*7.)/7.;float w=lyn(q*vec2(.35,.5));float b=fract(q.y*.9+w*1.3);
-  c*=.70+.55*lyn(q*vec2(.5,2.4));c*=1.-.4*step(b,.13);c*=1.+.3*step(.13,b)*step(b,.26);c*=.9+.2*lyh(q*7.);c=mix(c,vec3(.13,.15,.20),smoothstep(-1.5,-10.,P.y));`}[kind];
- sh.fragmentShader='uniform float lyO;varying vec3 lyP,lyQ;\n'+LYN+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(lyO>.5){vec3 c=diffuseColor.rgb;'+B+'diffuseColor.rgb=c;}')};m.customProgramCacheKey=()=>'ly'+kind+(R0||0);return m}
+  c*=.70+.55*lyn(q*vec2(.5,2.4));c*=1.-.4*step(b,.13);c*=1.+.3*step(.13,b)*step(b,.26);c*=.9+.2*lyh(q*7.);c=mix(c,vec3(${T.fog}),smoothstep(-1.5,-10.,P.y));`,
+ old:`vec3 P=lyP;vec2 q=floor(vec2(P.x+P.z,P.y)*9.)/9.;c*=.74+.46*lyn(q*1.3);c*=.9+.2*lyh(q*9.);c=mix(c,vec3(${T.lich}),.75*smoothstep(.75,.05,P.y+.5*lyn(q*1.7)));`,
+ lava:`vec3 P=lyP;vec2 q=floor(P.xz*3.)/3.;float a=abs(lyn(q*.20+vec2(lyT*.022,0.))-.5),b=abs(lyn(q*.55-vec2(0.,lyT*.03))-.5);float v=min(a,b*1.3);c=mix(c*1.12,vec3(.13,.045,.03),smoothstep(.035,.15,v)*.86);`}[kind];
+ sh.fragmentShader='uniform float lyO,lyT;varying vec3 lyP,lyQ;\n'+LYN+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(lyO>.5){vec3 c=diffuseColor.rgb;'+B+'diffuseColor.rgb=c;}')};m.customProgramCacheKey=()=>'ly'+kind+(R0||0)+(th||'storm');return m}
 // what lies past the edge: two broken terraces stepping down, sheets of drifting mist between them, and storm grass along the rim and the pits
-function layDepth(g,L,seed,stone){let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2],G=new THREE.Group(),D=new THREE.Object3D(),C=new THREE.Color();g.add(G);LYG.push(G);
+function layDepth(g,L,seed,stone,th){const T=LTH[th]||LTH.storm,W=T.grow;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,R0=L.c[0][2],G=new THREE.Group(),D=new THREE.Object3D(),C=new THREE.Color();g.add(G);LYG.push(G);
  const clear=(x,z,m)=>L.c.slice(1).every(([cx,cz,r])=>Math.hypot(x-cx,z-cz)>r+m)&&L.b.every(b=>segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]}).d>b[4]/2+m);
  {const n=230,m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),stone,n);m.count=0;m.receiveShadow=true;m.frustumCulled=false;G.add(m);
-  for(const [r0,rows,y,step,keep] of [[R0+1.3,2,-3.1,1.75,.74],[R0+6.2,3,-6.6,2.3,.62]])for(let k=0;k<rows;k++){const r=r0+k*step,c=Math.floor(r*PI*2/step);for(let i=0;i<c;i++){const a=(i+(k%2)*.5)/c*PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r,gap=Math.sin(a*3+y)+Math.sin(a*7.3+k)*.6;if(rnd()>keep||gap>.75||!clear(x,z,.6)||m.count>=n)continue;
+  for(const [r0,rows,y,step,keep] of [[R0+1.3,2,T.terr[0],1.75,.74],[R0+6.2,3,T.terr[1],2.3,.62]])for(let k=0;k<rows;k++){const r=r0+k*step,c=Math.floor(r*PI*2/step);for(let i=0;i<c;i++){const a=(i+(k%2)*.5)/c*PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r,gap=Math.sin(a*3+y)+Math.sin(a*7.3+k)*.6;if(rnd()>keep||gap>.75||!clear(x,z,.6)||m.count>=n)continue;
    const t=rnd()<.2?.3:.05;D.position.set(x,y-rnd()*.35-k*.35,z);D.rotation.set((rnd()-.5)*t,-a+(rnd()-.5)*.1,(rnd()-.5)*t);D.scale.set(step*.93,.9+rnd()*.9,step*.93);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);m.setColorAt(m.count,C.setScalar(.62+rnd()*.3));m.count++}}}
  // mist: flat sheets at three depths, each drifting its own way; clear under the floor's rim, gone far out
- for(const [y,o,sp,sc,c] of [[-4.6,.34,.5,.075,0x7c879c],[-8.4,.55,.32,.055,0x616b80],[-13,.9,.2,.04,0x3c4354]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(170,170).rotateX(-PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:LYU.lyT,w:LYU.lyW,lf:LYU.lyL,c:{value:new THREE.Color(c)},k:{value:new THREE.Vector4(o,sp,sc,R0)}},vertexShader:'varying vec3 P;void main(){vec4 q=modelMatrix*vec4(position,1.);P=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+ for(const [y,o,sp,sc,c] of T.mist){const m=new THREE.Mesh(new THREE.PlaneGeometry(170,170).rotateX(-PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:LYU.lyT,w:LYU.lyW,lf:LYU.lyL,c:{value:new THREE.Color(c)},k:{value:new THREE.Vector4(o,sp,sc,R0)}},vertexShader:'varying vec3 P;void main(){vec4 q=modelMatrix*vec4(position,1.);P=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
    fragmentShader:LYN+`uniform float t,lf;uniform vec2 w;uniform vec3 c;uniform vec4 k;varying vec3 P;void main(){vec2 q=floor(P.xz*3.)/3.*k.z-w*t*k.y*k.z;float n=lyn(q)*.55+lyn(q*2.3+t*.02)*.3+lyn(q*5.1-t*.03)*.15;n=floor(smoothstep(.30,.72,n)*6.)/6.;float d=length(P.xz);gl_FragColor=vec4(c*(.75+.5*n)+vec3(.3,.38,.5)*lf*n,k.x*(.25+.75*n)*smoothstep(82.,38.,d));}`}));m.position.y=y;m.renderOrder=0;m.frustumCulled=false;G.add(m)}
- // storm grass: tufts of four blades, bending with the wind
- {const geo=new THREE.BufferGeometry(),v=[],h=[];for(let i=0;i<5;i++){const a=i*1.26,x=Math.cos(a)*.09,z=Math.sin(a)*.09,t=.55+(i*37%10)*.05,lx=Math.cos(a)*.18,lz=Math.sin(a)*.18;for(const [px,py,pz] of [[x-.05*Math.sin(a),0,z+.05*Math.cos(a)],[x+.05*Math.sin(a),0,z-.05*Math.cos(a)],[x+lx,t,z+lz]]){v.push(px,py,pz);h.push(py)}}
-  geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setAttribute('h',new THREE.Float32BufferAttribute(h,1));const n=170,m=new THREE.InstancedMesh(geo,new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{t:LYU.lyT,w:LYU.lyW,lf:LYU.lyL},vertexShader:'attribute float h;uniform float t;uniform vec2 w;varying float k,s;void main(){vec4 q=modelMatrix*instanceMatrix*vec4(position,1.);k=h;s=fract(sin(instanceMatrix[3].x*41.+instanceMatrix[3].z*17.)*43.);float b=h*h*(.25+.22*sin(t*3.2+q.x*.8+q.z*.6)+.1*sin(t*7.1+s*6.));q.xz+=w*b;gl_Position=projectionMatrix*viewMatrix*q;}',fragmentShader:'uniform float lf;varying float k,s;void main(){vec3 c=mix(vec3(.10,.13,.14),mix(vec3(.30,.36,.36),vec3(.40,.40,.34),s),k*1.4);gl_FragColor=vec4(c*(1.+lf*.8),1.);}'}),n);m.count=0;m.frustumCulled=false;G.add(m);
-  const tuft=(x,z)=>{if(m.count>=n)return;D.position.set(x,-.03,z);D.rotation.set(0,rnd()*6,0);const s=.65+rnd()*.75;D.scale.set(s,s*(.7+rnd()*.5),s);D.updateMatrix();m.setMatrixAt(m.count++,D.matrix)};
+ // storm grass: tufts of five blades, bending with the wind (shards stand still, feathers lie flat)
+ if(W.k==='feather'){const geo=new THREE.PlaneGeometry(.17,.5,1,3).rotateX(-PI/2),v=geo.attributes.position;for(let i=0;i<v.count;i++){const z=v.getZ(i);v.setX(i,v.getX(i)*(z<-.2?.25:z>.2?.35:1)+z*z*.5);v.setY(i,.02+Math.abs(z)*.12)}
+  const n=W.n,m=new THREE.InstancedMesh(geo,M(0xffffff,{roughness:1,side:THREE.DoubleSide}),n);m.count=0;m.receiveShadow=true;m.frustumCulled=false;G.add(m);const A=new THREE.Color(...W.a.split(',').map(Number)),B=new THREE.Color(...W.b.split(',').map(Number));
+  for(let i=0;i<n;i++){const a=rnd()*PI*2,r=R0-.6-rnd()*rnd()*5.5,x=Math.cos(a)*r,z=Math.sin(a)*r;if(L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+.3))continue;D.position.set(x,.0,z);D.rotation.set(0,rnd()*6.28,0);D.scale.setScalar(.7+rnd()*.8);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);m.setColorAt(m.count++,C.copy(A).lerp(B,rnd()))}}
+ else{const geo=new THREE.BufferGeometry(),v=[],h=[];for(let i=0;i<5;i++){const a=i*1.26,x=Math.cos(a)*.09,z=Math.sin(a)*.09,t=(.55+(i*37%10)*.05)*(W.k==='shard'?.62:1),lx=Math.cos(a)*.18,lz=Math.sin(a)*.18,bw=W.k==='shard'?.17:.05;for(const [px,py,pz] of [[x-bw*Math.sin(a),0,z+bw*Math.cos(a)],[x+bw*Math.sin(a),0,z-bw*Math.cos(a)],[x+lx,t,z+lz]]){v.push(px,py,pz);h.push(py)}}
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setAttribute('h',new THREE.Float32BufferAttribute(h,1));const n=W.n,m=new THREE.InstancedMesh(geo,new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{t:LYU.lyT,w:LYU.lyW,lf:LYU.lyL,wk:{value:W.w}},vertexShader:'attribute float h;uniform float t,wk;uniform vec2 w;varying float k,s;void main(){vec4 q=modelMatrix*instanceMatrix*vec4(position,1.);k=h;s=fract(sin(instanceMatrix[3].x*41.+instanceMatrix[3].z*17.)*43.);float b=h*h*(.25+.22*sin(t*3.2+q.x*.8+q.z*.6)+.1*sin(t*7.1+s*6.));q.xz+=w*b*wk;gl_Position=projectionMatrix*viewMatrix*q;}',fragmentShader:'uniform float lf;varying float k,s;void main(){vec3 c=mix(vec3('+W.a+'),mix(vec3('+W.b+'),vec3('+W.c+'),s),k*1.4);gl_FragColor=vec4(c*(1.+lf*.8),1.);}'}),n);m.count=0;m.frustumCulled=false;G.add(m);
+  const tuft=(x,z)=>{if(m.count>=n||L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+.15))return;D.position.set(x,-.03,z);D.rotation.set(0,rnd()*6,0);const s=.65+rnd()*.75;D.scale.set(s,s*(.7+rnd()*.5),s);D.updateMatrix();m.setMatrixAt(m.count++,D.matrix)};
   for(let i=0;i<26;i++){const a=rnd()*PI*2,r=R0-.7-rnd()*rnd()*2.6,x=Math.cos(a)*r,z=Math.sin(a)*r;for(let k=0;k<3+rnd()*3;k++)tuft(x+(rnd()-.5)*1.3,z+(rnd()-.5)*1.3)}
   for(const [hx,hz,hr] of L.h)for(let i=0;i<9;i++){const a=rnd()*PI*2,r=hr+.35+rnd()*.5;tuft(hx+Math.cos(a)*r,hz+Math.sin(a)*r)}}
  return G}
 const layOn=()=>LAYERS.ok&&LAYERS.on;
-function layTick(dt,tt){const o=layOn();LYU.lyO.value=o?1:0;for(const g of LYG)g.visible=o;for(const g of LYH)g.visible=!o;LYU.lyT.value=tt%3600;LYU.lyL.value=LF*(OPTS.rf?.3:1)}
+// NEAR_FIT: the pixel target's depth is 16-bit, so with a near plane of .1 a floor 28 units away could only be told apart in steps of 12 cm: the slabs flickered
+// through the layers under them (stripes on the Molten Deep's floor). In a fight nothing is within 1 unit of the camera. false = .1 as before.
+const NEAR_FIT=true;
+function layTick(dt,tt){{const n=NEAR_FIT&&G&&G.run&&UI==='menu'?1:.1;if(cam.near!==n){cam.near=n;cam.updateProjectionMatrix()}}const o=layOn();LYU.lyO.value=o?1:0;for(const g of LYG)g.visible=o;for(const g of LYH)g.visible=!o;LYU.lyT.value=tt%3600;LYU.lyL.value=LF*(OPTS.rf?.3:1)}
 // Stormcrown Ruins (Wyrm): a storm-wrecked cathedral on a peak, open to the sky. Wet granite flagstones and a dark carved storm-crown
 // sigil; the fighting floor is kept clear (task 8: the classic look's fallen drums read as obstacles but aren't solid), so the wreckage
 // lies only along the rim and below it. A half-fallen arcade (some piers broken, arches only between standing pairs), shattered
 // spires, and the Stormcrown itself: a round tower whose top is a ring of broken pinnacles.
 function buildStormGothic(g,ai,L){
- platform(g,{side:0x3a3a40,under:0x24242a,f:[0x2a2a30,0x2a2a30,0x2a2a30],plain:1,notiles:1,lay:1},L);
- const stone=layStone(M(0x7a7a7e,{roughness:1}),'wall'),K=gothKit(g,L,6151,{stone,stoneD:M(0x4a4a50,{roughness:1}),lay:1}),rnd=K.rnd,R0=K.R0,nos=K.nos;
+ platform(g,{side:0x3a3a40,under:0x24242a,f:[0x2a2a30,0x2a2a30,0x2a2a30],plain:1,notiles:1,lay:'storm'},L);
+ const stone=layStone(M(0x7a7a7e,{roughness:1}),'wall'),K=gothKit(g,L,6151,{stone,stoneD:M(0x4a4a50,{roughness:1}),lay:'storm'}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  // v0.69 living arena: storm-torn pennants whip in the wind, lightning comes more often in phase 2 and lights the tower windows;
  // when the Wyrm falls the wind drops, the rain thins and a break opens in the clouds. Nothing red: its telegraphs are red.
  const LV=liveKit(g,{dc:0x8a8a90,p2c:0x8ab4ff,dawn:0xfff0d8,dh:8,dy:3,wind:2.4});

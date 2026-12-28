@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.99 every arena has its layers
+Alonzo: "Approve the layers, do the other arenas". Looks only: floor shape, pits, colliders and timings unchanged. The finale's sky arena is not included. Switch: "Environment layers (test)".
+- **Warden, Eclipse Cathedral:** pale ash, soot, a path worn down the nave, dry thorns at the rim.
+- **Colossus, Molten Deep:** baked slabs, cracks with a dull heat near the rim, black glass shards, crust drifting on the lava sea, broken slabs half-sunk in it.
+- **Wraith, Vale of the Dead:** grave moss and roots at the rim and pits only. The middle stays even because her hunting shadow must be easy to see.
+- **Demon King, Lantern Street:** worn cobbles, straw and mud in the joints, weeds under the railings, yellow fog below.
+- **Seraph, Sanctum of Embers:** scorched stone, drifted ash, a little gold leaf, white feathers on the floor. One candle cluster that stood in a pit has moved beside it.
+- **Old fault fixed in every arena:** the floor's layers flickered through each other, worst as stripes across the Molten Deep's floor. The pixel target's depth is 16-bit and the camera's near plane was .1; it is 1 in fights now (`NEAR_FIT`).
+- Checked: before and after in portrait, warnings for almost every boss move, second phases and deaths, a 20-second fight in each of the six arenas in landscape, her shadow with layers on and off, the finale, hub and lineup. No page errors. Object counts about the same. Not checked: a real phone, and the gatekeepers and side bosses beyond Branna.
+
 ## 2026-12-28: v1.98 environment layers in Stormcrown (test)
 Alonzo on the falling fire: "It's good, I feel like texture and environment wise we need to fine tune it, give some layers you know?" Looks only, in the Wyrm's arena first (also Fenwick's and the Kite Knight's fights). Floor shape, pits, colliders and timings unchanged. On for everyone, like v1.96; switch "Environment layers (test)".
 - **Ground:** every slab has its own tone, worn edges, chips, hairline cracks and damp; lichen creeps in from the rim and the pits; seams are gravel and moss instead of black lines. Quieter puddles.
