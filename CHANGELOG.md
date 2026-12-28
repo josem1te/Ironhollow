@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.73 the Fire path (test, Developer mode only)
+Alonzo: "Approve the paths brief" (all four recommendations). Step 1 of `docs/BUILDING-PATHS-BRIEF.md`. Players see no change.
+- Settings, Developer mode, "Building path (test): fire". Then Vael against the Demon King: the wall button raises a low black iron fence with pale gold fire (22 stamina, three at once).
+- It isn't solid and never hurts Vael. The Demon King burns for 1.2% of his health when he touches it (about 1.6% with his weakness to fire). A fence lasts 24 seconds or three burns.
+- Limit: 8% of his health per fight, never the killing blow. Past the limit the flames burn lower and do nothing.
+- Found in testing: with the wall's "not too close to the boss" rule, fire could hardly ever be raised in sword range, so a fence may rise right under him.
+- Tested in 844x390 and 390x844: the limit, no kill at 3 health, Vael unhurt in his own fire, full fights to the end, three fences plus a red warning in Lantern Street (both layouts) and the Molten Deep (landscape). With Developer mode or the switch off, the earth wall is as before. Short fights with the Warden, the Colossus and the Gravedigger. No game errors.
+- To watch: in the scripted fights he burned three or four times in about 11 seconds, so the 8% may be used up early in a real fight.
+
 ## 2026-12-28: v1.72 the old Pale Wraith art is gone
 Alonzo: "She's looking good remove old art". Rendering only.
 - Deleted `game/wraith.png` and `game/wraith2.png` (1.5 MB). `game/wraith_still.png` (59 KB, both phases) takes their place: small stills of the new model, shown only if her 3D files can't load.

@@ -56,7 +56,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #barrow{position:fixed;display:none;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:20px solid #ff5a4a;filter:drop-shadow(0 0 4px #000);pointer-events:none;z-index:2;animation:barP .8s ease-in-out infinite alternate}
 @keyframes barP{from{opacity:.55}to{opacity:1}}
 .num{position:absolute;transform:translate(-50%,-50%);font:16px Silkscreen,Inter,monospace;text-shadow:2px 2px 0 #000;white-space:nowrap}
-.num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.weak{color:#9ef0ff}
+.num.crit{color:var(--gold);font-size:20px}.num.hurt{color:#ff6b7c}.num.big{font-size:22px}.num.heal{color:#9dffb6}.num.burn{color:#ffa04a;font-size:13px}.num.fence{color:#ffe9b0;font-size:16px}.num.weak{color:#9ef0ff}
 .drop{flex-basis:100%;margin-top:8px;padding:10px 12px;border:1px solid #6a3ab0;border-radius:10px;background:#140c1e;text-align:left}.drop small{display:block;color:#b88cff;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.drop b{font-size:18px}.drop p{margin:4px 0;font-size:13px;opacity:.9}.drop em{color:#d9c4ff;font-style:normal}.drow{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.drow .btn{flex:1;min-width:120px}
 .lbar{height:6px;border-radius:3px;background:#1c1622;overflow:hidden;margin:6px 0}
 .wcard{float:right;width:88px;aspect-ratio:480/648;object-fit:cover;border-radius:6px;border:1px solid #7a5530;margin:2px 0 8px 12px;cursor:zoom-in;box-shadow:0 4px 16px #000b}@media (orientation:portrait){.wcard{width:104px}}.odds{font-size:.86em;opacity:.85;margin-top:6px}.odds i{color:#c9a46a;font-style:normal}
@@ -104,7 +104,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 <div id="ctl">
   <div id="pad"></div><div id="base"><div id="knob"></div></div><div id="hint">Drag here to move · hold Attack to charge</div>
   <div id="hhint">Drag here to walk</div>
-  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bW" hidden>Swap</button><button class="act" id="bK">Kick</button><button class="act" id="bB">Raise<br>wall<small id="wc">0 of 3 up</small></button></div>
+  <div id="btns"><button class="act" id="bA">Attack</button><button class="act" id="bD">Dodge</button><button class="act" id="bS"><span id="sn">Skill</span><small id="sc">ready</small></button><button class="act" id="bP">Parry</button><button class="act" id="bW" hidden>Swap</button><button class="act" id="bK">Kick</button><button class="act" id="bB"><span id="wl">Raise<br>wall</span><small id="wc">0 of 3 up</small></button></div>
 </div>
 <!-- hub (v0.23): walkable courtyard; stations open the existing panels -->
 <div id="hubui" hidden>
@@ -313,7 +313,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="pathbtn" hidden>Building path (test): earth</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -490,6 +490,8 @@ const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSE
 // v1.28 developer mode (Alonzo, for testing): every fight on the Descent map can be picked. A fight the save hasn't reached runs as a practice (trial) fight, so progress
 // never changes. The released game keeps the climb: set DEV.ok=false before release and the setting disappears.
 const DEV={ok:true,on:false};try{DEV.on=DEV.ok&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
+// v1.73 the building path under test (see BUILDING PATHS further down)
+const PATH={ok:true,fire:false,any:false,cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null};try{PATH.fire=localStorage.getItem('ih173-path')==='1'}catch(e){}
 function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
@@ -4628,7 +4630,7 @@ const gone=()=>B.air||B.under||B.fly;const grounded=()=>!(B.air||B.under);
 function clearWorld(){
  BH.t=BH.d=BH.a=BH.h=0;
  if(ECH)ecClear();if(RED)redEnd(true);if(B)killTele();kLineOff();duoTel();DUO=null;if(typeof bContact2!=='undefined')bContact2.visible=false;
- for(const w of walls)S.remove(w.m);
+ fenceClear();for(const w of walls)S.remove(w.m);
  for(const o of orbs)S.remove(o.m);for(const r of rings)S.remove(r.m);for(const s of shots)S.remove(s.m);for(const q of pools)S.remove(q.m);for(const q of meteors){S.remove(q.m);S.remove(q.mk)}
  for(const f of fxs){S.remove(f.m);if(f.own)f.m.material.dispose();if(f.geo)f.geo.dispose()}
  for(const q of parts){S.remove(q.m);q.m.material.dispose()}for(const n of nums)n.d.remove();
@@ -5125,7 +5127,8 @@ const OPCUE={bells:[[.1,220,.2],[.9,330,.11],[1.5,277,.13],[2.1,440,.07],[2.5,22
 function opSound(o){const c=SND.ctx;(OPCUE[o.k]||[]).forEach((q,i)=>{if(o.t>q[0]&&!o.cue[i]){o.cue[i]=1;if(!o.busy&&o.t<q[0]+.6)opBell(q[1],q[2],o.k==='boy'?1.6:4)}});if(o.k==='bell'&&o.t>1.45&&!o.cue.b){o.cue.b=1;if(!o.busy)bellToll(1)}if(o.air&&c&&o.cue.a!==1){o.cue.a=1;o.air.g.gain.setTargetAtTime(OPAIR[o.k]||0,c.currentTime,1.2)}}
 addEventListener('resize',opSize);$('opn').addEventListener('click',opTap);$('opnS').addEventListener('click',e=>{e.stopPropagation();opEnd()});
 addEventListener('keydown',e=>{if(!OPN||OPN.end)return;if(e.code==='Tab')return;e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape'){e.preventDefault();opEnd()}else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();au();const c=SND.ctx;if(c&&c.state==='suspended')c.resume();if(document.activeElement===$('opnS'))opEnd();else opTap()}},true);
-{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
+{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;$('pathbtn').hidden=!DEV.on||!PATH.ok;$('pathbtn').textContent='Building path (test): '+(PATH.fire?'fire':'earth');$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
+ $('pathbtn').addEventListener('click',()=>{PATH.fire=!PATH.fire;try{localStorage.setItem('ih173-path',PATH.fire?'1':'0')}catch(e){}lab();toast(PATH.fire?'Fire path on. Pick Vael, then fight the Demon King from the fight map.':'Earth path: the wall as it always was.',4000)});
  $('dawnbtn').addEventListener('click',()=>{if(UI!=='hub'||!paintOn()){toast('Open this from the painted hub.',3000);return}DAWN.force=DAWN.force==='dawn'?'night':DAWN.force?null:'dawn';lab();$('sheet').hidden=true});
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
  $('devgo').addEventListener('click',()=>{if(UI!=='hub')return;$('sheet').hidden=true;if(hubPanel)closeHubPanel();useStation('gate')})}
@@ -5203,8 +5206,58 @@ function mkTele(kind,a,b,pts,col){
 function killTele(){if(B&&B.tel){S.remove(B.tel);B.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});B.tel=null}}
 function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of u.fills){if(u.kind==='stripes')f.scale.x=Math.max(.01,k);else if(u.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}for(const o of u.outs)if(u.kind!=='line'&&u.kind!=='stripes')o.material.opacity=.55+.35*Math.sin(G.t*18)}
 
+// v1.73 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode, Vael against the
+// Demon King. The wall button raises a low black iron fence with pale gold fire on it. It isn't solid and never hurts the hero; a boss that crosses
+// it burns (step share of his health each time, cap over the whole fight, never the killing blow). Fences live in their own list, so the earth
+// walls and everything that reads them are untouched. Its fire is pale gold and upright because orange on the floor and red are the boss's.
+// touch = how near his middle must come, in body radii. life = seconds a fence burns, uses = crossings before it goes out, gap = seconds before the same fence can burn him again.
+let fences=[];const FEN={};
+const pathFire=()=>PATH.ok&&PATH.fire&&DEV.on&&!!G&&!!FOE&&HEROES[sel.h].id==='vael'&&(PATH.any||BD.id==='beast');
+function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.tip=new THREE.ConeGeometry(.1,.34,4);FEN.iron=M(0x17151b,{roughness:.55,metalness:.5});
+ // three frames of a hard-edged flame, pale at the heart, with a thin dark edge so it reads on bright floors too
+ FEN.tex=[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=12;c.height=20;const x=c.getContext('2d');
+  for(let y=0;y<20;y++){const u=y/19,w=u<.72?.7+4.6*Math.pow(u/.72,1.5):5.3*Math.sqrt(Math.max(0,1-Math.pow((u-.72)/.34,2))),cx=6+Math.sin(u*5+k*2.1)*2.2*(1-u);
+   for(let i=0;i<12;i++){const d=Math.abs(i+.5-cx);if(d>w)continue;const q=d/w;x.fillStyle=q>.78&&u>.3?'#7a5a2c':u<.3?'#d8a850':u>.62&&q<.5?'#fffbe6':q<.6?'#ffe6a0':'#e6b860';x.fillRect(i,y,1,1)}}
+  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;return t})}
+function fenceBuild(){
+ if(P.st<PATH.cost){toast('Not enough stamina for a fence',1200);return}
+ fenceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
+ for(const dd of [2.2,3.2]){
+  const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd;
+  if(!onGround(x,z,1))continue;// unlike a wall it may rise right under him: with the wall's distance rule it could hardly ever be raised in sword range
+  if(fences.some(w=>Math.hypot(w.x-x,w.z-z)<1.4))continue;
+  if(fences.length>=PATH.max)fenceOut(fences[0]);
+  const px=Math.cos(f),pz=-Math.sin(f),g=new THREE.Group(),im=new THREE.InstancedMesh(FEN.box,FEN.iron,9),tp=new THREE.InstancedMesh(FEN.tip,FEN.iron,7),o=new THREE.Object3D(),fl=[];
+  im.frustumCulled=tp.frustumCulled=false;im.castShadow=true;
+  for(let i=0;i<7;i++){const u=(i-3)*.5,h=(i%3===0?1.12:.86)+Math.random()*.06;o.position.set(u,h/2,0);o.rotation.set(0,0,(Math.random()-.5)*.08);o.scale.set(.085,h,.085);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(u,h+.14,0);o.scale.set(1,1,1);o.updateMatrix();tp.setMatrixAt(i,o.matrix)}
+  o.rotation.set(0,0,0);[.24,.68].forEach((y,i)=>{o.position.set(0,y,0);o.scale.set(3.3,.075,.11);o.updateMatrix();im.setMatrixAt(7+i,o.matrix)});g.add(im,tp);
+  for(let i=0;i<6;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:FEN.tex[i%3],transparent:true,depthWrite:false,alphaTest:.3}));m.center.set(.5,0);m.position.set((i-2.5)*.5+(Math.random()-.5)*.12,.3,(i%2?.08:-.08));m.userData={p:Math.random()*9,s:.85+Math.random()*.35};g.add(m);fl.push(m)}
+  const gl=glow(0xffe6b0,3.4,.3);gl.position.y=.7;g.add(gl);
+  g.position.set(x,-1.5,z);g.rotation.y=f;S.add(g);
+  fences.push({x,z,m:g,fl,gl,im,tp,rise:0,t:0,n:PATH.uses,cd:0,fz:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6});
+  useSt(PATH.cost);sfx('wall',.45);sfx('fire',.9);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
+  G.shake=Math.max(G.shake,.14);burst(x,.3,z,0xffe2a0,10,3,.4,false,.5,2);return;
+ }
+}
+function fenceDrop(w){S.remove(w.m);for(const m of w.fl)m.material.dispose();w.gl.material.dispose();w.im.dispose();w.tp.dispose()}
+function fenceOut(w){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);fenceDrop(w);smoke(w.x,.6,w.z,5,0x3a3638,.8);burst(w.x,.5,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
+function fenceClear(){for(const w of fences)fenceDrop(w);fences=[]}
+// one crossing: a share of his health, never over the fight's cap and never the killing blow
+function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=BD.resist==='fire'?0:BD.weak==='fire'?1.3:1,n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(G.fnD||0)),b.hp-1);
+ w.cd=PATH.gap;w.fz=1;w.n--;sfx('fire',.8);const x=b.pos.x,z=b.pos.z;burst(x,1.1,z,0xffe2a0,12,3.6,.42,false,.6,3);flash(x,1.4,z,0xffe2a0,3);
+ if(n>0){b.hp-=n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(x,3.6,z,n,'fence')}}
+function upFences(dt){if(!fences.length)return;const b=B,over=G.over||b.dead,spent=(G.fnD||0)>=Math.floor(b.max*PATH.cap);
+ for(const w of fences.slice()){w.t+=dt;w.cd-=dt;w.fz=Math.max(0,w.fz-dt*2.2);
+  if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6);w.m.position.y=-1.5+1.5*Math.min(1.06,Math.sin(w.rise*PI*.6)*1.08);if(w.rise>=1)w.m.position.y=0}
+  if(w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w);continue}
+  if(!over&&w.rise>=.5&&w.cd<=0&&w.n>0&&!gone()&&!b.fly&&(b.y||0)<1&&segD(b.pos.x,b.pos.z,w).d<b.r*PATH.touch)fenceBurn(w,b);
+  // it burns lower as it is used up, in its last seconds, and once the fight's share of fire damage is spent
+  const k=Math.min(1,w.rise*1.2)*(.55+.45*Math.max(0,w.n)/PATH.uses)*Math.min(1,.35+(PATH.life-w.t)/4)*(spent?.6:1)*(1+w.fz*.8);
+  w.fl.forEach((m,i)=>{const u=m.userData,q=w.t*7+u.p,h=(1.4+.32*Math.sin(q*1.7)+.18*Math.sin(q*3.1))*u.s*k;m.scale.set(.7*u.s*(.75+.25*k),h,1);m.material.map=FEN.tex[Math.floor(q)%3]});
+  w.gl.material.opacity=.3*k;w.gl.scale.setScalar(3.4*(.8+.2*k));if(Math.random()<dt*3)burst(w.x+(Math.random()-.5)*2,1.1,w.z+(Math.random()-.5)*2,0xffe2a0,1,.5,.16,false,.9,-1.6)}}
 // ---------- earthbending walls
 function build(){
+ if(pathFire()){fenceBuild();return}
  if(P.st<22){toast('Not enough stamina for a wall',1200);return}
  const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
  for(const dd of [2.2,3.2]){
@@ -6802,7 +6855,7 @@ function hud(dt){
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';{const w=$('bhp2w'),on=!!(DUO&&DUO.alive);if(w.style.display!==(on?'':'none'))w.style.display=on?'':'none';if(on)$('bhp2').style.width=DUO.o.hp/DUO.o.max*100+'%'}el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
  el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';el.bW.hidden=!offOk(HEROES[sel.h]);if(FURY_ON){el.pfu.style.width=(G.fury||0)+'%';el.fbar.classList.toggle('on',!!G.fready)}else el.fbar.hidden=true;
- el.wc.textContent=walls.length+' of 3 up';el.bB.classList.toggle('no',P.st<22);
+ {const f=pathFire();if(PATH.lb!==f){PATH.lb=f;$('wl').innerHTML=f?'Raise<br>fire':'Raise<br>wall'}el.wc.textContent=(f?fences:walls).length+' of 3 up'};el.bB.classList.toggle('no',P.st<22);
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=FURY_ON&&G.fready?'fury':P.cd>0?Math.ceil(P.cd)+'s':'ready';
  el.fc.textContent='Flask '+P.flasks;el.fl.classList.toggle('no',P.flasks<1);{const it=ITEMS.find(x=>x.id===LOOK[HEROES[sel.h].id].item);el.ic.textContent=it.n+' '+P.ic;el.it.classList.toggle('no',P.ic<1);el.it.style.setProperty('--ic',it.col)}
 }
@@ -6813,7 +6866,7 @@ function loop(now){
  const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;if(OPN&&OPN.full)return;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
- else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
+ else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upFences(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
  if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
