@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.90 the Seraph starts white, then soaked (Cast lineup)
+Alonzo asked to change the crimson stain and picked "D white then soaked" from four versions (less, more, brighter, white then soaked).
+- Her wings are clean in phase 1; only her robe shows some crimson. In phase 2 the dark red starts at the lowest feather tips and climbs through all six wings.
+- One line in `e3Stain`; the model files are unchanged. Tested: both phases, partway through, from behind, both phone layouts, a Seraph fight (still the old art). Not tested: a real phone.
+
 ## 2026-12-28: v1.89 the Crimson Seraph in 3D (Cast lineup only, waiting for approval)
 Alonzo: "Approve the wings". Her body is Meshy's (53 of 75 credits, none spent on this step); six wings, halo, sword, ribbons, helm feathers and 18 moves are built in code by `art/pipeline/seraph_build.py`.
 - **Look:** black armour, bone-white wings with an old-gold edge and dried crimson on the lowest tips, a gold halo, a long pale sword, ribbons in place of legs. Phase 2: the stain climbs through all six wings and the halo cracks and hangs crooked.
