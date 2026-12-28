@@ -13,6 +13,8 @@ Chapter 3's main boss (Vale of the Dead). She is still a flat painted sprite, me
 
 So she should read as **a grieving holy woman who can't lie down**, not as a beast.
 
+Alonzo's first notes (prompt pack) asked for "tattered burial shroud, hollow mask, scythe, lower body dissolving into mist", and later for her to be smaller: "gaunt and quick, not towering". This plan goes back to those.
+
 ## What's wrong today
 - She is a shaggy black creature with a skull and a claw. Nothing says mother, priestess, burial or promise.
 - She has no scythe, though the game says she was buried with it and calls her a reaper.
@@ -21,10 +23,10 @@ So she should read as **a grieving holy woman who can't lie down**, not as a bea
 - The project doesn't record where her painting came from. An original design settles that before release.
 
 ## The design
-One line: **a tall mourning saint in a burial shroud, with the lid of her own tomb behind her head like a halo.**
+One line: **a gaunt mourning saint in a burial shroud, with the lid of her own tomb behind her head like a halo.**
 
-- **Shape:** tall, thin and narrow. The Warden and the Colossus are wide, so she should be the first boss who looks light. She never touches the floor.
-- **Shroud:** heavy, layered burial cloth, pale as bone, stiff with grave dirt at the hem and torn into long strips that trail behind her.
+- **Shape:** thin and narrow, the same size as today's sprite and no bigger. The Warden and the Colossus are wide, so she should be the first boss who looks light. She never touches the floor.
+- **Shroud:** heavy, layered burial cloth, pale as bone, stiff with grave dirt, torn into long strips that trail behind her and thin out into mist near the floor.
 - **Face:** a smooth, sorrowful burial mask under a long veil, with two lines of light running down it like tears.
 - **Arms:** long and wrapped, with thin bone hands big enough to read on a phone.
 - **Scythe:** taller than she is, with an old iron blade. It makes the swing of her swipe easy to see coming.
