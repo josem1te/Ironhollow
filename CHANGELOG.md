@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: Echoes brief (no game change)
+`docs/ECHOES-BRIEF.md`: your last failed try returns as a ghost ally. Waiting for approval; nothing built.
+
 ## 2026-12-28: v1.63 the review fixes
 Asked for by Alonzo ("Fix the things that need fixing"). Damage, timing and hit areas are unchanged.
 - **Attack warnings are all red with a pale edge**, on every floor, for bosses, side bosses, knights and arena hazards. Two keep their own colour because they mean something else: the pale gold safe circle in the Warden's eclipse, and the Kite Knight's pale blue gust, which pushes but doesn't hurt. `WARN_RED=false` brings back the old colours.

@@ -41,6 +41,7 @@ Last updated: 2026-12-27 (Exit)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
+- **Echoes of your deaths:** brief written, `docs/ECHOES-BRIEF.md`, waiting for Alonzo's approval and his three calls. Nothing built. (added 2026-12-28)
 - **Review of 2026-12-28:** items 1 to 4 and the small ones were fixed in v1.63 (red warnings, portrait camera, tips, Settings, map, the Oath's bell). Left: the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses (needs a brief and Meshy credits, one boss at a time); release items `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
 - Unverified from v1.63: the red warnings, portrait camera and tips on the phone. (added 2026-12-28)
 - Unverified from v1.32: the cubes and scanlines on a real phone screen. (added 2026-12-27)
