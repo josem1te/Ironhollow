@@ -1,7 +1,8 @@
 # The Crimson Seraph: 3D model brief
 
 ## Status (2026-12-28)
-**Waiting for Alonzo's approval.** No Meshy credits spent. Sketch: `art/reference/seraph-recolour-sketch.webp` (his approved concept, recoloured for free, and the same colours in her real fight).
+**Approved by Alonzo ("Approve with the stain")**, with the crimson detail in her story and a limit of 75 Meshy credits. Spent so far: 9. Sketch: `art/reference/seraph-recolour-sketch.webp` (his approved concept, recoloured for free, and the same colours in her real fight).
+- Picture 1: `art/reference/seraph-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2be32-cd81-7232-945f-1601bf07f895`). Awaiting review. Right build for a model: legs apart, arms and hands clear, nothing on her back. Claude's view: she reads as an ordinary knight (one of the project's "never" words): bat-like helm crests look demonic, shoulders and waist are too broad, and little of it says cathedral or angel. For a second picture: slimmer and taller, a pointed helm like the concept's, iron feathers on the shoulders and skirt, cathedral tracery, more gold edging.
 
 Chapter 5's main boss (Sanctum of Embers). She is still a flat painted sprite. This changes how she looks. Her fight stays as it is.
 
