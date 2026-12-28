@@ -78,7 +78,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <div id="pills"><button id="flask"><i></i><span id="fc">Flask 3</span></button> <button id="itm" class="flask2"><i></i><span id="ic">Item</span></button></div>
   <button id="quit">Pause</button><div id="ech"></div><div id="runt"></div>
 </div>
-<div id="pau" hidden><div class="pin"><h2>Paused</h2><p id="pauS">The fight waits for you.</p><button class="btn pri" id="pRes">Resume</button><button class="btn" id="pSnd">Sound: on</button><button class="btn" id="pFs" hidden>Full screen: off</button><button class="btn" id="pQuit">Leave the fight</button></div></div><div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
+<div id="pau" hidden><div class="pin"><h2>Paused</h2><p id="pauS">The fight waits for you.</p><button class="btn pri" id="pRes">Resume</button><button class="btn" id="pSnd">Sound: on</button><button class="btn" id="pFs" hidden>Full screen: off</button><button class="btn" id="pPath" hidden>Wall button: earth</button><button class="btn" id="pQuit">Leave the fight</button></div></div><div id="nums"></div><div id="barrow"></div><div id="doomv"></div><div id="vig"></div><div id="toast"></div><div id="murm" style="position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);max-width:min(62vw,300px);font:italic 13px/1.35 Georgia,serif;color:#dfe6ff;text-align:center;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;transition:opacity .8s" hidden></div><div id="stalk" hidden><b id="stn"></b><i id="std">Draft</i><p id="stl"></p><small id="sth">Tap to continue</small></div><div id="tut"></div>
 
 <style>
 #ctl{display:none}#ctl.on{display:block}#ctl{transition:opacity .35s}#ctl.intro{opacity:0;pointer-events:none}#ctl.intro *{pointer-events:none}
@@ -96,7 +96,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #bS{width:72px;height:72px;right:8px;bottom:110px;border-color:var(--hero)}
 #bS::before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.65) calc(var(--p,0)*1turn),transparent 0);pointer-events:none}
 #bS span,#bS small{position:relative}
-#bB{width:62px;height:62px;right:100px;bottom:84px}
+#bB{width:62px;height:62px;right:100px;bottom:84px}#bB.fire{border-color:#ffe2a0;color:#ffe9b8;box-shadow:0 0 12px rgba(255,226,160,.45)}#pathbtn.fire,#pPath.fire{border-color:#ffe2a0;color:#ffe9b8;box-shadow:inset 0 0 0 1px #ffe2a0}
 #bK{width:50px;height:50px;right:188px;bottom:148px;font-size:12px}
 #bW{width:50px;height:50px;right:244px;bottom:148px;font-size:12px;border-color:#e8d6b0}#bW[hidden]{display:none}.tuthide{visibility:hidden!important;pointer-events:none}.tutnew{animation:tutnew .8s ease-out 3}@keyframes tutnew{0%{box-shadow:0 0 0 0 rgba(255,214,120,.9)}100%{box-shadow:0 0 0 14px rgba(255,214,120,0)}}@media (orientation:portrait){#bW{right:188px;bottom:206px}}.offr{display:flex;flex-wrap:wrap;gap:6px}.offr .btn{padding:6px 10px;font-size:12px;min-height:0;flex:0 0 auto}
 .act.no{opacity:.45}
@@ -491,7 +491,7 @@ const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSE
 // never changes. The released game keeps the climb: set DEV.ok=false before release and the setting disappears.
 const DEV={ok:true,on:false};try{DEV.on=DEV.ok&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
 // v1.73 the building path under test (see BUILDING PATHS further down)
-const PATH={ok:true,fire:false,any:false,cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null};try{PATH.fire=localStorage.getItem('ih173-path')==='1'}catch(e){}
+const PATH={ok:true,fire:false,cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null};try{PATH.fire=localStorage.getItem('ih173-path')==='1'}catch(e){}
 function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
@@ -5127,8 +5127,8 @@ const OPCUE={bells:[[.1,220,.2],[.9,330,.11],[1.5,277,.13],[2.1,440,.07],[2.5,22
 function opSound(o){const c=SND.ctx;(OPCUE[o.k]||[]).forEach((q,i)=>{if(o.t>q[0]&&!o.cue[i]){o.cue[i]=1;if(!o.busy&&o.t<q[0]+.6)opBell(q[1],q[2],o.k==='boy'?1.6:4)}});if(o.k==='bell'&&o.t>1.45&&!o.cue.b){o.cue.b=1;if(!o.busy)bellToll(1)}if(o.air&&c&&o.cue.a!==1){o.cue.a=1;o.air.g.gain.setTargetAtTime(OPAIR[o.k]||0,c.currentTime,1.2)}}
 addEventListener('resize',opSize);$('opn').addEventListener('click',opTap);$('opnS').addEventListener('click',e=>{e.stopPropagation();opEnd()});
 addEventListener('keydown',e=>{if(!OPN||OPN.end)return;if(e.code==='Tab')return;e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape'){e.preventDefault();opEnd()}else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();au();const c=SND.ctx;if(c&&c.state==='suspended')c.resume();if(document.activeElement===$('opnS'))opEnd();else opTap()}},true);
-{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;$('pathbtn').hidden=!DEV.on||!PATH.ok;$('pathbtn').textContent='Building path (test): '+(PATH.fire?'fire':'earth');$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
- $('pathbtn').addEventListener('click',()=>{PATH.fire=!PATH.fire;try{localStorage.setItem('ih173-path',PATH.fire?'1':'0')}catch(e){}lab();toast(PATH.fire?'Fire path on. Pick Vael, then fight the Demon King from the fight map.':'Earth path: the wall as it always was.',4000)});
+{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+(PATH.fire?'fire':'earth');$(k).classList.toggle('fire',PATH.fire)}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
+ for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.fire=!PATH.fire;try{localStorage.setItem('ih173-path',PATH.fire?'1':'0')}catch(e){}lab();toast(PATH.fire?'Fire is on, for every hero and every fight. The wall button now says Raise fire.':'Earth path: the wall as it always was.',4000)});
  $('dawnbtn').addEventListener('click',()=>{if(UI!=='hub'||!paintOn()){toast('Open this from the painted hub.',3000);return}DAWN.force=DAWN.force==='dawn'?'night':DAWN.force?null:'dawn';lab();$('sheet').hidden=true});
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
  $('devgo').addEventListener('click',()=>{if(UI!=='hub')return;$('sheet').hidden=true;if(hubPanel)closeHubPanel();useStation('gate')})}
@@ -5206,13 +5206,13 @@ function mkTele(kind,a,b,pts,col){
 function killTele(){if(B&&B.tel){S.remove(B.tel);B.tel.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});B.tel=null}}
 function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of u.fills){if(u.kind==='stripes')f.scale.x=Math.max(.01,k);else if(u.kind==='line')f.scale.z=Math.max(.01,k);else f.scale.set(Math.max(.01,k),1,Math.max(.01,k))}for(const o of u.outs)if(u.kind!=='line'&&u.kind!=='stripes')o.material.opacity=.55+.35*Math.sin(G.t*18)}
 
-// v1.73 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode, Vael against the
-// Demon King. The wall button raises a low black iron fence with pale gold fire on it. It isn't solid and never hurts the hero; a boss that crosses
+// v1.73 BUILDING PATHS, step 1 (docs/BUILDING-PATHS-BRIEF.md, approved 2026-12-28): the Fire path. TEST ONLY: Developer mode. The wall button raises a low black iron fence with pale gold fire on it. It isn't solid and never hurts the hero; a boss that crosses
 // it burns (step share of his health each time, cap over the whole fight, never the killing blow). Fences live in their own list, so the earth
 // walls and everything that reads them are untouched. Its fire is pale gold and upright because orange on the floor and red are the boss's.
 // touch = how near his middle must come, in body radii. life = seconds a fence burns, uses = crossings before it goes out, gap = seconds before the same fence can burn him again.
 let fences=[];const FEN={};
-const pathFire=()=>PATH.ok&&PATH.fire&&DEV.on&&!!G&&!!FOE&&HEROES[sel.h].id==='vael'&&(PATH.any||BD.id==='beast');
+// v1.74: every hero, every fight. v1.73 allowed only Vael against the Demon King and quietly raised the earth wall for anyone else, which is all Alonzo ever saw.
+const pathFire=()=>PATH.ok&&PATH.fire&&DEV.on&&!!G;
 function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.tip=new THREE.ConeGeometry(.1,.34,4);FEN.iron=M(0x17151b,{roughness:.55,metalness:.5});
  // three frames of a hard-edged flame, pale at the heart, with a thin dark edge so it reads on bright floors too
  FEN.tex=[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=12;c.height=20;const x=c.getContext('2d');
@@ -5243,14 +5243,15 @@ function fenceDrop(w){S.remove(w.m);for(const m of w.fl)m.material.dispose();w.g
 function fenceOut(w){const i=fences.indexOf(w);if(i<0)return;fences.splice(i,1);fenceDrop(w);smoke(w.x,.6,w.z,5,0x3a3638,.8);burst(w.x,.5,w.z,0xffe2a0,5,1.4,.24,false,.7,-1)}
 function fenceClear(){for(const w of fences)fenceDrop(w);fences=[]}
 // one crossing: a share of his health, never over the fight's cap and never the killing blow
-function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=BD.resist==='fire'?0:BD.weak==='fire'?1.3:1,n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(G.fnD||0)),b.hp-1);
+function fenceBurn(w,b){const cap=b.max*PATH.cap,mul=BD.resist==='fire'?0:BD.weak==='fire'?1.3:1,n=Math.min(Math.round(b.max*PATH.hit*mul),Math.floor(cap-(b.fnD||0)),b.hp-1);
  w.cd=PATH.gap;w.fz=1;w.n--;sfx('fire',.8);const x=b.pos.x,z=b.pos.z;burst(x,1.1,z,0xffe2a0,12,3.6,.42,false,.6,3);flash(x,1.4,z,0xffe2a0,3);
- if(n>0){b.hp-=n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(x,3.6,z,n,'fence')}}
-function upFences(dt){if(!fences.length)return;const b=B,over=G.over||b.dead,spent=(G.fnD||0)>=Math.floor(b.max*PATH.cap);
+ if(!mul)num(x,3.6,z,'No burn','crit');
+ if(n>0){b.hp-=n;b.fnD=(b.fnD||0)+n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(x,3.6,z,n,'fence')}}
+function upFences(dt){if(!fences.length)return;const spent=(B.fnD||0)>=Math.floor(B.max*PATH.cap);
  for(const w of fences.slice()){w.t+=dt;w.cd-=dt;w.fz=Math.max(0,w.fz-dt*2.2);
   if(w.rise<1){w.rise=Math.min(1,w.rise+dt*6);w.m.position.y=-1.5+1.5*Math.min(1.06,Math.sin(w.rise*PI*.6)*1.08);if(w.rise>=1)w.m.position.y=0}
   if(w.t>PATH.life||w.n<=0&&w.fz<=0){fenceOut(w);continue}
-  if(!over&&w.rise>=.5&&w.cd<=0&&w.n>0&&!gone()&&!b.fly&&(b.y||0)<1&&segD(b.pos.x,b.pos.z,w).d<b.r*PATH.touch)fenceBurn(w,b);
+  if(!G.over&&w.rise>=.5)duoBoth(()=>{const b=B;if(!b.dead&&w.cd<=0&&w.n>0&&!gone()&&!b.fly&&(b.y||0)<1&&segD(b.pos.x,b.pos.z,w).d<b.r*PATH.touch)fenceBurn(w,b)});// both Choir knights burn, each with her own cap
   // it burns lower as it is used up, in its last seconds, and once the fight's share of fire damage is spent
   const k=Math.min(1,w.rise*1.2)*(.55+.45*Math.max(0,w.n)/PATH.uses)*Math.min(1,.35+(PATH.life-w.t)/4)*(spent?.6:1)*(1+w.fz*.8);
   w.fl.forEach((m,i)=>{const u=m.userData,q=w.t*7+u.p,h=(1.4+.32*Math.sin(q*1.7)+.18*Math.sin(q*3.1))*u.s*k;m.scale.set(.7*u.s*(.75+.25*k),h,1);m.material.map=FEN.tex[Math.floor(q)%3]});
@@ -6855,7 +6856,7 @@ function hud(dt){
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';{const w=$('bhp2w'),on=!!(DUO&&DUO.alive);if(w.style.display!==(on?'':'none'))w.style.display=on?'':'none';if(on)$('bhp2').style.width=DUO.o.hp/DUO.o.max*100+'%'}el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
  el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';el.bW.hidden=!offOk(HEROES[sel.h]);if(FURY_ON){el.pfu.style.width=(G.fury||0)+'%';el.fbar.classList.toggle('on',!!G.fready)}else el.fbar.hidden=true;
- {const f=pathFire();if(PATH.lb!==f){PATH.lb=f;$('wl').innerHTML=f?'Raise<br>fire':'Raise<br>wall'}el.wc.textContent=(f?fences:walls).length+' of 3 up'};el.bB.classList.toggle('no',P.st<22);
+ {const f=pathFire();if(PATH.lb!==f){PATH.lb=f;$('wl').innerHTML=f?'Raise<br>fire':'Raise<br>wall';el.bB.classList.toggle('fire',f)}el.wc.textContent=(f?fences:walls).length+' of 3 up'};el.bB.classList.toggle('no',P.st<22);
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=FURY_ON&&G.fready?'fury':P.cd>0?Math.ceil(P.cd)+'s':'ready';
  el.fc.textContent='Flask '+P.flasks;el.fl.classList.toggle('no',P.flasks<1);{const it=ITEMS.find(x=>x.id===LOOK[HEROES[sel.h].id].item);el.ic.textContent=it.n+' '+P.ic;el.it.classList.toggle('no',P.ic<1);el.it.style.setProperty('--ic',it.col)}
 }

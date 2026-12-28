@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.74 the Fire path works for everyone (test, Developer mode only)
+Alonzo: "Tried to raise fire but it kept being a wall or earth". Players see no change.
+- Reproduced with real taps: v1.73 allowed fire only for Vael against the Demon King and quietly raised the earth wall for any other hero or foe. The message that said so appeared behind the Settings sheet, so he couldn't have seen it.
+- With the switch on, the wall button now raises fire for every hero in every fight. The 8% limit counts per foe, so each Choir knight has her own. A foe that resists fire shows "No burn" (the Colossus and the Seraph).
+- The switch is renamed "Wall button (test): raises fire/earth", lights up gold when fire is on, and is also in the pause menu. The button in the fight turns gold when it will raise fire.
+- Tested through Settings, the fight map and the wall button: Wren against the Demon King and the Kite Knight, Isolde against Aldric, Ashka against the Colossus, Vael against the Choir (both knights burn) and the Warden, in 390x844 or 844x390, switching back to earth from the pause menu each time. Limit, no kill at 3 health and the plain earth wall re-checked. No game errors. Not tried on a real phone.
+
 ## 2026-12-28: v1.73 the Fire path (test, Developer mode only)
 Alonzo: "Approve the paths brief" (all four recommendations). Step 1 of `docs/BUILDING-PATHS-BRIEF.md`. Players see no change.
 - Settings, Developer mode, "Building path (test): fire". Then Vael against the Demon King: the wall button raises a low black iron fence with pale gold fire (22 stamina, three at once).
