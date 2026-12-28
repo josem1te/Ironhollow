@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.66** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.67** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -41,7 +41,7 @@ Last updated: 2026-12-27 (Exit)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
-- **Voxel Magma Colossus:** plan approved 2026-12-28 with the hammer (`docs/COLOSSUS-3D-DESIGN.md`, limit 75 Meshy credits, 62 spent, no more planned). Model and skeleton done; waiting for Alonzo's word to build him into the Cast lineup.
+- **Voxel Magma Colossus:** plan approved 2026-12-28 with the hammer (`docs/COLOSSUS-3D-DESIGN.md`, limit 75 Meshy credits, 62 spent, no more planned). Built into the Cast lineup in v1.67; waiting for Alonzo to approve his look before he goes into his real fight. Then the old sheets go.
 - **Echoes of your deaths:** brief approved 2026-12-28 with all three calls (`docs/ECHOES-BRIEF.md`). Step 1 approved ("Feels like me"). Step 2, every hero and foe in Developer mode, is built (v1.65). Step 3: on for players since v1.66 at Alonzo's word, saved, with the Ashkeeper's line. Still to check on his phone: a ranged Echo, the Choir of Two, the Storm Wyrm (visibility and smoothness), and whether it makes fights too easy (`ECHO.cap`). (added 2026-12-28)
 - **Review of 2026-12-28:** items 1 to 4 and the small ones were fixed in v1.63 (red warnings, portrait camera, tips, Settings, map, the Oath's bell). Left: the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses (needs a brief and Meshy credits, one boss at a time); release items `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
 - Unverified from v1.63: the red warnings, portrait camera and tips on the phone. (added 2026-12-28)

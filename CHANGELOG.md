@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.67 the Magma Colossus in 3D (Cast lineup only)
+Alonzo: "Build him in the lineup". His real fight is unchanged and still uses the old sprite.
+- Alonzo's gothic Meshy model, in voxels with scanlines: a cathedral window for a furnace door with white-gold fire behind it, a sorrowful mask, chimney-pipe horns that smoke, anvil forearms, a black apron and the small smith's hammer on his belt.
+- Phase 2: the window bursts open and hangs from its top hinge, swinging when he flares; seams in his iron glow amber; the pipes burn. Nothing on him is red.
+- Thirteen poses for his moves, Turn, Phase 2 and a Look button (voxel or smooth).
+- His front was leaned back and the window's ironwork made simpler, so the pointed arch reads from the game's high camera.
+- About 12,600 cubes, the most of any boss so far (the next is about 9,600). File 142 KB packed, 687 KB original kept only as the fallback.
+- Tested in the lineup at 844x390 and 390x844, both looks, and with the packed file blocked; and the real fight in both layouts, where he still draws as before. No game errors. Not seen on a phone. To go back: `COL3D=false`.
+
 ## 2026-12-28: v1.66 Echoes are on for players
 Alonzo: "Turn Echoes on". This is a gameplay change.
 - Every player's last try at a foe now returns as an Echo, on Initiate and Knight. None on Hollow, in the Squire's fight, the final fight, the Pilgrimage, Purist or practice fights, or after the Last Bell.
