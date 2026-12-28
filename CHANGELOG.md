@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.63 the review fixes
+Asked for by Alonzo ("Fix the things that need fixing"). Damage, timing and hit areas are unchanged.
+- **Attack warnings are all red with a pale edge**, on every floor, for bosses, side bosses, knights and arena hazards. Two keep their own colour because they mean something else: the pale gold safe circle in the Warden's eclipse, and the Kite Knight's pale blue gust, which pushes but doesn't hurt. `WARN_RED=false` brings back the old colours.
+- **Portrait camera:** the boss is in frame from the first second. `CAMF.wide=false` undoes it.
+- **Tips:** at most two short sentences at a time. Each new try at the same foe shows the next part (`TIP_PART`, counted in `SAVE.tn`). In portrait the tip sits under the hero, clear of the boss and the buttons.
+- **Settings:** twelve test switches (Hub, Hub look, Hub rooms, Hub art, Hub sound, Boss footwork, War table, Boss side views, Arena look, Boss look, Warden 3D, Big hits) only show with Developer mode on. Choices already made are kept.
+- **Map:** small labels are 11px plain type instead of 9px pixel type, and Back no longer touches the title.
+- **Finale:** the Oath's bait uses the stone groan, so no bell rings before the ending. Old "Prototype v0.27" text removed.
+- Tested: every main boss, the finale, three side bosses and Branna, each through phase 2 to the kill, camera extremes, high contrast, Settings and map in both layouts: no game errors. Not checked on a real phone.
+- Undo: tag `pre-review-fixes`.
+
 ## 2026-12-28: v1.62 stone answers instead of the bell
 - Alonzo: "Replace them". The Warden's eclipse and Ser Aldric's omen now play a deep stone groan at the same moment the bell used to. The omen's line is "He rings. Below, only stone answers." Damage and timing are unchanged. `STONE_GROAN=false` brings the bell back.
 - Measured in the game: the groan peaks about as loud as the Warden's roar. Not heard on a phone.

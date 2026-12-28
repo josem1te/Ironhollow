@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.62** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.63** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -41,7 +41,8 @@ Last updated: 2026-12-27 (Exit)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
-- **Review of 2026-12-28 (seen in test pictures; nothing built, Alonzo picks the order):** (1) ground warnings use each boss's colour, not red: teal on the Wraith's teal floor, orange on the Colossus's lava arena, though the pillars say warnings own red; (2) in portrait the boss starts half off the right edge for the first seconds; (3) in portrait the tip box covers the boss, worst on the Demon King; (4) Settings shows about a dozen test switches to players; (5) the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses; (6) small: the map's Back button touches its title and its labels are 9px, the old menu still says "Prototype v0.27", the Oath still uses Aldric's bell attack in the finale; (7) release: `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
+- **Review of 2026-12-28:** items 1 to 4 and the small ones were fixed in v1.63 (red warnings, portrait camera, tips, Settings, map, the Oath's bell). Left: the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses (needs a brief and Meshy credits, one boss at a time); release items `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
+- Unverified from v1.63: the red warnings, portrait camera and tips on the phone. (added 2026-12-28)
 - Unverified from v1.32: the cubes and scanlines on a real phone screen. (added 2026-12-27)
 - Unverified from v1.31: the Kite Knight with the three heroes other than Vael (short automatic runs only). (added 2026-12-27)
 - Unverified from v1.30: the Developer mode button on the phone. (added 2026-12-27)
