@@ -21,7 +21,7 @@ Dain lit his lantern for the King's return: "Something answered the light." So h
 ## The design
 One line: **a starved giant in a dead king's coronation robe, with a stolen lamp burning in his ribs.**
 
-- **Body:** tall and stooped, thin at the waist, wide at the shoulder. Charred black skin over long bones. No armour: he is the only main boss on two legs without any.
+- **Body:** tall and stooped, thin at the waist, wide at the shoulder. Charred black skin over long bones. No armour, so he can't be taken for the Warden or the Oath.
 - **Arms:** too long, with the claws hanging near his knees. They are his weapons, so they must read first when he swings.
 - **Crown:** black iron, sized for a man. It has grown into his skull, and its points have grown upward into long, uneven horns. That makes the "demon" shape without giving him horns.
 - **Face:** in the crown's shadow. Two small lights and a jaw that opens too far.
