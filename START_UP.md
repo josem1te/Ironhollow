@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.88** (all four heroes redrawn, approved and live). The Seraph's 3D plan is approved (limit 75 Meshy credits, 48 spent), 3D model waiting for Alonzo's review: `docs/SERAPH-3D-DESIGN.md` (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.88** (all four heroes redrawn, approved and live). The Seraph's 3D plan is approved (limit 75 Meshy credits, 53 spent); picture, model and rig are done, next is building her in the Cast lineup, wings first: `docs/SERAPH-3D-DESIGN.md` (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
