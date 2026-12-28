@@ -45,6 +45,10 @@ Written to the approved lore bible (`docs/LORE-BIBLE.md`). This is a copy for re
 - Every oath here was sworn by someone who meant it.
 - Rise. The dark has waited this long.
 
+## The Ashkeeper, the first time you leave an Echo (v1.66, death screen)
+
+- You left some of yourself down there. It hasn't stopped fighting.
+
 ## Finale (v0.55)
 **The Oath Unbroken, What Vael Swore.** Intro: "Every knight you freed was bound by a word spoken on their behalf. This is the word." Dying line: "We meant it. Didn't we?"
 

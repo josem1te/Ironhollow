@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.66 Echoes are on for players
+Alonzo: "Turn Echoes on". This is a gameplay change.
+- Every player's last try at a foe now returns as an Echo, on Initiate and Knight. None on Hollow, in the Squire's fight, the final fight, the Pilgrimage, Purist or practice fights, or after the Last Bell.
+- Echoes are saved, so they survive closing the game, and save codes carry them.
+- The first death that leaves one shows the Ashkeeper's line on the death screen: "You left some of yourself down there. It hasn't stopped fighting."
+- The victory screen says "with your Echo" beside the grade when it helped.
+- Practice fights no longer leave or show Echoes, in Developer mode too.
+- When a foe flies off in portrait, the Echo stays near the hero.
+- Tested the whole path in both layouts (die, close, return, die again, win), every rule in real fights, and damaged saves: no game errors. Not tested on a phone.
+
 ## 2026-12-28: v1.65 Echoes, step 2 (all heroes and foes, Developer mode only)
 Alonzo on step 1: "Feels like me". Players still see no change.
 - All four heroes leave an Echo, against every main boss, gatekeeper and side boss. Not the Squire or the Oath. Wren, Isolde and Ashka's Echoes keep their distance and fire pale shots; Wren's daggers fight up close.
