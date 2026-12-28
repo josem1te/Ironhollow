@@ -11,7 +11,7 @@ Last updated: 2026-12-27 (Exit)
 - Send §41, §43 and the §40c/§40d/§41a/§42b briefs if they exist; they aren't in the repo. (added 2026-12-27)
 - Decide what "no stamina" in the pillars means: stamina is already in the game (dodging and raising walls use it). Claude reads it as "don't add more" and has left it alone. (asked 2026-12-27)
 - Check the big hits of Wren, Isolde and Ashka on the phone, with sound. (added 2026-12-26)
-- **Approve the Slag Hound's look** (v1.48): Cast lineup, bosses, tap Boss until after the Gravedigger. If yes, Claude builds the fight, in practice mode first. 44 of 60 Meshy credits spent, no more planned. (asked 2026-12-27)
+- **Approve the Slag Hound's fight** (v1.49): Settings, Developer mode on, War table, chapter 2, Slag Hound Alpha (practice). If yes, Claude opens it on the map, and with it the seventh fragment and the Last Bell. 44 of 60 Meshy credits spent, no more planned. (asked 2026-12-28)
 - An original Demon King concept to replace the placeholder art (release blocker). (added 2026-12-15)
 - Play with sound on the phone and say what to change: the arenas and boss themes into phase 2, the Shrine organ, the Forge's anvil song, the Armory. A screen recording with sound helps most. (added 2026-12-17)
 - Mage outfit designs (front, and back if possible) for Isolde and Ashka. (added 2026-12-16)
@@ -22,11 +22,11 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.48** (2026-12-27) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.49** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger (fight approved) and the Kite Knight (fight approved 2026-12-27) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all four live 3D bosses (2026-12-27) and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27). A new session may need a fresh login approval.
-- **Descent:** all six chapters and the finale can be played. Every side path is built except the Slag Hound's, so six of the seven fragments can be found and the Last Bell can't be reached yet.
+- **Descent:** all six chapters and the finale can be played. The Slag Hound's fight is built but only in practice, so six of the seven fragments can be found and the Last Bell can't be reached yet.
 - **Developer mode:** the first button in Settings opens every fight as practice. Before release set `DEV.ok=false`.
 - **Hub:** all five rooms are painted and alive, each with its own sound; the Cast gallery uncovers a statue per beaten boss and knight.
 - **Arenas:** pass 1 (life and fight reactions) is done for all six; the finale has its own sky arena with a falling floor.
@@ -36,7 +36,7 @@ Last updated: 2026-12-27 (Exit)
 ## Next steps (Claude's recommendation; Alonzo to confirm)
 1. Small boss files: done for all four 3D bosses (approved 2026-12-27). (added 2026-12-27)
 2. Blender proof on the Warden: passed and live (approved 2026-12-27).
-3. The Slag Hound: in the Cast lineup since v1.48, awaiting approval; then the fight. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
+3. The Slag Hound: look approved, fight in practice mode since v1.49, awaiting approval to go on the map. It completes the seven fragments and opens the Last Bell. (added 2026-12-27)
 4. The original Demon King design, before release. (added 2026-12-27)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 

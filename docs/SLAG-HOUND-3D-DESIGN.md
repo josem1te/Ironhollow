@@ -2,7 +2,9 @@
 
 Chapter 2's side boss (Molten Deep), the last one missing. Beating it gives the seventh memory fragment and makes the Last Bell ending reachable.
 
-## Status (2026-12-27)
+## Status (2026-12-28)
+**Movement and lineup look approved. The fight is built (v1.49) in practice mode, awaiting approval before it goes on the map.**
+
 **Approved by Alonzo, with a limit of 60 Meshy credits.** Spent so far: 44, and no more are planned.
 - Step 1, the clean picture: done, `art/reference/slag-hound-meshy-input.webp` (nano-banana-pro, 9 credits). Approved.
 - Meshy task for the picture: `01a2b9dc-f582-772a-a1c1-3ed105a6e8cb`.

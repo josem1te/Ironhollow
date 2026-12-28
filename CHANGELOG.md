@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.49 the Slag Hound Alpha's fight, practice only (awaiting approval)
+- Alonzo approved its look ("Approve the Slag Hound's look"). The fight follows the approved brief and can be started only in Developer mode; the map still says "art to come" for everyone else, and practice wins save nothing.
+- Moves: bite (two snaps, each parryable), pounce (can't be parried: roll, step aside, or raise a wall in its path for a 3 s stun), tail sweep (only when you stand behind it, parryable), Run the Ring (howl, a full-speed circle that leaves burning paw prints with one gap about 5.8 units wide, then a pounce). At 45% health the hide cracks: faster, prints burn 6.5 s instead of 4.5, and it takes 25% more damage.
+- Choices not in the brief: the howl opens the fight and Run the Ring; touching it while it runs the ring does light damage; the ring's red outline follows the hero for the first half of the howl; the Molten Deep's random eruptions wait while a ring is burning; it turns slowly, so its back can be reached.
+- Paw prints are ember orange with a dark centre, never red. The cracks flare before an attack, and stay half lit once the hide has split.
+- Tested: the timing and hit of every move in a simulation (both snaps parried, pounce rolled, side-stepped and walled), a real raised wall in both layouts, a full fight to the end screen at 390x844, small file missing; the Gravedigger and Kite Knight fights and the lineup. No game errors. Not played on a phone, so difficulty is a first guess (`HND` and its `SIDES` entry).
+
 ## 2026-12-27: v1.48 the Slag Hound Alpha in the Cast lineup (awaiting approval)
 - New lineup boss after the Gravedigger, in the Molten Deep. Lineup only: the map still says "art to come", and it has no fight yet.
 - Built by `art/pipeline/hound_build.py` (Blender's bpy, build-time only) from the rigged Meshy model: body thinned to 10,000 triangles, cold grey-blue stone, a real lower jaw (Meshy's jaw bones bend the whole snout), a 34-link chain, an iron tag with the miner's tally, eyes, throat, and the cracks as their own thin strips.
