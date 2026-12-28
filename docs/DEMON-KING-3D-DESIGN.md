@@ -1,0 +1,85 @@
+# The Demon King: 3D model brief
+
+Chapter 4's main boss (Lantern Street). His current art is a placeholder that has to go before release. This replaces how he looks; his fight stays as it is.
+
+## Status (2026-12-28)
+**Draft, awaiting Alonzo's approval.** No credits spent.
+
+## Who he is (lore bible, approved)
+"The King Who Came Home. What walked back from the dark wore the King's crown. The lamps gutter when he passes: something in his chest is still burning, and it is not a heart."
+
+Dain lit his lantern for the King's return: "Something answered the light." So he must read as **a king that something else is wearing**, not as a demon who owns a crown.
+
+## Why not use the pictures we have
+- **Placeholder** (`art/reference/demon-king-PLACEHOLDER.webp`): not ours to ship. Nothing specific to it carries over: no toothed helm, no shell on the back, no red furnace chest.
+- **Voxel concept** (`art/reference/voxel/demon-king-voxel-concept.webp`): strong picture, wrong boss for three reasons.
+  1. A crowned, caped knight with a glowing greatsword is already the Oath, our final boss.
+  2. Orange cracks in black already belong to the Colossus and the Slag Hound.
+  3. He holds a sword, but every attack in his fight is a claw, a leap or a grab.
+- **Kept from the voxel concept:** the tall horned crown as the silhouette, the torn cloak, the weight.
+
+## The design
+One line: **a starved giant in a dead king's coronation robe, with a stolen lamp burning in his ribs.**
+
+- **Body:** tall and stooped, thin at the waist, wide at the shoulder. Charred black skin over long bones. No armour: he is the only main boss on two legs without any.
+- **Arms:** too long, with the claws hanging near his knees. They are his weapons, so they must read first when he swings.
+- **Crown:** black iron, sized for a man. It has grown into his skull, and its points have grown upward into long, uneven horns. That makes the "demon" shape without giving him horns.
+- **Face:** in the crown's shadow. Two small lights and a jaw that opens too far.
+- **Robe:** the coronation mantle, torn and too small now. A heavy ash-grey fur collar, black cloth behind, open at the front. The pale collar is what separates his head from a dark street on a phone.
+- **Chest:** bare ribs like the bars of a street lantern, with a flame behind them. The Warden has a round hole with a ring in it, so this has to stay tall, narrow and barred.
+
+### Colour
+His colour today is red, the same as our attack warnings, which breaks the "no red on red" rule. **Suggestion: cold violet-white**, the colour of the thing where the sun was. No other main boss uses it, and it stands out against the street's amber lamps. It appears only in the ribs, the eyes and (in phase 2) the crown. Warnings on the floor stay saturated red.
+
+### Phase 2
+The ribs swing open like a lantern door, the flame climbs, the horns of the crown light, and the robe burns away to rags.
+
+### One detail that needs a yes: the hand
+In phase 1, a pale human hand with a signet ring grips the ribs **from the inside**, holding them shut. In phase 2 it lets go. It says that the King is still in there without a word of text. It is new story, so it goes in only if Alonzo wants it. It is small, so most players will see it only in the intro and the Cast lineup.
+
+## The fight: no changes
+Same moves, damage, timing and hounds. The model has to cover: claw swipes, the four-blow Rending combo, lunge, leap, grab, howl, Hellbrand, stun and death.
+
+One lighting idea, separate from this pass: the street's lamps dim as he passes them, as the lore says. Rendering only.
+
+## Who makes what
+| Part | Who | Why |
+|---|---|---|
+| Body, arms, crown, fur collar, short front of the robe | Meshy | needs a proper sculpt |
+| Skeleton | Meshy's two-legged rig | worked for the Warden, the Oath and the Gravedigger |
+| Movement | Meshy clips where they fit, the rest posed in code | code poses can be timed to the hits, as on the Slag Hound |
+| Back of the robe | Claude, in code | must trail and burn; it would fuse to the legs |
+| Flame, eyes, crown fire, opening ribs, the hand | Claude, in code | must change with each attack and phase |
+
+## The picture Meshy needs
+> Full body character, a very tall gaunt stooped giant king, charred black skin over long bones, narrow waist, wide bony shoulders, very long arms held away from the body, large clawed hands with the fingers apart, standing upright on two clearly separated legs, front view. A black iron crown fused into the brow, its points grown into long uneven upright horns. Face in shadow, long jaw. Exposed ribs like the vertical bars of a lantern. A heavy ash-grey fur collar over the shoulders and a short torn black robe open at the front, ending above the knees. No armour, no weapon, no cape on the ground, no fire, no glow. Plain grey background, even lighting, no ground.
+
+Check before making the model: legs apart, hands clear of the robe, crown points thick enough to survive thinning, and nothing that looks like the placeholder.
+
+## Cost
+Balance: about 3,335 credits (3,379 less the Slag Hound's 44), not rechecked.
+
+| Step | Credits | How sure |
+|---|---|---|
+| Front picture | 9 | paid this for the Slag Hound |
+| Back picture, if the front isn't enough | 9 | same price |
+| Textured model | 30 | paid this for the Slag Hound |
+| Two-legged rig | about 5 | the four-legged one cost 5 |
+| Up to 7 clips | about 21 | about 3 each, not confirmed |
+
+**Limit: 75 credits in all.** Each step is shown before the next one is paid for.
+
+## Risks
+- **Long arms:** the rig may bend them badly. If so, the skeleton is fixed in code.
+- **Dark on dark:** black skin on a night street. The fur collar and cold edge light have to carry it, and it is judged in Lantern Street, not on a plain background.
+- **Size:** he is thin where the placeholder is wide. The hit area stays the same, so he must fill it with arms and robe, or hits will look like misses.
+
+## What it does for loading
+The placeholder's two sheets are about 1.5 MB. The other 3D bosses are 134 to 222 KB each. The saving comes only once the placeholder is removed, after approval.
+
+## Order of work
+1. Alonzo approves this brief, the colour and the hand.
+2. The picture, then the model, then the rig, each shown first.
+3. Cast lineup with the voxel look and a small file. **Approval.**
+4. His real fight, tested in both layouts and on the phone.
+5. The placeholder art and its pipeline are removed before release.
