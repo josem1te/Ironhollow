@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.87 the new Ashka (Cast lineup only, waiting for approval)
+Alonzo saw three drawings (`art/reference/ashka-redesign-options.webp`) and chose "Pyre that lights up".
+- **Look:** six charred stakes roped to her back with smoldering tips, ash-grey robes instead of dark red, pale gold fire, a bigger censer. The stakes catch fire one by one while she charges her blast; the sixth means it is ready. They stay on with any helm or cape. Rendering only: same reach, speed and damage.
+- **Where:** the Cast lineup ("Ashka: new / today", "Weapon"). Fights, hub and Armory still show today's Ashka (`ANEW.live=false`).
+- Tested: every move front and back, her staff, helms, capes and color sets, the lineup in both phone layouts, sitting, and charged blasts against all six main bosses. Today's heroes, the new Vael, Wren and Isolde, and the knights are drawn exactly as before. Not tested: her Echo with the new look, a real phone.
+
 ## 2026-12-28: v1.86 the new Isolde is in the game
 Alonzo: "Approve the new Isolde". `INEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Isolde: new / today" button still compares.
 - Tested: hub, Forge, Shrine, chairs and stool, the Armory by tapping (helm on and off, royal cape), her Echo waiting and fighting, and fights with the Warden, Caspian and the Seraph, in portrait or landscape. Her Echo has the halo, but it doesn't mend. Not tested: a real phone.
