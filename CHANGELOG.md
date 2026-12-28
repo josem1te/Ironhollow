@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.72 the old Pale Wraith art is gone
+Alonzo: "She's looking good remove old art". Rendering only.
+- Deleted `game/wraith.png` and `game/wraith2.png` (1.5 MB). `game/wraith_still.png` (59 KB, both phases) takes their place: small stills of the new model, shown only if her 3D files can't load.
+- Remake it after any change to the model: `node art/pipeline/wraith_stills.js .`, then `python3 art/pipeline/demon_stills_pack.py . wraith_still.png`. The old sheets stay in git history (before v1.72).
+- Tested: full fights in 844x390 and 390x844, four forced moves, the Cast lineup, short fights with the Colossus, the Demon King and Caspian, and both 3D files blocked in the fight and the lineup. No game errors.
+- Measured for "how can we make this more efficient" (nothing changed yet; container browser at 390x844, uncompressed file sizes): the hub needs 3.2 MB before it opens, then about 13.8 MB more loads in the background (12.4 MB after this removal). The Forge and Shrine paintings are 3.1 MB because they are saved lossless; at quality 92 they are about 0.66 MB. The Warden's two baked sheets are 1.8 MB and only stand in for his 3D model. The sheets still in use (Seraph, Wyrm, Toll Collector, Choir, Acolyte) shrink by about 30% as lossless WebP. A Wraith fight draws about 235 objects and 129,000 triangles a frame.
+
 ## 2026-12-28: v1.71 the Pale Wraith in her real fight
 Alonzo: "Wraith looks good for now". Rendering only: her moves, damage, timing and reach are unchanged.
 - The new model replaces the old sprite in her fight. Each pose reaches its blow on the frame the damage lands (checked for the scythe, rush, grave hands, souls, ring, blink, burrow, calling the dead and the ghost crossings).
