@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.51 the original Demon King in the Cast lineup (look awaiting approval)
+- Alonzo approved his walk and run ("Looks good, let's run it"). He is in the Cast lineup only; his real fight still uses the placeholder art.
+- Built in code from the rigged model, no credits: robe, jaw, finger and rib bones, hip cloth, the pale hand with its ring, the violet-white fire, and ten posed clips (the walk and run are Meshy's, with smaller arm swings). Phase 2 opens the ribs, withdraws the hand, lights the crown and burns the long robe away.
+- Changed from the picture after seeing him under the game's camera, which looks down: a bigger head, longer horns, a lower hump, paler hands and claws. In the blows he drops with his legs instead of bending over, because bending hid the crown under the fur.
+- Voxel look (9,564 small cubes) with scanlines. File: 168 KB small, 765 KB original (used only if the small one fails).
+- Known limits: from the game's camera the crown mostly hides his face and eyes; the pale hand is only a few pixels; his claws dip slightly below the floor in the lunge, leap landing and death.
+- Tested: every pose in the voxel look at 844x390, three at 390x844, five in the smooth look on an earlier build, turning, phase 2, each missing-file case (the last fallback is the old art), the other 18 lineup entries, and his real fight to the end in both layouts. No game errors. Not seen on a phone. To undo: `DEMON3D=false`.
+
 ## 2026-12-28: v1.50 the Slag Hound Alpha is on the map
 - Alonzo: "Put it on the map". Chapter 2's side path now opens once Ser Branna falls. Every fight on the Descent is built.
 - The first win gives the seventh memory fragment, A miner's tally. With all seven, the journal shows the truth about the King, the finale's tower door opens, and beating the Oath leads to The Last Bell.
