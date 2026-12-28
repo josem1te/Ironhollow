@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.92 remove the old Crimson Seraph art
+Alonzo: "Remove the old art".
+- Deleted `game/seraph.png` and `game/seraph2.png` (1.45 MB). They stay in git history (tag `pre-seraph-art-removal`).
+- `game/seraph_still.png` (74 KB, both phases: white wings, then soaked) is her backup if the 3D files can't load, and gives the camera her size. Remake it with `art/pipeline/seraph_stills.js`, then `demon_stills_pack.py`, after any change to the model.
+- Tested: a full fight with the 3D model, a full fight with her 3D files missing (phase 2, death, redemption), the giant and flight in portrait, the lineup, a Colossus fight and a Slag Hound climb. Not tested: a real phone.
+
 ## 2026-12-28: v1.91 the 3D Seraph is in her real fight
 Alonzo: "Approve the Seraph". Rendering only: damage, reach and timing are unchanged.
 - **Entrance:** she comes down closed like a tomb carving and opens as she lands. **Phase 2:** she throws her wings open and the crimson climbs. **Death:** the wings close round her and the halo goes out, then the redemption scene.
