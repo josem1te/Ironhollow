@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.89 the Crimson Seraph in 3D (Cast lineup only, waiting for approval)
+Alonzo: "Approve the wings". Her body is Meshy's (53 of 75 credits, none spent on this step); six wings, halo, sword, ribbons, helm feathers and 18 moves are built in code by `art/pipeline/seraph_build.py`.
+- **Look:** black armour, bone-white wings with an old-gold edge and dried crimson on the lowest tips, a gold halo, a long pale sword, ribbons in place of legs. Phase 2: the stain climbs through all six wings and the halo cracks and hangs crooked.
+- **Death:** she sets the sword down, bows over it, the wings close round her and the halo goes out.
+- Lessons: feather layers must sit exactly one cube apart; wings lean toward the high camera and flip when seen from behind; a normal outline paints over thin feathers, so hers is pushed back in depth.
+- Tested: lineup in both layouts, Look, Turn and Phase 2 buttons, the backup file, and fights with the Seraph, Wraith and Colossus. Her real fight still uses the old painted sheets. Size: 197 KB. Not tested: a real phone.
+
 ## 2026-12-28: v1.88 the new Ashka is in the game; all four heroes are redrawn
 Alonzo: "Approve the new Ashka". `ANEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Ashka: new / today" button still compares.
 - Tested: hub, Forge, Shrine, chairs and stool, the Armory by tapping (helm on and off, royal cape), her Echo waiting and fighting, and fights with the Warden, Branna and the Choir of Two, in portrait or landscape. Her Echo has the stakes, but they don't light. Not tested: a real phone.
