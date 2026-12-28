@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.68 the Magma Colossus in his real fight
+Alonzo: "Approve the Colossus". Rendering only: his moves, damage, timing and reach are unchanged.
+- The new model replaces the old sprite in his fight. Each move has its own pose, and the pose reaches its blow on the frame the damage lands (checked for the slam, swipe, charge, geyser, leap, fireballs, grab, ring and slag lines).
+- He paws the ground before the charge and runs through it, throws his arms wide when he enters phase 2 as the window bursts open, and his fire goes out as he dies.
+- The furnace flares during wind-ups, as a second warning beside the red ones.
+- The camera and the intro shot use his real height.
+- If his packed file can't load he uses the original; if both fail he falls back to the old sprite. Both cases tested.
+- Played through in 844x390 and 390x844 with no game errors, plus short fights with the other five bosses, Branna, the Slag Hound, the Choir and the Oath. Not seen on a phone. To go back: `live:false` in `C3L`.
+- The old sheets (`colossus.png`, `colossus2.png`, 522 KB) still load as his stand-in. Removing them is the next step, after Alonzo has fought him.
+
 ## 2026-12-28: v1.67 the Magma Colossus in 3D (Cast lineup only)
 Alonzo: "Build him in the lineup". His real fight is unchanged and still uses the old sprite.
 - Alonzo's gothic Meshy model, in voxels with scanlines: a cathedral window for a furnace door with white-gold fire behind it, a sorrowful mask, chimney-pipe horns that smoke, anvil forearms, a black apron and the small smith's hammer on his belt.

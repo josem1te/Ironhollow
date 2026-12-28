@@ -3984,9 +3984,9 @@ function castSlag(dt,tt){const Z=S3L,ok=s3lReady()&&s3lOn()&&!!Z.g,cv=$('castVox
  const g=Z.g,du=Z.dur[c],u=a==null?0:Math.min(1,castBT/du);s3lVox();w3lApply(c,a==null?tt%du:du*u,dt,Z);const f=castTurn?Math.floor(castBT/1.1)*PI/4:PI/4-1.05+(tn||0);Z.vf=Z.vf==null?f:lerpAng(Z.vf,f,1-Math.exp(-7*dt));// seen from the side: end-on, four legs read as a lump
  g.position.set(.5,0,.1);g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(Z.sc);g.visible=true;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=false;m.opacity=1}bContact.position.set(.5,.03,.1);bContact.scale.setScalar(1.7);s3Tag(dt);
  const dead=c==='death'&&u>.6,on=fw&&u>fw[0]&&u<fw[1]?1:castP2&&!dead?.55:dead?-.42:0;Z.fl+=(on-Z.fl)*(1-Math.exp(-(on>Z.fl?7:5)*dt));s3Glow(Z.fl,tt);Z.mat.emissive.setRGB(.02,.022,.03)}
-// v1.67 the Magma Colossus (Alonzo's gothic Meshy model; body, poses, window, apron and hammer built by art/pipeline/colossus_build.py). Cast lineup only until
-// Alonzo approves him; the real fight still draws the old sheets. Index ranges: body, sword (window and hammer, clean mesh), bolt (fire sheet, eyes, pipe throats, unlit), crack (seams).
-const COL3D=true,C3L={file:'colossus3d.json',pf:'colossus3d_rp.bin',pl:true,vx:{size:.050,jit:.026,form:.85,con:1.05,gain:1,out:.01},on:true,sc:1.9,lit:1.45,blend:.16,out:.018,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0,fl:0,op:0};
+// v1.67 the Magma Colossus (Alonzo's gothic Meshy model; body, poses, window, apron and hammer built by art/pipeline/colossus_build.py). Approved by Alonzo;
+// in his real fight since v1.68 (live:false brings the old sheets back). Index ranges: body, sword (window and hammer, clean mesh), bolt (fire sheet, eyes, pipe throats, unlit), crack (seams).
+const COL3D=true,C3L={file:'colossus3d.json',pf:'colossus3d_rp.bin',pl:true,live:true,vx:{size:.050,jit:.026,form:.85,con:1.05,gain:1,out:.01},on:true,sc:1.9,lit:1.45,blend:.16,out:.018,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0,fl:0,op:0};
 const c3lOn=()=>COL3D&&C3L.on;function c3lReady(){if(!c3lOn())return true;kpSync(C3L);w3lLoad(C3L);if(C3L.ready&&C3L.g&&!C3L.smooth)c3lVox();return C3L.ready}
 KVOX.cOk=true;KVOX.cOn=true;try{KVOX.cOn=localStorage.getItem('ih167-kvoxc')!=='0'}catch(e){}
 const CFX={n:120,nd:44,m:null,P:[],gl:null,gp:[],v:new THREE.Vector3(),q:new THREE.Quaternion(),s:new THREE.Vector3(),M:new THREE.Matrix4(),D:new THREE.Matrix4(),c:new THREE.Color(),e2:new THREE.Euler(),a:new THREE.Vector3(),b:new THREE.Vector3(),q2:new THREE.Quaternion()};
@@ -4017,6 +4017,40 @@ function c3Fire(dt,tt,o,fl,out){const F=CFX,Z=C3L,h=Z.hd,g=Z.g;if(!F.m){const m=
   F.M.compose(F.v,F.q.setFromEuler(F.e2.set(0,PI/4*(i%3)+g.rotation.y,0)),F.s.setScalar(Math.max(z,1e-4)));F.m.setMatrixAt(i,F.M);F.m.setColorAt(i,F.c)}
  F.m.instanceMatrix.needsUpdate=F.m.instanceColor.needsUpdate=true;F.m.visible=true;F.b.set(h.door[0],h.door[1]+.05,h.door[2]+.12).applyMatrix4(F.D);F.gl.position.copy(F.b);F.gl.scale.setScalar((1.25+.5*o+.7*fl)*sc);F.gl.material.opacity=(.24+.10*o+.22*fl+.03*Math.sin(tt*9))*li;F.gl.visible=true;
  for(let i=0;i<2;i++){const q=F.gp[i],u=Math.max(fl,o*.55);q.position.copy(h.pipe[i]).applyMatrix4(F.D);q.position.y+=.12*sc;q.scale.setScalar((.35+.55*u)*sc);q.material.opacity=(.10+.34*u)*li;q.visible=true}}
+// v1.68 the Colossus in his real fight: which clip and moment to show. Each blow lands on the frame its damage does; his moves and timing are untouched
+function c3Pick(b,run,tt,dt,sp){const Z=C3L,du=Z.dur,L=(c,t)=>[c,(t==null?tt:t)%du[c]],C=(c,t)=>[c,Math.max(0,Math.min(du[c]-.01,t))],s=b&&b.s,k=b&&b.atk,mix=(a,e,u)=>a+(e-a)*Math.max(0,Math.min(1,u));
+ if(Z.dbg)return C(Z.dbg[0],Z.dbg[1]);// test hook: hold a pose
+ if(!run||!b)return L('idle');
+ if(b.dead){Z.dd=(Z.dd||0)+dt;return C('death',Z.dd)}Z.dd=0;
+ if(G.intro>0){Z.pp=b.p2;Z.rage=9;Z.ps=null;Z.held=0;Z.thr=9;const t=3.2-G.intro;return t<1.5?L('walk',t*.8):C('blast',.2+(t-1.5)*.95)}
+ if(b.p2&&!Z.pp)Z.rage=0;Z.pp=b.p2;Z.rage+=dt;
+ const nw=s==='wind'&&(Z.ps!=='wind'||k!==Z.ak||b.t>Z.pt+.02);Z.pt=b.t;if(nw&&k==='swipe'){Z.n=(Z.n||0)+1;Z.side=Z.n%2?'swipe':'swipe2'}
+ if(s!==Z.ps||k!==Z.ak||nw){Z.imp=0;Z.ps=s;Z.ak=k}else Z.imp+=dt;
+ if(s==='stun')return L('stun');
+ if(P.grab){Z.held=1;return C('grab',mix(.55,1.45,P.grab.t/GRAB.dur))}if(Z.held){Z.held=0;Z.thr=0}
+ if(Z.thr<.54){Z.thr+=dt;if(s==='rec')return C('grab',1.45+Z.thr)}
+ if(Z.rage<1.4&&s==='rec')return C('blast',.60+Z.rage*1.15);
+ const sw=Z.side||'swipe',i=Z.imp;
+ if(s==='wind'){const q=1-Math.max(0,b.t)/Math.max(.01,b.wt),e=q*q*(3-2*q),J=(c,a,m,h)=>C(c,q<h?mix(a,m[0],e*(1/h)*(h>.8?1:1.1)):mix(m[0],m[1],(q-h)/(1-h)));
+  if(k==='slam')return J('slam',0,[.95,1.06],.87);if(k==='swipe')return J(sw,0,[.42,.53],.76);if(k==='charge')return C('paw',1.19*q);
+  if(k==='geyser')return J('geyser',0,[.80,.91],.86);if(k==='leap')return C('leap',.5*Math.min(1,e*1.15));if(k==='fireballs')return C('roar',.8*e);
+  if(k==='grab')return J('grab',0,[.42,.54],.86);return J('blast',0,[.55,.84],.72)}// ring, slag
+ if(s==='act'){if(k==='charge')return L('run',i*1.05);if(k==='leap')return C('leap',mix(.5,1.01,b.at/b.ad));if(k==='fireballs')return C('roar',mix(.8,1.35,i/1.3));return C('blast',mix(.85,1.55,i/1.3))}
+ if(s==='rec'){if(k==='slam'&&i<1.12)return C('slam',1.07+i);if(k==='swipe'&&i<.74)return C(sw,.54+i);if(k==='geyser'&&i<.86)return C('geyser',.92+i);if(k==='leap'&&i<.76)return C('leap',1.02+i);
+  if(k==='fireballs'&&i<.63)return C('roar',1.36+i);if(k==='grab'&&i<.22)return C('grab',.55+i*.3);if(k==='ring'&&i<.63)return C('blast',1.56+i);if(/slagx/.test(k)&&i<1.32)return C('blast',.85+i)}
+ if(sp>.35){Z.wp+=dt*Math.min(1.5,Math.max(.5,sp/C3W));return L('walk',Z.wp)}return L('idle')}
+const C3W=3.2;// ground speed (units a second) at which his walk plays at its own pace
+function c3Init(){const Z=C3L;if(Z.fitS===Z.g)return;Z.fitS=Z.g;const H=Z.data.H,B=n=>Z.bones.find(b=>b.name===n),h=B('Spine01'),m=new THREE.Matrix4().fromArray(H.inv[Z.bones.indexOf(h)]),t=H.fx.pipe[0],o=new THREE.Object3D();o.name='HeadTop_End';o.position.set(0,t[1]-.45,t[2]).applyMatrix4(m);h.add(o);Z.fit=[B('Hips'),B('LeftFoot'),B('RightFoot'),o]}
+function c3lDraw(V,b,dt,tt,run,fl,tc){const Z=C3L,on=c3lOn()&&Z.live&&UI!=='cast';if(on)w3lLoad(Z);const live=on&&Z.ready&&!!Z.g;V.mat.visible=!live;if(!live)return;const g=Z.g;c3lVox();c3Init();
+ const px=b?b.pos.x:0,pz=b?b.pos.z:0,mx=Z.lx==null?0:px-Z.lx,mz=Z.lx==null?0:pz-Z.lz,sp=Math.hypot(mx,mz)/Math.max(dt,1e-3);Z.lx=px;Z.lz=pz;Z.sp=(Z.sp||0)+((sp>40?0:sp)-(Z.sp||0))*Math.min(1,dt*10);
+ const [c,t]=c3Pick(b,run,tt,dt,Z.sp);w3lApply(c,t,dt,Z);const fa=run&&b?b.face:0;Z.vf=Z.vf==null?fa:lerpAng(Z.vf,fa,1-Math.exp(-(b&&(b.s==='act'||b.s==='wind')?16:8)*dt));
+ const s=Z.sc*(G&&G.T?G.T.sc:1);g.position.copy(V.sp.position);if(c==='leap'&&run&&b&&b.s==='act')g.position.y=Math.max(0,g.position.y-1.1*Math.sin(PI*Math.min(1,b.at/b.ad)));// the clip already lifts him a little
+ g.rotation.y=Z.vf+Z.yaw;g.scale.setScalar(s);g.updateMatrixWorld(true);Z.fit[3].getWorldPosition(_pv);Z.ih=Math.max(Z.ih,(_pv.y-g.position.y)/s+.45);
+ g.visible=V.sp.visible;const op=V.mat.opacity;for(const m of [Z.mat,Z.om,Z.om2])if(m){m.transparent=op<.99;m.opacity=op}
+ // the furnace flares only before and during a blow, so it works as a second warning; it dies with him
+ const w=run&&b&&!b.dead&&G.intro<=0,q=w&&b.s==='wind'?1-Math.max(0,b.t)/b.wt:0,f=w&&(q>.12||b.s==='act'||P.grab||Z.rage<1.4)||run&&G.intro>0&&G.intro<1.3?1:0,dead=run&&b&&b.dead?Math.max(0,Math.min(1,(Z.dd-1.7)/1.5)):0;
+ if(g.visible)c3Parts(dt,tt,run&&b&&b.p2?1:0,f,Math.max(dead,1-op));
+ Z.mat.emissive.setRGB(.030+(tc?tc.r:0)+fl*.45,.024+(tc?tc.g:0)+fl*.4,.024+(tc?tc.b:0)+fl*.32)}
 // the Colossus in the Cast lineup: label, clip, from, to, seconds shown, [when the furnace flares, when the blow lands]
 const CASTC=[['Standing','idle',null,1,3.6],['Walking','walk',null,1.25,3.6],['Charging','run',null,1.1,2.8],['Slam','slam',0,1,3,[.10,.52]],['Swipe','swipe',0,1,2.2,[.10,.50]],['Before the charge','paw',0,1,2,[.2,1.1]],['Geyser','geyser',0,1,2.7,[.10,.60]],['Leap','leap',0,1,2.8,[.10,.62]],['Fireballs from the pipes','roar',0,1,2.9,[.22,.74]],['Furnace blast','blast',0,1,3.2,[.22,.76]],['Grab','grab',0,1,3,[.08,.80]],['Stunned','stun',null,1,3],['Death','death',0,1,5.4]];
 function castCol(dt,tt){const Z=C3L,ok=c3lReady()&&c3lOn()&&!!Z.g,cv=$('castVox');cv.hidden=!(ok&&KVOX.ok&&KVOX.cOk);cv.textContent='Look: '+(KVOX.cOn?'voxel':'smooth');kpBtn(null);for(const k in BSPR)BSPR[k].sp.visible=false;
@@ -4122,7 +4156,7 @@ function k3lDraw(V,b,dt,tt,run,fl,tc){const Z=K3L,ck=UI==='cast'&&Z.cast,on=k3lO
  g.visible=V.sp.visible&&!(run&&b&&b.y>11);const op=V.mat.opacity;Z.mat.transparent=Z.om.transparent=Z.boltM.transparent=op<.99;Z.mat.opacity=Z.om.opacity=Z.boltM.opacity=op;
  const hot=run&&b&&!b.dead&&(b.s==='wind'||b.atk==='kline'&&b.s==='act')?1:0,fk=.62+.2*Math.sin(tt*7)+.18*Math.sin(tt*23+Math.sin(tt*5)*2)+hot*.35;if(run&&b&&b.dead&&Z.dd>.9)Z.bolt.visible=false;else Z.bolt.visible=true;Z.boltM.color.setRGB(.5*fk,.8*fk,1.15*fk);
  Z.mat.emissive.setRGB(.035+(tc?tc.r*.3:0)+fl*.4,.042+(tc?tc.g*.3:0)+fl*.45,.062+(tc?tc.b*.3:0)+fl*.55)}
-const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(id!=='grave'||g3lReady())&&(id!=='slag'||s3lReady())&&(id!=='beast'||d3lReady())&&(id!=='kite'||k3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
+const imOk=im=>im.complete&&im.naturalWidth>0,artReady=id=>(id!=='warden'||w3lReady())&&(id!=='oath'||o3lReady())&&(id!=='grave'||g3lReady())&&(id!=='slag'||s3lReady())&&(id!=='beast'||d3lReady())&&(id!=='colossus'||!C3L.live||c3lReady())&&(id!=='kite'||k3lReady())&&(!ART_BOSS[id]||(imOk(artImg(id))&&(ART_BOSS[id].mini||imOk(artImg(id+'2')))));
 const castList=()=>BOSSES.concat(MINIS),castArena=i=>i<BOSSES.length?i:MINIS[i-BOSSES.length].arena;
 // 3D heroes/bosses are retired (v0.21): 2D sprites only. The hidden 3D rigs still carry positions for game logic.
 const bossSprOn=true;
@@ -6470,7 +6504,7 @@ function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if
  // hit flash and status tints mirror the 3D emissive feedback
  const stun=run&&b.s==='stun',ice=stun&&b.stunType==='ice';const U=V.U||BSU;U.flash.value=HIT_TINT?(run&&b.flash>.04?(b.flash-.04)/.08:0):(run&&b.flash>0?.65:0);
  const tc=U.tint.value;if(ice)tc.setRGB(.05,.18,.3);else if(stun)tc.setRGB(.12+.08*Math.sin(tt*10),.1+.06*Math.sin(tt*10),0);else if(run&&b.burn>0)tc.setRGB(.16+.08*Math.sin(tt*14),.06,0);else if(run&&b.fb>0)tc.setRGB(0,.08,.16);else if(run&&b.s==='wind')tc.setRGB(...V.b.fx.map(x=>x*.07*(.5+.5*Math.sin(tt*16))));else tc.setRGB(0,0,0);
- if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='grave')g3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='slag'&&UI!=='cast')s3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='beast')d3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='kite')k3lDraw(V,b,dt,tt,run,U.flash.value,tc);
+ if(V.id==='warden')w3lDraw(V,b,row,fi,run,dt,tt,bm.g.position.y,run&&b.p2,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='grave')g3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='slag'&&UI!=='cast')s3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='beast')d3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='colossus')c3lDraw(V,b,dt,tt,run,U.flash.value,tc);if(V.id==='toll'&&BD&&BD.id==='kite')k3lDraw(V,b,dt,tt,run,U.flash.value,tc);
  // shed feathers on the Seraph's silent dive
  if(run&&V.id==='seraph'&&V.row==='dive'&&Math.random()<dt*30)burst(b.pos.x,b.y+2,b.pos.z,Math.random()<.5?0xc02838:0xe8e0d8,1,2,1.6,true,.5,2);
 }
@@ -6623,7 +6657,7 @@ function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
 // below it the camera slides up and zooms out. The hero may still go down to CAMF.bot. bb:false = v1.22 framing.
 // v1.22d: the intro camera was sized for a ~3-unit sprite; w3lIntroZ scales the shot by the live model's crown height (W3L.ih per unit of scale,
 // measured each frame in w3lDraw). W3L.icam=false: v1.22c intro.
-const w3lZ=()=>O3L.g&&O3L.g.visible?O3L:G3L.g&&G3L.g.visible?G3L:K3L.g&&K3L.g.visible?K3L:S3L.g&&S3L.g.visible?S3L:D3L.g&&D3L.g.visible?D3L:W3L;function w3lIntroZ(){const Z=w3lZ();return W3L.icam&&Z.ih>0&&Z.g&&Z.g.visible?(Z.ih*Z.g.scale.x+.4)/(Z.iref||W3L.iref)*(innerWidth<innerHeight?W3L.ip:1):0}
+const w3lZ=()=>O3L.g&&O3L.g.visible?O3L:G3L.g&&G3L.g.visible?G3L:K3L.g&&K3L.g.visible?K3L:S3L.g&&S3L.g.visible?S3L:D3L.g&&D3L.g.visible?D3L:C3L.g&&C3L.g.visible?C3L:W3L;function w3lIntroZ(){const Z=w3lZ();return W3L.icam&&Z.ih>0&&Z.g&&Z.g.visible?(Z.ih*Z.g.scale.x+.4)/(Z.iref||W3L.iref)*(innerWidth<innerHeight?W3L.ip:1):0}
 function w3lFitPts(pts){const Z=w3lZ();if(!W3L.cam||!Z.g||!Z.g.visible||!Z.fit)return;const s=Z.g.scale.x;for(const b of Z.fit){b.getWorldPosition(_pv);pts.push([_pv.x,_pv.y+(/HeadTop/.test(b.name)?.5*s:0),_pv.z])}}
 // v1.63 portrait: the boss used to start half off the right edge. Aim further toward it (CAMF.wP) while its near side is off screen, as long as the hero stays in view. CAMF.wide=false brings back v1.62
 function bossEdge(){const bs=curBossSpr(),hw=Math.min(2.6,bs?Math.max(B.r,bs.sp.scale.x*.3):B.r);_cr.setFromMatrixColumn(cam.matrixWorld,0);let m=0;for(const s of [-1,1]){const v=_pv.set(B.pos.x,1.5,B.pos.z).addScaledVector(_cr,s*hw).project(cam);m=Math.max(m,v.z>1?2:Math.abs(v.x))}return m}
