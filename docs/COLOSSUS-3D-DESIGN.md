@@ -1,6 +1,8 @@
 # The Magma Colossus: 3D model brief
 
-Status: **waiting for Alonzo's approval.** Nothing is built and no credits are spent.
+## Status (2026-12-28)
+**Approved by Alonzo ("Do it")**, with the hammer and a limit of 75 Meshy credits. Spent so far: 9.
+- Picture 1: `art/reference/colossus-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2bae7-587c-7135-a510-494ad717dd67`). Awaiting review. Claude's view: use it. At phone size it covers slightly more than today's sprite (111%). To handle after the model: he stands upright, so the hunch comes from the poses; the apron may fuse to the legs and needs its own bones; the apron's brown is close to the arena's orange, so darken it; the pipes' open ends must survive thinning.
 
 Chapter 2's main boss (Molten Deep). He is still a flat, code-drawn sprite standing right after the voxel Warden. This changes how he looks. His fight stays as it is.
 
