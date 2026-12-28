@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.58 the Long Night hall, as a test
+- Alonzo on the dawn hall: "Looks good". Step 2 is the hall after the other ending. The Developer mode button is now "Hall after the end (test)" and goes off, Last Bell, Long Night.
+- The bonfire is a small pale flame that doesn't leap when you come near, the hearth is down to embers, the windows are dark and about half the candles are out. Shadows are longer. The painting is relit by the same tool, no credits.
+- The knights stay, each with their one approved line. In the test all six are there even if the save hasn't beaten them; nothing about that is saved.
+- The hub theme plays slower and thinner, without the bell.
+- Tested at 844x390 and 390x844 (all six lines) and 740x360 (switching), plus the dawn hall again at 740x360. No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.57 the Great Hall at dawn, as a test
 - Alonzo approved the brief for the world after an ending, with all three story calls. This is step 1: the hall the morning after The Last Bell. Settings, Developer mode, "Dawn hall (test)". Players don't see it, and it isn't saved.
 - The night painting is relit by `art/pipeline/dawn_hall.py` (no credits): firelight taken out, sun through the stained glass, both fires cold, candles out, the Ashkeeper painted out.

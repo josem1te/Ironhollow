@@ -2,6 +2,8 @@
 
   dawn_hall.py put-out <out.png>        the fires, candles and floating embers go out, the Ashkeeper is painted out
   dawn_hall.py relight <in.png> <out>   the firelight is divided out, morning light is painted in
+  dawn_hall.py put-low <out.png>        only the bonfire's tall flames and embers go; the Ashkeeper stays
+  dawn_hall.py long-night <in.png> <out>   the hall after The Long Night: cold, dim, windows dark, every other candle out
 
 Needs numpy, scipy and Pillow. The furniture doesn't move, so the walking area, colliders and cut-outs
 (hub_hall_fg.webp) of the night hall fit this one too.
@@ -36,7 +38,7 @@ def fill_small(im, m):  # small holes: average of what surrounds them, growing i
         f = ~k & binary_dilation(k); a[f] = g[f]; k = k | f
     return a
 
-def put_out(out):
+def put_out(out, low=False):
     im = np.array(Image.open(SRC).convert('RGB')).astype(np.float32)
     # embers in the air over the fire
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
@@ -48,6 +50,7 @@ def put_out(out):
     # the flames above the stones: floor and rug from beside them
     run(tmp, tmp, [[[612,940],[616,908],[626,892],[630,872],[640,856],[654,856],[660,874],[676,872],[678,905],[684,922],[684,940]]], 70, [[[540,790],[630,790],[630,905],[540,905]],[[700,810],[790,810],[790,940],[700,940]],[[560,935],[740,935],[740,1030],[560,1030]]], 4)
     im = np.array(Image.open(tmp).convert('RGB')).astype(np.float32)
+    if low: os.remove(tmp); Image.fromarray(np.uint8(im)).save(out); return
     # the Ashkeeper: the fireplace, its step and the rug's edge all run along the room's (2,-1) direction, so what she
     # hides is rebuilt by sliding the visible part along that line; only the plain rug under her is inpainted
     m = binary_dilation(poly(ASHK), iterations=3); xi, yi = X.astype(int), Y.astype(int)
@@ -77,20 +80,27 @@ WIN = [(541, 611, 358, 622), (345, 408, 440, 652), (-30, 13, 720, 950)]
 RWIN = [(1205, 1266, 600, 712), (1366, 1400, 690, 900)]
 wall = lambda u: 783 + (600 - u) * .5   # where the left wall meets the floor
 
-def relight(src, out):
-    im = np.array(Image.open(src).convert('RGB')).astype(np.float32) / 255
+def tiles(im):   # floor over the bonfire: clean tiles from further back (one tile is 52 px)
     chairs = poly([[530,790],[602,796],[606,836],[628,850],[630,905],[540,925]], [[704,848],[738,810],[800,830],[800,945],[704,905]])
     for ps, d, g_ in (([[634,786],[690,786],[704,838],[640,842]], 52, 1.15), ([[634,836],[700,836],[702,900],[690,912],[628,912],[628,850]], 104, 1.9)):
         fl = G((poly(ps) & ~chairs).astype(np.float32), 3)[..., None]; im = im * (1 - fl) + np.roll(im, d, 0) * g_ * fl
-    L = lum(im)
+    return im
+
+def stones(im):
+    for dx, dy in ((28, -7), (52, -6)):
+        e = G((((X - 617 - dx) / 17) ** 2 + ((Y - 936 - dy) / 13) ** 2 < 1).astype(np.float32), 1.2)[..., None]
+        im = im * (1 - e) + np.roll(im, (dy, dx), (0, 1)) * e
+    return im
+
+def relight(src, out):
+    im = np.array(Image.open(src).convert('RGB')).astype(np.float32) / 255
+    im = tiles(im); L = lum(im)
     # the red light in the great door's seam becomes plain daylight
     dm = poly([[935,360],[1000,360],[1010,770],[1070,830],[960,800],[900,745],[935,700]]); red = G((dm & (im[..., 0] > .22) & (im[..., 0] > im[..., 1] * 1.9)).astype(np.float32), 1.6)[..., None]
     im = im * (1 - red) + (im.max(2, keepdims=True) * np.array([1.0, .86, .62])) * red; L = lum(im)
     room = poly([[688,200],[1376,560],[1376,1330],[688,1705],[0,1345],[0,560]])
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
-    for dx, dy in ((28, -7), (52, -6)):
-        e = G((((X - 617 - dx) / 17) ** 2 + ((Y - 936 - dy) / 13) ** 2 < 1).astype(np.float32), 1.2)[..., None]
-        im = im * (1 - e) + np.roll(im, (dy, dx), (0, 1)) * e
+    im = stones(im)
     L = lum(im); r, g, b = im[..., 0], im[..., 1], im[..., 2]
     # what still burns: hearth, bonfire logs and every candle. Fire turns to grey ash with the painting's own detail
     hot = np.zeros((H, W), np.float32)
@@ -170,4 +180,36 @@ def relight(src, out):
     o = im * (1 - keep) * .8 + o * keep
     Image.fromarray(np.uint8(np.clip(o * 255, 0, 255))).save(out, **({'quality': 88, 'method': 6} if out.endswith('.webp') else {}))
 
-if __name__ == '__main__': (put_out if sys.argv[1] == 'put-out' else relight)(*sys.argv[2:])
+OUT = [(465,944,34),(1068,762,34),(1285,905,34),(102,870,40),(613,1527,44),(1066,1058,30),(62,1150,34),(504,1437,26)]   # candles that have burnt out
+
+def long_night(src, out):
+    im = np.array(Image.open(src).convert('RGB')).astype(np.float32) / 255; im = stones(tiles(im)); L = lum(im); r, b = im[..., 0], im[..., 2]
+    room = poly([[688,200],[1376,560],[1376,1330],[688,1705],[0,1345],[0,560]])
+    near = np.zeros((H, W), bool)
+    for cx, cy, cr in OUT: near |= np.hypot(X - cx, Y - cy) < cr
+    lit = near & (L > .5) & (r > b * .98); lab, n = label(binary_dilation(lit)); tip = np.zeros((H, W), bool)
+    for q, sl in enumerate(find_objects(lab), 1):
+        hh = sl[0].stop - sl[0].start; w = lab == q; tip |= w if hh < 9 else w & (Y < sl[0].start + min(11, hh * .45))
+    im = fill_small(im, binary_dilation(tip, iterations=2)); L = lum(im)
+    wax = G((lit & ~tip).astype(np.float32), .8)
+    # firelight: the big warm pools sink to a third, what is left turns cold
+    I = lum(blur_in(im, room, 45)); g_ = (I + .06) ** -.55 * .62
+    hot = G(((poly(HEARTH) & (r > b * 1.5)) | (poly([[600,925],[704,925],[706,978],[665,995],[628,995],[600,978]]) & (r > b * 1.9) & (L > .34))).astype(np.float32), 1.3)
+    fl = lum(im)[..., None]; near_f = np.exp(-(((X - 650) / 230) ** 2 + ((Y - 965) / 130) ** 2))
+    cold = im * .42 + fl * .58; o = cold * g_[..., None] * (np.array([.80, .93, 1.28]) * (1 + .55 * near_f[..., None]))
+    # the fire itself: a low pale flame in the bonfire, embers only in the hearth
+    pale = np.clip(L * 1.15, 0, 1)[..., None] ** 1.35 * np.array([.80, .88, 1.06]); emb = (im * .6 + fl * .4) * np.array([.46, .36, .36])
+    f1 = (hot * (X > 500))[..., None]; f2 = (hot * (X < 500))[..., None]; o = o * (1 - f1 - f2) + pale * f1 + emb * f2
+    # candles still burning keep a small warm light, the dead ones are grey wax
+    warm = np.zeros((H, W), np.float32)
+    for cx, cy, cr in CANDLES + [(948,955,42)]:
+        if not any(abs(cx - a) + abs(cy - c) < 24 for a, c, _ in OUT): warm = np.maximum(warm, np.exp(-(((X - cx) / (cr * 1.5)) ** 2 + ((Y - cy) / (cr * 1.4)) ** 2)))
+    warm = warm[..., None] * .85; o = o * (1 - warm) + im * .92 * warm
+    o = o * (1 - wax[..., None]) + (np.clip(L, .1, .55)[..., None] * .5 * np.array([.92, .96, 1.1])) * wax[..., None]
+    # the windows are dark
+    for u0, u1, t, b0 in WIN + RWIN:
+        a = (X - u0) / (u1 - u0); q = (Y - t) / (b0 - t); m = G(((a > -.1) & (a < 1.1) & (q > -.03) & (q < 1.03)).astype(np.float32), 2) * ss(.04, .13, im.max(2) - im.min(2)); o = o * (1 - m[..., None]) + (lum(im)[..., None] * .16 * np.array([.8, .9, 1.4])) * m[..., None]
+    o = o * room[..., None] + im * .8 * ~room[..., None]
+    Image.fromarray(np.uint8(np.clip(o * 255, 0, 255))).save(out, **({'quality': 88, 'method': 6} if out.endswith('.webp') else {}))
+
+if __name__ == '__main__': {'put-out': put_out, 'put-low': lambda o: put_out(o, True), 'relight': relight, 'long-night': long_night}[sys.argv[1]](*sys.argv[2:])
