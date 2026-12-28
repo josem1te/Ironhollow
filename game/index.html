@@ -552,7 +552,7 @@ const VNEW={ok:true,live:true,cast:true},VCREST=['2...........2','22....1....22'
 // Rendering only. Same switches as VNEW: live = everywhere, cast = the lineup's button, ok:false removes her. NEWH lists the redrawn heroes; CASTH is the one the lineup's buttons work on.
 const WNEW={ok:true,live:true,cast:true,spark:true},
 // v1.85 INEW: the Frozen Saint (Alonzo's pick, 2026-12-28): a broken halo of ice whose gaps freeze shut while the frost orb charges (antSpark -> haloMend), pale vestments, a glowing stole, a bigger staff crystal
-INEW={ok:true,live:false,cast:true,mend:true},NEWH={vael:VNEW,wren:WNEW,isolde:INEW},CASTH='isolde';
+INEW={ok:true,live:true,cast:true,mend:true},NEWH={vael:VNEW,wren:WNEW,isolde:INEW},CASTH='isolde';
 const VAEL_WK=['eclipse','needle','cleaver','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir','needle'],CHOP_WK=['axe','bell','twin','cleaver'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses

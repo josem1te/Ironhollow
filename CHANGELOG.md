@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.86 the new Isolde is in the game
+Alonzo: "Approve the new Isolde". `INEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Isolde: new / today" button still compares.
+- Tested: hub, Forge, Shrine, chairs and stool, the Armory by tapping (helm on and off, royal cape), her Echo waiting and fighting, and fights with the Warden, Caspian and the Seraph, in portrait or landscape. Her Echo has the halo, but it doesn't mend. Not tested: a real phone.
+- Next: Ashka, the last hero.
+
 ## 2026-12-28: v1.85 the new Isolde (Cast lineup only, waiting for approval)
 Alonzo saw three drawings (`art/reference/isolde-redesign-options.webp`) and chose "Saint with mending halo".
 - **Look:** a broken ring of ice behind her head, paler blue robes, a glowing stripe down the back, a bigger staff crystal. The gaps freeze shut while she charges the frost orb; at full charge the ring blazes white and its rays grow. Another helm hides the halo; other capes drop the stripe. Rendering only: same reach, speed and damage.
