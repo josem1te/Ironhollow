@@ -1,6 +1,6 @@
 # Echoes of your deaths: brief
 
-Status: **approved by Alonzo 2026-12-28, with all three calls.** Step 1 (Vael against the Warden, Developer mode only) is built in v1.64 and waiting for his verdict; steps 2 and 3 aren't started. Costs no Meshy credits.
+Status: **approved by Alonzo 2026-12-28, with all three calls.** Step 1 (Vael against the Warden, Developer mode only) was approved ("Feels like me"). Step 2 (all heroes and foes, still Developer mode only) is built in v1.65 and waiting for his verdict; step 3 isn't started. Costs no Meshy credits.
 
 ## What it's for
 Dying to a boss should give you something back. Your last try stays behind as a ghost, an Echo. Next time, you can wake it and it fights beside you, once, until it falls the way you fell.

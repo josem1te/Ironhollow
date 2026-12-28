@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.65 Echoes, step 2 (all heroes and foes, Developer mode only)
+Alonzo on step 1: "Feels like me". Players still see no change.
+- All four heroes leave an Echo, against every main boss, gatekeeper and side boss. Not the Squire or the Oath. Wren, Isolde and Ashka's Echoes keep their distance and fire pale shots; Wren's daggers fight up close.
+- One Echo per foe, from the latest death there. You can come back as a different hero; it stays who you were.
+- It rolls clear of the attack that killed you for its first 6 seconds (5 on Knight), so it always helps for a moment before it falls.
+- If you dropped embers, it waits on the same spot and one touch does both.
+- It stays closer to you, and is drawn more solid on the pale floors, where it nearly vanished.
+- Tested against all 18 foes with every hero, in both layouts: no game errors, never over its damage cap, never off the floor, never the killing blow. It usually falls to the attack that killed you; when that attack misses it, it fades.
+- Known: against the Kite Knight in portrait it can leave the screen while he flies far off. Not tested on a phone.
+
 ## 2026-12-28: v1.64 Echoes, step 1 (test, Developer mode only)
 Approved by Alonzo ("Approve the Echoes brief"). Players see no change.
 - With Developer mode on, dying to the Warden as Vael leaves an Echo for the next try: a pale kneeling figure near the start. Walk over it to wake it.
