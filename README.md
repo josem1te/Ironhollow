@@ -11,7 +11,7 @@ Live prototype: https://claude.ai/artifact/XftNvf6TeeLsNByH64GF8y
 |---|---|
 | `game/` | The whole playable game. `index.html` holds all the code; the PNGs are boss sprite sheets. |
 | `game/vendor/three.min.js` | three.js r149, for playing offline. `index.html` loads it from a CDN by default. |
-| `art/reference/` | The boss art the animations are built from. The Demon King image is a **placeholder** (too close to Lords of the Fallen); he gets an original design before launch. |
+| `art/reference/` | The boss art the animations are built from. The Demon King is an original design since v1.52; his old placeholder is deleted. |
 | `art/pipeline/` | Python scripts that animate the reference art into sprite sheets (`rig.py` is the cut-out rig, `sdf.py` the painted renderer for the Warden and Colossus). |
 | `art/out/` | Where the pipeline writes new sheets before `export.py` copies them into `game/`. |
 | `src-reference/` | Older standalone versions of the hero and boss sprite code. Everything in them is already inside `index.html`; they're kept only for reference. |

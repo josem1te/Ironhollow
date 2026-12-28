@@ -8,7 +8,7 @@ Chapter 4's main boss (Lantern Street). His current art is a placeholder that ha
 - Picture 2: `art/reference/demon-king-picture-2.webp` (9 credits, Meshy task `01a2b9fe-da32-72cb-988e-e6982d262731`), using the credits kept for a back view. Approved. At phone size it covers about as much as the placeholder (98%). Claude's view: use it. To handle after the model: the ribs run sideways instead of like lantern bars (the flame shows between them and they can still open), the hips are bare (torn cloth added in code), the robe strips may fuse to the legs, and the claw tips are thin.
 - Model: done (30 credits), Meshy task `01a2ba00-e86e-7386-bbfd-1ece956669a2`. Approved. Preview: `art/reference/demon-king-3d-preview.jpg`. One solid piece, arms and legs clear of each other. Meshy's file is 118 MB (not in the repo); thinned in Blender for free to `art/models/demon-king-150k.glb` and `demon-king-20k.glb`. Claws, crown and ribs survive at 20,000 triangles. Meshy made the back itself: a full fur mantle and a robe down to the calves. The robe is part of the body, so it needs its own bones in code or it will stretch with the legs.
 - Rig: done (5 credits), Meshy task `01a2ba06-a187-779a-b472-04501a36285c`, with a walk and a run. Approved by Alonzo ("Looks good, let's run it"). Files: `art/models/demon-king-rigged.glb`, `-walk.glb`, `-run.glb`. 24 bones, two-legged; no jaw, finger or robe bones. Checked at 8 moments per clip: feet stay on the ground and the long arms bend cleanly at the elbow. The robe is attached to the shoulders, arms and legs, so it is dragged about by them (worst edge stretch 3x in the walk, 4x in the run), and in the run the back-swung arm pulls a stump out from under the mantle. Fix in code: robe bones of its own, and smaller arm swings in the run.
-- Cast lineup (v1.51): built, no credits. Approved ("Approve the Demon King"). In his real fight since v1.52. Left: remove the placeholder art. See CHANGELOG for what changed from the picture and the known limits.
+- Cast lineup (v1.51): built, no credits. Approved ("Approve the Demon King"). In his real fight since v1.52. Placeholder art removed in v1.53. See CHANGELOG for what changed from the picture and the known limits.
 
 ## Who he is (lore bible, approved)
 "The King Who Came Home. What walked back from the dark wore the King's crown. The lamps gutter when he passes: something in his chest is still burning, and it is not a heart."
@@ -16,7 +16,7 @@ Chapter 4's main boss (Lantern Street). His current art is a placeholder that ha
 Dain lit his lantern for the King's return: "Something answered the light." So he must read as **a king that something else is wearing**, not as a demon who owns a crown.
 
 ## Why not use the pictures we have
-- **Placeholder** (`art/reference/demon-king-PLACEHOLDER.webp`): not ours to ship. Nothing specific to it carries over: no toothed helm, no shell on the back, no red furnace chest.
+- **Placeholder** (deleted in v1.53): not ours to ship. Nothing specific to it carries over: no toothed helm, no shell on the back, no red furnace chest.
 - **Voxel concept** (`art/reference/voxel/demon-king-voxel-concept.webp`): strong picture, wrong boss for three reasons.
   1. A crowned, caped knight with a glowing greatsword is already the Oath, our final boss.
   2. Orange cracks in black already belong to the Colossus and the Slag Hound.

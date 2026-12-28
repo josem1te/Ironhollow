@@ -1,5 +1,5 @@
 # Packs the sheets in art/out into game/ as 255-colour PNGs with exact transparency (about 4x smaller than full colour).
-# Usage: python art/pipeline/export.py wyrm wyrm2 demon demon2 ...   (names of PNGs in art/out, without .png)
+# Usage: python art/pipeline/export.py wyrm wyrm2 ...   (names of PNGs in art/out, without .png)
 # Then copy the matching JSON meta (rows, R, FW, FH, ax, ay) into the ART_BOSS object in game/index.html.
 import sys, os, numpy as np
 from PIL import Image

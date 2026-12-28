@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.53 the placeholder Demon King is gone
+- Alonzo: "Remove the old art". Deleted `game/demon.png`, `game/demon2.png` (1.56 MB), `art/pipeline/demon.py` and `art/reference/demon-king-PLACEHOLDER.webp`. That release blocker is cleared. They remain in the git history (tag `pre-demon-art-removal`, local only).
+- If his 3D files can't load, small stills of the new model stand in: `game/beast_still.png` (63 KB, 16 poses for each phase), made by `art/pipeline/demon_stills.js` and `demon_stills_pack.py`. They always face front. The same sheet now gives the fight camera his size.
+- `DEMON_FIGHT` and his old red are removed with the art.
+- Tested: his fight with the model (intro, swipe, phase 2, howl, kill, redemption) at 844x390; his fight on the stills alone at 844x390 and 390x844; Ser Dain's fight; the lineup with and without his files; all 19 lineup entries. No game errors apart from the files blocked on purpose. Not seen on a phone.
+
 ## 2026-12-28: v1.52 the original Demon King in his real fight
 - Alonzo: "Approve the Demon King". Chapter 4's boss is now the new model in every fight. His moves, damage, timing and hit area are unchanged.
 - Each blow lands on the frame its damage does. The fire in his ribs flares before and during every attack. Phase 2 plays a howl as the ribs open. In a claw combo he now alternates arms (new mirrored clip, `swipe2`).

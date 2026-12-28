@@ -50,7 +50,7 @@ Also agreed:
 | §4 game feel | **Moved up to next.** |
 
 ## Before release
-- Replace the placeholder Demon King with an original design.
+- Replace the placeholder Demon King with an original design. Done (v1.53).
 - Confirm ownership or licensing of every piece of art.
 - Bring the hero art up to the bosses' level.
 - Cut the load size (about 7MB of boss sheets today).
