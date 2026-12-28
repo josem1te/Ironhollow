@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.96 the living storm (test, on in the Wyrm's fight)
+Alonzo, after playing v1.95: "Smooth, i like the way he looks. I will say a bit more flare could be good!", then "fire falls from the sky type stuff, like physics in a game". Looks and sound only: nothing here deals damage or blocks anyone.
+- **Loose stones with real physics** (84 at most): they fall, bounce, roll, knock into each other, stop against raised walls and drop off the edge. Wing beats, landings, breath, lightning, and the hero's and Wyrm's feet push them. A raised wall that breaks falls apart into them.
+- **Burning stones fall from the sky** near the rim, at least 7 units from the hero when they start, and break into hot pieces that cool. Rare in phase 1, often in threes in phase 2. Harmless.
+- **Weather:** rain leans with the wind and is blown aside by his wings; puddles ripple and catch the lightning; sparks run out where he lands; his shadow crosses the floor before he drops in; in phase 2 a wall of cloud closes in behind the arena and thunder is louder. When he dies the rain stops.
+- No red and no filled rings, so nothing looks like an attack warning. "Reduce flashing" also softens the puddles, sparks and clouds.
+- Switch: "Living storm (test)" in Settings with Developer mode on (`ih196-storm`). Gothic arena look only.
+- Tested: both layouts, all his attacks, flight, phase 2, death, pause (stones freeze), the switch, Warden and Demon King fights. Cost about 0.3 ms a frame for the stones and rain on this machine. Not tested: a real phone.
+- His old painted sheets stay until Alonzo says to remove them.
+
 ## 2026-12-28: v1.95 the 3D Storm Wyrm is in his real fight
 Alonzo: "Approved". Rendering only: damage, reach and timing are unchanged. No credits spent (53 of 75).
 - **Attacks:** each pose lands on the frame its floor warning runs out. The tail sweep is his real tail. The breath leaves his mouth and his head follows the sweep (its side is now picked at the start of the wind-up instead of the end; still random).
