@@ -7,6 +7,7 @@ Ship a mobile game people haven't seen before: throwback dark pixel art and Soul
    - Walls stop charges, bounce projectiles back, and shatter into shrapnel.
    - Bosses answer them: the Colossus melts them, the Wraith phases through them, the Demon King rips one out and throws it.
    - Each hero builds differently: Vael raises stone, Isolde ice, Ashka burning barricades, Wren lightning rods, and a future air hero updrafts.
+   - **2026-12-28, proposed change:** any hero can walk any building path (earth, fire, ice) instead of one element per hero. See `docs/BUILDING-PATHS-BRIEF.md`, waiting for approval.
    - Later: **layered arenas** with stairs summoned from the ground. Prototype this in one arena first (Stormcrown), because height is hard to read from an isometric camera on a phone.
 2. **Echoes of your deaths.**
    - After you die, your last attempt walks into the next one as a ghost: it replays what you did, fights beside you, draws aggro, then fades.
