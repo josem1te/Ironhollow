@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.88 the new Ashka is in the game; all four heroes are redrawn
+Alonzo: "Approve the new Ashka". `ANEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Ashka: new / today" button still compares.
+- Tested: hub, Forge, Shrine, chairs and stool, the Armory by tapping (helm on and off, royal cape), her Echo waiting and fighting, and fights with the Warden, Branna and the Choir of Two, in portrait or landscape. Her Echo has the stakes, but they don't light. Not tested: a real phone.
+- Open: unlit, the stakes can still look a little like a hand. Fewer or more uneven stakes if Alonzo wants it (`PYRE`).
+
 ## 2026-12-28: v1.87 the new Ashka (Cast lineup only, waiting for approval)
 Alonzo saw three drawings (`art/reference/ashka-redesign-options.webp`) and chose "Pyre that lights up".
 - **Look:** six charred stakes roped to her back with smoldering tips, ash-grey robes instead of dark red, pale gold fire, a bigger censer. The stakes catch fire one by one while she charges her blast; the sixth means it is ready. They stay on with any helm or cape. Rendering only: same reach, speed and damage.
