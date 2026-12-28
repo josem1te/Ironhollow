@@ -70,10 +70,10 @@ Balance checked 2026-12-28: **3,164 credits.**
 | Step | Credits | How sure |
 |---|---|---|
 | Picture | 9 | paid this for the last four bosses |
-| Second picture, if the first misses | 9 | same; three of the last four bosses needed one |
+| Second picture, if the first misses | 9 | same; all of the last four bosses needed one, and the Colossus took three |
 | Textured model | 30 | paid this for the last four bosses |
 | Four-legged rig | 5 | paid this for the Slag Hound |
-| **Expected** | **44 to 53** | |
+| **Expected** | **about 53** | 44 if the first picture is right |
 
 **Limit: 75 credits in all.** Each step is shown before the next one is paid for. These are prices already paid, not a new quote.
 
