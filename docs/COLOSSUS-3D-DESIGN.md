@@ -1,10 +1,12 @@
 # The Magma Colossus: 3D model brief
 
 ## Status (2026-12-28)
-**Approved by Alonzo ("Do it")**, with the hammer and a limit of 75 Meshy credits. Spent so far: 27.
+**Approved by Alonzo ("Do it")**, with the hammer and a limit of 75 Meshy credits. Spent so far: 57.
 - Picture 1: `art/reference/colossus-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2bae7-587c-7135-a510-494ad717dd67`). Alonzo asked for another. At phone size it covers slightly more than today's sprite (111%). To handle after the model: he stands upright, so the hunch comes from the poses; the apron may fuse to the legs and needs its own bones; the apron's brown is close to the arena's orange, so darken it; the pipes' open ends must survive thinning.
 - Picture 2: `art/reference/colossus-picture-2.webp` (9 credits, Meshy task `01a2baea-20a2-73a2-a6b5-619d870eb508`): hunched, much heavier, bigger hands, black apron, a sorrowful mask. Alonzo: "feel as if we need him to be more gothic".
 - Picture 3: `art/reference/colossus-picture-3.webp` (9 credits, Meshy task `01a2baea-aa2b-743b-8d44-0264f553bfe0`), made from picture 2: the door is a pointed cathedral window, the mask sits in an arched niche, gables on the shoulders, a vaulted back, thorned pipes. Awaiting review. Claude's view: use it. Covers 127% of today's sprite at phone size. To handle after the model: Meshy added a second pair of thorned horns on the shoulders, which crowds the outline, and thin spikes on the boots; cut both in Blender, no credits. The thin window tracery may blur, so the fire behind it is what must read as a pointed arch.
+- Alonzo chose picture 3 ("Make the gothic model").
+- Model: done (30 credits), Meshy task `01a2baec-0ef4-76e0-adac-ae3bd143bf7e`. Awaiting review. Preview: `art/reference/colossus-3d-preview.jpg`. One solid piece, legs and arms clear of the body, back made by Meshy (riveted plates, chain, apron all round). Meshy's file is 99 MB (not in the repo). `art/pipeline/colossus_cut.py` (Blender, free) cut off the extra shoulder horns and the front boot spikes and made `art/models/colossus-150k.glb` and `colossus-20k.glb`. The window, mask and gables survive at 20,000 triangles. A flat patch of ash is left where each horn was, and a few small spikes on the outside of the boots remain. The apron is part of the body and hangs close to the legs, so it needs its own bones.
 - The design below still says a square door; picture 3 replaces that with the pointed arch. It must stay wide, because the Demon King's ribs are tall and narrow.
 
 Chapter 2's main boss (Molten Deep). He is still a flat, code-drawn sprite standing right after the voxel Warden. This changes how he looks. His fight stays as it is.
