@@ -1,0 +1,98 @@
+# The Storm Wyrm: 3D model brief
+
+## Status (2026-12-28)
+**Draft, waiting for Alonzo.** Nothing spent. Sketch: `art/reference/wyrm-names-sketch.webp` (his approved concept with the wing idea drawn on it, for free; the bottom row is phone size).
+
+Chapter 6's main boss (Stormcrown Ruins), and the last main boss that is still a flat painted sprite. This changes how he looks. His fight stays as it is.
+
+## Who he is (lore bible, approved)
+"The Storm Wyrm, Eater of Names. Born in the eye of the storm when the Eclipse came: the bargain's collector. It takes names, which is why the hollow forget themselves."
+
+- Fenwick: "The Wyrm collects what the bargain is owed. Names, mostly. It starts with yours."
+- After it falls: "Fenwick. I remembered it this morning, all on my own."
+
+So he is **a debt collector the size of a church**: patient, thorough, not angry.
+
+## What's good and what's wrong today
+Alonzo's concept (`art/reference/storm-wyrm.webp`) is strong: near-black hide, bone horns and claws, torn wings, blue lightning down the spine. **All of that stays.**
+
+- He is a dark shape in a dark arena. When he flies he almost vanishes against the ruins.
+- He is always drawn from the same side. His tail sweep hits *behind* him, but you can't see which way behind is. His back view is a stand-in.
+- His breath is orange fire, though he is a storm dragon with a blue throat.
+- Nothing about him says he eats names.
+
+## The design
+One line: **a black iron dragon with the names it has taken written across its wings in light.**
+
+- **Shape:** as in the concept: long neck, horned head, four legs, two huge torn wings, long tail.
+- **Hide:** blackened iron, bone horns, claws and back spines. Lightning runs down the spine to the tail tip.
+- **Wings:** the struts are curved like cathedral arches. Between them, rows of short broken marks glow like lines in a ledger. In phase 1 most are dim and a few bright. The marks are not real letters.
+- **One accent colour:** pale blue-white. Attack warnings stay red.
+- **Breath and flight fire:** the same flames in blue-white. Only the colour changes.
+
+### Phase 2
+Every name lights at once and lightning jumps between the wing tips.
+
+### One detail that needs a yes: the names
+**The names he has eaten are written on his wings, and when he dies they lift off and leave.** It shows his title without any text, it sets up Fenwick getting his name back, and it lights the wings in a dark arena. It is new story, so it goes in only if Alonzo wants it. Without it the wings get glowing struts and no marks.
+
+### Looking like others
+- **The Seraph** also has big wings. Hers are feathers, solid and pale; his are dark skin with light on it.
+- **The Kite Knight,** in the same chapter, has kite wings and lightning, but is a small man on foot.
+- **The Slag Hound** also has four legs and a glowing tally, in orange and on its flank.
+- **The ice path** is pale blue too. His light must stay thin lines and sparks, never solid blocks, so nobody mistakes it for an ice wall. To be checked in a fight with ice up.
+
+## The fight: no changes
+Same moves, damage, timing and hit area. The model has to cover: walk, bite, tail sweep, breath, calling the storm, wing blast, the lightning rings, stun and death, plus the whole flight: take-off, climb, glide, the hang before the strafe, the strafing run, and landing.
+
+- The game already tracks his wing beat, banking and pitch in flight for the hidden old 3D figure. The new model can use those directly, so he will lean into turns.
+- The breath must leave his real mouth, whichever way he faces.
+- The tail sweep will finally be a real tail swinging round. The warning on the floor still decides where it hits.
+
+## Who makes what
+| Part | Who | Why |
+|---|---|---|
+| Body, neck, head, legs, tail | Meshy | needs a proper sculpt |
+| Skeleton for the legs, body and jaw | Meshy's four-legged rig | worked for the Slag Hound |
+| Extra bones along the neck and tail | Claude, in code | a hound's rig has too few to coil and sweep |
+| Wings and the names | Claude, in code | Meshy would make one lump that can't fold |
+| Lightning, eyes, throat | Claude, in code | must brighten with each attack |
+| All poses | Claude, in code | timed to the hits |
+
+## The picture Meshy needs
+> Full body creature, a huge wingless dragon made of blackened iron scales, standing square on all four legs, seen from the front at a three-quarter angle, all four legs clearly separated, long neck raised, horned head facing forward, jaw slightly open, long thick tail stretched straight out behind and held off the ground, bone-coloured horns, claws and back spines, plain smooth shoulders. Gothic, ancient, solemn. No wings, no lightning, no glow, no rider, no smoke. Plain grey background, even lighting, no ground.
+
+Check before making the model: four separate legs, tail clear of the legs, jaw open, shoulders bare for the wings, head big enough to read at phone size.
+
+## Cost
+Balance checked 2026-12-28: **3,164 credits.**
+
+| Step | Credits | How sure |
+|---|---|---|
+| Picture | 9 | paid this for the last four bosses |
+| Second picture, if the first misses | 9 | same; three of the last four bosses needed one |
+| Textured model | 30 | paid this for the last four bosses |
+| Four-legged rig | 5 | paid this for the Slag Hound |
+| **Expected** | **44 to 53** | |
+
+**Limit: 75 credits in all.** Each step is shown before the next one is paid for. These are prices already paid, not a new quote.
+
+## Risks
+He is the hardest of the six.
+
+- **The rig may not understand him.** A dragon's neck and tail are far longer than a wolf's. If it fails, Claude builds the skeleton in code, as for the Seraph's wings and the Wraith's robe: no more credits, more work.
+- **Wings as thin skin** can tear or flicker when turned to cubes. They get shown first, still, folded and beating, before anything else.
+- **The names can turn to noise.** The sketch says big, few and in rows works, and that on a phone they read as rows of light, not as writing.
+- **Size.** With wings open he may push the camera back or slide under the name bar. Wings half folded on the ground, open only in the air and for the wing blast.
+- **Weight on the phone.** He is the biggest model yet, so he needs the tightest limit on cubes. Measured against the Seraph's 14,535.
+
+## Loading
+His two sheets are 1.67 MB today. The other 3D bosses are 134 to 222 KB each, plus a small still as backup, so players should download over 1 MB less.
+
+## Order of work
+1. Alonzo approves this brief and says yes or no to the names.
+2. The picture, then the model, then the rig, each shown first.
+3. The wings on his body, shown first. **Approval.**
+4. All of him in the Cast lineup, both phases, with a small file. **Approval.**
+5. His real fight, tested in both layouts.
+6. The old sheets are removed.

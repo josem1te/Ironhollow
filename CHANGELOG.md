@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: Storm Wyrm 3D plan written (no game change)
+Alonzo: "Plan the Storm Wyrm". `docs/WYRM-3D-DESIGN.md`, waiting for approval; sketch in `art/reference/wyrm-names-sketch.webp`. Balance 3,164 credits, nothing spent.
+
 ## 2026-12-28: v1.92 remove the old Crimson Seraph art
 Alonzo: "Remove the old art".
 - Deleted `game/seraph.png` and `game/seraph2.png` (1.45 MB). They stay in git history (tag `pre-seraph-art-removal`).
