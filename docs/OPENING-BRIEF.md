@@ -1,6 +1,6 @@
 # The opening panels: brief
 
-Status: **approved.** Step 1 (panel 4) approved 2026-12-28. Step 2 (all six with sound, Skip and title, v1.55) is in Developer mode, waiting for Alonzo's review. Step 3 (on for new saves, Journal button) needs its own approval.
+Status: **approved.** Step 1 (panel 4) approved 2026-12-28. Steps 2 (all six, v1.55) and 3 (on for new saves, Journal button, v1.56) approved and built the same day.
 
 ## What it's for
 A new player lands in the Squire's fight without knowing who Vael is, what he swore, or why the squire is his. Six short panels fix that. They follow the order in the approved lore bible.

@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.56 the opening is on for new saves
+- Alonzo: "Yes turn the opening on". A new save plays the opening once, after loading and before the Squire's fight. Closing the game before it ends or is skipped shows it again next time. Saves that have already fought the Squire never see it by itself.
+- The Journal (from the map or the Shrine's book) has a "Watch the opening" button. The test button in Settings is gone.
+- `OPEN_ON=false` turns it off.
+- Tested: new saves at 844x390 and 390x844 (Skip into the Squire, reload before and after), playing to the title and on into the fight, an old save, and the Journal button at 390x844 and 740x360. No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.55 the whole opening, as a test
 - Alonzo on panel 4: "Looks good for now". The other five panels are drawn in the same style, no credits: bell towers at sunset, the eclipse, the King walking away past the Order's lamps, the great bell, the boy with the lamp among the fallen.
 - It now plays as a whole: "Tap to begin", six panels that move on by themselves or on a tap, Skip from the start, then the title. About 41 seconds (the brief said about 35).
