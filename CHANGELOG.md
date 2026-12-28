@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.95 the 3D Storm Wyrm is in his real fight
+Alonzo: "Approved". Rendering only: damage, reach and timing are unchanged. No credits spent (53 of 75).
+- **Attacks:** each pose lands on the frame its floor warning runs out. The tail sweep is his real tail. The breath leaves his mouth and his head follows the sweep (its side is now picked at the start of the wind-up instead of the end; still random).
+- **Flight:** the game's own wing beat, banking and climb drive the wings.
+- **Entrance** lands with the old thunder; **phase 2** he rears and every name wakes; **death** the names lift off before the "Redeemed" text appears.
+- **Colours (approved plan):** breath, flight fire, lightning and his map colour are pale blue-white. Warnings stay red. Branna's axe fire stays orange.
+- **Fog fix, all arenas:** the fog has a fixed depth, so when the camera backed far out (portrait, Wyrm in flight) it hid the hero and the red warning line. It now moves back with the camera past 48 units (`FOGF`). The Warden, Colossus, Wraith and Seraph sat at 34 to 41 in portrait tests, so they look the same.
+- Files renamed `wyrm3d_v2.json` and `wyrm3d_v2_rp.bin`, so an installed phone can't pair an old copy with the new code.
+- Tested: every attack, the whole flight in both layouts, vanish, stun, phase 2, death, a kill in mid-flight (no error, so the v1.94 guard covers it), ice wall against his breath, frozen solid, small file missing, both files missing (the painted Wyrm stands in), two full fights, the lineup. Not tested: a real phone.
+- Next, after approval: delete the old painted sheets.
+
 ## 2026-12-28: v1.94 the rest of the Storm Wyrm (Cast lineup only), and a crash fix
 Alonzo: "Approve the wings". No credits spent (53 of 75). His real fight still uses the painted Wyrm.
 - **Body:** a jaw that opens, a light in his throat that swells before the breath, and new poses: walk, bite, tail sweep, breath, calling the storm, wing blast, lightning rings, take-off, glide, braking, strafing run, landing, stunned, arriving, death (18 entries in the lineup).
