@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.84** (new Vael and new Wren approved and live; next hero redraws: Isolde, then Ashka, each approved in the lineup first) (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.85** (new Vael and new Wren live; new Isolde in the Cast lineup, waiting for Alonzo's approval; then Ashka) (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.

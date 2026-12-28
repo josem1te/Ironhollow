@@ -550,7 +550,9 @@ const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
 const VNEW={ok:true,live:true,cast:true},VCREST=['2...........2','22....1....22','22....1....22','222..111..222','222..1...1222','2222.1..12222','2222222.22222','2222222.22222','.............','1111111111111'];let VB=false;
 // v1.83 WNEW: the Antlered (Alonzo's pick, 2026-12-28): bone antlers, fur collar, moss cloak, tall bone bow; storm sparks jump between the antlers while a charged shot builds (antSpark).
 // Rendering only. Same switches as VNEW: live = everywhere, cast = the lineup's button, ok:false removes her. NEWH lists the redrawn heroes; CASTH is the one the lineup's buttons work on.
-const WNEW={ok:true,live:true,cast:true,spark:true},NEWH={vael:VNEW,wren:WNEW},CASTH='wren';
+const WNEW={ok:true,live:true,cast:true,spark:true},
+// v1.85 INEW: the Frozen Saint (Alonzo's pick, 2026-12-28): a broken halo of ice whose gaps freeze shut while the frost orb charges (antSpark -> haloMend), pale vestments, a glowing stole, a bigger staff crystal
+INEW={ok:true,live:false,cast:true,mend:true},NEWH={vael:VNEW,wren:WNEW,isolde:INEW},CASTH='isolde';
 const VAEL_WK=['eclipse','needle','cleaver','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir','needle'],CHOP_WK=['axe','bell','twin','cleaver'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses
@@ -2236,7 +2238,7 @@ function murmSay(s,line){const b=LV.bub;if(!b||!s)return;b.textContent=line;b.hi
 // shader folds the thighs away; the chair gives a little. Moving the stick stands him up where he was.
 function sitFit(V){if(V.sitF)return V.sitF;const b=V.b,r=V.rowI&&V.rowI.idle!=null?V.rowI.idle:0,K=V.K||1,d=V.cv.getContext('2d').getImageData((r%K)*V.C*b.FW,Math.floor(r/K)*b.FH,b.FW,b.FH).data;let yt=-1,yb=-1;
  for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++)if(d[(y*b.FW+x)*4+3]>128){if(yt<0)yt=y;yb=y;break}
- if(yt<0)return V.sitF=[.3,.15];if(b.rows.idle&&b.rows.idle[0].ant)yt+=14;const h=yb-yt,knee=yb-.27*h,hip=yb-.5*h;return V.sitF=[1-knee/b.FH,(knee-hip)/b.FH]}
+ if(yt<0)return V.sitF=[.3,.15];if(b.rows.idle&&b.rows.idle[0].ant)yt+=14;if(b.rows.idle&&b.rows.idle[0].hal)yt+=12;const h=yb-yt,knee=yb-.27*h,hip=yb-.5*h;return V.sitF=[1-knee/b.FH,(knee-hip)/b.FH]}
 function sitStart(ci){if(LV.sit||LV.rest||!P||!PAINT.cur)return;const R=PAINT.cur,c=R.chairs&&R.chairs[ci],V=SPR[HEROES[sel.h].id];if(!c||!V||!V.capeU)return;
  const tb=c[4]==='t',f=tb?pW(R,962,1155):PAINT.fire,w=pW(R,c[1],c[2]+(c[3]?-6:tb?4:0)),fit=sitFit(V);P.face=Math.atan2(f.x-w.x,f.z-w.z);P.moving=false;J.x=J.y=0;
  LV.sit={n:c[0],w,t:0,sk:fit[0],sd:fit[1]*(V.nw&&V.id==='vael'&&!c[3]&&!tb?.45:1),map:tb};hubNear=null;$('hprompt').hidden=true;sfx('creak',.45)}
@@ -2792,7 +2794,7 @@ function pxKit(FW=SPR_FW,FH=SPR_FH){
   const o=g.slice();
   for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){if(g[y*FW+x])continue;const n=(x>0&&g[y*FW+x-1])||(x<FW-1&&g[y*FW+x+1])||(y>0&&g[(y-1)*FW+x])||(y<FH-1&&g[(y+1)*FW+x]);if(n)o[y*FW+x]=1}
   for(let y=0;y<FH;y++)for(let x=0;x<FW-1;x++){const c=o[y*FW+x];if((c===4||c===5||c===8||c===9)&&o[y*FW+x+1]===1)o[y*FW+x]=18}
-  o.tip=g.tip;if(g.ant)o.ant=g.ant;return o}
+  o.tip=g.tip;if(g.ant)o.ant=g.ant;if(g.hal)o.hal=g.hal;return o}
  function rotate(g,px,py,q){const o=new Uint8Array(FW*FH);for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const dx=x-px,dy=y-py;let sx,sy;
    if(q===1){sx=px+dy;sy=py-dx}else if(q===2){sx=px-dx;sy=py-dy}else{sx=px-dy;sy=py+dx}
    if(sx>=0&&sy>=0&&sx<FW&&sy<FH)o[y*FW+x]=g[sy*FW+sx]}return o}
@@ -3119,11 +3121,12 @@ function robeRows(cfg){return function(back){const {blob,seg,poly,put,body}=K_,P
  function draw(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
   const foot=(a,b,dx)=>limb([hx+dx,hy-1],a,-b,11,11,5,AD,false)[1];
   const rs=q.curl?1:.5,fF=foot((q.lF??.2)*rs,(q.kF??.12)*rs,2),fB=foot((q.lB??-.15)*rs,(q.kB??.1)*rs,-2);
-  const mantle=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,bot=hy-2-cl*3+capeLen()*.5,x0=over?hx+7:hx+3,x1=hx-9-cl*9;const pts=[over?P(6,-19):P(3,-19),[x0,bot]];for(let i=0;i<=5;i++){const u=i/5;pts.push([x0+(x1-x0)*u,bot-3*u*cl+(i%2?-2:1)+Math.sin(f+i*2)*1+capeAdj(i,u)*.6])}pts.push(P(-8,-17));poly(g,pts,CR)};
+  const mantle=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,bot=hy-2-cl*3+capeLen()*.5+(capeK()==='class'&&cfg.mL||0),x0=over?hx+7:hx+3,x1=hx-9-cl*9;const pts=[over?P(6,-19):P(3,-19),[x0,bot]];for(let i=0;i<=5;i++){const u=i/5;pts.push([x0+(x1-x0)*u,bot-3*u*cl+(i%2?-2:1)+Math.sin(f+i*2)*1+capeAdj(i,u)*.6])}pts.push(P(-8,-17));poly(g,pts,CR)};
   cfg.behind&&!back&&!hgOn()&&cfg.behind(g,q,P,hx,hy);
   if(!back)mantle(false);
   // boots under the hem
   for(const f of [fB,fF])blob(g,f[0]+1.5,f[1]-.5,3,1.8,LR);
+  cfg.under&&!q.curl&&cfg.under(g,q,P,back);
   // back arm
   {const [, hb]=limb(shB,q.aB??-.1,q.eB??.3,8,8,4,CR);blob(g,hb[0],hb[1],1.7,1.7,TR,false)}
   // robe skirt follows the legs and flares with motion
@@ -3135,8 +3138,8 @@ function robeRows(cfg){return function(back){const {blob,seg,poly,put,body}=K_,P
   cfg.hemFx(g,q,xa,xb,hem,put);
   // bodice
   poly(g,[P(-6,-18),P(7,-18),P(5,-6),P(-4,-6)],AR);seg(g,...P(-5,-7),...P(6,-7),2,cfg.sash,false);
-  if(back)mantle(true);
-  capeTop(g,P,back);if(hgOn())headgear(g,P,back);else cfg.head(g,q,P,back);
+  if(back)mantle(true);cfg.over&&!q.curl&&cfg.over(g,q,P,back);
+  capeTop(g,P,back);if(hgOn())headgear(g,P,back);else cfg.head(g,q,P,back);cfg.top&&!q.curl&&cfg.top(g,q,P,back);
   // front arm + weapon
   const [e,hn]=limb(sh,q.aF??.3,q.eF??.25,8,8,4,CR);blob(g,hn[0],hn[1],1.8,1.8,TR,false);q.hand=hn;
   blob(g,sh[0]-1,sh[1],4.6,3.4,CR);
@@ -3153,7 +3156,7 @@ const staffDraw=(g,q,h,len,tipFx)=>{const {seg,put}=K_;const a=q.sw??-1.3,dx=Mat
  seg(g,h[0]-dx*14,h[1]-dy*14,h[0]+dx*len,h[1]+dy*len,2,SR,false);put(g,h[0]-dx*14,h[1]-dy*14,17);
  const t=[h[0]+dx*(len+3),h[1]+dy*(len+3)];tipFx(t,dx,dy);setTip(g,[h[0]+dx*(len-4),h[1]+dy*(len-4)],t)};
 
-const buildIsoldeRows=robeRows({
+const ISO={
  PAL:['','#07060c','#120f22','#1e1a38','#2e2a55','#463f78','#0b0a16','#141228','#201c3a','#2e2a50','#2a5a7a','#4aa0c8','#9fe6ff','#eaffff','#1e1a24','#3a3444','#6a6478','#aeb0c4','#8a8ac0','#221a24','#3a2c38','#4a4458','#8a86a0','#c4c4d8','#eef0fa','#c8e8f4'],
  trim:12,trim2:23,sash:[22,23],hi:13,acc:0x9fe6ff,trail:[.5,.85,1],
  hemJag:(i,q)=>0,
@@ -3172,7 +3175,22 @@ const buildIsoldeRows=robeRows({
   rows.s3=[draw(pose({lean:-.2,cr:2,aF:2.9,eF:.1,sw:-2.0,aB:.5,lF:.3,lB:-.4,cape:.25})),draw(pose({lean:.3,cr:4,aF:1.5,eF:.1,sw:.5,aB:.9,lF:.65,kF:.25,lB:-.55,cape:.6,flut:2})),draw(pose({lean:.34,cr:5,aF:1.2,eF:.2,sw:1.0,aB:.9,lF:.65,kF:.35,lB:-.55,cape:.6,flut:3}))];
   rows.heavy=[draw(pose({lean:-.25,cr:1,aF:3.05,eF:.05,sw:-1.62,aB:-.4,eB:-.6,lF:.3,lB:-.4,cape:.25})),draw(pose({lean:.3,cr:3,aF:1.6,eF:0,sw:-.02,aB:1,lF:.75,kF:.25,lB:-.6,cape:.7,flut:2})),draw(pose({lean:.4,cr:5,aF:1.25,eF:.1,sw:.2,aB:1,lF:.8,kF:.5,lB:-.7,kB:.3,cape:.9,flut:4}))]},
  downW:o=>({sw:o.curl?-.2:o.down?.3:-1.0}),
- smears:sm=>{sm('s1',-2.1,.0,24,32,2);sm('s2',.9,-1.1,24,31);sm('s3',-2.0,.9,24,33,2);sm('heavy',-1.6,.2,26,35,2)}});
+ smears:sm=>{sm('s1',-2.1,.0,24,32,2);sm('s2',.9,-1.1,24,31);sm('s3',-2.0,.9,24,33,2);sm('heavy',-1.6,.2,26,35,2)}};
+// v1.85 the Frozen Saint. Halo and stole use palette slots 39-42 so colour sets and staffs never repaint them. g.hal lists the ring's points, each marked whole or missing, for haloMend
+const HALO={c:[1,-29],R:14.5,n:44,gaps:[[3,7],[19,23],[33,37]],ray:[0,9,13,16,26,30,39]};
+const haloRing=(g,P)=>{const {seg,put}=K_,H=HALO,pt=(i,r)=>P(H.c[0]+Math.cos(i/H.n*6.2832-1.5708)*r,H.c[1]+Math.sin(i/H.n*6.2832-1.5708)*r),L=(a,b,w,c)=>seg(g,...a,...b,w,[c,c],false),miss=i=>H.gaps.some(q=>i>=q[0]&&i<q[1]);
+ for(let i=0;i<H.n;i++)if(!miss(i))L(pt(i,H.R),pt(i+1,H.R),3.2,40);
+ for(let i=0;i<H.n;i++)if(!miss(i))L(pt(i,H.R+.4),pt(i+1,H.R+.4),1.3,i%7<4?41:40);
+ for(const i of H.ray){L(pt(i,H.R),pt(i,H.R+5),1.8,41);put(g,...pt(i,H.R+5.4),41)}
+ const o=(i,r)=>{const e=pt(i,r);return[e[0]+(SPR_OX||0),e[1]+(SPR_OY||0)]};g.hal={p:Array.from({length:H.n},(_,i)=>o(i+.5,H.R)),m:Array.from({length:H.n},(_,i)=>miss(i)),ray:H.ray.map(i=>o(i,H.R+5.4))}};
+const ISOP=ISO.PAL.slice();Object.assign(ISOP,{2:'#232a44',3:'#3d4868',4:'#64739a',5:'#9aaccc',6:'#1a2038',7:'#2e3858',8:'#4c5a84',9:'#7e90ba'});ISOP.x=['#2a5a7a','#4aa0c8','#9fe6ff','#eaffff'];
+const isoOld=robeRows(ISO),isoNew=robeRows(Object.assign({},ISO,{PAL:ISOP,mL:7,
+ under:(g,q,P,back)=>{if(!back&&!hgOn())haloRing(g,P)},
+ over:(g,q,P,back)=>{if(!back||capeK()!=='class')return;const {seg}=K_,k=(q.cape||0)*8,B=(x0,y0,x1,y1,w,c)=>{const a=P(x0,y0),b=P(x1,y1);seg(g,a[0]-k*Math.max(0,y0+18)/26,a[1],b[0]-k*Math.max(0,y1+18)/26,b[1],w,[c,c],false)};
+  B(-1.5,-17,-1.5,14,6,39);B(-1.5,-17,-1.5,14,4,41);for(let y=-13;y<13;y+=8){B(-1.5,y,-1.5,y+4,1.4,39);B(-3,y+1.5,0,y+1.5,1.2,39)}},
+ top:(g,q,P,back)=>{if(back&&!hgOn())haloRing(g,P)},
+ weapon:(g,q,h)=>{const {poly,put}=K_;staffDraw(g,q,h,24,(t,dx,dy)=>{const px=-dy,py=dx;poly(g,[[t[0]+dx*8,t[1]+dy*8],[t[0]+px*3.8,t[1]+py*3.8],[t[0]-dx*5,t[1]-dy*5],[t[0]-px*3.8,t[1]-py*3.8]],RR);put(g,t[0]+dx*9,t[1]+dy*9,13);put(g,t[0]-px*4.8+dx,t[1]-py*4.8+dy,12)})}}));
+const buildIsoldeRows=back=>(VB?isoNew:isoOld)(back);
 
 // ================= ASHKA · fire mage · ember =================
 const buildAshkaRows=robeRows({
@@ -6862,14 +6880,22 @@ const BLORE={warden:'It guarded the cathedral long after the last prayer. It doe
 const ROWN={talk:'talking',w_thrust:'thrust tell',a_thrust:'thrust',w_sweep:'sweep tell',a_sweep:'sweep',idle:'idle',move:'move',w_slam:'slam tell',a_slam:'slam',w_swipe:'swipe tell',a_swipe:'swipe',w_charge:'charge tell',a_charge:'charge',w_cast:'cast tell',a_cast:'cast',w_leap:'leap tell',a_leap:'leap',w_sink:'burrow',emerge:'emerge',w_howl:'howl tell',a_howl:'howl',w_bite:'bite tell',a_bite:'bite',w_breath:'breath tell',a_breath:'breath',hover:'hover-cast',glide:'glide',dive:'dive',land:'landing',flap:'wingbeat',flare:'flare',stagger:'stagger',death:'death'};
 
 // v1.83 storm sparks between Wren's antlers while a charged shot builds: jagged pixel bolts on a small sprite laid exactly over hers. antSpark(null) hides them
-let ANTS=null;
-function antSpark(V,dt,k){const F=V&&WNEW.spark&&V.nw&&V.b.rows[V.curRow]&&V.b.rows[V.curRow][V.curFi],A=F&&F.ant;if(!A){if(ANTS)ANTS.sp.visible=false;return}
- const W=V.b.FW,Hh=V.b.FH;if(!ANTS){const c=document.createElement('canvas');c.width=W;c.height=Hh;const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,alphaTest:.02}));sp.renderOrder=2;S.add(sp);ANTS={c,x:c.getContext('2d'),t,sp,cd:0}}
- const o=ANTS;o.sp.visible=true;o.sp.position.copy(V.sp.position);o.sp.position.y+=.001;o.sp.scale.copy(V.sp.scale);o.sp.center.copy(V.sp.center);o.sp.material.rotation=V.mat.rotation;
+const ANTS={};
+function antSpark(V,dt,k){if(!V){for(const i in ANTS)ANTS[i].sp.visible=false;return}
+ const F=V.nw&&k>=0&&V.b.rows[V.curRow]&&V.b.rows[V.curRow][V.curFi],A=F&&(WNEW.spark&&F.ant||INEW.mend&&F.hal);if(!A){if(ANTS[V.id])ANTS[V.id].sp.visible=false;return}
+ const W=V.b.FW,Hh=V.b.FH;if(!ANTS[V.id]){const c=document.createElement('canvas');c.width=W;c.height=Hh;const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,alphaTest:.02}));sp.material.onBeforeCompile=sh=>footDepth(sh);sp.renderOrder=2;S.add(sp);ANTS[V.id]={c,x:c.getContext('2d'),t,sp,cd:0,a:0}}
+ const o=ANTS[V.id];o.sp.visible=true;o.sp.position.copy(V.sp.position);o.sp.position.y+=.001;o.sp.scale.copy(V.sp.scale);o.sp.center.copy(V.sp.center);o.sp.material.rotation=V.mat.rotation;
+ if(F.hal)return haloMend(V,o,F,dt,k);
  o.cd-=dt;if(o.cd>0&&o.f===V.curFlip)return;o.cd=.07;o.f=V.curFlip;const x=o.x,m=q=>[o.f?W-1-q[0]:q[0],q[1]],col=i=>(V.cosPal&&V.cosPal[i])||V.b.PAL[i];x.clearRect(0,0,W,Hh);
  const px=(X,Y,c)=>{x.fillStyle=c;x.fillRect(Math.round(X),Math.round(Y),1,1)},arc=(a,b,amp,hot)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);let q=a;for(let i=1;i<=n;i++){const u=i/n,e=i===n?b:[a[0]+(b[0]-a[0])*u+(Math.random()-.5)*2,a[1]+(b[1]-a[1])*u+(Math.random()-.5)*amp-Math.sin(u*3.14)*2],L=Math.max(1,Math.ceil(Math.max(Math.abs(e[0]-q[0]),Math.abs(e[1]-q[1]))));for(let j=0;j<=L;j++){const X=q[0]+(e[0]-q[0])*j/L,Y=q[1]+(e[1]-q[1])*j/L;if(hot)for(const d of [-1,1])px(X,Y+d,col(d<0?12:11));px(X,Y,col(hot?13:12))}q=e}};
  const T=A.map(m);for(const t of T.slice(0,2)){if(k>=1){x.fillStyle=col(12);x.fillRect(Math.round(t[0])-1,Math.round(t[1])-1,3,3)}px(t[0],t[1],col(13));px(t[0]+(Math.random()<.5?1:-1),t[1]-1,col(12))}
  if(k>.25&&(k>=1||Math.random()<.4+k*.5))arc(T[2],T[3],5,k>=1);if(k>=.6)arc(T[0],T[1],k>=1?10:7,k>=1);if(k>=1)for(const t of T.slice(0,2)){const a=-1.57+(Math.random()-.5)*2;arc(t,[t[0]+Math.cos(a)*6,t[1]+Math.sin(a)*6],3,false)}
+ o.t.needsUpdate=true}
+// v1.85 Isolde's halo: the gaps freeze shut from both ends as the orb charges; when it is full the ring brightens, a white glint runs round it and the rays light up. Pixels in front of the ring (head, staff, robe) are never painted over
+function haloMend(V,o,F,dt,k){o.a+=dt;o.cd-=dt;if(o.cd>0&&o.f===V.curFlip)return;o.cd=.05;o.f=V.curFlip;const x=o.x,W=V.b.FW,H=F.hal,n=H.p.length,col=i=>V.b.PAL[i];x.clearRect(0,0,W,V.b.FH);
+ const px=(X,Y,c)=>{X=Math.round(X);Y=Math.round(Y);const v=F[Y*W+X];if(v>1&&(v<39||v>42))return;x.fillStyle=c;x.fillRect(o.f?W-1-X:X,Y,1,1)},dot=(i,c,e,w)=>{for(let j=0;j<3;j++){const a=H.p[i],b=H.p[(i+1)%n],X=a[0]+(b[0]-a[0])*j/3,Y=a[1]+(b[1]-a[1])*j/3;for(const [u,v] of w?[[0,1],[1,0],[0,-1],[-1,0]]:[])px(X+u,Y+v,e)}for(let j=0;j<3;j++){const a=H.p[i],b=H.p[(i+1)%n];px(a[0]+(b[0]-a[0])*j/3,a[1]+(b[1]-a[1])*j/3,c)}};
+ const full=k>=1;for(let i=0;i<n;i++){if(!H.m[i]){if(full)dot(i,col(42),col(41),true);continue}let a=i,b=i;while(H.m[a-1])a--;while(H.m[b+1])b++;const d=Math.min(i-a,b-i)+1,L=Math.ceil((b-a+1)/2);if(d<=k*L+.01)dot(i,col(full||d>k*L-1?42:41),col(40),true)}
+ if(full){const g=Math.floor(o.a*46)%n;for(let j=0;j<5;j++)dot((g-j+n)%n,col(42),col(j<3?42:41),true);const cx=H.p.reduce((a,b)=>a+b[0],0)/n,cy=H.p.reduce((a,b)=>a+b[1],0)/n;for(const [X,Y] of H.ray){const L=Math.hypot(X-cx,Y-cy),u=(X-cx)/L,v=(Y-cy)/L;for(let j=-4;j<=3;j++){px(X+u*j,Y+v*j,col(42));if(j<1){px(X+u*j-v,Y+v*j+u,col(41));px(X+u*j+v,Y+v*j-u,col(41))}}}}
  o.t.needsUpdate=true}
 const V0active=k=>G&&G.run&&HEROES[sel.h].id===k&&spriteOn;
 const CAST_SEQ=[['idle','Idle'],['run','Run'],['s1','Combo 1'],['s2','Combo 2'],['s3','Combo 3'],['heavy','Charged heavy'],['roll','Dodge'],['kick','Kick'],['hurt','Hurt'],['death','Death']],CAST_DIR=['front right','front left','back right','back left'];let castT=0,castI=0,castD=0;
@@ -6878,7 +6904,7 @@ function castAnim(dt,tt){if(castMode==='bosses'){H.g.visible=false;V3.g.visible=
  if(castT>(loop?3.2:n*per+1.1)){castT=0;castI++;if(castI%CAST_SEQ.length===0)castD++}
  H.g.visible=false;V3.g.visible=false;V3.trail.visible=false;
  ['vael','wren','isolde','ashka'].forEach((id,i)=>{const V=SPR[id],d=castD%4;V.back=d>=2;cam.getWorldDirection(_cd);_cd.y=0;_cd.normalize();const o=(i-1.5)*2.7,x=-_cd.z*o,z=_cd.x*o+.6;V.sp.position.set(x,0,z);V.sp.visible=true;V.sh.visible=true;V.sh.position.set(x,.035,z);V.sp.scale.set(V.b.FW*.04,V.b.FH*.04,1);V.mat.color.setRGB(1,1,1);
-  let fi=loop?Math.floor(castT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castT-.35)/per));setFrame(V,V.slotK&&V.rowI[V.slotK+'_'+row]!=null?V.slotK+'_'+row:id===CASTH&&V.dag&&DAGROW[row]?DAGROW[row]:row,fi,d%2===1);if(id==='wren')antSpark(row==='heavy'&&fi===0?V:null,dt,Math.min(1,castT/.35));sprTrail(V,V.curRow,V.curFi,/^(s1|s2|s3|heavy)/.test(row),dt)});
+  let fi=loop?Math.floor(castT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castT-.35)/per));setFrame(V,V.slotK&&V.rowI[V.slotK+'_'+row]!=null?V.slotK+'_'+row:id===CASTH&&V.dag&&DAGROW[row]?DAGROW[row]:row,fi,d%2===1);if(id==='wren'||id==='isolde')antSpark(V,dt,row==='heavy'&&fi===0?Math.min(1,castT/.35):-1);sprTrail(V,V.curRow,V.curFi,/^(s1|s2|s3|heavy)/.test(row),dt)});
  $('castLbl').textContent=(castWI!==castW0()?castWL()[castWI].n+' · ':'')+nm+' · '+CAST_DIR[castD%4]}
 let castWI=0;const castWL=()=>WPNS.filter(w=>w.for.includes(CASTH)),castW0=()=>Math.max(0,castWL().findIndex(w=>w.id===WDEF[CASTH]));
 // the lineup shows the hero under review (CASTH) with any of his weapons; the hub and fights repaint the equipped one by themselves (wpnLook sees the changed key)
@@ -6935,7 +6961,7 @@ function animModels(dt,tt){
   if(h.id==='vael'&&(VWK=wkOf(LOOK.vael.wpn),VAEL_WK.includes(VWK))&&V.rowI[VWK+'_'+row]!=null)row=VWK+'_'+row;
   setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&(p.atk.kind==='throw'||p.atk.kind==='kick')),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
   const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}
-  if(UI!=='cast')antSpark(h.id==='wren'&&run&&p.hold&&!p.dead?V:null,dt,Math.min(1,p.chg/CHG))}else antSpark(null);
+  if(UI!=='cast')antSpark(NEWH[h.id]&&run&&p.hold&&!p.dead?V:null,dt,Math.min(1,p.chg/CHG))}else antSpark(null);
  V3.g.visible=false;
  if(!V){const cs=SPR.vael.sh;cs.visible=!p.fell&&!(run&&p.dead&&false);cs.position.set(hm.g.position.x,.035,hm.g.position.z);const air=Math.max(0,(useV3?V3.m.position.y:hm.m.position.y)-.98);const k=Math.max(.5,1-air*.6)*(UI==='armory'?.85:1);cs.scale.set(1.25*k,1,.75*k*1.1)}
  if(useV3){{const lk=LOOK.vael,key=lk.wpn+lk.inf;if(V3.key!==key){V3.key=key;V3.wt=lk.wpn;setV3Weapon(V3,lk.wpn,(INFS.find(x=>x.id===lk.inf)||INFS[0]).hex)}}hm.g.visible=false;V3.g.visible=true;V3.g.position.copy(hm.g.position);V3.g.rotation.y=hm.g.rotation.y;animV3(V3,p,h,run&&UI!=='armory',dt,tt);if(!run)V3.trail.visible=false}else V3.trail.visible=false;

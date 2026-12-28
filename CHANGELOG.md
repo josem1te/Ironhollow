@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.85 the new Isolde (Cast lineup only, waiting for approval)
+Alonzo saw three drawings (`art/reference/isolde-redesign-options.webp`) and chose "Saint with mending halo".
+- **Look:** a broken ring of ice behind her head, paler blue robes, a glowing stripe down the back, a bigger staff crystal. The gaps freeze shut while she charges the frost orb; at full charge the ring blazes white and its rays grow. Another helm hides the halo; other capes drop the stripe. Rendering only: same reach, speed and damage.
+- **Where:** the Cast lineup ("Isolde: new / today", "Weapon"). Fights, hub and Armory still show today's Isolde (`INEW.live=false`).
+- **Wren:** her sparks were partly hidden behind her own antlers (the effect layer sat behind the hero's depth). Fixed for both.
+- Tested: every move front and back, her staff, helms, capes and color sets, the lineup in both phone layouts, sitting, and charged orbs against the Warden, Colossus, Wraith, Demon King and Storm Wyrm. Today's heroes and the knights are drawn exactly as before. Not tested: her Echo with the new look, a real phone.
+
 ## 2026-12-28: v1.84 the new Wren is in the game
 Alonzo: "Approve the new Wren". `WNEW.live=true`: fights, hub, Armory and her Echo all use her. The lineup's "Wren: new / today" button still compares.
 - Tested: hub, Forge, Shrine, chairs and stools, the Armory by tapping (helm on and off, Twin fangs), her Echo waiting and fighting, and fights with the Warden, Branna, the Demon King and the Storm Wyrm, in portrait and landscape. Her Echo has the antlers but not the sparks. Not tested: a real phone.
