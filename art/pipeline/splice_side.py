@@ -16,7 +16,7 @@ def save_palette(im, path):
     p.save(path, optimize=True, transparency=bytes(cols[:, 3].astype(np.uint8).tolist()))
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'out'); GAME = os.path.join(HERE, '..', '..', 'game')
-for kind in ('warden', 'colossus'):
+for kind in ('warden',):  # the Colossus's sheets were removed in v1.69
     meta = json.load(open(os.path.join(OUT, kind + '.json')))
     FW, FH, C = meta['FW'], meta['FH'], meta['C']
     for p2 in ('', '2'):

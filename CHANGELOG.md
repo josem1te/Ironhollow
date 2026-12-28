@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.69 the old Colossus art is gone
+Alonzo: "Remove the old art". Rendering only.
+- Deleted `game/colossus.png` and `game/colossus2.png` (522 KB). `game/colossus_still.png` (78 KB, both phases) takes their place: small stills of the new model, shown only if his 3D files can't load. It is the size of the old sprite, so the camera and dust behave the same.
+- Remake it after any change to the model: `node art/pipeline/colossus_stills.js .`, then `python3 art/pipeline/demon_stills_pack.py . colossus_still.png`.
+- Fixed the Demon King's still maker as well: on a fresh save the opening movie paused the scene it was trying to photograph.
+- `splice_side.py` no longer touches the Colossus. The old sheets stay in git history (before v1.69).
+- Tested: full fights in 844x390 and 390x844, five forced moves, the Cast lineup, short fights with the Warden, Branna and the Demon King, and both 3D files blocked. No game errors.
+
 ## 2026-12-28: v1.68 the Magma Colossus in his real fight
 Alonzo: "Approve the Colossus". Rendering only: his moves, damage, timing and reach are unchanged.
 - The new model replaces the old sprite in his fight. Each move has its own pose, and the pose reaches its blow on the frame the damage lands (checked for the slam, swipe, charge, geyser, leap, fireballs, grab, ring and slag lines).

@@ -1,8 +1,8 @@
-"""Shrink game/beast_still.png to 63 colours plus transparent. Usage: python3 art/pipeline/demon_stills_pack.py <repo>"""
+"""Shrink a boss's stand-in sheet to 63 colours plus transparent. Usage: python3 art/pipeline/demon_stills_pack.py <repo> [beast_still.png | colossus_still.png]"""
 import os, sys
 import numpy as np
 from PIL import Image
-f = os.path.join(sys.argv[1], 'game', 'beast_still.png')
+f = os.path.join(sys.argv[1], 'game', sys.argv[2] if len(sys.argv) > 2 else 'beast_still.png')
 i = Image.open(f).convert('RGBA')
 q = i.convert('RGB').quantize(63, dither=0)
 pal = q.getpalette()[:189]
