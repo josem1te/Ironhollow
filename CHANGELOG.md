@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.50 the Slag Hound Alpha is on the map
+- Alonzo: "Put it on the map". Chapter 2's side path now opens once Ser Branna falls. Every fight on the Descent is built.
+- The first win gives the seventh memory fragment, A miner's tally. With all seven, the journal shows the truth about the King, the finale's tower door opens, and beating the Oath leads to The Last Bell.
+- The fight itself is unchanged from v1.49. Its difficulty is still a first guess.
+- Tested: the node locked, open and done; a win (fragment 7 of 7, embers paid, journal, tower door, then the finale choosing the Last Bell) at 844x390; a loss at 390x844. No game errors. To undo: put `soon:1` back in its `SIDES` entry.
+
 ## 2026-12-28: v1.49 the Slag Hound Alpha's fight, practice only (awaiting approval)
 - Alonzo approved its look ("Approve the Slag Hound's look"). The fight follows the approved brief and can be started only in Developer mode; the map still says "art to come" for everyone else, and practice wins save nothing.
 - Moves: bite (two snaps, each parryable), pounce (can't be parried: roll, step aside, or raise a wall in its path for a 3 s stun), tail sweep (only when you stand behind it, parryable), Run the Ring (howl, a full-speed circle that leaves burning paw prints with one gap about 5.8 units wide, then a pounce). At 45% health the hide cracks: faster, prints burn 6.5 s instead of 4.5, and it takes 25% more damage.
