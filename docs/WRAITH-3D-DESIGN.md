@@ -1,0 +1,96 @@
+# The Pale Wraith: 3D model brief
+
+Status: **waiting for Alonzo's approval.** Nothing built, no credits spent.
+
+Chapter 3's main boss (Vale of the Dead). She is still a flat painted sprite, met right after the voxel Colossus. This changes how she looks. Her fight stays as it is.
+
+## Who she is (lore bible, approved)
+"She Who Promised. The Mother of Graves, keeper of the vale's rites. She sealed every grave on the night of the bargain, then her own. The grave did not keep her."
+
+- Caspian: "She promised we would not die." And later: "She kept her promise. That was the cruel part."
+- The Gravedigger: "'None shall need them,' she said. She was weeping."
+- The game's own line: "Buried with her scythe."
+
+So she should read as **a grieving holy woman who can't lie down**, not as a beast.
+
+## What's wrong today
+- She is a shaggy black creature with a skull and a claw. Nothing says mother, priestess, burial or promise.
+- She has no scythe, though the game says she was buried with it and calls her a reaper.
+- She is called the Pale Wraith and is almost black.
+- A dark, hunched shape in a shaggy mantle with long claws is now the Demon King, one chapter later.
+- The project doesn't record where her painting came from. An original design settles that before release.
+
+## The design
+One line: **a tall mourning saint in a burial shroud, with the lid of her own tomb behind her head like a halo.**
+
+- **Shape:** tall, thin and narrow. The Warden and the Colossus are wide, so she should be the first boss who looks light. She never touches the floor.
+- **Shroud:** heavy, layered burial cloth, pale as bone, stiff with grave dirt at the hem and torn into long strips that trail behind her.
+- **Face:** a smooth, sorrowful burial mask under a long veil, with two lines of light running down it like tears.
+- **Arms:** long and wrapped, with thin bone hands big enough to read on a phone.
+- **Scythe:** taller than she is, with an old iron blade. It makes the swing of her swipe easy to see coming.
+
+### Colour
+Bone-pale cloth, blackened iron on the scythe and mask, and teal light only in the tears, the hands and the blade's edge. Teal is already her colour. Her arena is dark teal, so the pale cloth is what makes her stand out. The light stays small, because her ring attack is teal too. Attack warnings stay the only red.
+
+### Phase 2
+The shroud tears open over her ribs, teal light burns inside them, the tears run faster, and the tomb lid cracks in two and drifts apart behind her head.
+
+### One detail that needs a yes: the tomb lid
+A cracked, arched stone slab floats behind her head, with the King's wax seal still on it. From the front it looks like a saint's halo. It is the grave that didn't keep her. It gives her an outline no other boss has. It is new story, so it goes in only if Alonzo wants it.
+
+The Gravedigger, in the same chapter, carries a coffin. The lid is stone, arched and behind her head, so they shouldn't look alike, but they get compared side by side. Without the lid she would have a tall ring of cold grave candles instead.
+
+## The fight: no changes
+Same moves, damage, timing and hit area. The model has to cover: swipe (often doubled), sinking and erupting, dash, grave hands, soul orbs, blink, ring, summoning shades, the ghostly crossings, stun and death.
+
+What is new compared with the other bosses:
+- **She floats,** so she has no walk. She drifts and leans, and the cloth trails behind.
+- **She sinks into the ground and comes back up,** so the model has to pass through the floor cleanly. Her hunting shadow stays exactly as it is.
+- **She fades** when she blinks. A see-through model can show its own insides, so she would break up into cubes instead.
+
+## Who makes what
+| Part | Who | Why |
+|---|---|---|
+| Body, mask, veil, arms, knee-length shroud | Meshy | needs a proper sculpt |
+| Skeleton | Meshy's two-legged rig | worked for four bosses; it needs two legs to find |
+| Scythe and tomb lid | Claude, in code | clean edges, and the lid has to crack |
+| Long shroud strips, tears, teal light, fading | Claude, in code | they must move, and the strips hide her legs |
+| All poses | Claude, in code | timed to the hits, as on the Colossus |
+
+## The picture Meshy needs
+> Full body character, a very tall thin gaunt woman, an undead mourning priestess, a smooth sorrowful pale burial mask with closed eyes, a long heavy veil over her head and shoulders, thick layered bone-white burial shroud wrapped around her body and ending in torn edges at the knees, dirt-stained hem, blackened iron clasps, very long arms wrapped in burial cloth held away from the body, large thin bony hands with thick separate fingers, two thin wrapped legs clearly separated, standing upright, front view, gothic, sorrowful. No weapon, no halo, no glow, no hair, no wings. Plain grey background, even lighting, no ground.
+
+Check before making the model: legs apart, hands clear of the body, veil not joined to the arms, face readable at phone size, and about as tall as today's Wraith.
+
+## Cost
+Balance checked 2026-12-28: **3,220 credits.**
+
+| Step | Credits | How sure |
+|---|---|---|
+| Picture | 9 | paid this for the last two bosses |
+| Second picture, if the first misses | 9 | same; the Colossus took three |
+| Textured model | 30 | paid this for the last two bosses |
+| Two-legged rig | 5 | paid this for the last two bosses |
+| **Expected** | **44 to 53** | |
+
+**Limit: 75 credits in all.** Each step is shown before the next one is paid for. These are the prices already paid, not a new quote.
+
+## Risks
+- **Cloth is the hard part.** Meshy makes one solid piece, so cloth joined to the arms or legs stretches. The knee-length shroud and the strips made in code are there to avoid that.
+- **Thin shapes break up in cubes.** Her hands and the scythe may need to be thicker than they look in the picture.
+- **Too small a target:** she is narrower than today's sprite. If hits look like they land on air, the shroud gets wider. The hit area doesn't change.
+- **Pale on pale:** her ring and soul orbs are light too. Judged in the arena before she goes into the fight.
+
+## Loading
+Her two sheets are 1.5 MB today. The other 3D bosses are 134 to 222 KB each, plus a small still as backup, so players would download over 1 MB less.
+
+## Small things to fix along the way
+- The boss tip calls her "he" ("When he sinks, keep moving"). It should say "she".
+- Her statue in the Cast gallery painting is a knight with a sword. It won't match her. Repainting it would be a separate job.
+
+## Order of work
+1. Alonzo approves this brief and the tomb lid.
+2. The picture, then the model, then the rig, each shown first.
+3. Cast lineup with the voxel look and a small file. **Approval.**
+4. Her real fight, tested in both layouts.
+5. The old sheets are removed.
