@@ -41,7 +41,7 @@ Last updated: 2026-12-27 (Exit)
 5. Arena and music tuning from what Alonzo sees and hears on the phone. (added 2026-12-17)
 
 ## Open items
-- **Voxel Magma Colossus:** plan approved 2026-12-28 with the hammer (`docs/COLOSSUS-3D-DESIGN.md`, limit 75 Meshy credits, 57 spent). The gothic 3D model is waiting for Alonzo's review; the skeleton (5 credits) is next.
+- **Voxel Magma Colossus:** plan approved 2026-12-28 with the hammer (`docs/COLOSSUS-3D-DESIGN.md`, limit 75 Meshy credits, 62 spent, no more planned). Model and skeleton done; waiting for Alonzo's word to build him into the Cast lineup.
 - **Echoes of your deaths:** brief approved 2026-12-28 with all three calls (`docs/ECHOES-BRIEF.md`). Step 1 approved ("Feels like me"). Step 2, every hero and foe in Developer mode, is built (v1.65). Step 3: on for players since v1.66 at Alonzo's word, saved, with the Ashkeeper's line. Still to check on his phone: a ranged Echo, the Choir of Two, the Storm Wyrm (visibility and smoothness), and whether it makes fights too easy (`ECHO.cap`). (added 2026-12-28)
 - **Review of 2026-12-28:** items 1 to 4 and the small ones were fixed in v1.63 (red warnings, portrait camera, tips, Settings, map, the Oath's bell). Left: the Colossus, Wraith, Seraph and Wyrm are still flat painted sprites beside the voxel bosses (needs a brief and Meshy credits, one boss at a time); release items `DEV.ok`, `FREE_LOOK`, CREDITS.md. (added 2026-12-28)
 - Unverified from v1.63: the red warnings, portrait camera and tips on the phone. (added 2026-12-28)
