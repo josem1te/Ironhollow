@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.93 the Storm Wyrm's wings (Cast lineup only)
+Alonzo: "Build the wings". No credits spent (53 of 75). His real fight is unchanged and still uses the painted Wyrm.
+- `art/pipeline/wyrm_build.py` builds him: near-black hide, bone horns and spines, a head 22% bigger, a raised neck, a straightened tail, and two wings with arched struts, torn skin and claws at the wrist.
+- **The names** run across the skin from rib to rib like lines in a ledger (29 marks on one wing, 39 on the other). Phase 1: a few glow, the rest are barely there. Phase 2: they all wake, and lightning runs along the front edge of each wing.
+- Lineup poses: standing, wings closed, wings opening, beating. About 16,200 cubes (the Seraph has 14,500); the small file is about 130 KB.
+- Tested: eight directions, both screen shapes, the lineup's own buttons, small file missing, both files missing (the painted Wyrm stands in), short fights with today's Wyrm and the Seraph. Not tested: a real phone. The upstroke's tip leaves the top of the screen in landscape in the lineup.
+- Still to do: jaw, attack poses, walk, death, then his real fight.
+
 ## 2026-12-28: Storm Wyrm 3D plan written (no game change)
 Alonzo: "Plan the Storm Wyrm". `docs/WYRM-3D-DESIGN.md`, waiting for approval; sketch in `art/reference/wyrm-names-sketch.webp`. Balance 3,164 credits, nothing spent.
 
