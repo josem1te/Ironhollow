@@ -1,6 +1,6 @@
 # The world after an ending: brief
 
-Status: **waiting for Alonzo's approval.** Nothing is built.
+Status: **approved by Alonzo 2026-12-28, with all three story calls.** Step 1 (the hall at dawn) is built as a test in Developer mode (v1.57) and waits for his look. Steps 2 and 3 aren't started.
 
 ## What it's for
 Today both endings drop the player back into the same hall, with the same fire and the same knights. The Last Bell even says the knights walked into the light, and then there they are. The hub should remember what the player did.

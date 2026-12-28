@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.57 the Great Hall at dawn, as a test
+- Alonzo approved the brief for the world after an ending, with all three story calls. This is step 1: the hall the morning after The Last Bell. Settings, Developer mode, "Dawn hall (test)". Players don't see it, and it isn't saved.
+- The night painting is relit by `art/pipeline/dawn_hall.py` (no credits): firelight taken out, sun through the stained glass, both fires cold, candles out, the Ashkeeper painted out.
+- The knights and the Ashkeeper are gone. Seven things are left behind, each with its approved line. No hub music in the hall: wind and birds.
+- In the test, a keepsake doesn't offer an inheritance that was never chosen; the code for it is in and tested, off until this goes live.
+- Known: the other rooms are still at night, and the hub theme plays in them (step 3).
+- Tested at 844x390, 740x360 and 390x844: all seven prompts and lines, sitting, doors, switching back to night. No game errors. Not seen or heard on a phone.
+
 ## 2026-12-28: v1.56 the opening is on for new saves
 - Alonzo: "Yes turn the opening on". A new save plays the opening once, after loading and before the Squire's fight. Closing the game before it ends or is skipped shows it again next time. Saves that have already fought the Squire never see it by itself.
 - The Journal (from the map or the Shrine's book) has a "Watch the opening" button. The test button in Settings is gone.
