@@ -1,7 +1,8 @@
 # The Storm Wyrm: 3D model brief
 
 ## Status (2026-12-28)
-**Draft, waiting for Alonzo.** Nothing spent. Sketch: `art/reference/wyrm-names-sketch.webp` (his approved concept with the wing idea drawn on it, for free; the bottom row is phone size).
+**Approved by Alonzo ("Approve with the names")**: the design, the names on the wings, and a limit of 75 Meshy credits. Spent so far: 9. Sketch: `art/reference/wyrm-names-sketch.webp` (his approved concept with the wing idea drawn on it, for free; the bottom row is phone size).
+- Picture 1: `art/reference/wyrm-picture-1.webp` (nano-banana-pro, 9 credits, Meshy task `01a2be85-caac-7708-a0fa-675617b895f1`). Awaiting review. Right build for a model: four clear legs, tail held out, jaw open. Wrong creature: ram horns and a thick body make it a dinosaur, the tail is short, and big spikes sit where the wings must go. Claude's view: take a second picture, made from Alonzo's own concept so the head and build match it.
 
 Chapter 6's main boss (Stormcrown Ruins), and the last main boss that is still a flat painted sprite. This changes how he looks. His fight stays as it is.
 
