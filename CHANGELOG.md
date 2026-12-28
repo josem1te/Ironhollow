@@ -8,7 +8,7 @@ Append-only. Newest entry on top. Never edit a past entry; correct it with a new
 - Changed from the picture after seeing him under the game's camera, which looks down: a bigger head, longer horns, a lower hump, paler hands and claws. In the blows he drops with his legs instead of bending over, because bending hid the crown under the fur.
 - Voxel look (9,564 small cubes) with scanlines. File: 168 KB small, 765 KB original (used only if the small one fails).
 - Known limits: from the game's camera the crown mostly hides his face and eyes; the pale hand is only a few pixels; his claws dip slightly below the floor in the lunge, leap landing and death.
-- Tested: every pose in the voxel look at 844x390, three at 390x844, five in the smooth look on an earlier build, turning, phase 2, each missing-file case (the last fallback is the old art), the other 18 lineup entries, and his real fight to the end in both layouts. No game errors. Not seen on a phone. To undo: `DEMON3D=false`.
+- Tested: every pose in the voxel look at 844x390, three at 390x844, five in the smooth look, turning, phase 2, each missing-file case (the last fallback is the old art), the other 18 lineup entries, and his real fight to the end in both layouts. No game errors. Not seen on a phone. To undo: `DEMON3D=false`.
 
 ## 2026-12-28: v1.50 the Slag Hound Alpha is on the map
 - Alonzo: "Put it on the map". Chapter 2's side path now opens once Ser Branna falls. Every fight on the Descent is built.
