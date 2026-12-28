@@ -548,6 +548,9 @@ const WDEF={vael:'gsword',wren:'bow',isolde:'frostaff',ashka:'embstaff'};
 // live=false: only the Cast lineup shows him (its Vael button); ok=false removes him. VB is the flag while a sheet is being built, so knights,
 // the Squire, the Oath and the forge knight, who share this drawing, keep the old build.
 const VNEW={ok:true,live:true,cast:true},VCREST=['2...........2','22....1....22','22....1....22','222..111..222','222..1...1222','2222.1..12222','2222222.22222','2222222.22222','.............','1111111111111'];let VB=false;
+// v1.83 WNEW: the Antlered (Alonzo's pick, 2026-12-28): bone antlers, fur collar, moss cloak, tall bone bow; storm sparks jump between the antlers while a charged shot builds (antSpark).
+// Rendering only. Same switches as VNEW: live = everywhere, cast = the lineup's button, ok:false removes her. NEWH lists the redrawn heroes; CASTH is the one the lineup's buttons work on.
+const WNEW={ok:true,live:false,cast:true,spark:true},NEWH={vael:VNEW,wren:WNEW},CASTH='wren';
 const VAEL_WK=['eclipse','needle','cleaver','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir','needle'],CHOP_WK=['axe','bell','twin','cleaver'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)
 const SPEAR_THRUST=true;// v0.32: false brings back the spear's sword-swing poses
 const AXE_CHOP=true;// v0.33: false brings back the axe's sword-swing poses
@@ -2233,10 +2236,10 @@ function murmSay(s,line){const b=LV.bub;if(!b||!s)return;b.textContent=line;b.hi
 // shader folds the thighs away; the chair gives a little. Moving the stick stands him up where he was.
 function sitFit(V){if(V.sitF)return V.sitF;const b=V.b,r=V.rowI&&V.rowI.idle!=null?V.rowI.idle:0,K=V.K||1,d=V.cv.getContext('2d').getImageData((r%K)*V.C*b.FW,Math.floor(r/K)*b.FH,b.FW,b.FH).data;let yt=-1,yb=-1;
  for(let y=0;y<b.FH;y++)for(let x=0;x<b.FW;x++)if(d[(y*b.FW+x)*4+3]>128){if(yt<0)yt=y;yb=y;break}
- if(yt<0)return V.sitF=[.3,.15];const h=yb-yt,knee=yb-.27*h,hip=yb-.5*h;return V.sitF=[1-knee/b.FH,(knee-hip)/b.FH]}
+ if(yt<0)return V.sitF=[.3,.15];if(b.rows.idle&&b.rows.idle[0].ant)yt+=14;const h=yb-yt,knee=yb-.27*h,hip=yb-.5*h;return V.sitF=[1-knee/b.FH,(knee-hip)/b.FH]}
 function sitStart(ci){if(LV.sit||LV.rest||!P||!PAINT.cur)return;const R=PAINT.cur,c=R.chairs&&R.chairs[ci],V=SPR[HEROES[sel.h].id];if(!c||!V||!V.capeU)return;
  const tb=c[4]==='t',f=tb?pW(R,962,1155):PAINT.fire,w=pW(R,c[1],c[2]+(c[3]?-6:tb?4:0)),fit=sitFit(V);P.face=Math.atan2(f.x-w.x,f.z-w.z);P.moving=false;J.x=J.y=0;
- LV.sit={n:c[0],w,t:0,sk:fit[0],sd:fit[1]*(V.nw&&!c[3]&&!tb?.45:1),map:tb};hubNear=null;$('hprompt').hidden=true;sfx('creak',.45)}
+ LV.sit={n:c[0],w,t:0,sk:fit[0],sd:fit[1]*(V.nw&&V.id==='vael'&&!c[3]&&!tb?.45:1),map:tb};hubNear=null;$('hprompt').hidden=true;sfx('creak',.45)}
 function sitEnd(){const s=LV.sit;if(!s)return;LV.sit=null;const V=SPR[HEROES[sel.h].id];if(V&&V.capeU)V.capeU.sd.value=0;const R=PAINT.cur;if(R&&R.occM)for(const n of [s.n,s.n+'f']){const c=R.occM[n];if(c){c.m.scale.y=1;c.m.position.copy(c.p0)}}}
 // ---------- v1.57 the Great Hall at dawn, after The Last Bell (docs/AFTER-THE-END-BRIEF.md, step 1). For now only a test in
 // Developer mode (#dawnbtn, never saved). hub_hall_dawn.webp is the night painting relit by art/pipeline/dawn_hall.py, so the walking
@@ -2752,7 +2755,7 @@ const HGC={crown:{m:['#121016','#24222a','#3c3a44','#5e5c68'],s:['#160e0a','#362
   kn_elian:{m:['#2a2a32','#5a5a66','#9a9aa8','#d8d8e2'],s:['#5a3a08','#a07a18','#e0b840','#fff0a0'],x:'#2a0a0a',f:['#4a0408','#8a0a14','#d01c28','#ff6070']},
   kn_fenwick:{m:['#0a0e1c','#1a2644','#34507e','#6a8cc0'],s:['#4a5878','#8090b4','#c0cce4','#f4f8ff'],x:'#bfe0ff'}}
  FURC=['#5a544c','#9a9488','#d0c8ba','#f4eee4'];
-function cosPAL(pal,cos){const p=pal.slice();while(p.length<26)p.push('#000000');const h=HGC[cos&&cos.helm]||HGC.crown;return p.slice(0,26).concat(h.m,h.s,[h.x],h.f||FURC)}
+function cosPAL(pal,cos){const p=pal.slice();while(p.length<26)p.push('#000000');const h=HGC[cos&&cos.helm]||HGC.crown;return p.slice(0,26).concat(h.m,h.s,[h.x],h.f||FURC,pal.x||[])}
 const cosOf=id=>{const l=LOOK[id];return {helm:l.helm,cape:l.cape}},cosKey=c=>c?c.helm+'|'+c.cape:'class|class';
 const hexS=(c,k,w)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k+(255-v*k)*(w||0))));return '#'+[(c>>16)&255,(c>>8)&255,c&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
 function cosOver(id){const p=PALS.find(x=>x.id===LOOK[id].pal);if(!p||p.id==='class'||p.a==null)return null;const o={};
@@ -2789,7 +2792,7 @@ function pxKit(FW=SPR_FW,FH=SPR_FH){
   const o=g.slice();
   for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){if(g[y*FW+x])continue;const n=(x>0&&g[y*FW+x-1])||(x<FW-1&&g[y*FW+x+1])||(y>0&&g[(y-1)*FW+x])||(y<FH-1&&g[(y+1)*FW+x]);if(n)o[y*FW+x]=1}
   for(let y=0;y<FH;y++)for(let x=0;x<FW-1;x++){const c=o[y*FW+x];if((c===4||c===5||c===8||c===9)&&o[y*FW+x+1]===1)o[y*FW+x]=18}
-  o.tip=g.tip;return o}
+  o.tip=g.tip;if(g.ant)o.ant=g.ant;return o}
  function rotate(g,px,py,q){const o=new Uint8Array(FW*FH);for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const dx=x-px,dy=y-py;let sx,sy;
    if(q===1){sx=px+dy;sy=py-dx}else if(q===2){sx=px-dx;sy=py-dy}else{sx=px-dy;sy=py+dx}
    if(sx>=0&&sy>=0&&sx<FW&&sy<FH)o[y*FW+x]=g[sy*FW+sx]}return o}
@@ -3045,15 +3048,16 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI,N=VB;
 }
 
 // ================= WREN · storm ranger · electric blue-white =================
-function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI;
+function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI,N=VB;
  const PAL=['','#060807','#121612','#1c241d','#2b362b','#435040','#0b0e0c','#141a16','#202922','#313c33','#1c3a6a','#3a7ad8','#8ad0ff','#eaf8ff','#1f1712','#3a2a1e','#5e4630','#8a6c4a','#7e9a8a','#2a1d14','#46301f','#3a2620','#6a4638','#9a6e58','#c89a80','#c8ccc4'];
+ if(N)Object.assign(PAL,{2:'#1c2016',3:'#333a26',4:'#525c3c',5:'#7e8a5c',6:'#121a10',7:'#26301f',8:'#404e34',9:'#687a52',14:'#241a12',15:'#4c3824',16:'#80623e',17:'#b8946a',18:'#b0c498',25:'#f0e4c4'});if(N)PAL.x=['#8a6a48','#c8a87c','#4c3824','#80623e','#b8946a'];// slots 39-43: antler shade, fur (weapons recolour 14-17)
  function draw(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
   const leg=(a,b,dx,r)=>{const [k,f]=limb([hx+dx,hy-1],a,-b,11,11,5,r);blob(g,f[0]+1.5,f[1]-.5,3.4,2,LR);seg(g,k[0]-1,k[1]+2,f[0],f[1]-2,4,LR);return f};
   const cloak=over=>{if(q.curl||capeNone())return;const cl=q.cape||0,f=q.flut||0,bot=Math.min(76,hy+10-cl*6+capeLen()),x0=over?hx+7-cl*3:hx+2-cl*4,x1=over?hx-9-cl*12:hx-10-cl*13;
-   const pts=[over?P(6,-19):P(3,-19),[x0,bot-2]];for(let i=0;i<=7;i++){const u=i/7,x=x0+(x1-x0)*u,y=bot-4*u*cl+(i%2?-3:1)+Math.sin(f+i*1.9)*1.4+capeAdj(i,u);pts.push([x,y])}pts.push([x1-1,hy-8-cl*5]);pts.push(P(-8,-17));poly(g,pts,CR)};
+   const pts=[over?P(6,-19):P(3,-19),[x0,bot-2]];for(let i=0;i<=7;i++){const u=i/7,x=x0+(x1-x0)*u,y=bot-4*u*cl+(i%2?(N?-5:-3):1)+Math.sin(f+i*1.9)*1.4+capeAdj(i,u);pts.push([x,y])}pts.push([x1-1,hy-8-cl*5]);pts.push(P(-8,-17));poly(g,pts,CR)};
   const quiver=()=>{const a=P(-5,-20),b=P(-8,-5);seg(g,a[0],a[1],b[0],b[1],4,LR);for(let i=0;i<3;i++){const t=P(-4-i*1.3,-22-i*.6);put(g,t[0],t[1],i===1?13:25);put(g,t[0]-1,t[1]+1,i===1?12:25)}};
-  const bow=()=>{const h=q.hand,ba=q.ba??-PI/2,ux=Math.cos(ba),uy=Math.sin(ba),nx=-uy,ny=ux,d=q.drw||0;let pr=null;const pts=[];
-   for(let i=0;i<=12;i++){const s=i/6-1,x=h[0]+ux*13*s-nx*(4+d*2)*s*s,y=h[1]+uy*13*s-ny*(4+d*2)*s*s;pts.push([x,y]);if(pr)seg(g,pr[0],pr[1],x,y,2.2,SR,false);pr=[x,y]}
+  const bow=()=>{const h=q.hand,bl=N?17:13,bw=N?5:4,ba=q.ba??-PI/2,ux=Math.cos(ba),uy=Math.sin(ba),nx=-uy,ny=ux,d=q.drw||0;let pr=null;const pts=[];
+   for(let i=0;i<=12;i++){const s=i/6-1,x=h[0]+ux*bl*s-nx*(bw+d*2)*s*s,y=h[1]+uy*bl*s-ny*(bw+d*2)*s*s;pts.push([x,y]);if(pr)seg(g,pr[0],pr[1],x,y,N?3:2.2,N?[39,40,25,25]:SR,false);pr=[x,y]}
    const t0=pts[0],t1=pts[12],nk=[h[0]-nx*(4+d*11),h[1]-ny*(4+d*11)];
    if(d>0){seg(g,t0[0],t0[1],nk[0],nk[1],1,[25],false);seg(g,t1[0],t1[1],nk[0],nk[1],1,[25],false)}else seg(g,t0[0],t0[1],t1[0],t1[1],1,[25],false);
    blob(g,h[0],h[1],1.6,1.6,LR,false);
@@ -3077,11 +3081,16 @@ function buildWrenRows(back){const {blob,seg,poly,put,body,streak}=K_,PI=Math.PI
   if(back){cloak(true);quiver()}
   // hood + mantle
   blob(g,sh[0]-2,sh[1]-1,6.2,4,CR);
+  const Ln=(x0,y0,x1,y1,wd,c)=>seg(g,...P(x0,y0),...P(x1,y1),wd,[c,c],false);
+  if(N&&capeK()==='class'&&!q.curl){Ln(-10,-18,11,-18,5.4,41);Ln(-9,-19.5,10,-19.5,3,42);for(let i=0;i<8;i++)Ln(-9+i*2.7,-17,-10+i*2.7,-12.5-(i%2),1.8,i%2?42:43)}
   capeTop(g,P,back);if(hgOn())headgear(g,P,back);else{
   poly(g,[P(-6,-29),P(1,-33),P(6,-30),P(8.5,-24),P(7,-19),P(-5,-18),P(-7,-23)],CR);
   if(!back){poly(g,[P(3,-28),P(7.5,-26),P(7.5,-20.5),P(3.5,-20.5)],[21,22,23,23],false);seg(g,...P(3,-29),...P(8,-27),1.2,[6,6],false);
    put(g,...P(6,-25),12);put(g,...P(7,-25),13);put(g,...P(5,-23),12);put(g,...P(6,-22),13);put(g,...P(5,-21),12)}
-  else{seg(g,...P(-4,-28),...P(2,-21),1,[7,7],false);seg(g,...P(4,-30),...P(-5,-24),1,[9,9],false)}}
+  else{seg(g,...P(-4,-28),...P(2,-21),1,[7,7],false);seg(g,...P(4,-30),...P(-5,-24),1,[9,9],false)}
+  if(N&&!q.curl){for(const s of [-1,1]){const X=s<0?-2:4;Ln(X,-31,X+s*6,-38,3,40);Ln(X+s*6,-38,X+s*7,-46,2.6,40);Ln(X+s*3.5,-35,X+s*10,-37,2,40);Ln(X+s*6.4,-41,X+s*11.5,-43,1.8,40);Ln(X+s*6,-39,X+s*2.5,-44,1.8,40);
+    Ln(X,-31.6,X+s*6,-38.6,1.4,25);Ln(X+s*6,-38,X+s*7,-46,1.4,25);Ln(X+s*3.5,-35.4,X+s*10,-37.4,1,25);Ln(X+s*6.4,-41.4,X+s*11.5,-43.4,1,25)}
+   const o=(x,y)=>{const e=P(x,y);return[e[0]+(SPR_OX||0),e[1]+(SPR_OY||0)]};g.ant=[o(-9,-46),o(11,-46),o(-4.5,-44),o(6.5,-44)]}}
   front();
   return g}
  const base={},pose=o=>Object.assign({},base,o),rows={};
@@ -4268,7 +4277,7 @@ function sprRast(b,cv,pal,base,slotK,K){K=K||1;const cx=cv.getContext('2d'),im=c
 function wpnSlot(V,wk){if((V.slotK||'')===wk)return;for(const k in V.rowI)if(wkPre(k))delete V.rowI[k];V.slotK=wk;if(wk)V.base.forEach((k,i)=>{if(V.b.rows[wk+'_'+k])V.rowI[wk+'_'+k]=V.base.length+i});sprPaint(V,V.over)}
 // v1.11 FOOT_DEPTH: sprites are camera-facing cards that lean back with the camera, so raised weapons and heads sat deeper than the feet and floor stones or things behind cut into them. The whole card now takes the depth of its feet (nudged .3 toward a perspective camera so raised slabs don't nick the feet); false = plain card depth
 const FOOT_DEPTH=true;function footDepth(sh){if(FOOT_DEPTH)sh.vertexShader=sh.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;','gl_Position = projectionMatrix * mvPosition;\n\t{vec4 ft=modelViewMatrix*vec4(0.,0.,0.,1.);if(projectionMatrix[3][3]<.5)ft.z+=.3;vec4 fc=projectionMatrix*ft;gl_Position.z=fc.z/fc.w*gl_Position.w;}')}
-function mkSpr(id,cos,nw){COS=cos||null;VB=id==='vael'&&!!nw&&VNEW.ok;let b0;try{b0=SPRITE_BUILDERS[id]()}finally{COS=null;VB=false}const b=b0;b.PAL=cosPAL(b.PAL,cos);const C=6,base=b.order.filter(k=>!wkPre(k)),K=FR_K,R0=base.length*(base.length<b.order.length?2:1),R=Math.ceil(R0/K),cv=document.createElement('canvas');cv.width=b.FW*C*K;cv.height=b.FH*R;
+function mkSpr(id,cos,nw){COS=cos||null;VB=!!nw&&!!NEWH[id]&&NEWH[id].ok;let b0;try{b0=SPRITE_BUILDERS[id]()}finally{COS=null;VB=false}const b=b0;b.PAL=cosPAL(b.PAL,cos);const C=6,base=b.order.filter(k=>!wkPre(k)),K=FR_K,R0=base.length*(base.length<b.order.length?2:1),R=Math.ceil(R0/K),cv=document.createElement('canvas');cv.width=b.FW*C*K;cv.height=b.FH*R;
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
  sprRast(b,cv,pal,base,'',K);
  const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/(C*K),1/R);
@@ -4280,10 +4289,10 @@ function mkSpr(id,cos,nw){COS=cos||null;VB=id==='vael'&&!!nw&&VNEW.ok;let b0;try
  const TN=16,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*6),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*6),3));const ix=[];for(let k=0;k<TN-1;k++){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}tg.setIndex(ix);
  const trail=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));trail.frustumCulled=false;trail.visible=false;trail.renderOrder=3;S.add(trail);
  return {capeU,id,b,C,K,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
-const SPR={};for(const h of ['vael','wren','isolde','ashka'])SPR[h]=mkSpr(h,cosOf(h),VNEW.live);SPR.vael.nw=VNEW.live;const VS=SPR.vael;SPR_OK=true;for(const h in SPR){SPR[h].cosPal=cosOver(h);if(SPR[h].cosPal)sprPaint(SPR[h],null)}
+const SPR={};for(const h of ['vael','wren','isolde','ashka']){const nw=!!NEWH[h]&&NEWH[h].ok&&NEWH[h].live;SPR[h]=mkSpr(h,cosOf(h),nw);SPR[h].nw=nw}const VS=SPR.vael;SPR_OK=true;for(const h in SPR){SPR[h].cosPal=cosOver(h);if(SPR[h].cosPal)sprPaint(SPR[h],null)}
 // rebuild a hero's sheet when its helm or cape changes (a fraction of a second; only from the Armory, never mid-fight), repaint for colours
-const vaelNew=()=>VNEW.ok&&(UI==='cast'?VNEW.cast:VNEW.live);
-function cosApply(id){if(!SPR_OK||!SPR[id])return;const V=SPR[id],c=cosOf(id),nw=id==='vael'&&vaelNew(),k=cosKey(c);V.cosPal=cosOver(id);
+const newOn=id=>{const o=NEWH[id];return !!o&&o.ok&&(UI==='cast'?o.cast:o.live)};
+function cosApply(id){if(!SPR_OK||!SPR[id])return;const V=SPR[id],c=cosOf(id),nw=newOn(id),k=cosKey(c);V.cosPal=cosOver(id);
  if(V.cosK!==k||!!V.nw!==nw){let nb;COS=c;VB=nw;try{nb=SPRITE_BUILDERS[id]()}finally{COS=null;VB=false}V.nw=nw;V.sitF=null;nb.PAL=cosPAL(nb.PAL,c);V.b=nb;V.cosK=k;const sk=V.slotK;V.slotK='\u0000';if(sk)wpnSlot(V,sk);else{V.slotK='';sprPaint(V,V.over)}}
  else sprPaint(V,V.over)}
 // v0.28: weapons with a `look` recolor the sprite's weapon ramp (palette slots 14-17), the swing trail and add a mist off the tip
@@ -4468,7 +4477,7 @@ const V3=makeVael3D();setV3Weapon(V3,'gsword');const VMODE='sprite',spriteOn=tru
 $('castbtn').addEventListener('click',openCast);$('castBack').addEventListener('click',closeCast);$('castNext').addEventListener('click',()=>{if(castMode==='bosses'){castBT=0;castBI++;return}castT=0;castI++;if(castI%CAST_SEQ.length===0)castD++});
 $('castTurn').addEventListener('click',()=>{castTurn=!castTurn;castBT=0;$('castTurn').classList.toggle('pri',castTurn)});
 $('castMode').addEventListener('click',()=>{castMode=castMode==='heroes'?'bosses':'heroes';$('castMode').textContent=castMode==='heroes'?'Bosses':'Heroes';$('castBoss').hidden=castMode!=='bosses';$('castP2').hidden=castMode!=='bosses';$('castTurn').hidden=castMode!=='bosses';castBT=0;castBI=0;setArena(castMode==='bosses'?castArena(castB):0);castVaelUI()});
-$('castVael').addEventListener('click',()=>{VNEW.cast=!VNEW.cast;cosApply('vael');castVaelUI()});$('castWpn').addEventListener('click',()=>{castArm(castWI+1);castT=0});
+$('castVael').addEventListener('click',()=>{const o=NEWH[CASTH];o.cast=!o.cast;cosApply(CASTH);castVaelUI()});$('castWpn').addEventListener('click',()=>{castArm(castWI+1);castT=0});
 $('castP2').addEventListener('click',()=>{castP2=!castP2;$('castP2').textContent=castP2?'Phase 1':'Phase 2';castBT=0});
 $('castBoss').addEventListener('click',()=>{castB=(castB+1)%castList().length;castBT=0;castBI=0;setArena(castArena(castB))});
 {const c=$('bosses'),d=$('bdots');const up=()=>{const n=c.children.length;if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);const w=c.scrollWidth-c.clientWidth,k=w>0?Math.round(c.scrollLeft/w*(n-1)):0;[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));c.classList.toggle('atEnd',w<=4||c.scrollLeft>=w-4)};c.addEventListener('scroll',up,{passive:true});new MutationObserver(up).observe(c,{childList:true});addEventListener('resize',up);up()}
@@ -6072,7 +6081,7 @@ const ecBy=()=>SAVE.ec||(SAVE.ec={});
 const ecCan=()=>ECHO.ok&&(ECHO.live||DEV.on)&&!(G&&G.trial)&&!!FOE&&/^(boss|gk|side)$/.test(FOE.k)&&!RUN&&!TRIAL&&!(G&&G.pur)&&!(AFTER_ON&&worldNow()==='dawn');
 function ecSheet(L){// your own sprite, washed pale; built while the fight loads, never mid-fight
  if(ECHO.V&&ECHO.vk===L.key)return ECHO.V;if(ECHO.V){const o=ECHO.V;S.remove(o.sp,o.sh,o.trail);o.tex.dispose();o.mat.dispose();o.tg.dispose()}
- const V=mkSpr(L.id,L.cos,VNEW.live);V.mat.alphaTest=.02;V.mat.depthWrite=false;V.cosPal=L.pal;const over={},src=V.b.PAL.map((h,i)=>(L.wpal&&L.wpal[i])||(L.pal&&L.pal[i])||h);
+ const V=mkSpr(L.id,L.cos,!!NEWH[L.id]&&NEWH[L.id].live);V.mat.alphaTest=.02;V.mat.depthWrite=false;V.cosPal=L.pal;const over={},src=V.b.PAL.map((h,i)=>(L.wpal&&L.wpal[i])||(L.pal&&L.pal[i])||h);
  src.forEach((h,i)=>{if(!h)return;const c=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),l=Math.min(1,Math.pow((c[0]*.3+c[1]*.59+c[2]*.11)/255,.62)*1.08);over[i]='#'+[22+l*190,32+l*206,54+l*200].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')});
  V.over=over;if(L.wk)wpnSlot(V,L.wk);else sprPaint(V,over);V.trail.visible=false;ECHO.V=V;ECHO.vk=L.key;return V}
 // moves whose hit is the boss's own body, and what to throw when the death came from something the boss only sets loose
@@ -6852,6 +6861,16 @@ const fragHas=D=>STORY.frag.filter(f=>D.frags[f[0]]),fragTruth=D=>fragHas(D).len
 const BLORE={warden:'It guarded the cathedral long after the last prayer. It does not remember why.',colossus:'The deep forges never cooled. Neither did the thing that tended them.',wraith:'Buried with her scythe. The grave did not keep her.',beast:'The lamps of the street gutter when he passes. Something in his chest is still burning.',seraph:'An angel sworn to a god that fell. She still answers its last command: let none pass.',dragon:'Born in the eye of a storm. Every wingbeat is a thunderclap.',oath:'Every knight you freed was bound by a word spoken on their behalf. This is the word.'};
 const ROWN={talk:'talking',w_thrust:'thrust tell',a_thrust:'thrust',w_sweep:'sweep tell',a_sweep:'sweep',idle:'idle',move:'move',w_slam:'slam tell',a_slam:'slam',w_swipe:'swipe tell',a_swipe:'swipe',w_charge:'charge tell',a_charge:'charge',w_cast:'cast tell',a_cast:'cast',w_leap:'leap tell',a_leap:'leap',w_sink:'burrow',emerge:'emerge',w_howl:'howl tell',a_howl:'howl',w_bite:'bite tell',a_bite:'bite',w_breath:'breath tell',a_breath:'breath',hover:'hover-cast',glide:'glide',dive:'dive',land:'landing',flap:'wingbeat',flare:'flare',stagger:'stagger',death:'death'};
 
+// v1.83 storm sparks between Wren's antlers while a charged shot builds: jagged pixel bolts on a small sprite laid exactly over hers. antSpark(null) hides them
+let ANTS=null;
+function antSpark(V,dt,k){const F=V&&WNEW.spark&&V.nw&&V.b.rows[V.curRow]&&V.b.rows[V.curRow][V.curFi],A=F&&F.ant;if(!A){if(ANTS)ANTS.sp.visible=false;return}
+ const W=V.b.FW,Hh=V.b.FH;if(!ANTS){const c=document.createElement('canvas');c.width=W;c.height=Hh;const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,alphaTest:.02}));sp.renderOrder=2;S.add(sp);ANTS={c,x:c.getContext('2d'),t,sp,cd:0}}
+ const o=ANTS;o.sp.visible=true;o.sp.position.copy(V.sp.position);o.sp.position.y+=.001;o.sp.scale.copy(V.sp.scale);o.sp.center.copy(V.sp.center);o.sp.material.rotation=V.mat.rotation;
+ o.cd-=dt;if(o.cd>0&&o.f===V.curFlip)return;o.cd=.07;o.f=V.curFlip;const x=o.x,m=q=>[o.f?W-1-q[0]:q[0],q[1]],col=i=>(V.cosPal&&V.cosPal[i])||V.b.PAL[i];x.clearRect(0,0,W,Hh);
+ const px=(X,Y,c)=>{x.fillStyle=c;x.fillRect(Math.round(X),Math.round(Y),1,1)},arc=(a,b,amp,hot)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);let q=a;for(let i=1;i<=n;i++){const u=i/n,e=i===n?b:[a[0]+(b[0]-a[0])*u+(Math.random()-.5)*2,a[1]+(b[1]-a[1])*u+(Math.random()-.5)*amp-Math.sin(u*3.14)*2],L=Math.max(1,Math.ceil(Math.max(Math.abs(e[0]-q[0]),Math.abs(e[1]-q[1]))));for(let j=0;j<=L;j++){const X=q[0]+(e[0]-q[0])*j/L,Y=q[1]+(e[1]-q[1])*j/L;if(hot)for(const d of [-1,1])px(X,Y+d,col(d<0?12:11));px(X,Y,col(hot?13:12))}q=e}};
+ const T=A.map(m);for(const t of T.slice(0,2)){if(k>=1){x.fillStyle=col(12);x.fillRect(Math.round(t[0])-1,Math.round(t[1])-1,3,3)}px(t[0],t[1],col(13));px(t[0]+(Math.random()<.5?1:-1),t[1]-1,col(12))}
+ if(k>.25&&(k>=1||Math.random()<.4+k*.5))arc(T[2],T[3],5,k>=1);if(k>=.6)arc(T[0],T[1],k>=1?10:7,k>=1);if(k>=1)for(const t of T.slice(0,2)){const a=-1.57+(Math.random()-.5)*2;arc(t,[t[0]+Math.cos(a)*6,t[1]+Math.sin(a)*6],3,false)}
+ o.t.needsUpdate=true}
 const V0active=k=>G&&G.run&&HEROES[sel.h].id===k&&spriteOn;
 const CAST_SEQ=[['idle','Idle'],['run','Run'],['s1','Combo 1'],['s2','Combo 2'],['s3','Combo 3'],['heavy','Charged heavy'],['roll','Dodge'],['kick','Kick'],['hurt','Hurt'],['death','Death']],CAST_DIR=['front right','front left','back right','back left'];let castT=0,castI=0,castD=0;
 function castAnim(dt,tt){if(castMode==='bosses'){H.g.visible=false;V3.g.visible=false;V3.trail.visible=false;for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=SPR[k].trail.visible=false}
@@ -6859,14 +6878,14 @@ function castAnim(dt,tt){if(castMode==='bosses'){H.g.visible=false;V3.g.visible=
  if(castT>(loop?3.2:n*per+1.1)){castT=0;castI++;if(castI%CAST_SEQ.length===0)castD++}
  H.g.visible=false;V3.g.visible=false;V3.trail.visible=false;
  ['vael','wren','isolde','ashka'].forEach((id,i)=>{const V=SPR[id],d=castD%4;V.back=d>=2;cam.getWorldDirection(_cd);_cd.y=0;_cd.normalize();const o=(i-1.5)*2.7,x=-_cd.z*o,z=_cd.x*o+.6;V.sp.position.set(x,0,z);V.sp.visible=true;V.sh.visible=true;V.sh.position.set(x,.035,z);V.sp.scale.set(V.b.FW*.04,V.b.FH*.04,1);V.mat.color.setRGB(1,1,1);
-  let fi=loop?Math.floor(castT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castT-.35)/per));setFrame(V,V.slotK&&V.rowI[V.slotK+'_'+row]!=null?V.slotK+'_'+row:row,fi,d%2===1);sprTrail(V,V.curRow,V.curFi,/^(s1|s2|s3|heavy)/.test(row),dt)});
- $('castLbl').textContent=(castWI?castWL()[castWI].n+' · ':'')+nm+' · '+CAST_DIR[castD%4]}
-let castWI=0;const castWL=()=>WPNS.filter(w=>w.for.includes('vael'));
-// the lineup shows Vael with any of his weapons; the hub and fights repaint the equipped one by themselves (wpnLook sees the changed key)
-function castArm(i){const L=castWL(),W=L[castWI=i%L.length],V=SPR.vael,k=wkOf(W.id);wpnSlot(V,VAEL_WK.includes(k)?k:'');sprPaint(V,W.look&&W.look.pal);V.trailC=W.look&&W.look.trail;V.mist=null;V.wk='\u0000'}
-function openCast(){UI='cast';castMode='heroes';$('castMode').textContent='Bosses';$('castBoss').hidden=true;$('castTurn').hidden=true;MODE.ui='menu';$('menu').hidden=true;$('castui').hidden=false;castT=0;castI=0;castD=VNEW.ok?2:0;cosApply('vael');castArm(0);castVaelUI();resetActors(0);setArena(0);BM.forEach(x=>x.g.visible=false)}
-function castVaelUI(){const on=VNEW.ok&&castMode==='heroes';$('castVael').hidden=$('castWpn').hidden=!on;$('castVael').textContent='Vael: '+(VNEW.cast?'new':'today')}
-function closeCast(){UI='menu';cosApply('vael');for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=SPR[k].trail.visible=false;SPR[k].back=false}$('castui').hidden=true;$('menu').hidden=false;resetActors(0);drawMenu();if(HUB.on)enterHub()}
+  let fi=loop?Math.floor(castT/per)%n:Math.min(n-1,Math.floor(Math.max(0,castT-.35)/per));setFrame(V,V.slotK&&V.rowI[V.slotK+'_'+row]!=null?V.slotK+'_'+row:id===CASTH&&V.dag&&DAGROW[row]?DAGROW[row]:row,fi,d%2===1);if(id==='wren')antSpark(row==='heavy'&&fi===0?V:null,dt,Math.min(1,castT/.35));sprTrail(V,V.curRow,V.curFi,/^(s1|s2|s3|heavy)/.test(row),dt)});
+ $('castLbl').textContent=(castWI!==castW0()?castWL()[castWI].n+' · ':'')+nm+' · '+CAST_DIR[castD%4]}
+let castWI=0;const castWL=()=>WPNS.filter(w=>w.for.includes(CASTH)),castW0=()=>Math.max(0,castWL().findIndex(w=>w.id===WDEF[CASTH]));
+// the lineup shows the hero under review (CASTH) with any of his weapons; the hub and fights repaint the equipped one by themselves (wpnLook sees the changed key)
+function castArm(i){const L=castWL(),W=L[castWI=i%L.length],V=SPR[CASTH],k=wkOf(W.id);if(CASTH==='vael')wpnSlot(V,VAEL_WK.includes(k)?k:'');V.dag=!!W.dag;sprPaint(V,W.look&&W.look.pal);V.trailC=W.look&&W.look.trail;V.mist=null;V.wk='\u0000'}
+function openCast(){UI='cast';castMode='heroes';$('castMode').textContent='Bosses';$('castBoss').hidden=true;$('castTurn').hidden=true;MODE.ui='menu';$('menu').hidden=true;$('castui').hidden=false;castT=0;castI=0;castD=2;for(const k in NEWH)cosApply(k);castArm(castW0());castVaelUI();resetActors(0);setArena(0);BM.forEach(x=>x.g.visible=false)}
+function castVaelUI(){const o=NEWH[CASTH],on=o.ok&&castMode==='heroes';$('castVael').hidden=$('castWpn').hidden=!on;$('castVael').textContent=HEROES.find(h=>h.id===CASTH).n+': '+(o.cast?'new':'today')}
+function closeCast(){UI='menu';for(const k in NEWH)cosApply(k);antSpark(null);for(const k in SPR){SPR[k].sp.visible=SPR[k].sh.visible=SPR[k].trail.visible=false;SPR[k].back=false}$('castui').hidden=true;$('menu').hidden=false;resetActors(0);drawMenu();if(HUB.on)enterHub()}
 function animModels(dt,tt){
  const s=1-Math.exp(-14*dt),p=P,b=B,run=!!(G&&G.run),hm=H,h=HEROES[sel.h];
  hm.g.visible=true;if(!run)hm.g.position.y=0;
@@ -6915,7 +6934,8 @@ function animModels(dt,tt){
   if(h.id==='wren'&&(WPNS.find(x=>x.id===LOOK.wren.wpn)||{}).dag&&DAGROW[row]&&!(p.atk&&(p.atk.kind==='skill'||p.atk.kind==='throw'||p.atk.kind==='kick')))row=DAGROW[row];
   if(h.id==='vael'&&(VWK=wkOf(LOOK.vael.wpn),VAEL_WK.includes(VWK))&&V.rowI[VWK+'_'+row]!=null)row=VWK+'_'+row;
   setFrame(V,row,fi,fl);sprTrail(V,V.curRow,V.curFi,run&&/^(\w+_)?(s1|s2|s3|heavy)|^k[123h]/.test(row)&&!(p.atk&&(p.atk.kind==='throw'||p.atk.kind==='kick')),dt);const hr=p.hurt>0&&!p.dead;V.mat.color.setRGB(1,hr?.45:1,hr?.45:1);
-  const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}}
+  const sc=UI==='armory'?.85:1;V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.mat.rotation=0;if(run&&p.hk>0){p.hk=Math.max(0,p.hk-dt*5);const k=p.hk*p.hk;V.mat.rotation=(V.curFlip?-1:1)*k*.18;V.sp.scale.x*=1+.07*k;V.sp.scale.y*=1-.06*k}
+  if(UI!=='cast')antSpark(h.id==='wren'&&run&&p.hold&&!p.dead?V:null,dt,Math.min(1,p.chg/CHG))}else antSpark(null);
  V3.g.visible=false;
  if(!V){const cs=SPR.vael.sh;cs.visible=!p.fell&&!(run&&p.dead&&false);cs.position.set(hm.g.position.x,.035,hm.g.position.z);const air=Math.max(0,(useV3?V3.m.position.y:hm.m.position.y)-.98);const k=Math.max(.5,1-air*.6)*(UI==='armory'?.85:1);cs.scale.set(1.25*k,1,.75*k*1.1)}
  if(useV3){{const lk=LOOK.vael,key=lk.wpn+lk.inf;if(V3.key!==key){V3.key=key;V3.wt=lk.wpn;setV3Weapon(V3,lk.wpn,(INFS.find(x=>x.id===lk.inf)||INFS[0]).hex)}}hm.g.visible=false;V3.g.visible=true;V3.g.position.copy(hm.g.position);V3.g.rotation.y=hm.g.rotation.y;animV3(V3,p,h,run&&UI!=='armory',dt,tt);if(!run)V3.trail.visible=false}else V3.trail.visible=false;

@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.83 the new Wren (Cast lineup only, waiting for approval)
+Alonzo saw three drawings (`art/reference/wren-redesign-options.webp`) and chose "Antlered with storm".
+- **Look:** bone antlers, fur collar, muted moss cloak, a taller bone bow. Blue sparks build between her antlers while she draws a charged shot and join into a bright bolt when it is full. Another helm replaces the antlers (and the sparks). Rendering only: same reach, speed and damage.
+- **Where:** the Cast lineup. "Wren: new / today" compares, "Weapon" steps through her weapons. Fights, hub and Armory still show today's Wren (`WNEW.live=false`).
+- Tested: every move front and back, all her weapons, helms, capes and color sets, the lineup in both phone layouts, sitting, and trial charged shots against the Warden, Colossus, Wraith and Demon King. Today's Wren, Vael, the knights, Isolde and Ashka are drawn exactly as before. Not tested: her Echo with the new look, a real phone.
+
 ## 2026-12-28: v1.82 the new Vael is in the game
 Alonzo: "Approve the new Vael". `VNEW.live=true`: fights, hub, Armory and his Echo all use him. The lineup's "Vael: new / today" button still compares.
 - **Sitting fix (all heroes):** in the two chairs with their backs to the camera, the seated hero was drawn scrambled (the cape ripple and the firelight edge read the unfolded picture). Both now follow the fold. The new Vael also sits higher in the chairs facing the camera, so his chest shows.
