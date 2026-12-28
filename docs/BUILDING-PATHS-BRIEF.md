@@ -78,7 +78,7 @@ No new story text is needed to build this.
 ## Steps, each shown before the next
 1. **Test Fire:** step 1 only, Vael against the Demon King, in Developer mode. Fire is the riskiest path: it doesn't block and could be mistaken for danger. The Demon King is where today's wall does least. If fire is fun there, the idea holds.
 2. **Test Ice (built in v1.78, every hero and foe) and Earth's bounce (built in v1.79):** Vael against the Warden and the Wraith, still in Developer mode.
-3. **All heroes, all foes, steps 2 and 3,** including gatekeepers and side bosses, plus how each boss answers.
+3. **All heroes, all foes, steps 2 and 3,** including gatekeepers and side bosses, plus how each boss answers (the answers are built in v1.80; the upgrades are not).
 4. **The Shrine page, unlocks and prices,** then on for players behind one switch.
 
 The old wall stays exactly as it is until step 4.

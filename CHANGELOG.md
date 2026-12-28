@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.80 how each main boss answers your walls (test, Developer mode only)
+Alonzo: "Keep it hard" (three walls stay hard to trigger on the Warden) and "Start boss answers". Step 3, first half, from the approved brief. Players see no change.
+- **Demon King, earth (new attack):** he tears a stone wall near him out of the floor, lifts it over his head and throws it down a red line. 26 base damage, can't be parried, about once every 11 seconds at most. Another stone or ice wall in its way stops it. Staggering him first makes him drop it.
+- **Warden, fire:** half burn damage. The tornado is unchanged.
+- **Colossus:** a fire wall he crosses goes out at once and his furnace flares (no bonus for him). Ice melts after 5 seconds, and the steam chills him if he is close.
+- **Wraith:** drifts through stone walls (see-through while inside). If she tries to blink across fire she is thrown back and recovers longer.
+- **Seraph:** a stone wall under her falling swords throws one back (inside the 8% limit). Ice under her dive brings her down for 2.4 seconds.
+- **Wyrm:** its wing beat, take-off and low pass blow fire out. An ice wall catches one lightning bolt and breaks.
+- Being thrown back or brought down shares the 8-second limit with slipping on ice.
+- Tested, each answer in one phone layout and the Demon King's throw in both: hit, sidestep, second wall, stagger, a kill while he holds the wall, the hero's death. Scripted heroes got 0 to 2 throws in about 25 seconds. The freeze, bounce, slip, tornado and normal game again. No game errors. Not tested: a real phone.
+
 ## 2026-12-28: v1.79 the ice tomb and Earth's bounce (test, Developer mode only)
 Alonzo: "we might as well run both". Players see no change.
 - **Ice tomb:** three ice walls around a foe freeze him solid. A broken ice wall leaves its frost on the floor for 6 seconds and still counts, because he breaks ice by touching it. Three in a row don't count. Frozen for 2.2 seconds (2.8 if weak to frost); he holds his pose, and hits land harder as on any stunned foe. No damage of its own. Once in each half of his health, so at most twice a fight. Then the ice bursts and he is free.
