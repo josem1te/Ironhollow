@@ -22,7 +22,7 @@ Last updated: 2026-12-27 (Exit)
 - Optional: concept art of an arena painted from the fight camera's angle, for arena pass 2. (added 2026-12-17)
 
 ## Current status
-- **Version v1.60** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
+- **Version v1.61** (2026-12-28) on `main`; the artifact matches it. The working rule for every pass is now the "Design pillars" section in `CLAUDE.md`.
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
@@ -56,6 +56,6 @@ Last updated: 2026-12-27 (Exit)
 - Small inpainting smudges where the knights were removed (Shrine altar corner, Forge floor). (added 2026-12-17)
 - Credits: name Meshy for the four 3D models before release. (added 2026-12-27)
 - Phone check of the opening (on for new saves since v1.56): sound levels, reading pace, the last panel. (added 2026-12-28)
-- Story: the world after an ending (brief approved 2026-12-28). Step 1, the hall at dawn, is approved. Step 2, the Long Night hall, is approved. Step 3 (other rooms, music, Journal) is on for players since v1.60; it still needs Alonzo's phone check. Open question: the Shrine's far bell and Ser Aldric's bell ring in the normal game, but the story says the bell hasn't rung since the bargain. (added 2026-12-16)
+- Story: the world after an ending (brief approved 2026-12-28). Step 1, the hall at dawn, is approved. Step 2, the Long Night hall, is approved. Step 3 (other rooms, music, Journal) is on for players since v1.60; it still needs Alonzo's phone check. The Shrine's far bell is silent since v1.61. Open question: the great-bell sound also plays in the Warden's eclipse attack and in Ser Aldric's omen ("Below, a bell answers his."), but the story says the bell hasn't rung since the bargain. (added 2026-12-16)
 - Offline fallback for three.js (FIRST-TASKS task 11). Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)
 - Heroes are chunkier code-drawn art and don't match the painted bosses. Alonzo chose to keep this open on 2026-12-27. (added 2026-12-15)

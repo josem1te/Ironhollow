@@ -2,6 +2,10 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.61 the Shrine's far bell is silent
+- Alonzo: "Silence the Shrine bell". The story says the bell hasn't rung since the King's bargain. `SHR_BELL=true` brings it back.
+- Left alone: the same bell sound in Ser Aldric's bell attack and omen, and in the Warden's eclipse attack. The last two are an open question.
+
 ## 2026-12-28: v1.60 the after-ending hub is on for players
 - Alonzo: "Turn it on". `AFTER_LIVE=true`. Reaching an ending now changes the whole hub; saves that already finished get the best ending they've seen, and the Journal's Endings part can change it or bring back the old hub.
 - Saves without an ending see no difference.

@@ -2232,6 +2232,7 @@ function sitEnd(){const s=LV.sit;if(!s)return;LV.sit=null;const V=SPR[HEROES[sel
 // gold shafts, gold dust, a thread of smoke, birds instead of music. KEEP: the one thing each of them left behind.
 // v1.58 step 2, the Long Night (the other ending): DAWN.want is false (as always), 'dawn' or 'night'. hub_hall_longnight.webp comes from the
 // same tool: a low cold fire, dark windows, every other candle out; the knights stay and each has one line (NIGHT_LINES).
+const SHR_BELL=false;// v1.61 the Shrine's far bell: silent, because the story says the bell hasn't rung since the bargain
 const AFTER_ON=true,AFTER_LIVE=true;// v1.59 AFTER_ON=false: the hub never changes. AFTER_LIVE=false: only Developer mode sees it
 const DAWN={want:false,on:false,test:false,force:null,tex:{},bad:{},load:0,keep:null,bird:3},DAWN_IMG={dawn:'hub_hall_dawn.webp',night:'hub_hall_longnight.webp'};
 const NIGHT_LINES={aldric:'Still quiet up there. I only asked for one ring.',branna:'I keep feeding the fire. It doesn’t take.',caspian:'You said the vows again. I heard them from here.',dain:'I told you not to sit in it.',elian:'I’ve gone back to the first verse. There isn’t a last one now.',fenwick:'You climbed with pieces missing. Go back for them.'};
@@ -2391,7 +2392,7 @@ function angelTick(R,L,dt,tt,hp){const A=L.angel;if(!A.m)return;const U=A.U;U.t.
  {const pa=A.fp.geometry.attributes.position.array,ca=A.fp.geometry.attributes.color.array;A.fq.forEach((q,i)=>{if(q.l>0){q.l-=dt;q.y-=dt*(q.e?.55:.32);q.x+=Math.sin(tt*1.7+q.s)*dt*.35;q.z+=Math.cos(tt*1.3+q.s)*dt*.25;if(q.y<.05)q.l=0}
   const a=q.l>0?Math.min(1,q.l/q.m*2)*Math.min(1,(q.m-q.l)*3):0;pa[i*3]=q.x;pa[i*3+1]=q.l>0?q.y:-9;pa[i*3+2]=q.z;if(q.e){ca[i*3]=a;ca[i*3+1]=a*.25;ca[i*3+2]=a*.12}else{ca[i*3]=a*.92;ca[i*3+1]=a*.9;ca[i*3+2]=a*.86}});A.fp.geometry.attributes.position.needsUpdate=A.fp.geometry.attributes.color.needsUpdate=true}
  // a far bell, now and then
- LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;if(!DAWN.want)bellToll(.16)}}
+ LV.bellT=(LV.bellT==null?25:LV.bellT)-dt;if(LV.bellT<=0){LV.bellT=45+Math.random()*40;if(SHR_BELL&&!DAWN.want)bellToll(.16)}}
 // v0.67 the Armory's life: glints on the racks, the dais circle, ember light behind the empty visors
 function castBuild(R,L){const C=L.cast,ld=new THREE.TextureLoader(),tx=ld.load('hub_cast_sheet.webp'),kt=KSTAT_ON?ld.load('hub_cast_ks.webp'):null,q=R.g.children[0].quaternion;C.t=0;
  const pt=KSTAT_ON?ld.load('hub_cast_pl.webp'):null,place=(m,cx,cy,f)=>{const w=pW(R,f[0],f[1]);m.quaternion.copy(q);m.position.set(w.x,0,w.z).addScaledVector(pr_,(cx-f[0])/R.k).addScaledVector(pu_,(f[1]-cy)/R.k);m.renderOrder=1;R.g.add(m)};
