@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-28: v1.71 the Pale Wraith in her real fight
+Alonzo: "Wraith looks good for now". Rendering only: her moves, damage, timing and reach are unchanged.
+- The new model replaces the old sprite in her fight. Each pose reaches its blow on the frame the damage lands (checked for the scythe, rush, grave hands, souls, ring, blink, burrow, calling the dead and the ghost crossings).
+- She climbs out of the ground in her intro. When she burrows she is gone except for her shadow, and her scythe and claws break the surface about a quarter of a second before she erupts, inside the red circle.
+- She falls apart into cubes when she blinks and gathers again behind the hero. Her tears flare before a blow. Entering phase 2 she throws her arms wide as the lid breaks.
+- When she is redeemed she lies down on her lid and comes apart into the light. On later wins she stays lying there.
+- The camera leaves room for her hood, so it stays clear of the name bar in landscape.
+- Fixed for every boss: red floor warnings still showing when a boss fell stayed frozen on screen through the Redeemed scene (`win` now clears `hzs`).
+- If her packed file can't load she uses the original; if both fail the old sprite stands in. Both tested.
+- Played through in 844x390 and 390x844, plus short fights with the Warden, Colossus, Demon King, Gravedigger, Dain and the Choir. No game errors. Not seen on a phone. To go back: `live:false` in `R3L`.
+
 ## 2026-12-28: v1.70 the Pale Wraith in 3D (Cast lineup only)
 Alonzo: "Let's see it". Her real fight is unchanged and still uses the old sprite.
 - Alonzo's hooded "monster nun" from Meshy, in voxels with scanlines: a bone mask in a dark hood, tears of light, a long ragged robe that trails into teal mist, a scythe taller than she is, and the cracked lid of her own tomb behind her head with the King's seal on it.
