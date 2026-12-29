@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.05 each arena has its own landmark (§46d of the review fixes)
+Alonzo approved §46c ("Approved"). Looks only: floors, bridges, hole sizes and colliders are identical (checked by comparing the layout data with the pass on and off).
+- **Landmarks:** Cathedral: bell towers and an eclipse window. Molten Deep: a furnace arch with great wheels. Vale: a moonlit gate between stacked coffins. Lantern Street: a row of lit houses with a clock house. Sanctum: a huge broken rose window. Stormcrown: a giant broken crown. One gap in the arcade opens toward it in the four church-like arenas and the finale.
+- **Finale:** an empty throne, a cracked eclipse with drifting pieces, and falling ash. The bell tower moved to the side.
+- **Holes** are round shafts you can see into, with a broken stone edge. Molten's hold lava; the finale's look down to the clouds.
+- **"Missing textures":** the striped windows were stacked planes flickering through each other; each window is one glass picture now. Flat black walls became masonry, and the plain box behind the Toll Collector is a wagon.
+- **Side platforms** stand on ribbed piers (not in the finale, where they float and fall).
+- **Rising lava** no longer has floor slabs poking through it.
+- Fewer objects drawn per frame in every arena (93 to 180, was 107 to 236). `ARID.on=false` brings back v2.04.
+- Not checked on a real phone. Rollback tag `pre-46d`.
+
 ## 2026-12-29: v2.04 red means danger, everywhere (§46c of the review fixes)
 Alonzo approved §46b ("Approved"). Looks only: sizes, damage and timings are unchanged. Full table in `docs/DANGER-COLOUR-AUDIT.md`.
 - **Shockwave rings** wore each boss's colour (orange, violet, gold). All are red with a pale foot now.

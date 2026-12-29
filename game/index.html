@@ -925,6 +925,135 @@ function onGround(x,z,pad){pad=pad||0;const L=LAY;if(!L)return true;
 // the boss's colour; now they carry the warnings' red with a pale edge (amber with high-contrast zones on). Looks only: sizes and timing are the same.
 // Molten Deep's lava is darker, the Seraph's halo white-gold (it clipped to lime), Stormcrown's puddles paler. DANGER.on=false brings back v2.03
 const DANGER={on:true,pale:new THREE.MeshBasicMaterial({color:0xffe6dc,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,depthTest:false})};
+// v2.05 (§46d) arena identity, looks only: every gothic arena gets one landmark you can tell by its outline, pits you can look into, side
+// platforms that stand on something, and windows drawn as glass. No collider, pit size or walkable edge changes. on:false = v2.04.
+const ARID={on:true,mats:[]};
+// many shapes in one mesh: add(geometry, position, scale, turn), then done()
+function bake(mat,par){const P=[],N=[],m=new THREE.Matrix4(),nm=new THREE.Matrix3(),v=new THREE.Vector3(),q=new THREE.Quaternion(),e=new THREE.Euler();
+ const add=(geo,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const g=geo.index?geo.toNonIndexed():geo,p=g.attributes.position,n=g.attributes.normal;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),new THREE.Vector3(sx,sy,sz));nm.getNormalMatrix(m);
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z)}return add};
+ add.done=()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));const o=new THREE.Mesh(g,mat);o.receiveShadow=true;par.add(o);return o};return add}
+const AG={box:new THREE.BoxGeometry(1,1,1),pyr:new THREE.ConeGeometry(.7071,1,4).rotateY(PI/4),cyl:new THREE.CylinderGeometry(1,1,1,14),cone:new THREE.ConeGeometry(1,1,7),
+ gab:(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);return new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})(),
+ cof:(()=>{const s=new THREE.Shape();[[-.36,0],[.36,0],[.5,.7],[.3,1],[-.3,1],[-.5,.7],[-.36,0]].forEach(([x,y],i)=>s[i?'lineTo':'moveTo'](x,y));return new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})(),
+ bell:new THREE.LatheGeometry([[0,0],[.62,0],[.6,.12],[.5,.4],[.4,.9],[.36,1.2],[.2,1.32],[0,1.34]].map(p=>new THREE.Vector2(p[0],p[1])),12).translate(0,-1.34,0),
+ ring:new THREE.TorusGeometry(1,.075,5,40)};
+// a wall (W by H, standing on y 0) with an arched opening: w wide, from sill up to top; k 0 pointed, 1 round
+function wallArch(W,H,w,sill,top,d,k){const s=new THREE.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(W/2,H);s.lineTo(-W/2,H);s.lineTo(-W/2,0);
+ const h=new THREE.Path(),a=w/2,sp=top-(k?a:a*1.7);h.moveTo(-a,sill);h.lineTo(-a,sp);if(k)h.absarc(0,sp,a,PI,0,true);else{h.quadraticCurveTo(-a*.92,sp+a*1.05,0,top);h.quadraticCurveTo(a*.92,sp+a*1.05,a,sp)}h.lineTo(a,sill);h.lineTo(-a,sill);s.holes.push(h);
+ return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:10}).translate(0,0,-d/2)}
+// glass and other painted panes: one picture on one plane, so nothing can flicker through it (the old windows were stacked planes .02 apart)
+const GLC={};function pane(key,W,H,draw,o){if(GLC[key])return GLC[key];const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let s=key.length*977+13;draw(x,W,H,()=>(s=(s*16807)%2147483647)/2147483647);
+ const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.wrapT=THREE.RepeatWrapping;return GLC[key]=new THREE.MeshBasicMaterial(Object.assign({map:t,alphaTest:.5},o||{}))}
+const lancetM=(key,pal,lead)=>pane('lan'+key,64,256,(x,W,H,R)=>{const p=()=>{x.beginPath();x.moveTo(2,H);x.lineTo(2,56);x.quadraticCurveTo(4,22,W/2,2);x.quadraticCurveTo(W-4,22,W-2,56);x.lineTo(W-2,H)};
+ p();x.save();x.clip();for(let j=0;j<17;j++)for(let i=0;i<4;i++){x.fillStyle=pal[Math.floor(R()*R()*pal.length)];x.fillRect(i*16,j*16,16,16)}
+ x.strokeStyle=lead||'#0c080c';x.lineWidth=2;for(let j=-4;j<20;j++){x.beginPath();x.moveTo(0,j*16);x.lineTo(W,j*16+W);x.moveTo(W,j*16);x.lineTo(0,j*16+W);x.stroke()}x.lineWidth=5;x.beginPath();x.moveTo(W/2,40);x.lineTo(W/2,H);x.moveTo(0,H*.62);x.lineTo(W,H*.62);x.stroke();x.restore();
+ p();x.lineWidth=7;x.stroke()});
+const wheelM=(key,n,rings,pal,o)=>pane('whl'+key,256,256,(x,W,H,R)=>{const c=W/2,O=o||{},hole=O.hole||0;for(let r=rings-1;r>=0;r--){const r0=(hole+(1-hole)*r/rings)*c*.96,r1=(hole+(1-hole)*(r+1)/rings)*c*.96;
+  for(let i=0;i<n;i++){const a0=(i+(r%2)*.5)/n*PI*2,a1=a0+PI*2/n;if(O.miss&&R()<O.miss*(r/rings))continue;x.beginPath();x.arc(c,c,r1,a0,a1);x.arc(c,c,r0,a1,a0,true);x.closePath();x.fillStyle=pal[Math.min(pal.length-1,Math.floor(r/rings*pal.length+(R()-.4)*1.2+.3))]||pal[0];x.fill();x.strokeStyle=O.lead||'#0c080c';x.lineWidth=r===rings-1?5:4;x.stroke()}}
+ if(hole){x.fillStyle=O.eye||'#050305';x.beginPath();x.arc(c,c,hole*c*.96,0,7);x.fill();if(O.cor){x.strokeStyle=O.cor;x.lineWidth=5;x.stroke()}}
+ x.strokeStyle=O.lead||'#0c080c';x.lineWidth=9;x.beginPath();x.arc(c,c,c-5,0,7);x.stroke()});
+const nosh=o=>{o.castShadow=false;return o},paneAt=(m,w,h,x,y,z,par)=>nosh(mesh(new THREE.PlaneGeometry(w,h),m,x,y,z,par));
+// the holes: the flat disc keeps its place and size, but its shader looks through it into a round shaft (wall courses, falling dark, and at the
+// bottom the disc's own colour: black, lava or cloud). d = depth, wall = stone colour.
+const pitTone=(h,v)=>{const c=new THREE.Color(h);return c.multiplyScalar(v/Math.max(c.r,c.g,c.b,.01)).getHex()};// the floor's own hue at one set brightness
+function pitWell(mat,wall,d){const u={pD:{value:d},pW:{value:new THREE.Color(wall)}};mat.userData.u=u;mat.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
+ s.vertexShader='varying vec3 pP,pC,pE;varying float pR;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\npP=(modelMatrix*vec4(transformed,1.)).xyz;pC=modelMatrix[3].xyz;pR=length(modelMatrix[0].xyz);pE=-(viewMatrix[3].xyz*mat3(viewMatrix));');
+ s.fragmentShader='uniform float pD;uniform vec3 pW;varying vec3 pP,pC,pE;varying float pR;float pH(vec2 p){return fract(sin(dot(p,vec2(41.3,17.9)))*4371.5);}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+ {vec3 d=normalize(pP-pE);vec2 o=pP.xz-pC.xz;float a=max(dot(d.xz,d.xz),1e-4),b=dot(o,d.xz),t=(-b+sqrt(max(b*b-a*(dot(o,o)-pR*pR),0.)))/a,y=max(-d.y,.05)*t;vec2 h=o+d.xz*t;
+ float an=atan(h.y,h.x)*pR,nk=.10*pH(vec2(floor(an*2.2),3.)),row=floor(y/.5),cl=an/1.05+mod(row,2.)*.5,bl=pH(vec2(floor(cl),row));
+ float jt=step(.07,fract(cl))*step(.1,fract(y/.5)),fd=exp(-y*2.6/max(pD,.4));
+ vec3 bot=diffuseColor.rgb,w=pW*(.5+.6*bl)*mix(.35,1.,jt)*fd;w=mix(w,pW*1.55,step(y,.1+nk));
+ w+=bot*exp(-max(pD-y,0.)*2.2)*.8;diffuseColor.rgb=pD<.05?bot:mix(w,bot,smoothstep(pD*.72,pD,y+bl*.25));}`)}}
+// the broken kerb round a hole: worn stones tipped inward, some gone, and crumbs of rubble. Its top stays under the hole's disc, so rising lava covers it
+function pitKerb(par,x,z,r,mat){let s=Math.round(Math.abs(x*131+z*57+r*911))+7;const R=()=>(s=(s*16807)%2147483647)/2147483647,B=bake(mat,par),n=Math.round(r*6.5);
+ for(let i=0;i<n;i++){if(R()<.14)continue;const a=(i+R()*.18)/n*PI*2,w=.42+R()*.32,rr=r+.03+w/2;B(AG.box,x+Math.cos(a)*rr,-.112-R()*.012,z+Math.sin(a)*rr,w,.16,r*PI*2/n*.9,0,-a+(R()-.5)*.16,.06+R()*.06)}
+ for(let i=0;i<9;i++){const a=R()*7,rr=r+.25+R()*.7,k=.07+R()*.13;B(dod(1),x+Math.cos(a)*rr,-.03,z+Math.sin(a)*rr,k,k*.8,k,R()*3,R()*3,0)}
+ const o=B.done();o.castShadow=false;return o}
+// what the side platforms stand on: a clustered pier going down into the dark, with ribs spreading out to carry the rim
+function underPiers(g,L,mat){const B=bake(mat,g);L.c.slice(1).forEach(([x,z,r])=>{B(AG.cyl,x,-19,z,r*.42,26,r*.42);B(AG.cyl,x,-11.4,z,r*.56,1.1,r*.56);B(AG.cyl,x,-20,z,r*.52,1.1,r*.52);
+  for(let i=0;i<8;i++){const a=i/8*PI*2,c=Math.cos(a),s=Math.sin(a);B(AG.cyl,x+c*r*.42,-19,z+s*r*.42,.34,26,.34);B(AG.box,x+c*r*.72,-6.2,z+s*r*.72,r*.95,.8,.55,0,-a,.86);B(AG.box,x+c*(r-.35),-1.5,z+s*(r-.35),.8,2.6,.9,0,-a,0)}});return B.done()}
+// the wagon left in Lantern Street (the old cart was two plain boxes: it read as a missing texture)
+function wagon(g){const W=bake(M(0x3a2a20,{roughness:1}),g),I=bake(M(0x1c181a,{metalness:.5,roughness:.6}),g);W(AG.box,0,.78,0,2.7,.14,1.5);for(const s of [-1,1]){for(let i=0;i<3;i++)W(AG.box,0,1+i*.27,s*.78,2.7,.17,.08,s*.12);for(const x of [-1.2,0,1.2])W(AG.box,x,1.2,s*.86,.12,1,.1,s*.12);W(AG.box,2.2,.7,s*.42,2,.1,.1,0,0,-.16);
+  for(const x of [-.85,.85]){I(AG.ring,x,.52,s*1,.5,.5,1.1);for(let k=0;k<3;k++)W(AG.box,x,.52,s*1,.98,.07,.07,0,0,k*PI/3)}}
+ for(let i=0;i<3;i++)W(AG.box,-1.34,1+i*.27,0,.08,.17,1.5);W(AG.cof,.95,1.06,0,1,2.1,.5,PI/2,0,PI/2);W(AG.cyl,-.95,1.25,.3,.32,.8,.32)(AG.cyl,-.95,1.2,-.4,.3,.7,.3);I(AG.cyl,-.95,1.4,.3,.34,.07,.34)(AG.cyl,-.95,1.1,.3,.34,.07,.34);W.done().castShadow=true;I.done()}
+// ---- one landmark per arena (local space: +z faces the fight, y 0 is the floor's height)
+function lmEclipse(ap,st,LV){const B=bake(st,ap),bz=bake(M(0x4a3a2e,{roughness:.6,metalness:.3}),ap);
+ B(AG.box,0,-.5,-.4,12.5,35,2.6)(AG.gab,0,17,-.4,12.5,6.5,2.6);
+ for(const s of [-1,1]){const x=s*9.4;B(AG.box,x,-1.5,0,6.4,33,6.4)(AG.box,x,15.2,0,7.2,.7,7.2)(AG.box,x,3,0,7,.6,7);const A=wallArch(6.4,9.5,3.4,.6,8.4,.9,0);B(A,x,15.5,2.75)(A,x,15.5,-2.75)(A,x+2.75,15.5,0,1,1,1,0,PI/2)(A,x-2.75,15.5,0,1,1,1,0,PI/2)(AG.box,x,25.3,0,7.2,.7,7.2);
+  bz(AG.bell,x,23.6,0,2.7,3.2,2.7);bz(AG.box,x,24.2,0,.3,1.6,5);for(const q of [-1,1])for(const w of [-1,1]){B(AG.box,x+q*3.2,0,w*3.2,1.2,34,1.2);if(s<0||q<0)B(AG.pyr,x+q*3.2,27.2,w*3.2,1.1,4,1.1)}
+  if(s<0)B(AG.pyr,x,32.3,0,5.6,13.5,5.6);else B(AG.box,x-1.6,26.6,.6,2.6,2.6,3,0,.2,.1)(AG.box,x+1.4,26,-1,2,1.4,2.6,0,-.3,-.12)}// one spire has fallen
+ B(AG.ring,0,9.2,1,6,6,6);for(let i=-2;i<=2;i++)B(AG.box,i*2.5+(i<0?-.05:.05),-3.4,1,.5,9,1);B(AG.box,0,1.4,1,12,.5,1.2);
+ paneAt(wheelM('ecl',24,4,['#d8843a','#a8502c','#6a2a26','#3a161c'],{hole:.44,eye:'#040204',cor:'#ffdca8'}),11.4,11.4,0,9.2,1.15,ap);
+ const lm=lancetM('cat',['#5a1c22','#3a2438','#8a4a2a','#2a1a2c']);for(let i=0;i<4;i++)paneAt(lm,1.8,8,(i-1.5)*2.5,-3.4,1.1,ap);
+ const gl=glow(0xff9a5a,15,.3);gl.position.set(0,9.2,2.6);ap.add(gl);LV.win.push({m:gl,o:.3,c:0xff9a5a});B.done();bz.done()}
+function lmFurnace(ap,st,LV){const B=bake(st,ap),I=bake(M(0x2c2422,{metalness:.5,roughness:.6}),ap);
+ B(wallArch(25,31,12,11,25.5,4,1),0,-18,0);B(AG.box,0,13.4,.2,26.5,1.1,5)(AG.gab,0,13.9,0,20,5.5,3.6);B(AG.ring,0,1.5,2,6.7,6.7,9);
+ for(const [x,y,r] of [[-9,27,1.7],[-3.4,34,2.1],[7.6,23,1.8]]){B(AG.cyl,x,(y+8)/2,-.6,r,y-8,r)(AG.cyl,x,y,-.6,r*1.28,1.2,r*1.28)(AG.cyl,x,y-4,-.6,r*1.14,.6,r*1.14);const s=glow(0xff7a3a,r*5,.4);s.position.set(x,y+1.8,-.6);ap.add(s);LV.win.push({m:s,o:.4,c:0xff7a3a,pk:.8})}
+ for(const s of [-1,1]){B(AG.box,s*13.2,-2,.6,3,40,5.4);// the great wheels that drove the bellows
+  I(AG.ring,s*12.8,4.5,4,4.6,4.6,5)(AG.ring,s*12.8,4.5,4,1.1,1.1,5);for(let i=0;i<12;i++){const a=i/12*PI*2;I(AG.box,s*12.8+Math.cos(a)*5.1,4.5+Math.sin(a)*5.1,4,1,1,.8,0,0,a);if(i%2)I(AG.box,s*12.8+Math.cos(a)*2.4,4.5+Math.sin(a)*2.4,4,4.6,.4,.4,0,0,a)}}
+ for(let i=-3;i<=3;i++){const t=Math.sqrt(36-i*i*2.6);I(AG.box,i*1.62,1.5+t-(5-Math.abs(i)*.5)/2,.6,.36,5-Math.abs(i)*.5,.4);I(AG.pyr,i*1.62,1.5+t-5+Math.abs(i)*.5-.5,.6,.6,1,.6,PI)}I(AG.box,0,4.6,.7,10.4,.36,.36);
+ const hot=pane('furn',128,128,(x,W,H,R)=>{const g=x.createLinearGradient(0,H,0,0);g.addColorStop(0,'#ffd070');g.addColorStop(.25,'#ff8a2a');g.addColorStop(.6,'#8a2a0c');g.addColorStop(1,'#220a06');x.fillStyle=g;x.fillRect(0,0,W,H);
+   for(let i=0;i<60;i++){const w=6+R()*10,h=10+R()*34,X=R()*W;x.fillStyle=R()<.5?'rgba(255,170,70,.35)':'rgba(90,24,8,.4)';x.beginPath();x.moveTo(X-w/2,H);x.lineTo(X,H-h-10);x.lineTo(X+w/2,H);x.fill()}for(let i=0;i<40;i++){x.fillStyle=['#2a0e08','#4a180a','#ffb050'][i%3];x.fillRect(R()*W,H-R()*12,8,6)}},{alphaTest:0});
+ paneAt(hot,12.4,15,0,0,-1.2,ap);
+ const mg=glow(0xff8a3a,20,.42);mg.position.set(0,-1,3.5);ap.add(mg);LV.win.push({m:mg,o:.42,c:0xff8a3a,pk:.8});LV.hot=hot;// brightness is set each frame (white times k)
+ const fall=pane('lfall',32,128,(x,W,H,R)=>{x.fillStyle='#d8420c';x.fillRect(0,0,W,H);for(let i=0;i<34;i++){x.fillStyle=['#ff9a3a','#8a240a','#ffc060','#b0340a'][i%4];const X=Math.floor(R()*W),y=R()*H,h=20+R()*60;x.fillRect(X,y,2,h);x.fillRect(X,y-H,2,h)}},{alphaTest:0});
+ for(const s of [-1,1]){paneAt(fall,2,14,s*9.6,-5,2.4,ap);B(AG.box,s*9.6,2.4,2.6,3.2,1,2)(AG.box,s*8.4,-4,2.4,.5,14,1)(AG.box,s*10.8,-4,2.4,.5,14,1);const f=glow(0xff7a2a,6,.45);f.position.set(s*9.6,-4,3.4);ap.add(f);LV.win.push({m:f,o:.45,c:0xff7a2a})}LV.fallT=fall.map;LV.fall=fall;B.done();I.done()}
+function lmCoffins(ap,st,LV,rnd){const B=bake(st,ap),W=bake(M(0x6a665a,{roughness:1}),ap),I=bake(M(0x101616,{metalness:.5,roughness:.6}),ap),tops=[6,5,6,4,3,2];
+ for(const s of [-1,1]){tops.forEach((n,j)=>{B(AG.box,s*(6.2+j*2.55),-18+n*2.75,-n*.3-1.2,2.4,n*5.5,1.2);for(let k=0;k<n;k++){const x=s*(6.2+j*2.55),y=-17+k*5.5,t=(rnd()-.5)*.1,z=-k*.55+(rnd()-.5)*.5;(rnd()<.6?W:B)(AG.cof,x,y,z,2.45,5.4,1.7,0,(rnd()-.5)*.16,t)(AG.cof,x-t*2.7,y+.35,z+.5,1.9,4.7,1.1,0,0,t)(AG.box,x-t*3,y+3.2,z+1.08,.22,2.3,.12,0,0,t)(AG.box,x-t*3.6,y+3.7,z+1.08,1,.22,.12,0,0,t)}
+   if(j%2===0){const x=s*(6.2+j*2.55),y=-17+n*5.5;B(AG.box,x,y+1.5,-n*.5,.35,3.2,.35)(AG.box,x,y+2.2,-n*.5,1.7,.35,.35)}else W(AG.cof,s*(6.6+j*2.55),-17+n*5.5+.9,-n*.5,2.3,5,1.6,0,0,s*(PI/2-.12))});
+  B(AG.box,s*4.4,-3.5,.8,2,30,2.6)(AG.box,s*4.4,11.7,.8,2.8,.7,3.2);// a hooded mourner on each gate post
+  B(AG.cone,s*4.4,14.6,.8,1.35,5.2,1.35)(AG.pyr,s*4.4,17,1,1.5,2.4,1.5,.3);
+  for(let i=0;i<5;i++){const a=s*.5,x=s*(3.2-i*.62*Math.cos(a)),z=.8+i*.62*Math.abs(Math.sin(a));I(AG.box,x,-2+i*.5,z,.18,15+i,.18);I(AG.pyr,x,6.1+i,z,.42,1.1,.42)}I(AG.box,s*1.9,-5,1.4,2.9,.25,.2,0,s*.5);I(AG.box,s*1.9,3,1.4,2.9,.25,.2,0,s*.5)}
+ B(wallArch(8.8,9.1,6.6,.3,8.3,1.6,0),0,9,.6);B(AG.gab,0,18.1,.6,8.8,3,1.6)(AG.box,0,22.6,.6,.5,4,.5)(AG.box,0,23.4,.6,2.2,.5,.5);
+ const mn=pane('moon',128,128,(x,W,H,R)=>{x.fillStyle='#8ec4ba';x.beginPath();x.arc(64,64,62,0,7);x.fill();for(let i=0;i<22;i++){x.fillStyle=R()<.5?'#7ab0a6':'#a4d6cc';x.beginPath();x.arc(R()*W,R()*H,4+R()*12,0,7);x.globalCompositeOperation='source-atop';x.fill()}});
+ paneAt(mn,13,13,0,10,-5,ap);const mg=glow(0xb8fff0,20,.3);mg.position.set(0,10,-4);ap.add(mg);LV.win.push({m:mg,o:.3,c:0xb8fff0,pk:-.4});for(const o of [B,W,I])o.done()}
+const winPane=(k,lit)=>pane('win'+k,32,48,(x,W,H)=>{x.fillStyle='#120e10';x.fillRect(0,0,W,H);x.fillStyle=lit?'#ffd08a':'#2a2630';for(const [a,b,c,d] of [[4,4,10,18],[18,4,10,18],[4,26,10,18],[18,26,10,18]])x.fillRect(a,b,c,d);if(lit){x.fillStyle='#e89a4a';x.fillRect(4,36,10,8);x.fillRect(18,36,10,8)}},{alphaTest:0});
+function lmStreet(ap,st,LV,rnd){const B=bake(st,ap),T=bake(M(0x2a2024,{roughness:1}),ap),W=bake(winPane('lit',1),ap),D=bake(winPane('dim',0),ap),uv={W:[],D:[]},pl=new THREE.PlaneGeometry(1,1).toNonIndexed();
+ const wn=(lit,x,y,z,w,h)=>{(lit?W:D)(pl,x,y,z,w,h,1);uv[lit?'W':'D'].push(...pl.attributes.uv.array)};
+ const H=[[-17,5,6],[-12,5.2,10],[-7,4.8,7.5],[0,8.6,13],[6.9,5,8.5],[11.9,5,5.5],[17,5.4,9.5]];let li=0;
+ H.forEach(([x,w,e],n)=>{const mid=n===3,z0=mid?.6:(n%2?0:-.8),jt=1.5;B(AG.box,x,(e-7-19)/2,z0,w-.4,e-7+19,4);B(AG.box,x,e-3.5,z0+jt/2,w,7,4+jt);B(AG.gab,x,e,z0+jt/2,w*1.1,mid?9:6+n%3*1.2,4+jt);const f=z0+2+jt+.03;
+  for(const y of [e-7,e-3.6,e-.1])T(AG.box,x,y,f,w+.2,.34,.25);for(let i=0;i<=3;i++)T(AG.box,x-w/2+.15+i*(w-.3)/3,e-3.5,f,.26,7,.2);T(AG.box,x-w/3,e-5.3,f,.24,3.6,.18,0,0,.6)(AG.box,x+w/3,e-5.3,f,.24,3.6,.18,0,0,-.6);
+  if(!mid)T(AG.box,x+w*.28,e+4.8,z0-.6,.95,6,1);
+  for(const y of [e-1.9,e-5.3])for(let i=0;i<3;i++)wn((++li*7)%10<6,x-w/2+.15+(i+.5)*(w-.3)/3,y,f+.05,w*.2,1.9);if(mid){}else wn(1,x,e+1.8,f+.05,1,1.6);
+  for(let y=e-10.2;y>-16;y-=4)for(const s of [-1,1])if(!mid)wn((++li*3)%10<5,x+s*w*.22,y,z0+2.05,1,1.9)});
+ // the clock house in the middle, over the gate the street runs through
+ paneAt(pane('clock',128,128,(x)=>{x.fillStyle='#d8b070';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.strokeStyle='#1a1214';x.lineWidth=8;x.stroke();x.lineWidth=5;for(let i=0;i<12;i++){const a=i/12*PI*2;x.beginPath();x.moveTo(64+Math.cos(a)*42,64+Math.sin(a)*42);x.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);x.stroke()}x.lineWidth=7;x.beginPath();x.moveTo(64,20);x.lineTo(64,64);x.lineTo(58,36);x.stroke()}),4,4,0,15.6,4.2,ap);
+ T(AG.box,0,24,1.3,1.8,5,1.8)(AG.pyr,0,28.4,1.3,2.6,4.4,2.6);T(AG.ring,0,15.6,4.15,2.15,2.15,3);
+ paneAt(pane('gatew',64,128,(x,W,H)=>{x.beginPath();x.moveTo(0,H);x.lineTo(0,44);x.quadraticCurveTo(4,8,32,0);x.quadraticCurveTo(60,8,64,44);x.lineTo(64,H);x.closePath();const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a1214');g.addColorStop(.6,'#7a4a26');g.addColorStop(1,'#d89a52');x.fillStyle=g;x.fill()}),4.4,10,0,-1.4,2.75,ap);
+ const gl=glow(0xffb060,9,.4);gl.position.set(0,-2,4);ap.add(gl);LV.win.push({m:gl,o:.4,c:0xffb060});
+ for(const [x,y] of [[-14.4,1.5],[-9.4,4.5],[-4.8,3],[4.8,4],[9.4,2],[14.4,3.5]]){T(AG.box,x,y+.9,4.4,.08,1.5,.08)(AG.box,x,y+1.6,3.6,.1,.1,1.8)(AG.box,x,y,4.4,.5,.7,.5);const f=glow(0xffc070,2.4,.8);f.position.set(x,y,4.8);ap.add(f);LV.br.push({f,s:2.4,o:.8,c:0xffc070})}// hanging lanterns down the street
+ B.done();T.done();for(const [o,u] of [[W,uv.W],[D,uv.D]])o.done().geometry.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));LV.winM2=GLC.winlit}
+function lmRose(ap,st,LV){const B=bake(st,ap),R=8.4,cy=9.5;
+ B(AG.ring,0,cy,.4,R+.5,R+.5,11);B(AG.ring,0,cy,.8,R*.56,R*.56,5);for(let i=0;i<12;i++){const a=i/12*PI*2;B(AG.box,Math.cos(a)*R*.78,cy+Math.sin(a)*R*.78,.7,R*.44,.42,.7,0,0,a)}
+ B(AG.box,0,-9,-.2,25,18,2.6);for(const [x,h,w] of [[-11,17,4],[-11.4,20,2.4],[11,11,4.2],[11.5,13.6,2.2],[-9,4,3],[9,3,3.2],[-7.9,2,2.4],[7.9,1.6,2.4],[-8.6,18.5,1.8]])B(AG.box,x,h/2-.5,-.2,w,h+1,2.6,0,0,x*.0012);// the wall has fallen away; the great wheel still stands
+ for(const s of [-1,1]){B(AG.box,s*13.6,-2,.4,3,s<0?46:32,5);if(s<0)B(AG.pyr,s*13.6,24.6,.4,3.4,8,3.4)}
+ paneAt(wheelM('rose',12,5,['#ffe0a0','#e0a040','#b85a26','#7a2a22','#4a1a1e'],{hole:.12,eye:'#fff0c8',miss:.34}),R*2,R*2,0,cy,.5,ap);
+ const lm=lancetM('san',['#c88a3a','#8a4a22','#6a2420','#e0b060']);for(let i=-3;i<=3;i++)paneAt(lm,1.7,7.5,i*2.9,-6.4,1.15,ap);
+ const gl=glow(0xffb860,24,.4);gl.position.set(0,cy,-2);ap.add(gl);LV.win.push({m:gl,o:.4,c:0xffb860});
+ // the angel kneels under it, wings raised
+ const A=bake(st,ap);A(AG.cone,0,-7.6,4,3.2,9,2.8)(AG.box,0,-10,5,4.6,3,4)(AG.cyl,0,-4.4,4.1,1.5,2.6,1.2,.25)(new THREE.SphereGeometry(1,9,7),0,-2.4,4.7,1,1.15,1)(AG.box,0,-5,5.6,.9,2.6,.8,-.5);
+ for(const s of [-1,1])for(let k=0;k<8;k++){const a=1.5-k*.2,l=8.6-k*.62;A(AG.pyr,s*(1+Math.cos(a)*(l/2+.6)),-5+Math.sin(a)*(l/2+.6)+k*.1,3.2-k*.1,1.15,l,.35,0,0,-s*(PI/2-a))}
+ A.done();B.done()}
+function lmCrown(ap,st,LV,win){const B=bake(st,ap),rc=9.6,y0=4;
+ B(AG.cyl,0,-9,0,8.2,26,8.2)(AG.cyl,0,y0,0,rc,1.2,rc)(AG.cyl,0,y0+2.6,0,rc-.5,4.4,rc-.5)(AG.cyl,0,y0+5.2,0,rc+.1,1,rc+.1);for(let i=0;i<14;i++){const a=i/14*PI*2;B(AG.box,Math.sin(a)*8.3,-9,Math.cos(a)*8.3,1.1,26,1.1,0,a)}
+ for(let i=0;i<9;i++){const a=(i+.5)/9*PI*2,br=[2,5,8].includes(i),h=br?3.4:i%2?15:11.5,x=Math.sin(a)*rc,z=Math.cos(a)*rc,ln=.17;
+  B(AG.box,x,y0+6.4,z,2.4,2.6,2.4,0,a);if(br)B(AG.box,x*1.01,y0+8,z*1.01,1.7,h,1.7,ln,a,.12);else{B(AG.pyr,x*(1+h*.012),y0+7.4+h/2,z*(1+h*.012),2.3,h,2.3,ln,a);B(AG.cone,x*1.015,y0+9.8,z*1.015,1.5,.8,1.5,ln,a)}
+  const b=a+PI/9;B(AG.pyr,Math.sin(b)*rc,y0+7.4,Math.cos(b)*rc,1.5,3.6,1.5,.1,b)}
+ B(AG.pyr,8.5,-1,12,2.3,13,2.3,1.35,.9);// a fallen point lies against the rock
+ const m=lancetM('sto',['#8a9ab8','#6a7a9a','#aab8d0','#5a6a8a'],'#101218');for(let i=-2;i<=2;i++){const a=i*PI*2/14*1.02;const p=paneAt(m,2,3.4,Math.sin(a)*(rc-.35),y0+2.6,Math.cos(a)*(rc-.35),ap);p.rotation.y=a}
+ for(let i=-1;i<=1;i++){const a=i*PI*2/7,p=paneAt(m,1.9,8,Math.sin(a)*8.45,-5,Math.cos(a)*8.45,ap);p.rotation.y=a}LV.twin2=m;B.done()}
+function lmThrone(g,st,fa,LV){const t=new THREE.Group(),r=33;t.position.set(Math.cos(fa)*r,-2,Math.sin(fa)*r);t.lookAt(0,-2,0);t.scale.setScalar(1.12);g.add(t);const B=bake(st,t);
+ mesh(jitter(new THREE.ConeGeometry(11,20,10,3),1.4,99),M(0x2a2428,{roughness:1}),0,-11,0,t).rotation.x=PI;
+ for(let i=0;i<5;i++)B(AG.box,0,-.6+i*.75,3.4-i*1.15,16-i*1.8,.8,9-i*1.1);
+ B(AG.box,0,4.8,-.6,7.6,3.4,5.4)(AG.box,0,6.6,-.6,8.4,.5,6);for(const s of [-1,1]){B(AG.box,s*4.3,6.4,-.4,1.5,6.6,5.6)(AG.box,s*4.3,9.9,-.2,1.9,.6,6.2)(AG.pyr,s*4.3,11,2.4,1.3,1.8,1.3)(AG.box,s*4.9,11.5,-3.6,1.7,20,1.7)(AG.pyr,s*4.9,s<0?25.3:23,-3.6,1.7,s<0?7.6:3,1.7);// outer posts
+   for(let k=0;k<3;k++)B(AG.pyr,s*(6.4+k*1.5),10.4-k*2.2,-3.6,1.1,15-k*4,1.1,0,0,-s*(.1+k*.09))}
+ B(wallArch(9.4,18.5,4.6,9.6,17,1.5,0),0,4,-3.6);B(AG.gab,0,22.5,-3.6,9.4,6,1.5);// the high back, open to the sky where the king's sun was carved
+ B(AG.ring,0,16.8,-2.9,1.75,1.75,3);for(const [x,h,q] of [[-2.7,3.4,.12],[-1.2,4.6,.03],[1.5,2,-.2]])B(AG.pyr,x,27.6+h/2-Math.abs(x)*1.2,-3.6,.8,h,.8,0,0,q);// what is left of a crown
+ const cl=new THREE.Mesh((()=>{const s=new THREE.Shape();s.moveTo(-1.7,0);s.lineTo(1.9,0);s.lineTo(1.7,-7);s.lineTo(1,-5.8);s.lineTo(.3,-8.6);s.lineTo(-.5,-6.4);s.lineTo(-1.3,-7.8);s.lineTo(-1.7,0);return new THREE.ShapeGeometry(s)})(),M(0x3a2c1c,{roughness:1,side:THREE.DoubleSide}));cl.position.set(.4,6.95,2.45);cl.rotation.x=.12;t.add(cl);
+ B.done()}
+const eclM=()=>pane('becl',256,256,(x,W,H,R)=>{const c=128;x.fillStyle='#020104';x.beginPath();x.arc(c,c,120,0,7);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.moveTo(170,40);x.lineTo(268,20);x.lineTo(268,150);x.lineTo(214,124);x.lineTo(196,92);x.lineTo(168,84);x.closePath();x.fill();
+  x.globalCompositeOperation='source-atop';x.strokeStyle='#ffd890';for(const L of [[[168,84],[140,112],[150,140],[112,168],[96,214],[70,244]],[[140,112],[104,98],[72,104],[14,86]],[[112,168],[150,190],[160,250]],[[214,124],[200,160],[214,190]]]){x.lineWidth=4;x.beginPath();L.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));x.stroke()}},{fog:false,transparent:true,alphaTest:.1});
 function platform(g,c,L){
  const R0=L.c[0][2],side=c.lay?layStone(M(c.side,{roughness:1}),'rock',0,0,c.lay):M(c.side,{roughness:1}),topM=M(c.f[0],{roughness:.95,flatShading:false});if(c.lay)layStone(topM,'seam',0,0,c.lay);
  const p=mesh(new THREE.CylinderGeometry(R0,R0-1.8,2.4,28),side,0,-1.3,0,g);p.receiveShadow=true;
@@ -946,10 +1075,10 @@ function platform(g,c,L){
  L.b.forEach(([x1,z1,x2,z2,w])=>{const len=Math.hypot(x2-x1,z2-z1)+2,ang=-Math.atan2(z2-z1,x2-x1);
   const bm=new THREE.Mesh(new THREE.BoxGeometry(len,1.4,w),[side,side,topM,side,side,side]);bm.position.set((x1+x2)/2,-.775,(z1+z2)/2);bm.rotation.y=ang;bm.receiveShadow=true;bm.castShadow=true;g.add(bm);
   for(let i=0;i<4;i++){const f=i/3,rk=mesh(dod(.18+Math.random()*.15),side,x1+(x2-x1)*f+(Math.random()-.5)*.4,-.02,z1+(z2-z1)*f,g);rk.position.x+=Math.sin(ang)*(w/2-.15)*(i%2?1:-1);rk.position.z+=Math.cos(ang)*(w/2-.15)*(i%2?1:-1)}});
- const pitM=new THREE.MeshBasicMaterial({color:c.pit||0x020103});
+ const arN=ARID.on&&c.plain,pitM=new THREE.MeshBasicMaterial({color:c.pit||0x020103}),kerbM=arN?M(pitTone(c.f[0],.30),{roughness:1}):0;if(arN){pitWell(pitM,pitTone(c.f[0],c.pit?.24:.36),c.pit?1.3:4);if(c.lay)underPiers(g,L,side)}
  L.h0=L.h.map(h=>h[2]);L.pm=[];L.pitMat=pitM;L.h.forEach(([x,z,r])=>{const pm=new THREE.Mesh(new THREE.CircleGeometry(1,28).rotateX(-PI/2),pitM);pm.scale.set(r,1,r);pm.position.set(x,-.015,z);g.add(pm);L.pm.push(pm);
-  if(c.pit){const gl=glow(DANGER.on&&c.pit===0xff5a0a?0x7a2c10:c.pit,r*3,.5);gl.position.set(x,.5,z);g.add(gl)}
-  for(let i=0;i<11;i++){const a=i/11*PI*2+Math.random()*.3,rk=mesh(dod(.2+Math.random()*.2),side,x+Math.cos(a)*(r+.05),-.04,z+Math.sin(a)*(r+.05),g);rk.scale.y=.6}});
+  if(arN)pitKerb(g,x,z,r,kerbM);if(c.pit){const gl=glow(DANGER.on&&c.pit===0xff5a0a?0x7a2c10:c.pit,r*3,.5);gl.position.set(x,.5,z);g.add(gl)}
+  if(!arN)for(let i=0;i<11;i++){const a=i/11*PI*2+Math.random()*.3,rk=mesh(dod(.2+Math.random()*.2),side,x+Math.cos(a)*(r+.05),-.04,z+Math.sin(a)*(r+.05),g);rk.scale.y=.6}});
 }
 const mouthAng=L=>L.b.map(b=>Math.atan2(b[1],b[0]));
 function edgeRing(g,n,fn,L){const R=L.c[0][2]-.4,mo=mouthAng(L);for(let i=0;i<n;i++){const a=i/n*PI*2+PI/n;if(mo.some(m=>Math.abs(adf(a,m))<.32))continue;const x=Math.cos(a)*R,z=Math.sin(a)*R;fn(x,z,a,(x+z)<-4,i)}}
@@ -988,7 +1117,7 @@ function buildCathedralGothic(g,ai,L){
  const inst=(geo,mat,n,sh)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.count=0;m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
  const put=(m,x,y,z,sx,sy,sz,ry,rx,rz,c)=>{if(m.count>=m.instanceMatrix.count)return;D.position.set(x,y,z);D.rotation.set(rx||0,ry||0,rz||0);D.scale.set(sx,sy,sz);D.updateMatrix();m.setMatrixAt(m.count,D.matrix);if(c)m.setColorAt(m.count,c);m.count++};
  const pitNear=(x,z,p)=>L.h.some(h=>Math.hypot(x-h[0],z-h[1])<h[2]+p);
- const stoneM=layStone(M(0x4a4452,{roughness:1}),'wall',0,0,'cath'),stoneD=M(0x2c2632,{roughness:1}),dark=M(0x16111a,{roughness:1}),iron=M(0x2a2428,{metalness:.5,roughness:.5});
+ const stoneM=layStone(M(0x4a4452,{roughness:1}),'wall',0,0,'cath'),stoneD=M(0x2c2632,{roughness:1}),dark=ARID.on?layStone(M(0x2e2632,{roughness:1}),'wall',0,0,'cath'):M(0x16111a,{roughness:1}),iron=M(0x2a2428,{metalness:.5,roughness:.5});
  const blk=inst(new THREE.BoxGeometry(1,1,1),stoneM,140,true),shaft=inst(new THREE.CylinderGeometry(1,1,1,7),stoneM,160,true),
   pin=inst(new THREE.ConeGeometry(1,1,4).rotateY(PI/4),stoneD,40,true),rub=inst(dod(1),stoneM,90,true);
  // flagstone floor: a world-aligned grid (it reads as diamonds from the camera), slabs with seams, a few cracked in two,
@@ -1020,7 +1149,7 @@ function buildCathedralGothic(g,ai,L){
   for(let k=0;k<4;k++){const q=k/4*PI*2+PI/4-a,hh=broken?h*(.55+rnd()*.5):h;put(shaft,x+Math.cos(q)*.44,hh/2,z+Math.sin(q)*.44,.15,hh,.15)}
   if(!broken){put(blk,x,h+.18,z,1.35,.36,1.35,-a);put(pin,x,h+1.4,z,.55,2.2,.55,-a)}
   else for(let k=0;k<3;k++)put(rub,x+(rnd()-.5)*1.6,.02,z+(rnd()-.5)*1.6,.22+rnd()*.25,.18+rnd()*.15,.22+rnd()*.25,rnd()*3)};
- const far=[];edgeRing(g,14,(x,z,a,isFar,i)=>{if(isFar){pier(x,z,a,10);far.push([x,z,a,i])}else pier(x,z,a,.7+rnd()*1.1,true)},L);
+ const far=[];edgeRing(g,14,(x,z,a,isFar,i)=>{if(isFar&&!(ARID.on&&Math.abs(adf(a,-3*PI/4))<.3)){pier(x,z,a,10);far.push([x,z,a,i])}else pier(x,z,a,.7+rnd()*1.1,true)},L);
  const archG=(()=>{const s=new THREE.Shape(),w=.86,h=1.55,c=(h*h-w*w)/(2*w),r=c+w,a1=Math.atan2(h,-c),n=12;s.moveTo(-1,0);s.lineTo(-w,0);
   for(let i=1;i<=n;i++){const a=PI-(PI-a1)*i/n;s.lineTo(c+r*Math.cos(a),r*Math.sin(a))}for(let i=1;i<=n;i++){const a=(PI-a1)-(PI-a1)*i/n;s.lineTo(-c+r*Math.cos(a),r*Math.sin(a))}
   s.lineTo(1,0);s.lineTo(1,2.1);s.lineTo(-1,2.1);s.lineTo(-1,0);return new THREE.ExtrudeGeometry(s,{depth:.8,bevelEnabled:false}).translate(0,0,-.4)})();
@@ -1044,6 +1173,7 @@ function buildCathedralGothic(g,ai,L){
  // the apse: a great west front between the two side platforms, with a rose window, lancets, buttresses and a gable
  const glassR=new THREE.MeshBasicMaterial({color:0x8a1c16}),glassB=new THREE.MeshBasicMaterial({color:0x22345e}),glassF=new THREE.MeshBasicMaterial({color:0x0c080c});
  const ap=new THREE.Group();ap.position.set(Math.cos(-3*PI/4)*34,0,Math.sin(-3*PI/4)*34);ap.lookAt(0,0,0);g.add(ap);
+ if(ARID.on)lmEclipse(ap,dark,LVA);else{
  mesh(new THREE.BoxGeometry(22,36,2.6),dark,0,0,0,ap);
  {const s=new THREE.Shape();s.moveTo(-11,0);s.lineTo(11,0);s.lineTo(0,9);s.lineTo(-11,0);mesh(new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false}).translate(0,0,-1.3),dark,0,18,0,ap)}
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,40,5),dark,sx*12.4,-1,0,ap);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*12.4,22,0,ap).rotation.y=PI/4}
@@ -1053,10 +1183,10 @@ function buildCathedralGothic(g,ai,L){
  {const rw=new THREE.Group();rw.position.set(0,9.5,1.32);ap.add(rw);nos(mesh(new THREE.CircleGeometry(4.6,40),glassF,0,0,0,rw));nos(mesh(new THREE.CircleGeometry(4,40),glassR,0,0,.02,rw));
   nos(mesh(new THREE.CircleGeometry(1.3,24),glassB,0,0,.04,rw));nos(mesh(new THREE.RingGeometry(1.3,1.55,28),glassF,0,0,.05,rw));
   for(let i=0;i<12;i++){const s=nos(mesh(new THREE.PlaneGeometry(.16,2.6),glassF,Math.cos(i/12*PI*2)*2.7,Math.sin(i/12*PI*2)*2.7,.05,rw));s.rotation.z=i/12*PI*2-PI/2}
-  const gl=glow(0xff3a1a,12,.35);gl.position.set(0,0,1.5);rw.add(gl);LVA.win.push({m:gl,o:.35,c:0xff3a1a})}
+  const gl=glow(0xff3a1a,12,.35);gl.position.set(0,0,1.5);rw.add(gl);LVA.win.push({m:gl,o:.35,c:0xff3a1a})}}
  // ruined outer walls behind the side platforms, each with a lit lancet
  for(let i=0;i<9;i++){const a=-3*PI/4+(i-4)*.26+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
-  mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6){nos(mesh(new THREE.PlaneGeometry(1.6,5),i%3?glassR:glassB,0,h-5,1.12,wg))}
+  mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6){nos(mesh(new THREE.PlaneGeometry(1.6,5),ARID.on?lancetM('cat',0):i%3?glassR:glassB,0,h-5,1.12,wg))}
   mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
  // light from the windows: three slanting shafts falling onto the nave floor, and a soft pool where each lands
  const shM=new THREE.MeshBasicMaterial({color:0xff6a4a,transparent:true,opacity:.055,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
@@ -1112,8 +1242,8 @@ function gothKit(g,L,seed,o){
   if(!broken){put(K.blk,x,h+.18,z,1.35,.36,1.35,-a);put(K.pin,x,h+1.4,z,.55,2.2,.55,-a)}
   else for(let k=0;k<3;k++)put(K.rub,x+(rnd()-.5)*1.6,.02,z+(rnd()-.5)*1.6,.22+rnd()*.25,.18+rnd()*.15,.22+rnd()*.25,rnd()*3)};
  // the arcade: returns the arch mid-points (for hanging things) as [x,z,ry]
- K.arcade=(n,h)=>{const far=[],mids=[],arch=inst(gothArchG(),o.stone,14,true);
-  edgeRing(g,n,(x,z,a,isFar,i)=>{if(isFar){K.pier(x,z,a,h);far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
+ K.arcade=(n,h,gap)=>{const far=[],mids=[],arch=inst(gothArchG(),o.stone,14,true);
+  edgeRing(g,n,(x,z,a,isFar,i)=>{if(isFar&&!(gap!==undefined&&Math.abs(adf(a,gap))<.36)){K.pier(x,z,a,h);far.push([x,z,i])}else K.pier(x,z,a,.7+rnd()*1.1,true)},L);
   for(let k=0;k+1<far.length;k++){const [x1,z1,i1]=far[k],[x2,z2,i2]=far[k+1];if(i2!==i1+1)continue;const dd=Math.hypot(x2-x1,z2-z1),mx=(x1+x2)/2,mz=(z1+z2)/2,ry=-Math.atan2(z2-z1,x2-x1);
    put(arch,mx,h-5.6,mz,dd/2,2.65,1,ry);put(K.blk,mx,h+.05,mz,dd+.9,.32,1.05,ry);mids.push([mx,mz,ry])}
   mids.far=far;return mids};// v0.69: the standing piers too (the living arenas drop dust from them)
@@ -1137,7 +1267,7 @@ function buildMoltenGothic(g,ai,L){
  for(let i=0;i<8;i++){const a=i/8*PI*2,s=K.nos(mesh(new THREE.BoxGeometry(.16,.02,1.9),brz,Math.cos(a)*2.2,-.019,Math.sin(a)*2.2,g));s.rotation.y=-a+PI/2;s.receiveShadow=true;
   const t=K.nos(mesh(new THREE.BoxGeometry(.5,.02,.5),brz,Math.cos(a)*3.0,-.018,Math.sin(a)*3.0,g));t.rotation.y=-a+PI/4}
  // the arcade, with iron chains hanging from three arches, each holding a glowing crucible
- const mids=K.arcade(16,9.5),iron=M(0x1c1616,{metalness:.6,roughness:.5});// v0.69: each crucible hangs from a pivot so it can swing
+ const mids=K.arcade(16,9.5,ARID.on?-1.87:undefined),iron=M(0x1c1616,{metalness:.6,roughness:.5});// v0.69: each crucible hangs from a pivot so it can swing
  mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,len=3+rnd()*1.5,p=new THREE.Group();p.position.set(x,9.2,z);g.add(p);LV.swing.push(p);mesh(new THREE.BoxGeometry(.08,len,.08),iron,0,-len/2,0,p);
   mesh(new THREE.CylinderGeometry(.42,.3,.5,8),iron,0,-len-.25,0,p);const gl=glow(0xff6a1a,1.6,.9);gl.position.set(0,-len,0);p.add(gl);LV.br.push({f:gl,s:1.6,o:.9,c:0xff6a1a})});
  mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
@@ -1146,8 +1276,9 @@ function buildMoltenGothic(g,ai,L){
  for(let i=0,n=0;i<140&&n<24;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
   if(n%4===0)K.put(K.shaft,x,-3.6,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.3);else K.put(K.blk,x,-3.7-rnd()*.4,z,1.5+rnd()*2.5,.5+rnd()*.4,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.4,(rnd()-.5)*.4)}
  // the great furnace: a basalt front in the gap between the two far side platforms, with a glowing furnace mouth and two lavafalls
- const dark=M(0x1a1212,{roughness:1}),hot=new THREE.MeshBasicMaterial({color:0xff6a1a}),fall=new THREE.MeshBasicMaterial({color:0xff4a0a}),fa=-1.87;
+ const dark=ARID.on?layStone(M(0x3a2c28,{roughness:1}),'wall',0,0,'molten'):M(0x1a1212,{roughness:1}),hot=new THREE.MeshBasicMaterial({color:0xff6a1a}),fall=new THREE.MeshBasicMaterial({color:0xff4a0a}),fa=-1.87;
  const fr=new THREE.Group();fr.position.set(Math.cos(fa)*31,0,Math.sin(fa)*31);fr.lookAt(0,0,0);g.add(fr);
+ if(ARID.on)lmFurnace(fr,dark,LV);else{
  mesh(new THREE.BoxGeometry(24,40,3),dark,0,0,0,fr);
  {const s=new THREE.Shape();s.moveTo(-12,0);s.lineTo(12,0);s.lineTo(0,8);s.lineTo(-12,0);mesh(new THREE.ExtrudeGeometry(s,{depth:3,bevelEnabled:false}).translate(0,0,-1.5),dark,0,20,0,fr)}
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,44,5),dark,sx*13.4,-2,0,fr);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*13.4,23,0,fr).rotation.y=PI/4;
@@ -1155,14 +1286,14 @@ function buildMoltenGothic(g,ai,L){
   nos(mesh(new THREE.BoxGeometry(3.2,.8,1.4),dark,sx*7.5,6.2,1.6,fr))}
  nos(mesh(new THREE.PlaneGeometry(8,12),hot,0,1,1.52,fr));const fm=mesh(gothArchG(),dark,0,-5,1.2,fr);fm.scale.set(5.2,7.2,1.2);
  const mg=glow(0xff8a2a,22,.55);mg.position.set(0,2,4);fr.add(mg);LV.win.push({m:mg,o:.55,c:0xff8a2a,pk:.8});LV.hot=hot;LV.fall=fall;
- for(let i=0;i<5;i++)nos(mesh(new THREE.BoxGeometry(.25,9,.3),M(0x0e0a0a,{roughness:1}),-3+i*1.5,0,1.7,fr));
+ for(let i=0;i<5;i++)nos(mesh(new THREE.BoxGeometry(.25,9,.3),M(0x0e0a0a,{roughness:1}),-3+i*1.5,0,1.7,fr))}
  // ruined foundry walls further out, with glowing slit windows
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*6,h=14+rnd()*18,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
   mesh(new THREE.BoxGeometry(6+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),hot,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.1,4,4),dark,3.5,h+1.5,0,wg).rotation.y=PI/4}
  for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l);LV.br.push({l,li:1.5,c:0xff5a1a})}
  layDepth(g,L,9403,stone,'molten');
  // the lava sea, lavafalls and furnace mouth pulse slowly, run hotter in phase 2 and cool when the Colossus falls
- LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd),lc=DANGER.on?0xa4421c:0xff4a0a;if(LAY&&LAY.rm)for(const g of LAY.rm)if(g)g.visible=doomMesh.visible;if(L.pit)L.pit.color.setHex(DANGER.on&&!doomMesh.visible?0x9a3c18:0xff5a0a);L.lava.color.setHex(lc).multiplyScalar(k);L.fall.color.setHex(lc).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(DANGER.on?0xc4602a:0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
+ LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd),lc=DANGER.on?0xa4421c:0xff4a0a;if(LAY&&LAY.rm)for(const g of LAY.rm)if(g)g.visible=doomMesh.visible;if(L.fallT)L.fallT.offset.y=tt*.35%1;if(L.pit&&L.pit.userData.u){L.pit.userData.u.pD.value=doomMesh.visible?0:1.3;if(LAY&&LAY.pm)for(const m of LAY.pm)m.position.y=doomMesh.visible?.02:-.015}if(L.pit)L.pit.color.setHex(DANGER.on&&!doomMesh.visible?0x9a3c18:0xff5a0a);L.lava.color.setHex(lc).multiplyScalar(k);L.fall.color.setHex(ARID.on?0xc8b8a8:lc).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(ARID.on?0xe8dcd0:DANGER.on?0xc4602a:0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
  addAmb(g,ai,48,i=>glow(i%3?0xff7a2a:0xffc04a,.32,1),'rise',48);addAmb(g,ai,12,()=>glow(0x5a2a1a,6,.14,true),'fog',50);addAmb(g,ai,14,()=>glow(0x6a5a5a,.2,.6,true),'ash',40);
  K.done()}
 // Vale of the Dead (Wraith): a moonlit cloister cemetery. Pale, even flagstones (no dark patches: the Wraith's shadow hunts the
@@ -1195,7 +1326,7 @@ function buildValeGothic(g,ai,L){
   if(rnd()<.3){K.put(gb,x,.6*s,z,.16*s,1.2*s,.16*s,ry,0,tz);K.put(gb,x,.85*s,z,.62*s,.15*s,.16*s,ry,0,tz)}
   else{K.put(gb,x,.5*s,z,.85*s,1*s,.22,ry,0,tz);K.put(gc,x,1*s,z,.425*s,.22,.425*s,ry,0,tz)}};
  // the cloister arcade, a ghost-flame lantern hanging in three of its arches
- const mids=K.arcade(16,8.5),iron=M(0x141a1a,{metalness:.5,roughness:.5});
+ const mids=K.arcade(16,8.5,ARID.on?-3*PI/4:undefined),iron=M(0x141a1a,{metalness:.5,roughness:.5});
  mids.filter((m,i)=>i%2===1).slice(0,3).forEach(([mx,mz])=>{const x=mx*.94,z=mz*.94,p=new THREE.Group();p.position.set(x,8.3,z);g.add(p);LV.swing.push(p);mesh(new THREE.BoxGeometry(.06,2.2,.06),iron,0,-1.1,0,p);mesh(new THREE.BoxGeometry(.4,.55,.4),iron,0,-2.4,0,p);
   const gl=glow(0x6ff0e0,1.4,.9);gl.position.set(0,-2.4,0);p.add(gl);LV.br.push({f:gl,s:1.4,o:.9,c:0x6ff0e0})});
  mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
@@ -1214,19 +1345,20 @@ function buildValeGothic(g,ai,L){
  for(let i=0,n=0;i<140&&n<18;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
   if(n%3===0)grave(x,z,a);else K.put(K.blk,x,-1.5-rnd()*5,z,1.5+rnd()*2.5,.35+rnd()*.3,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.5,(rnd()-.5)*.5)}
  // the ossuary chapel: a pale west front with an empty round window the moon shows through, pale teal lancets, buttresses
- const dark=M(0x16201f,{roughness:1}),glassT=new THREE.MeshBasicMaterial({color:0x2a6a62}),glassF=new THREE.MeshBasicMaterial({color:0x0a1010});
+ const dark=ARID.on?layStone(M(0x2e3a38,{roughness:1}),'wall',0,0,'vale'):M(0x16201f,{roughness:1}),glassT=new THREE.MeshBasicMaterial({color:0x2a6a62}),glassF=new THREE.MeshBasicMaterial({color:0x0a1010});
  const ap=new THREE.Group();ap.position.set(Math.cos(-3*PI/4)*33,0,Math.sin(-3*PI/4)*33);ap.lookAt(0,0,0);g.add(ap);
+ if(ARID.on)lmCoffins(ap,dark,LV,rnd);else{
  mesh(new THREE.BoxGeometry(20,34,2.6),dark,0,-1,0,ap);
  {const s=new THREE.Shape();s.moveTo(-10,0);s.lineTo(10,0);s.lineTo(0,8);s.lineTo(-10,0);mesh(new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false}).translate(0,0,-1.3),dark,0,16,0,ap)}
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,38,5),dark,sx*11.4,-2,0,ap);mesh(new THREE.ConeGeometry(1.6,6,4),dark,sx*11.4,20,0,ap).rotation.y=PI/4;
   nos(mesh(new THREE.PlaneGeometry(2,8),glassT,sx*5.8,-1,1.32,ap));const t=nos(mesh(new THREE.PlaneGeometry(1.42,1.42),glassT,sx*5.8,3,1.32,ap));t.rotation.z=PI/4}
  nos(mesh(new THREE.RingGeometry(3.4,4.2,36),M(0x4a5452,{roughness:1}),0,9,1.32,ap));for(let i=0;i<8;i++){const s=nos(mesh(new THREE.PlaneGeometry(.2,3.4),M(0x4a5452,{roughness:1}),Math.cos(i/8*PI*2)*1.7,9+Math.sin(i/8*PI*2)*1.7,1.33,ap));s.rotation.z=i/8*PI*2-PI/2}
  nos(mesh(new THREE.CircleGeometry(3.4,32),new THREE.MeshBasicMaterial({color:0x9ad8cc}),0,9,1.3,ap));const mg=glow(0xb8fff0,12,.35);mg.position.set(0,9,2);ap.add(mg);LV.win.push({m:mg,o:.35,c:0xb8fff0,pk:-.4});
- nos(mesh(new THREE.PlaneGeometry(3.2,6),glassF,0,-6,1.32,ap));
+ nos(mesh(new THREE.PlaneGeometry(3.2,6),glassF,0,-6,1.32,ap))}
  // mausoleums rising from the mist further out
  for(let i=0;i<10;i++){const a=-3*PI/4+(i-4.5)*.25+(rnd()-.5)*.08;if(Math.abs(i-4.5)<1.6)continue;const r=40+rnd()*7,h=10+rnd()*8,w=4+rnd()*2,mg2=new THREE.Group();mg2.position.set(Math.cos(a)*r,-12+rnd()*3,Math.sin(a)*r);mg2.lookAt(0,mg2.position.y,0);g.add(mg2);
   mesh(new THREE.BoxGeometry(w,h,w),dark,0,h/2,0,mg2);mesh(new THREE.ConeGeometry(w*.78,3.5,4),dark,0,h+1.7,0,mg2).rotation.y=PI/4;
-  nos(mesh(new THREE.PlaneGeometry(1.1,2.4),rnd()<.5?glassT:glassF,0,h-4,w/2+.02,mg2));if(rnd()<.5)tree(Math.cos(a)*(r-4),Math.sin(a)*(r-4),-12,1.8)}
+  nos(mesh(new THREE.PlaneGeometry(1.1,2.4),ARID.on?lancetM('val',['#2a6a62','#1e4a46','#3a7a70']):rnd()<.5?glassT:glassF,0,h-4,w/2+.02,mg2));if(rnd()<.5)tree(Math.cos(a)*(r-4),Math.sin(a)*(r-4),-12,1.8)}
  const moon=glow(0xb8fff0,30,.7);moon.position.set(-60,45,-70);g.add(moon);LV.win.push({m:moon,o:.7,c:0xb8fff0,pk:-.4});const mb=new THREE.Mesh(new THREE.CircleGeometry(6,24),new THREE.MeshBasicMaterial({color:0xdffff6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
  {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x2a4a48,0x0a2422);layDepth(g,L,9511,stone,'vale')}
  addAmb(g,ai,30,i=>glow(i%3?0x6ff0e0:0xb8ff9a,.42,.9),'wisp',44);addAmb(g,ai,22,()=>glow(0x8adad0,6,.12,true),'fog',50);
@@ -1263,25 +1395,26 @@ function buildLanternGothic(g,ai,L){
  L.c.slice(1).forEach(([cx,cz,r],k)=>{lamp(cx+r*.5,cz+r*.3,k<2);for(let i=0;i<4;i++){const a=rnd()*PI*2,x=cx+Math.cos(a)*(r-1.1),z=cz+Math.sin(a)*(r-1.1);
   if(i%2)K.put(bar,x,.4,z,.32,.8,.32);else K.put(box,x,.3,z,.6,.6,.6,rnd()*3)}});
  // the cart from the classic street, by the same spot
- const car=new THREE.Group();car.position.set(-8,0,-8.5);car.rotation.y=.7;g.add(car);mesh(new THREE.BoxGeometry(2.2,1.2,1.4),wood,0,1.2,0,car);mesh(new THREE.BoxGeometry(2.4,.1,1.6),iron,0,1.85,0,car);
- for(const [x,z] of [[-.8,.75],[.8,.75],[-.8,-.75],[.8,-.75]])mesh(new THREE.TorusGeometry(.45,.06,4,10),wood,x,.5,z,car);
+ const car=new THREE.Group();car.position.set(-8,0,-8.5);car.rotation.y=.7;g.add(car);if(ARID.on)wagon(car);else{mesh(new THREE.BoxGeometry(2.2,1.2,1.4),wood,0,1.2,0,car);mesh(new THREE.BoxGeometry(2.4,.1,1.6),iron,0,1.85,0,car);
+ for(const [x,z] of [[-.8,.75],[.8,.75],[-.8,-.75],[.8,-.75]])mesh(new THREE.TorusGeometry(.45,.06,4,10),wood,x,.5,z,car)}
  // townhouses beyond the far rim: tall, narrow, steep gables, some lit windows; kept off the side squares and the bridges
- const dark=M(0x100e12,{roughness:1}),hb=K.inst(new THREE.BoxGeometry(1,1,1),dark,70),gab=K.inst((()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);return new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})(),dark,70),
+ const dark=ARID.on?layStone(M(0x2a262e,{roughness:1}),'wall',0,0,'lantern'):M(0x100e12,{roughness:1}),hb=K.inst(new THREE.BoxGeometry(1,1,1),dark,70),gab=K.inst((()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);return new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)})(),dark,70),
   win=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffc070}),160),winD=K.inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x1e1a1c}),120);LV.winM=win.material;
- for(let i=0,n=0;i<220&&n<34;i++){const a=-3*PI/4+(rnd()-.5)*2.6,r=26+rnd()*20,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,4.5))continue;if(Math.abs(adf(a,-3*PI/4))<.22&&r>30)continue;n++;
+ for(let i=0,n=0;i<220&&n<34;i++){const a=-3*PI/4+(rnd()-.5)*2.6,r=26+rnd()*20,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,4.5)||ARID.on&&Math.abs(adf(a,-3*PI/4))<.62&&r<50)continue;if(Math.abs(adf(a,-3*PI/4))<.22&&r>30)continue;n++;
   const w=2.6+rnd()*2,h=8+rnd()*12,y0=-6,ry=-Math.atan2(-z,-x)+PI/2,fx=Math.cos(Math.atan2(-z,-x)),fz=Math.sin(Math.atan2(-z,-x));
   K.put(hb,x,y0+h/2,z,w,h,2.6,ry);K.put(gab,x,y0+h,z,w*1.04,2.6+rnd()*1.6,2.6,ry);
   for(let f=0;f<3;f++)for(const s of [-.25,.25]){const wy=y0+h-2.2-f*2.6;if(wy<y0+1)continue;K.put(rnd()<.45?win:winD,x+fx*1.32+Math.cos(ry)*s*w,wy,z+fz*1.32-Math.sin(ry)*s*w,.42,.8,1,ry)}}
  // the cathedral at the end of the street: a west front with a lit rose window and a tall spire
  const ap=new THREE.Group();ap.position.set(Math.cos(-3*PI/4)*38,-6,Math.sin(-3*PI/4)*38);ap.lookAt(0,-6,0);g.add(ap);
+ if(ARID.on){ap.position.y=0;ap.position.multiplyScalar(33/38);ap.lookAt(0,0,0);lmStreet(ap,dark,LV,rnd)}else{
  mesh(new THREE.BoxGeometry(14,26,3),dark,0,13,0,ap);{const s=new THREE.Shape();s.moveTo(-7,0);s.lineTo(7,0);s.lineTo(0,7);s.lineTo(-7,0);mesh(new THREE.ExtrudeGeometry(s,{depth:3,bevelEnabled:false}).translate(0,0,-1.5),dark,0,26,0,ap)}
  mesh(new THREE.BoxGeometry(5,40,5),dark,0,20,-3,ap);mesh(new THREE.ConeGeometry(3.6,18,4),dark,0,49,-3,ap).rotation.y=PI/4;
  nos(mesh(new THREE.CircleGeometry(3,32),new THREE.MeshBasicMaterial({color:0xd8902a}),0,19,1.52,ap));nos(mesh(new THREE.RingGeometry(1,1.2,24),dark,0,19,1.55,ap));
  for(let i=0;i<8;i++){const s=nos(mesh(new THREE.PlaneGeometry(.18,2),dark,Math.cos(i/8*PI*2)*2.05,19+Math.sin(i/8*PI*2)*2.05,1.55,ap));s.rotation.z=i/8*PI*2-PI/2}
  for(const sx of [-1,1])nos(mesh(new THREE.PlaneGeometry(1.4,5),new THREE.MeshBasicMaterial({color:0xb8742a}),sx*4.2,11,1.52,ap));
- const rg=glow(0xffb060,9,.3);rg.position.set(0,19,3);ap.add(rg);LV.win.push({m:rg,o:.3,c:0xffb060});
+ const rg=glow(0xffb060,9,.3);rg.position.set(0,19,3);ap.add(rg);LV.win.push({m:rg,o:.3,c:0xffb060})}
  const moon=glow(0xffe8d8,40,.75);moon.position.set(-66,40,-66);g.add(moon);LV.win.push({m:moon,o:.75,c:0xffe8d8,pk:-.2});
- LV.ext=(L,dt,tt)=>{L.winM.color.setHex(0xffc070).multiplyScalar((1-.7*L.p2)*(.92+.08*Math.sin(tt*.5)))};const mb=new THREE.Mesh(new THREE.CircleGeometry(9,28),new THREE.MeshBasicMaterial({color:0xfff2e6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
+ LV.ext=(L,dt,tt)=>{const k=(1-.7*L.p2)*(.92+.08*Math.sin(tt*.5));L.winM.color.setHex(0xffc070).multiplyScalar(k);if(L.winM2)L.winM2.color.setScalar(k)};const mb=new THREE.Mesh(new THREE.CircleGeometry(9,28),new THREE.MeshBasicMaterial({color:0xfff2e6,fog:false}));mb.position.copy(moon.position);mb.lookAt(0,0,0);g.add(mb);
  {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x2a2830,0x0e0c12);layDepth(g,L,9601,stone,'lantern')}
  addAmb(g,ai,40,()=>glow(0x9a9090,.25,.8,true),'ash',44);addAmb(g,ai,22,()=>glow(0x7a7a8a,6,.15,true),'fog',50);
  K.done()}
@@ -1302,7 +1435,7 @@ function buildSanctumGothic(g,ai,L){
  const fth=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),groove,24);
  for(const sd of [-1,1])for(let i=0;i<7;i++){const a=sd>0?-.5+i*.17:PI+.5-i*.17,l=1.1+i*.18,cx=Math.cos(a)*(1.25+l/2),cz=Math.sin(a)*(1.25+l/2);K.put(fth,cx,-.018,cz,l,1,.07,-a)}
  // the arcade, crimson banners on three arches
- const mids=K.arcade(14,10),banM=M(0x6a0e14,{roughness:1,side:THREE.DoubleSide,emissive:0x1a0204});
+ const mids=K.arcade(14,10,ARID.on?-2.06:undefined),banM=M(0x6a0e14,{roughness:1,side:THREE.DoubleSide,emissive:0x1a0204});
  const banG=(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,-3.2);s.lineTo(0,-3.7);s.lineTo(-.5,-3.2);s.lineTo(-.5,0);return new THREE.ShapeGeometry(s)})();
  mids.filter((m,i)=>i%2===0).slice(0,3).forEach(([mx,mz,ry])=>{const b=new THREE.Mesh(banG,banM);b.position.set(mx*.96,9,mz*.96);b.rotation.order='YXZ';b.rotation.y=ry;b.scale.set(1.3,1.2,1);b.castShadow=true;g.add(b);LV.ban.push(b);
   const e=nos(mesh(new THREE.BoxGeometry(1.42,.1,.06),M(0x8a6a2a,{metalness:.5,roughness:.5}),mx*.96,9,mz*.96,g));e.rotation.y=ry});
@@ -1317,8 +1450,9 @@ function buildSanctumGothic(g,ai,L){
  for(let i=0,n=0;i<140&&n<20;i++){const a=-3*PI/4+(rnd()-.5)*2.8,r=R0+3+rnd()*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z))continue;n++;
   if(n%4===0)K.put(K.shaft,x,-2-rnd()*4,z,.42,3+rnd()*3,.42,rnd()*3,PI/2,(rnd()-.5)*.6);else K.put(K.blk,x,-1.5-rnd()*5,z,1.5+rnd()*2.5,.35+rnd()*.3,1.5+rnd()*2,rnd()*3,(rnd()-.5)*.5,(rnd()-.5)*.5)}
  // the reredos: a tall carved screen in the gap between the side platforms, the kneeling angel before it, gold-lit lancets
- const dark=M(0x2a120e,{roughness:1}),gold=new THREE.MeshBasicMaterial({color:0xc88a2a}),red=new THREE.MeshBasicMaterial({color:0x8a1a14}),fa=-2.06;
+ const dark=ARID.on?layStone(M(0x4a2a22,{roughness:1}),'wall',0,0,'sanctum'):M(0x2a120e,{roughness:1}),gold=new THREE.MeshBasicMaterial({color:0xc88a2a}),red=new THREE.MeshBasicMaterial({color:0x8a1a14}),fa=-2.06;
  const ap=new THREE.Group();ap.position.set(Math.cos(fa)*34,0,Math.sin(fa)*34);ap.lookAt(0,0,0);g.add(ap);
+ if(ARID.on)lmRose(ap,dark,LV);else{
  mesh(new THREE.BoxGeometry(22,40,2.6),dark,0,0,0,ap);
  {const s=new THREE.Shape();s.moveTo(-11,0);s.lineTo(11,0);s.lineTo(0,10);s.lineTo(-11,0);mesh(new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:false}).translate(0,0,-1.3),dark,0,20,0,ap)}
  for(const sx of [-1,1]){mesh(new THREE.BoxGeometry(3,44,5),dark,sx*12.4,-2,0,ap);mesh(new THREE.ConeGeometry(1.6,7,4),dark,sx*12.4,23.5,0,ap).rotation.y=PI/4}
@@ -1329,10 +1463,10 @@ function buildSanctumGothic(g,ai,L){
  // the kneeling angel, wings raised, between the screen and the arena
  const an=new THREE.Group();an.position.set(Math.cos(fa)*30,-8,Math.sin(fa)*30);an.lookAt(0,-8,0);g.add(an);
  mesh(new THREE.BoxGeometry(4,16,3),dark,0,8,0,an);mesh(sph(1.8),dark,0,17.5,0,an);
- for(const sd of [1,-1])for(let k=0;k<5;k++){const f=mesh(new THREE.BoxGeometry(1.2,9-k*1.2,.4),dark,sd*(3+k*1.1),14-k*.8,-.5,an);f.rotation.z=sd*(.6+k*.12)}
+ for(const sd of [1,-1])for(let k=0;k<5;k++){const f=mesh(new THREE.BoxGeometry(1.2,9-k*1.2,.4),dark,sd*(3+k*1.1),14-k*.8,-.5,an);f.rotation.z=sd*(.6+k*.12)}}
  // broken spires further out with lit slits
  for(let i=0;i<9;i++){const a=fa+(i-4)*.27+(rnd()-.5)*.08;if(Math.abs(i-4)<2)continue;const r=40+rnd()*7,h=14+rnd()*20,wg=new THREE.Group();wg.position.set(Math.cos(a)*r,-16,Math.sin(a)*r);wg.lookAt(0,-16,0);g.add(wg);
-  mesh(new THREE.BoxGeometry(5+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),rnd()<.5?gold:red,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.4,6,4),dark,0,h+3,0,wg).rotation.y=PI/4}
+  mesh(new THREE.BoxGeometry(5+rnd()*3,h,2.2),dark,0,h/2,0,wg);if(rnd()<.6)nos(mesh(new THREE.PlaneGeometry(1.2,4.5),ARID.on?lancetM('san',0):rnd()<.5?gold:red,0,h-5,1.12,wg));mesh(new THREE.ConeGeometry(1.4,6,4),dark,0,h+3,0,wg).rotation.y=PI/4}
  const sunG=glow(0xffc070,60,.65);sunG.position.set(-80,22,-80);g.add(sunG);LV.win.push({m:sunG,o:.65,c:0xffc070,pk:0});
  {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x6a3a2a,0x3a1408);layDepth(g,L,9719,stone,'sanctum')}
  addAmb(g,ai,40,i=>glow(i%2?0xffb050:0xffe0a0,.28,1),'rise',46);addAmb(g,ai,16,()=>glow(0x9a6a5a,6,.14,true),'fog',50);
@@ -1457,16 +1591,17 @@ function buildStormGothic(g,ai,L){
  for(let i=0,n=0;i<160&&n<26;i++){const a=rnd()*PI*2,out=true,r=R0+1.5+rnd()*8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!K.clear(x,z,1.5))continue;n++;
   const y=out?-1-rnd()*5:.3;if(n%2)K.put(K.shaft,x,y,z,.5,2.2+rnd()*1.6,.5,-a,PI/2,0);else K.put(K.blk,x,out?y:.15,z,out?1.5+rnd()*2:.8,out?.4+rnd()*.3:.3,out?1.5+rnd()*2:.6,rnd()*3,(rnd()-.5)*.4,(rnd()-.5)*.4)}
  // the Stormcrown: a round tower beyond the far rim, crowned with a ring of broken pinnacles; buttress fragments around it
- const dark=M(0x1a1a20,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*40,tz=Math.sin(fa)*40;
+ const dark=ARID.on?layStone(M(0x34363e,{roughness:1}),'wall'):M(0x1a1a20,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*40,tz=Math.sin(fa)*40;
+ if(ARID.on){const tw=new THREE.Group();tw.position.set(tx*.9,0,tz*.9);tw.lookAt(0,0,0);g.add(tw);LV.twin=new THREE.MeshBasicMaterial();lmCrown(tw,dark,LV)}else{
  mesh(new THREE.CylinderGeometry(6,7,46,14),dark,tx,4,tz,g);mesh(new THREE.CylinderGeometry(6.8,6.8,1.2,14),dark,tx,27,tz,g);
  for(let i=0;i<9;i++){const a=i/9*PI*2,h=3+rnd()*7,p=mesh(new THREE.ConeGeometry(.8,h,4),dark,tx+Math.cos(a)*6,27.6+h/2,tz+Math.sin(a)*6,g);p.rotation.z=(rnd()-.5)*.3}
  {const win=new THREE.MeshBasicMaterial({color:0x2a3a5a}),tw=new THREE.Group();LV.twin=win;tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
-  for(const [y,w,h] of [[18,1.4,5],[8,1.6,6],[-2,1.6,6]]){nos(mesh(new THREE.PlaneGeometry(w,h),win,0,y,6.55,tw));const t=nos(mesh(new THREE.PlaneGeometry(w*.71,w*.71),win,0,y+h/2,6.55,tw));t.rotation.z=PI/4}}
+  for(const [y,w,h] of [[18,1.4,5],[8,1.6,6],[-2,1.6,6]]){nos(mesh(new THREE.PlaneGeometry(w,h),win,0,y,6.55,tw));const t=nos(mesh(new THREE.PlaneGeometry(w*.71,w*.71),win,0,y+h/2,6.55,tw));t.rotation.z=PI/4}}}
  for(let i=0;i<14;i++){const a=fa+(i-6.5)*.2+(rnd()-.5)*.08;if(Math.abs(i-6.5)<1.6)continue;const r=36+rnd()*12,h=8+rnd()*22;
   mesh(new THREE.CylinderGeometry(.9,1.1,h,8),dark,Math.cos(a)*r,h/2-12,Math.sin(a)*r,g);if(rnd()<.5)mesh(new THREE.ConeGeometry(1.1,3+rnd()*3,4),dark,Math.cos(a)*r,h-12+1.5,Math.sin(a)*r,g)}
  const sb=glow(0xfff0d0,55,0);sb.position.set(-70,35,-40);g.add(sb);LV.sb=sb;
  {const cg=new THREE.Group();g.add(cg);LYH.push(cg);clouds(cg,0x4a4a52,0x14141a);layDepth(g,L,9241,stone)}
- LV.ext=(L,dt,tt)=>{L.wind=2.4*(1-.6*L.dd);L.twin.color.setHex(0x2a3a5a).multiplyScalar(1+4*LF);L.sb.material.opacity=.4*L.dd;const ro=.6*(1-.85*L.dd);for(const a of amb)if(a.arena===5&&a.kind==='rain')a.s.material.opacity=ro};
+ LV.ext=(L,dt,tt)=>{L.wind=2.4*(1-.6*L.dd);L.twin.color.setHex(0x2a3a5a).multiplyScalar(1+4*LF);if(L.twin2)L.twin2.color.setScalar(.45+1.6*LF);L.sb.material.opacity=.4*L.dd;const ro=.6*(1-.85*L.dd);for(const a of amb)if(a.arena===5&&a.kind==='rain')a.s.material.opacity=ro};
  addAmb(g,ai,60,()=>glow(0x9ab0c8,.18,.6,true),'rain',46);addAmb(g,ai,16,()=>glow(0x6a6a7a,7,.16,true),'fog',50);
  K.done()}
 // v1.16 SKY_ON: the finale's own arena. The approved story fights the Oath in the Eclipse Cathedral (the Long Night ending: "the cathedral is silent"),
@@ -1481,7 +1616,7 @@ const SKY_FALL=true,SKYF={warn:3};
 const SKY_ON=true;function arI(){return typeof TREE_AI!=='undefined'&&typeof FOE!=='undefined'&&FOE&&FOE.k==='tree'?(forestOn()?FOREST_AI:TREE_AI):SKY_ON&&ARENAS[6]&&typeof FOE!=='undefined'&&FOE&&FOE.k==='fin'?6:sel.b}
 function buildSky(g,ai,L){
  const R0m=L.c[0][2],onM=(x,z)=>Math.hypot(x,z)<R0m,cF=L.c.map(c=>c.slice()),bF=L.b.map(b=>b.slice()),Lm={c:[L.c[0]],b:[],h:L.h.filter(h=>onM(h[0],h[1]))},Lk={c:[L.c[0]],b:L.b,h:L.h};
- platform(g,{side:0x3a383c,under:0x262228,f:[0x464446,0x464446,0x464446],plain:1,notiles:1},Lm);L.pitMat=Lm.pitMat;L.pitMat.color.setHex(0x14121a);// the side platforms and bridges are built below in their own groups, so they can fall// the pits look down through the floor to the cloud sea
+ platform(g,{side:0x3a383c,under:0x262228,f:[0x464446,0x464446,0x464446],plain:1,notiles:1},Lm);L.pitMat=Lm.pitMat;L.pitMat.color.setHex(ARID.on?0x2a2230:0x14121a);if(ARID.on)L.pitMat.userData.u.pD.value=2.4;// the side platforms and bridges are built below in their own groups, so they can fall// the pits look down through the floor to the cloud sea
  const stone=M(0x6a6664,{roughness:1}),K=gothKit(g,Lk,7717,{stone,stoneD:M(0x524c4a,{roughness:1})}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  const LV=liveKit(g,{dc:0x9a9088,p2c:0xff4a3a,dawn:0xffe8c8,dh:9,dy:3,wind:1.8});
  const fcol=()=>{const k=rnd();return K.C.setHex(k<.1?0x3e3c3e:k<.3?0x52504e:0x4a4848).multiplyScalar(.95+rnd()*.08)};K.floor(fcol,3.75);
@@ -1492,7 +1627,7 @@ function buildSky(g,ai,L){
  ring(3.3,3.42);ring(1.55,1.66);ring(1.12,1.2);// grooves only: a solid dark disc here read as a pit
  const gl=K.inst(new THREE.PlaneGeometry(1,1).rotateX(-PI/2),groove,14);for(let i=0;i<12;i++){const a=i/12*PI*2;K.put(gl,Math.cos(a)*2.3,-.018,Math.sin(a)*2.3,.9,1,.09,-a)}
  // the nave arcade on the far half (broken stumps on the near half), bells hung in every other arch
- const H=12,mids=K.arcade(20,H);mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
+ const H=12,mids=K.arcade(20,H,ARID.on?-3*PI/4:undefined);mids.far.forEach(([x,z])=>LV.arch.push([x*.96,z*.96]));
  const bronze=M(0x6a5232,{roughness:.55,metalness:.35}),bellG=new THREE.LatheGeometry([[0,0],[.62,0],[.6,.12],[.5,.4],[.4,.9],[.36,1.2],[.2,1.32],[0,1.34]].map(p=>new THREE.Vector2(p[0],p[1])),18).translate(0,-1.34,0),chainM=M(0x2a2624,{roughness:.8});
  mids.forEach(([x,z,ry],k)=>{if(k%2)return;const pv=new THREE.Group();pv.position.set(x,H-2.9,z);pv.rotation.order='YXZ';pv.rotation.y=ry;g.add(pv);
   mesh(new THREE.CylinderGeometry(.05,.05,1.6,5),chainM,0,-.8,0,pv);const b=mesh(bellG,bronze,0,-1.6,0,pv);b.castShadow=true;LV.swing.push(pv)});
@@ -1526,7 +1661,7 @@ function buildSky(g,ai,L){
   s.ck.instanceMatrix.needsUpdate=true});
  for(const s of SIDE)s.ck.instanceMatrix.needsUpdate=true;
  L.h0=L.h.map(h=>h[2]);{let mi=0;L.pm=L.h.map(([x,z,r])=>{if(onM(x,z))return Lm.pm[mi++];const s=near(x,z),pm=new THREE.Mesh(new THREE.CircleGeometry(1,28).rotateX(-PI/2),L.pitMat);pm.scale.set(r,1,r);pm.position.set(x-s.cx,-.015,z-s.cz);s.g.add(pm);
-  for(let i=0;i<11;i++){const a=i/11*PI*2+rnd()*.3,rk=mesh(dod(.2+rnd()*.2),sideM,x-s.cx+Math.cos(a)*(r+.05),-.04,z-s.cz+Math.sin(a)*(r+.05),s.g);rk.scale.y=.6}return pm})}
+  if(ARID.on)pitKerb(s.g,x-s.cx,z-s.cz,r,M(pitTone(0x464446,.30),{roughness:1}));else for(let i=0;i<11;i++){const a=i/11*PI*2+rnd()*.3,rk=mesh(dod(.2+rnd()*.2),sideM,x-s.cx+Math.cos(a)*(r+.05),-.04,z-s.cz+Math.sin(a)*(r+.05),s.g);rk.scale.y=.6}return pm})}
  // the fall: 0 whole, 1 warning, 2 falling, 3 gone
  const FALL={s:0,t:0};
  L.reset=()=>{FALL.s=0;FALL.t=0;L.c.splice(0,L.c.length,...cF.map(c=>c.slice()));L.b.splice(0,L.b.length,...bF.map(b=>b.slice()));crkM.opacity=0;for(const s of SIDE){s.g.visible=true;s.g.position.set(s.cx,0,s.cz);s.g.rotation.set(0,0,0);s.v=0}};
@@ -1545,7 +1680,7 @@ function buildSky(g,ai,L){
   if(FALL.s===2){crkM.opacity=Math.max(0,crkM.opacity-dt*.8);for(const s of SIDE){s.v+=dt*9;s.g.position.y-=s.v*dt;s.g.rotation.x+=dt*.22*Math.sign(s.cz||1);s.g.rotation.z-=dt*.22*Math.sign(s.cx||1)}
    if(FALL.t>4){FALL.s=3;for(const s of SIDE)s.g.visible=false}}};
  // the bell tower across the gap, on its own rock; its great bell hangs in the belfry
- const dark=M(0x26222a,{roughness:1}),fa=-3*PI/4,tx=Math.cos(fa)*46,tz=Math.sin(fa)*46,tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
+ const dark=M(0x26222a,{roughness:1}),fa=-3*PI/4,ta=ARID.on?fa-.36:fa,tx=Math.cos(ta)*(ARID.on?58:46),tz=Math.sin(ta)*(ARID.on?58:46),tw=new THREE.Group();tw.position.set(tx,0,tz);tw.lookAt(0,0,0);g.add(tw);
  mesh(jitter(new THREE.ConeGeometry(9,22,9,3),1.6,99),M(0x2a2428,{roughness:1}),0,-13,0,tw).rotation.x=PI;mesh(new THREE.CylinderGeometry(8.5,9,2,9),dark,0,-1.2,0,tw);
  mesh(new THREE.BoxGeometry(7,30,7),dark,0,15,0,tw);mesh(new THREE.BoxGeometry(8,1.2,8),dark,0,30.6,0,tw);
  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]])mesh(new THREE.BoxGeometry(1.3,34,1.3),dark,sx*3.7,17,sz*3.7,tw);
@@ -1564,10 +1699,10 @@ function buildSky(g,ai,L){
   const D=new THREE.Object3D();for(let i=0;i<150;i++){const a=rnd()*PI*2,r=22+rnd()*120,sc=5+rnd()*9;D.position.set(Math.cos(a)*r,-12-rnd()*7,Math.sin(a)*r);D.rotation.set(0,rnd()*3,0);D.scale.set(sc*1.8,sc*.55,sc*1.3);D.updateMatrix();cl.setMatrixAt(cl.count++,D.matrix)}cl.instanceMatrix.needsUpdate=true;LV.clM=cm;
   LV.glints=[];for(let i=0;i<14;i++){const a=fa+(rnd()-.5)*2.6,r=45+rnd()*70,s=glow(0xe8b070,26+rnd()*20,.14);s.material.fog=false;s.position.set(Math.cos(a)*r,-9,Math.sin(a)*r);g.add(s);LV.glints.push(s)}}
  // the eclipse: a black sun with a gold corona beyond the tower (no fog, so it stays sharp)
- {const ea=fa+.38,ed=150,ex=Math.cos(ea)*ed,ez=Math.sin(ea)*ed,ey=52;
+ {const ea=fa+(ARID.on?.17:.38),ed=150,ex=Math.cos(ea)*ed,ez=Math.sin(ea)*ed,ey=ARID.on?44:52;if(ARID.on)lmThrone(g,M(0x544c52,{roughness:1,emissive:0x1c171c}),fa,LV);
   const c2=glow(0xe8b060,96,.22);c2.material.fog=false;c2.position.set(ex*1.02,ey*1.02,ez*1.02);g.add(c2);
   const c1=glow(0xffd890,44,.6);c1.material.fog=false;c1.position.set(ex*1.01,ey*1.01,ez*1.01);g.add(c1);
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(10,48),new THREE.MeshBasicMaterial({color:0x020104,fog:false,transparent:true}));disc.position.set(ex,ey,ez);disc.lookAt(0,4,0);g.add(disc);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(10,48),new THREE.MeshBasicMaterial({color:0x020104,fog:false,transparent:true}));disc.position.set(ex,ey,ez);if(ARID.on){disc.geometry=new THREE.PlaneGeometry(31,31);disc.material=eclM();const C=new THREE.MeshBasicMaterial({color:0x040206,fog:false,transparent:true});LV.shC=C;LV.shd=[[12,8,2.6,.4],[17,5,1.7,1.3],[15.5,12,1.9,2.2],[21,9,1.2,.2],[20,15,.9,2.9]].map(([x,y,r,a],i)=>{const o=new THREE.Mesh(new THREE.CircleGeometry(r,3+i%2),C);o.position.set(x,y,.5);o.rotation.z=a;o.userData.a=a;disc.add(o);return o})}disc.lookAt(0,4,0);g.add(disc);
   LV.ecl={disc,c1,c2,x:ex,y:ey,z:ez}}
  // rubble drifting up past the rim, out of the clouds and on into the sky
  {const rk=new THREE.InstancedMesh(dod(1),M(0x5a5452,{roughness:1}),44);rk.frustumCulled=false;g.add(rk);LV.rk=rk;LV.rks=[];
@@ -1576,11 +1711,11 @@ function buildSky(g,ai,L){
  LV.ext=(L,dt,tt)=>{skyFall(dt,tt);const dd=L.dd,p2=L.p2;
   for(const q of L.rks){q.y+=q.v*dt*(1+.6*p2);if(q.y>16)q.y=-17;D.position.set(q.x+Math.sin(tt*.2+q.rx)*.6,q.y,q.z+Math.cos(tt*.17+q.ry)*.6);D.rotation.set(q.rx+tt*q.w,q.ry+tt*q.w*.7,0);D.scale.setScalar(q.s);D.updateMatrix();L.rk.setMatrixAt(L.rks.indexOf(q),D.matrix)}L.rk.instanceMatrix.needsUpdate=true;
   for(const i of L.isl)i.g.position.y=i.y+Math.sin(tt*i.v+i.p)*1.2;
-  const e=L.ecl,sl=dd*dd;e.disc.position.set(e.x+sl*26,e.y-sl*6,e.z);e.disc.material.opacity=1-.85*dd;
+  const e=L.ecl,sl=dd*dd;e.disc.position.set(e.x+sl*26,e.y-sl*6,e.z);e.disc.material.opacity=1-.85*dd;if(L.shd){L.shC.opacity=1-.85*dd;L.shd.forEach((o,i)=>{o.rotation.z=o.userData.a+tt*.03*(i%2?1:-1)})}
   e.c1.material.color.setHex(0xffd890).lerp(cc.setHex(0xff6a4a),p2*.7).lerp(cc.setHex(0xfff4e0),dd);e.c1.material.opacity=.6+.25*Math.sin(tt*.5)*(1-dd)+.4*dd;e.c1.scale.setScalar(44*(1+.6*dd));e.c2.material.opacity=.22+.3*dd;
   skyU.top.value.copy(sky0[0]).lerp(skyD[0],dd);skyU.mid.value.copy(sky0[1]).lerp(skyD[1],dd);skyU.low.value.copy(sky0[2]).lerp(skyD[2],dd);S.fog.color.copy(fog0).lerp(fogD,dd);
   L.clM.emissive.setHex(0x16121a).lerp(cc.setHex(0x6a4038),dd);for(const s of L.glints)s.material.opacity=(.14+.04*Math.sin(tt*.3+s.position.x))*(1+2.2*dd)};
- addAmb(g,ai,26,()=>glow(0xe8c890,.2,.55),'rise',30);addAmb(g,ai,12,()=>glow(0xb0a0a8,9,.12,true),'fog',60);
+ addAmb(g,ai,ARID.on?10:26,()=>glow(0xe8c890,.2,.55),'rise',30);if(ARID.on)addAmb(g,ai,34,i=>glow(i%3?0xb8b0b4:0x6a6468,.2+i%4*.05,.75,true),'ash',36);addAmb(g,ai,12,()=>glow(0xb0a0a8,9,.12,true),'fog',60);
  K.done()}function applyArenaArt(){const gth=ARENA_ART.mode==='gothic';for(const a of ARENAS)if(a.build2){a.gC.visible=!gth;a.gG.visible=gth;a.L.pm=gth?a.pmG:a.pmC}}
 function buildMolten(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x2a2222,0x322828,0x3a2e2c],inlay:0xc8501a,inlayE:0x8a2a00,pit:0xff5a0a},L);
