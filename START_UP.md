@@ -26,6 +26,7 @@ Last updated: 2026-12-27 (Exit)
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Gatekeepers go voxel (Alonzo, 2026-12-29: "Let's do voxel"):** Caspian is live in his fight (v2.08), 44 of his approved 60 Meshy credits spent. Next is Fenwick, then Elian and Branna, one at a time, each approved in the Cast lineup first. Each needs Alonzo's yes for sending the portrait to Meshy and about 44 credits.
+- **Voxel Fenwick (in progress):** Alonzo approved sending his portrait to Meshy, limit 60 credits, 9 spent (picture, `art/reference/fenwick-picture-1.webp`). Waiting for his yes on the picture, then model (30) and skeleton (5). Built in code: plume, torn cape, curved lightning blade.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
 - **Descent:** every fight is built: six chapters, all six side paths and the finale. All seven fragments can be found, and with them the Last Bell.
 - **Developer mode:** the first button in Settings opens every fight as practice. Before release set `DEV.ok=false`.
