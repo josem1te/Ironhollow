@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.09 Ser Fenwick as a voxel model (Cast lineup only), Caspian's hands fixed
+Looks only: hitboxes, moves, damage, timings and parry windows are unchanged.
+- **Fenwick** stands in the Cast lineup, made from Alonzo's portrait: navy plate with raised silver edges, a jagged crown, a plume, a torn cape and a broad curved storm blade. Three sets of lightning take turns along the blade (slower with Reduce flashing on). The Look button switches between voxel and old.
+- His own poses: low stance, stride, cut and back cut, lightning dash, calling the storm, falling strike, intro, stagger, kneeling death.
+- Players still fight the old Fenwick until Alonzo approves (`KN3.fenwick.live`).
+- **Caspian fix (live):** his forearms and hands were tied to his hips by mistake, so his arm didn't reach his sword in lunges. Now it does.
+- Meshy: 44 of the 60 approved credits (picture 9, model 30, skeleton 5).
+- Checked: lineup and full test fights in both orientations; a real win with its reward and the Storm Wyrm after; the old Fenwick; both missing-file cases; Caspian's real and test fights; the Warden and the Oath; no page errors. Not checked on a real phone. Rollback tag `pre-fenwick-3d`.
+
 ## 2026-12-29: v2.08 voxel Ser Caspian is in his fight
 Alonzo picked the voxel over the sprite ("Let's do voxel"). Looks only: hitbox, moves, damage, timings and parry windows are unchanged.
 - He salutes in his intro, and turns, lunges, guards and kneels as the voxel model for every player.

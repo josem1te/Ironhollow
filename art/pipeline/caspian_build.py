@@ -49,8 +49,9 @@ for i,v in enumerate(me.vertices):
     for g in v.groups:W0[i,GN[g.group]]+=g.weight
 W0/=np.maximum(W0.sum(1,keepdims=True),1e-9)
 # hip plates ride mostly on the hips, or the lunge would fold them
+HX=.30# his arms hang outside this: v2.09 fix, they used to be tied to the hips too
 for i,(x,y,z) in enumerate(P):
-    if .74<z<1.10 and abs(x)>.13+max(0,(.80-z)):W0[i]*=.45;W0[i,B('Hips')]+=.55
+    if .74<z<1.10 and .13+max(0,(.80-z))<abs(x)<HX:W0[i]*=.45;W0[i,B('Hips')]+=.55
 RG=np.zeros((n,3));CV=np.zeros(n);UP=np.zeros(n);FR=np.zeros(n);TL=np.zeros(n)
 for i,p in enumerate(P):
     ids=[x[1] for x in kd.find_range(p,.010)] or [kd.find(p)[1]];RG[i]=np.median(HC[ids],0);CV[i]=np.clip(np.mean(conv[ids]),-1,1);m=HN[ids].mean(0);UP[i]=np.clip(m[2],-1,1);FR[i]=-m[1];TL[i]=np.clip(m@np.array([-.25,-.45,.86]),-1,1)
