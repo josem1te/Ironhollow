@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.01 the drowned forest, the arena (Developer mode only)
+Alonzo: "Build the forest arena". Step 2 of `docs/DROWNED-FOREST-BRIEF.md`: the tree test is now fought in the drowned forest. Looks and sound only: the floor's size, the trees' places and every rule are the same as v2.00. All made in code, no credits.
+- **Water:** ankle-deep and dark, over silt. Feet stand under it. Everything that moves makes rings: you, him, a roll, a falling trunk. It mirrors the trunks, you and him. Past the edge the bottom drops away to black, marked by a line of foam and roots.
+- **Forest:** drowned trees behind the fight, stumps and floating trunks on the camera's side so nothing blocks the view, a sunken hunters' shrine with antlers, hunting charms that sway, reeds, the eclipse.
+- **Fog:** thick between the trees, thin over the floor. It parts round you and him, and lifts when he falls.
+- **Foxfire** (pale yellow-green) is the only accent. It brightens in phase 2.
+- **The nine trunks** have wet, ridged bark, pale broken wood and foxfire at the foot.
+- **Sound:** wading, splashes, drips, straining wood, a low forest drone and its own fight music.
+- **Switch:** "Tree test floor (test)" brings back the plain grey floor.
+- **Checked:** the v2.00 tree rules, four heroes, both phone layouts, falling in, phase 2, winning, three normal fights. In the test browser it drew no slower than the grey floor. Not checked: a real phone, and nobody has listened to the sounds yet (only their loudness was measured).
+
 ## 2026-12-28: v2.00 the tree test (Developer mode only)
 Alonzo: "Start with the forest!" Step 1 of `docs/DROWNED-FOREST-BRIEF.md`: nine plain grey trunks on a plain floor, the Slag Hound standing in for the Drowned Hart. No credits. Start it from Settings, Developer mode, "Start the tree test". It is a practice fight: nothing earned or lost.
 - **You:** a charged heavy fells a trunk the way you hit it (lined up for you if the boss is near that way). The third light hit or a firebomb cuts it half through; other light hits only chip bark. The red line warns for 0.9 s. It does 20 damage to you, or pins him for 2.5 s (once every 12 s). Then it lies there as cover for 12 s. Rolling passes over logs and stumps.
