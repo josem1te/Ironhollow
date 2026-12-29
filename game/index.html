@@ -487,7 +487,7 @@ const CH=BOSSES.map((boss,i)=>({i,boss,gk:GKS[i],side:SIDES[i]}));
 // v0.46 Choir of Two: the second knight's state while both stand (see duoX)
 let DUO=null,RED=null;
 // v0.45 prologue: Vael's former squire, hollowed. Slow sword combos; the tutorial fight before the Descent.
-const SQUIRE={id:'squire',n:'The Squire',arena:BOSSES[0].arena,col:'#b8c4d8',r:.75,hpM:.5,spd:.8,weak:'',resist:'',moves:['swipe','dash'],kit:KPAL(['#141c2a','#1e2a3e','#2c3c58','#3e5274'],IRON),ksc:1.05,d:'',tip:''};
+const SQUIRE={id:'squire',n:'The Squire',arena:BOSSES[0].arena,col:'#b8c4d8',r:.75,hpM:.5,spd:.8,weak:'',resist:'',moves:['swipe','dash'],kit:KPAL(['#141f3c','#1f3870','#2f5cb0','#5a90e0'],IRON),ksc:1.05,d:'',tip:''};
 let FOE=null,GKV=null;// FOE {ch,k:'gk'|'side'|'boss',bd}: the Descent fight in progress
 function descS(){if(!SAVE.desc)SAVE.desc={gk:{},side:{},boss:{},ti:1};const D=SAVE.desc;if(!D.squire)D.squire={};if(!D.frags)D.frags={};if(!D.fin)D.fin={};if(!D.end)D.end={};return D}
 const sqSeen=()=>{const s=descS().squire;return!!(s.squire||s.seen)};
@@ -2531,7 +2531,7 @@ function liveTick(R,dt,tt){const L=R.live;if(!L)return;if(R===PROOM.hall)dawnTic
  // hero: fire-lit, shadow cast away from the nearest fire, dust from footsteps, resting by the fire
  if(V&&hp&&nf){const fl=FLK(tt,L.lights[nf.li].length?nf.li*.37+.11:0),near=Math.max(0,1-nd/8);SPRU.amb.value.multiplyScalar(1+near*(fl-.78)*1.1);
   if(!LV.sh0||LV.shV!==V){if(LV.shV&&LV.sh0){LV.shV.sh.scale.copy(LV.sh0);LV.shV.sh.rotation.y=0}LV.sh0=V.sh.scale.clone();LV.shV=V}
-  const dx=hp.x-nf.w.x,dz=hp.z-nf.w.z,d=Math.hypot(dx,dz)||1,ngt=R===PROOM.hall&&DAWN.on==='night',len=1+Math.min(1.6,d*.22)*(ngt?1.5:1)*(near>0?1:.4)*(.92+.08*fl);V.sh.rotation.y=-Math.atan2(dz,dx);V.sh.scale.set(LV.sh0.x*len,LV.sh0.y,LV.sh0.z*.85);V.sh.position.x+=dx/d*(len-1)*.42;V.sh.position.z+=dz/d*(len-1)*.42;
+  const dx=hp.x-nf.w.x,dz=hp.z-nf.w.z,d=Math.hypot(dx,dz)||1,ngt=R===PROOM.hall&&DAWN.on==='night',len=1+Math.min(RDB.on?.32:1.6,d*(RDB.on?.06:.22))*(ngt?1.5:1)*(near>0?1:.4)*(.92+.08*fl);V.sh.rotation.y=-Math.atan2(dz,dx);V.sh.scale.set(LV.sh0.x*len,LV.sh0.y,LV.sh0.z*.85);V.sh.position.x+=dx/d*(len-1)*.42;V.sh.position.z+=dz/d*(len-1)*.42;
   // v0.75 rim: the edge of the hero facing the fire picks up its light (screen direction from the camera axes; lights sit above the floor, so bias up)
   if(HERO_RIM&&!LV.rest){const _d=new THREE.Vector3(-dx,0,-dz),sx=_d.dot(pr_),sy=_d.dot(pu_)*.5+.45*d,n=Math.hypot(sx,sy)||1,rs=Math.min(1,near*1.25)*(.75+.35*fl);SPRU.hDir.value.set((V.curFlip?-1:1)*sx/n,sy/n);(ngt&&nf.li===0?SPRU.hRim.value.setRGB(.42,.58,1):SPRU.hRim.value.setRGB(1,.52,.2)).multiplyScalar((ngt?.6:1.05)*rs)}}
  if(P&&P.moving&&!LV.rest){LV.puffT-=dt;if(LV.puffT<=0){LV.puffT=.32;const o=L.pf.find(q=>q.l>=1);if(o){o.l=0;o.x=hp.x+(Math.random()-.5)*.25;o.z=hp.z+(Math.random()-.5)*.25}
@@ -2981,7 +2981,7 @@ function pxKit(FW=SPR_FW,FH=SPR_FH){
   const o=g.slice();
   for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){if(g[y*FW+x])continue;const n=(x>0&&g[y*FW+x-1])||(x<FW-1&&g[y*FW+x+1])||(y>0&&g[(y-1)*FW+x])||(y<FH-1&&g[(y+1)*FW+x]);if(n)o[y*FW+x]=1}
   for(let y=0;y<FH;y++)for(let x=0;x<FW-1;x++){const c=o[y*FW+x];if((c===4||c===5||c===8||c===9)&&o[y*FW+x+1]===1)o[y*FW+x]=18}
-  o.tip=g.tip;if(g.ant)o.ant=g.ant;if(g.hal)o.hal=g.hal;if(g.pyr)o.pyr=g.pyr;return o}
+  o.tip=g.tip;if(g.gl)o.gl=g.gl;if(g.ant)o.ant=g.ant;if(g.hal)o.hal=g.hal;if(g.pyr)o.pyr=g.pyr;return o}
  function rotate(g,px,py,q){const o=new Uint8Array(FW*FH);for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const dx=x-px,dy=y-py;let sx,sy;
    if(q===1){sx=px+dy;sy=py-dx}else if(q===2){sx=px-dx;sy=py-dy}else{sx=px-dy;sy=py+dx}
    if(sx>=0&&sy>=0&&sx<FW&&sy<FH)o[y*FW+x]=g[sy*FW+sx]}return o}
@@ -3116,7 +3116,7 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI,N=VB;
      blob(g,...at(b0-.5,0),1.6,1.6,SR,false);
      Pl([[b0,-2.4],[b0,2.4],[len-2,5],[len+1,5.6],[len+1,-5.6],[len-2,-5]],SR);
      S(len+.6,-6,len+.6,6,1.6,[17,17],false);S(b0+2,-1.5,len-1,-3.6,1,[17,17],false);Pt(len+2.2,0,16);Pt(len+2.6,0,17);
-     setTip(g,at(b0,0),at(len+1,0));return}
+     g.gl=at((b0+len)/2,0);setTip(g,at(b0,0),at(len+1,0));return}
     if(wk==='twin'){// Branna's twin axes: a short bearded hand-axe in each hand (the back one is drawn with the back arm)
      hatchet(h,a,(q.slen||34)*.72,true);return}
     if(wk==='rapier'){// Caspian's rapier: long slim blade, swept knuckle-bow hilt, cup and round pommel
@@ -3131,7 +3131,7 @@ function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI,N=VB;
      S(-5,0,2,0,3,LR);blob(g,...at(-6,0),1.9,1.9,SR,false);S(2,-6,2,6,2.4,SR,false);Pt(2,-6.4,17);Pt(2,6.4,17);
      S(3,0,len-7,0,5,SR);S(len-8,0,len,0,3,SR);S(6,0,len-9,0,1,[15,15],false);for(let u=9;u<len-9;u+=8)Pt(u,1.6,17);
      const pm=at(-6.5,0),lx=pm[0],ly=pm[1];seg(g,lx,ly+1,lx,ly+4,1,[16,16],false);
-     poly(g,[[lx-2.2,ly+4],[lx+2.2,ly+4],[lx+2.6,ly+10],[lx-2.6,ly+10]],SR);put(g,lx,ly+6,17);put(g,lx,ly+7,17);put(g,lx-1,ly+8,15);put(g,lx+1,ly+8,15);seg(g,lx-2.8,ly+10.4,lx+2.8,ly+10.4,1,[15,15],false);
+     poly(g,[[lx-2.2,ly+4],[lx+2.2,ly+4],[lx+2.6,ly+10],[lx-2.6,ly+10]],SR);put(g,lx,ly+6,17);put(g,lx,ly+7,17);put(g,lx-1,ly+8,15);put(g,lx+1,ly+8,15);seg(g,lx-2.8,ly+10.4,lx+2.8,ly+10.4,1,[15,15],false);g.gl=[lx,ly+7];
      setTip(g,at(4,0),at(len,0));return}
     if(wk==='choir'){// Elian's choir spear: cruciform lugs, a long narrow blade, and a crimson streamer tied below the blade
      const len=(q.slen||34)*1.3;
@@ -3858,7 +3858,7 @@ function w3lBuild(Z=W3L){const D=Z.data,H=D.H,nv=H.nv,nb=H.bones.length,g=new TH
  // the eclipse core and the bell (not in Meshy's mesh), on the bone they were placed on in the bake
  const rr=H.rr,part=(o,d)=>{o.position.fromArray(d.p);o.quaternion.fromArray(d.q);o.scale.fromArray(d.s);bones[d.b].add(o);return o};
  let ring=null;if(H.core){const core=new THREE.Group(),disc=new THREE.Mesh(new THREE.CylinderGeometry(rr*.85,rr*.85,rr*.15,16),new THREE.MeshBasicMaterial({color:0x07060a}));disc.rotation.x=PI/2;core.add(disc);
- ring=new THREE.MeshBasicMaterial({color:0xffa24a});core.add(new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ring));part(core,H.core);
+ ring=new THREE.MeshBasicMaterial({color:0xffa24a});core.add(new THREE.Mesh(new THREE.TorusGeometry(rr,rr*.24,5,18),ring));part(core,H.core);if(Z.core)new THREE.Matrix4().fromArray(H.inv[H.core.b]).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...Z.core),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.75),new THREE.Vector3(.8,.8,.8))).decompose(core.position,core.quaternion,core.scale);/* v2.03: the export left it 100 times too small and off his body, so it never showed; core = its place on his chest at rest, tipped up because he stoops */
  const bell=new THREE.Group();bell.add(new THREE.Mesh(new THREE.CylinderGeometry(rr*.4,rr*.85,rr*1.3,8),new THREE.MeshLambertMaterial({color:0x8c6a36})));part(bell,H.bell)}
  if(H.eyes){const e=new THREE.Group(),em=Z.eyeM=new THREE.MeshBasicMaterial({color:Z.eye||0xffd36a});for(const sx of [-1,1]){const m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),em);m.position.set(sx*.075,0,0);m.scale.set(1.6,.7,.6);e.add(m)}part(e,H.eyes)}
  pg.visible=false;S.add(pg);Object.assign(Z,{g:pg,mat,om,ring,bones,hip:bones[H.hip],fit:bones.filter(b=>/^(HeadTop_End|LeftArm|RightArm|Hips|LeftFoot|RightFoot)$/.test(b.name)),tq:new Float32Array(nb*4),now:new Float32Array(nb*4),from:new Float32Array(nb*4),nh:new Float32Array(3),fh:new Float32Array(3)})}
@@ -4038,7 +4038,7 @@ if(!LAZY_ART)for(const id in ART_BOSS){artImg(id);if(!ART_BOSS[id].mini)artImg(i
 // exportLive) holds his mesh, skeleton and seven clips. He is drawn as a skinned mesh in the fight scene (through the pixel pass like
 // the arena), turns freely, takes the arena's light and casts a shadow. His sprite still updates (camera framing, hero silhouette) but
 // its material is hidden. W3L.on=false brings back the v1.21 baked sprites. sc: world scale (the model is 5 tall); lit: colour lift for the arena light; out: outline width.
-const W3L={file:'warden3d.json',pf:'warden3d_rp.bin',pl:true,pt:'warden3d_rt.bin',tl:true,vx:{form:.8,con:.85,gain:.87,red:.55,out:.012},on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,ip:1.55,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
+const W3L={core:[.12,3.12,.56],file:'warden3d.json',pf:'warden3d_rp.bin',pl:true,pt:'warden3d_rt.bin',tl:true,vx:{form:.8,con:.85,gain:.87,red:.55,out:.012},on:true,cam:true,icam:true,ih:0,iref:4.2,iy:.45,ip:1.55,sc:1.4,lit:1.35,blend:.14,out:.03,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0};
 // v1.23 the Oath Unbroken as a live 3D model (Alonzo's Meshy knight, baked by art/pipeline/oath3d_bake.html into game/oath3d.json);
 // drawn from knightSprite in the finale. OATH3D=false brings back the black-and-gold kit sprite.
 const OATH3D=true,O3L={file:'oath3d.json',pf:'oath3d_rp.bin',pl:true,vx:{form:.8,con:.9,out:.012,lift:52,blade:.35,bg:2.2,bw:.03},on:true,sc:.8,lit:1.3,blend:.14,out:.022,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0};
@@ -4658,19 +4658,44 @@ function sprRast(b,cv,pal,base,slotK,K){K=K||1;const cx=cv.getContext('2d'),im=c
  base.forEach((k,r)=>{dr(b.rows[k],r);if(slotK)dr(b.rows[slotK+'_'+k],nb+r)});cx.putImageData(im,0,0)}
 function wpnSlot(V,wk){if((V.slotK||'')===wk)return;for(const k in V.rowI)if(wkPre(k))delete V.rowI[k];V.slotK=wk;if(wk)V.base.forEach((k,i)=>{if(V.b.rows[wk+'_'+k])V.rowI[wk+'_'+k]=V.base.length+i});sprPaint(V,V.over)}
 // v1.11 FOOT_DEPTH: sprites are camera-facing cards that lean back with the camera, so raised weapons and heads sat deeper than the feet and floor stones or things behind cut into them. The whole card now takes the depth of its feet (nudged .3 toward a perspective camera so raised slabs don't nick the feet); false = plain card depth
+// v2.03 (§46b) RDB: every fighter must read in one glance at phone size. A pale rim along the upper edge (light from above), lifted blacks on the dark
+// ones, one glow on the signature item, a soft shadow at the feet. Fights only (the Cast lineup keeps the approved looks). RDB.on=false: v2.02's look.
+// rim: one near-white tone per arena, against that floor (never red: that is for warnings). per boss: l lift, r rim strength, n how far its colours step
+// out of the arena's light toward nc, a [colour, size, strength] of the glow
+const RDB={on:true,U:{rdC:{value:new THREE.Color(1,1,1)},rdL:{value:new THREE.Color(0,0,0)},rdN:{value:new THREE.Color(1,1,1)},rdK:{value:0},rdM:{value:0},rdW:{value:.085}},dir:[-.47,.84,.27],pOn:{value:0},
+ rim:[0xc3cdea,0xb9cbe6,0xf2e6cc,0xe9d3ac,0xd2def4,0xeef2ff,0xdde2f4],def:{l:.03,r:.6,n:0},shT:null,gl:null,
+ k:{warden:{l:.06,r:1,n:.18,nc:0xd6dcf0,a:[0xffa24a,2.1,.55]},wraith:{l:.0,r:1,n:.6,nc:0xf4ecd8,a:[0x7ff0e0,1.5,.55]},oath:{l:.05,r:1,n:.12,nc:0xccd2ee,a:[0xffd36a,1.3,.34]},
+  aldric:{l:.10,r:1,a:[0xffc860,1.5,.5]},dain:{l:.11,r:1,a:[0xffa040,1.7,1]},squire:{l:.11,r:1,a:[0x6aa8ff,1.7,.28]},
+  branna:{l:.10,r:1},fenwick:{l:.06,r:.8},caspian:{l:0,r:.5},elian:{l:.03,r:.7},grave:{l:.09,r:.9,n:.3,nc:0xe6e0d0},toll:{l:.12,r:.42},acolyte:{l:.10,r:.5},slag:{l:.03,r:.7},choir:{l:.05,r:.4},
+  colossus:{l:.04,r:.7},beast:{l:.03,r:.6},seraph:{l:0,r:.35},dragon:{l:.05,r:.8},kite:{l:.05,r:.8}}};
+function shadTex(){if(RDB.shT)return RDB.shT;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.42,'rgba(255,255,255,.86)');g.addColorStop(.72,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return RDB.shT=new THREE.CanvasTexture(c)}
+// sprites: on = {value:0|1|-1} (0 off, -1 mirrored), tw/th the sheet's size in pixels
+function rdSpr(sh,on,tw,th,w){Object.assign(sh.uniforms,RDB.U,{rdOn:on});const X=(w/tw).toFixed(7),Y=(w/th).toFixed(7);sh.fragmentShader='uniform vec3 rdC,rdL;uniform float rdK,rdOn;\n'+sh.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+if(rdOn!=0.&&diffuseColor.a>.5){float lu=dot(diffuseColor.rgb,vec3(.3,.59,.11));float k0=1.-min(1.,lu*2.2);diffuseColor.rgb+=rdL*k0*k0;vec2 sx=vec2(-rdOn*${X},0.),sy=vec2(0.,${Y});float u1=texture2D(map,vUv+sy).a,l1=texture2D(map,vUv+sx).a,e=max(1.-u1,.8*(1.-l1));e=max(e,.55*(1.-min(texture2D(map,vUv+sy*2.).a,texture2D(map,vUv+sx*2.).a)));diffuseColor.rgb=mix(diffuseColor.rgb,rdC,e*rdK*.82);}`)}
+// live 3D models: body materials get the lift; the rim is its own thin pale shell, a little wider than the dark outline and pushed back in depth,
+// so it only shows around the silhouette and never flecks the gaps between cubes
+function rdMat(m){if(!m||m.rd46)return;m.rd46=1;const f=m.onBeforeCompile,k0=m.customProgramCacheKey?m.customProgramCacheKey():'';m.onBeforeCompile=(sh,r)=>{if(f)f(sh,r);Object.assign(sh.uniforms,RDB.U);
+  sh.fragmentShader='uniform vec3 rdL,rdN;uniform float rdM;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n{float lu=dot(gl_FragColor.rgb,vec3(.3,.59,.11));gl_FragColor.rgb=mix(gl_FragColor.rgb,rdN*lu*1.15,rdM);float k0=1.-min(1.,lu*2.2);gl_FragColor.rgb+=rdL*k0*k0;}')};
+ m.customProgramCacheKey=()=>'rd'+m.id+k0;m.needsUpdate=true}
+function rdShell(Z,want){const o=Z.vox&&Z.vox[1]&&Z.vox[1].visible?Z.vox[1]:null;if(!o||!want){if(Z.rds)Z.rds.visible=false;return}
+ if(!Z.rds||Z.rds.geometry!==o.geometry){if(Z.rds)Z.rds.parent&&Z.rds.parent.remove(Z.rds);const m=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.BackSide});if(Z===R3L)r3Fade(m);const f=m.onBeforeCompile;
+  m.onBeforeCompile=(sh,r)=>{if(f)f(sh,r);Object.assign(sh.uniforms,RDB.U);sh.vertexShader='varying float vRd;uniform float rdW;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec3 rn=normalize(-transformedNormal);vRd=dot(rn,vec3('+RDB.dir.join()+'));{vec4 rq=mvPosition+vec4(normalize(rn+vec3(0.,0.,1e-4))*rdW,0.);gl_Position=projectionMatrix*rq;vec4 rb=projectionMatrix*(rq-vec4(0.,0.,.9,0.));gl_Position.z=rb.z/rb.w*gl_Position.w;}');
+   sh.fragmentShader='varying float vRd;uniform vec3 rdC;uniform float rdK;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(vRd<.12)discard;gl_FragColor.rgb=rdC*rdK*mix(.55,1.,smoothstep(.12,.6,vRd));')};
+  m.customProgramCacheKey=()=>'rds'+(Z===R3L?1:0);Z.rds=new THREE.SkinnedMesh(o.geometry,m);Z.rds.bind(o.skeleton,o.bindMatrix);Z.rds.frustumCulled=false;Z.g.add(Z.rds)}
+ Z.rds.visible=true}
 const FOOT_DEPTH=true;function footDepth(sh){if(FOOT_DEPTH)sh.vertexShader=sh.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;','gl_Position = projectionMatrix * mvPosition;\n\t{vec4 ft=modelViewMatrix*vec4(0.,0.,0.,1.);if(projectionMatrix[3][3]<.5)ft.z+=.3;vec4 fc=projectionMatrix*ft;gl_Position.z=fc.z/fc.w*gl_Position.w;}')}
 function mkSpr(id,cos,nw){COS=cos||null;VB=!!nw&&!!NEWH[id]&&NEWH[id].ok;let b0;try{b0=SPRITE_BUILDERS[id]()}finally{COS=null;VB=false}const b=b0;b.PAL=cosPAL(b.PAL,cos);const C=6,base=b.order.filter(k=>!wkPre(k)),K=FR_K,R0=base.length*(base.length<b.order.length?2:1),R=Math.ceil(R0/K),cv=document.createElement('canvas');cv.width=b.FW*C*K;cv.height=b.FH*R;
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
  sprRast(b,cv,pal,base,'',K);
  const tex=new THREE.CanvasTexture(cv);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/(C*K),1/R);
- const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5});const rk=pal[18],key=new THREE.Vector3(rk[0]/255,rk[1]/255,rk[2]/255),capeU={k:{value:[0,1,2,3].map(()=>new THREE.Vector3(-1,-1,-1))},a:{value:0},f:{value:0},sk:{value:0},sd:{value:0}};capeKeys(capeU,pal);
+ const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5});const rk=pal[18],key=new THREE.Vector3(rk[0]/255,rk[1]/255,rk[2]/255),rdOn={value:0},capeU={k:{value:[0,1,2,3].map(()=>new THREE.Vector3(-1,-1,-1))},a:{value:0},f:{value:0},sk:{value:0},sd:{value:0}};capeKeys(capeU,pal);
  // HD-2D light: rim pixels take the arena's rim colour, everything else is tinted by the arena's ambient light
- mat.onBeforeCompile=sh=>{footDepth(sh);sh.uniforms.rimKey={value:key};sh.uniforms.rimCol=SPRU.rimCol;sh.uniforms.rimMix=SPRU.rimMix;sh.uniforms.amb=SPRU.amb;sh.uniforms.ct=SPRU.ct;sh.uniforms.capeK=capeU.k;sh.uniforms.capeA=capeU.a;sh.uniforms.capeF=capeU.f;sh.uniforms.sitK=capeU.sk;sh.uniforms.sitD=capeU.sd;sh.uniforms.sR={value:R};sh.uniforms.sW={value:b.FW*C*K};sh.uniforms.sH={value:R*b.FH};sh.uniforms.hRim=SPRU.hRim;sh.uniforms.hDir=SPRU.hDir;sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,hRim;uniform vec2 hDir;uniform float rimMix,ct,capeA,capeF,sR,sW,sH,sitK,sitD;uniform vec3 capeK[4];\nbool isCape(vec3 c){for(int i=0;i<4;i++)if(distance(c,capeK[i])<.03)return true;return false;}\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nfloat sOf=0.;if(sitD>0.){float fb=fract(vUv.y*sR);if(fb>sitK){sOf=sitD/sR;vec4 s3=fb+sitD<.999?texture2D(map,vUv+vec2(0.,sitD/sR)):vec4(0.);diffuseColor=vec4(diffuse,opacity)*s3;}}\nif(capeA>0.&&sitD<=0.){float ny=1.-fract(vUv.y*sR),w=smoothstep(.3,1.,ny);if(w>0.){float dx=capeA*w*(sin(ct*2.3+ny*9.)+.4*sin(ct*4.1+ny*17.))/sW;vec4 s2=texture2D(map,vUv+vec2(dx,0.));bool c1=sampledDiffuseColor.a>.5&&isCape(sampledDiffuseColor.rgb),c2=s2.a>.5&&isCape(s2.rgb);if(capeF>.5&&(c1||c2)&&(c1||sampledDiffuseColor.a<.5||c2))diffuseColor=vec4(diffuse,opacity)*s2;else if(sampledDiffuseColor.a<.5&&c2)diffuseColor=vec4(diffuse,opacity)*s2;else if(c1&&s2.a<.5)diffuseColor.a=0.;}}\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)diffuseColor.rgb=mix(cc,rimCol*1.15,rimMix);else diffuseColor.rgb=cc*amb;}\nif(hRim.r+hRim.g+hRim.b>0.&&diffuseColor.a>.5){vec2 px=vec2(hDir.x/sW,hDir.y/sH),so=vec2(0.,sOf);float e=1.-texture2D(map,vUv+so+px).a;e=max(e,.55*(1.-texture2D(map,vUv+so+px*2.).a));float lum=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb+=hRim*e*(.55+lum);}')};
+ mat.onBeforeCompile=sh=>{footDepth(sh);sh.uniforms.rimKey={value:key};sh.uniforms.rimCol=SPRU.rimCol;sh.uniforms.rimMix=SPRU.rimMix;sh.uniforms.amb=SPRU.amb;sh.uniforms.ct=SPRU.ct;sh.uniforms.capeK=capeU.k;sh.uniforms.capeA=capeU.a;sh.uniforms.capeF=capeU.f;sh.uniforms.sitK=capeU.sk;sh.uniforms.sitD=capeU.sd;sh.uniforms.sR={value:R};sh.uniforms.sW={value:b.FW*C*K};sh.uniforms.sH={value:R*b.FH};sh.uniforms.hRim=SPRU.hRim;sh.uniforms.hDir=SPRU.hDir;rdSpr(sh,rdOn,b.FW*C*K,R*b.FH,1);sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,hRim;uniform vec2 hDir;uniform float rimMix,ct,capeA,capeF,sR,sW,sH,sitK,sitD;uniform vec3 capeK[4];\nbool isCape(vec3 c){for(int i=0;i<4;i++)if(distance(c,capeK[i])<.03)return true;return false;}\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nfloat sOf=0.;if(sitD>0.){float fb=fract(vUv.y*sR);if(fb>sitK){sOf=sitD/sR;vec4 s3=fb+sitD<.999?texture2D(map,vUv+vec2(0.,sitD/sR)):vec4(0.);diffuseColor=vec4(diffuse,opacity)*s3;}}\nif(capeA>0.&&sitD<=0.){float ny=1.-fract(vUv.y*sR),w=smoothstep(.3,1.,ny);if(w>0.){float dx=capeA*w*(sin(ct*2.3+ny*9.)+.4*sin(ct*4.1+ny*17.))/sW;vec4 s2=texture2D(map,vUv+vec2(dx,0.));bool c1=sampledDiffuseColor.a>.5&&isCape(sampledDiffuseColor.rgb),c2=s2.a>.5&&isCape(s2.rgb);if(capeF>.5&&(c1||c2)&&(c1||sampledDiffuseColor.a<.5||c2))diffuseColor=vec4(diffuse,opacity)*s2;else if(sampledDiffuseColor.a<.5&&c2)diffuseColor=vec4(diffuse,opacity)*s2;else if(c1&&s2.a<.5)diffuseColor.a=0.;}}\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)diffuseColor.rgb=mix(cc,rimCol*1.15,rimMix);else diffuseColor.rgb=cc*amb;}\nif(hRim.r+hRim.g+hRim.b>0.&&diffuseColor.a>.5){vec2 px=vec2(hDir.x/sW,hDir.y/sH),so=vec2(0.,sOf);float e=1.-texture2D(map,vUv+so+px).a;e=max(e,.55*(1.-texture2D(map,vUv+so+px*2.).a));float lum=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb+=hRim*e*(.55+lum);}')};
  const sp=new THREE.Sprite(mat);const TX=.04;sp.scale.set(b.FW*TX,b.FH*TX,1);sp.center.set((40+(b.OX||0))/b.FW,(b.FH-77-(b.OY||0))/b.FH);sp.renderOrder=1;S.add(sp);sp.visible=false;
- const sh=new THREE.Mesh(new THREE.CircleGeometry(.7,20).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45,depthWrite:false}));sh.scale.set(1.25,1,.75);S.add(sh);sh.visible=false;
+ const sh=new THREE.Mesh(RDB.on?new THREE.PlaneGeometry(1.9,1.9).rotateX(-PI/2):new THREE.CircleGeometry(.7,20).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0,map:RDB.on?shadTex():null,transparent:true,opacity:RDB.on?.6:.45,depthWrite:false}));sh.scale.set(1.25,1,.75);S.add(sh);sh.visible=false;
  const TN=16,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*6),3));tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*6),3));const ix=[];for(let k=0;k<TN-1;k++){const a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}tg.setIndex(ix);
  const trail=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,depthWrite:false}));trail.frustumCulled=false;trail.visible=false;trail.renderOrder=3;S.add(trail);
- return {capeU,id,b,C,K,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
+ return {rdOn,capeU,id,b,C,K,R,tex,mat,sp,sh,cv,base,slotK:'',over:null,cosK:cosKey(cos),cosPal:null,rowI:Object.fromEntries(base.map((k,i)=>[k,i])),flip:false,back:false,dtd:0,trail,tg,TN,samples:[],last:null}}
 const SPR={};for(const h of ['vael','wren','isolde','ashka']){const nw=!!NEWH[h]&&NEWH[h].ok&&NEWH[h].live;SPR[h]=mkSpr(h,cosOf(h),nw);SPR[h].nw=nw}const VS=SPR.vael;SPR_OK=true;for(const h in SPR){SPR[h].cosPal=cosOver(h);if(SPR[h].cosPal)sprPaint(SPR[h],null)}
 // rebuild a hero's sheet when its helm or cape changes (a fraction of a second; only from the Armory, never mid-fight), repaint for colours
 const newOn=id=>{const o=NEWH[id];return !!o&&o.ok&&(UI==='cast'?o.cast:o.live)};
@@ -7300,7 +7325,7 @@ function showEnd(won){
 
 // ---------- animation
 const ap=(o,k,t,s)=>{o[k]+=(t-o[k])*s};
-const bContact=new THREE.Mesh(new THREE.CircleGeometry(.9,24).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.42,depthWrite:false}));bContact.renderOrder=1;S.add(bContact);const bContact2=bContact.clone();bContact2.visible=false;S.add(bContact2);
+const bContact=new THREE.Mesh(RDB.on?new THREE.PlaneGeometry(3,2.3).rotateX(-PI/2).rotateY(PI/4):new THREE.CircleGeometry(.9,24).rotateX(-PI/2),new THREE.MeshBasicMaterial(RDB.on?{color:0,map:shadTex(),transparent:true,opacity:.66,depthWrite:false}:{color:0,transparent:true,opacity:.42,depthWrite:false}));bContact.renderOrder=1;S.add(bContact);const bContact2=bContact.clone();bContact2.visible=false;S.add(bContact2);
 
 // ---------- boss sprites (HD-2D): built on demand, 3D models stay for logic but move to a hidden render layer
 const BSPR={},BSU={flash:{value:0},tint:{value:new THREE.Color(0,0,0)}};
@@ -7322,7 +7347,7 @@ function getBSpr(i,p2,idOv){const id=idOv||castList()[i].id;if(ART_BOSS[id]&&ART
  if(ART_BOSS[id]){const A=ART_BOSS[id],M=A[p2?'p2':'p1'],img=artImg(skey),tex=new THREE.Texture(img);tex.needsUpdate=true;tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.repeat.set(1/A.C,1/M.R);
   const order=Object.keys(M.rows),b={ghost:A.ghost,FW:A.FW,FH:A.FH,ax:A.ax,ay:A.ay,arch:A.arch,fx:A.fx,wsc:A.wsc||1,order,rows:Object.fromEntries(order.map(k=>[k,new Array(M.rows[k][1])]))};
   const mat=new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.5}),key=new THREE.Vector3(9,9,9),U=A.ownU?{flash:{value:0},tint:{value:new THREE.Color(0,0,0)}}:BSU;if(A.ghost)mat.opacity=.86;
-  mat.onBeforeCompile=sh=>{footDepth(sh);Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;'+HITF_GLSL+'}');sprFx(sh,tex,A.sfStep)};
+  mat.onBeforeCompile=sh=>{footDepth(sh);Object.assign(sh.uniforms,{rimKey:{value:key},rimCol:SPRU.rimCol,rimMix:SPRU.rimMix,amb:SPRU.amb,flash:BSU.flash,tint:BSU.tint});sh.fragmentShader='uniform vec3 rimKey,rimCol,amb,tint;uniform float rimMix,flash;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 cc=diffuseColor.rgb;if(distance(cc,rimKey)<.03)cc=mix(cc,rimCol*1.15,rimMix);else cc*=amb;'+HITF_GLSL+'}');sprFx(sh,tex,A.sfStep);if(tex.image&&tex.image.width)rdSpr(sh,RDB.pOn,tex.image.width,tex.image.height,2)};
   const sp=new THREE.Sprite(mat);sp.center.set(b.ax/b.FW,1-b.ay/b.FH);sp.renderOrder=1;S.add(sp);sp.visible=false;try{R.initTexture&&R.initTexture(tex)}catch(e){}
   if(A.ghost){const ob=mat.onBeforeCompile;mat.onBeforeCompile=sh=>{ob(sh);sh.fragmentShader=sh.fragmentShader.replace('else cc*=amb;','else cc*=1.15;')}}return BSPR[skey]={id,U,b,grid:M.rows,C:A.C,R:M.R,tex,mat,sp,rowI:Object.fromEntries(order.map((k,j)=>[k,j])),flip:false,dtd:0,lp:new THREE.Vector3(),wasFly:false,wasUnder:false,landT:0,emT:0,recT:0,prevS:''}}const b=BOSS_SPRITES[id](p2?1:0),C=6,R_=b.order.length,cv=document.createElement('canvas');cv.width=b.FW*C;cv.height=b.FH*R_;const cx=cv.getContext('2d'),im=cx.createImageData(cv.width,cv.height);
  const pal=b.PAL.map(h=>h?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:null);
@@ -7657,7 +7682,7 @@ function animModels(dt,tt){
  if(b.spin>0){b.spin=Math.max(0,b.spin-dt*2.6);bmm.rotation.y=(1-b.spin)*PI*2}else bmm.rotation.y=0;
  if(b.av){const u=b.av.userData;if(!(b.s==='act'&&b.atk==='avatar')&&(u.k-=dt*2)<=0){S.remove(b.av);b.av=null}/* v1.91: a stagger mid-call used to leave the giant standing */u.mt.opacity=u.e3?0:.55*Math.max(0,u.k);u.armG.rotation.x+=(u.arm-u.armG.rotation.x)*Math.min(1,dt*14)}
  if(UI==='armory'||UI==='cast'||hubm){bm.g.visible=false;bShadow.visible=false;bContact.visible=false}
- bossSprite(dt,tt,run);duoRender(dt,tt,run);
+ bossSprite(dt,tt,run);duoRender(dt,tt,run);rdTick(tt,run);
  const cp=1+Math.sin(tt*(b.p2?7:3))*.15;bm.core.scale.set(2.4*cp,2.4*cp,1);
 }
 
@@ -7668,6 +7693,25 @@ const camT=new THREE.Vector3(),tmp=new THREE.Vector3();
 // fight framing (v0.21): aim between hero and boss, and pull back (eased, capped) until the boss's head clears the HUD
 // and both stay inside the screen. Beyond the cap, an edge arrow points at the boss. NDC limits: top leaves room for the boss bar.
 const CAMF={w:.3,top:.6,topL:.68,bot:-.86,side:.9,maxP:.7,maxL:.5,grow:1.6,shrink:.35,tilt:2.2,tiltMax:3.5,bb:true,bbP:-.48,bbL:-.72,wide:true,wP:.52,z0:.4},_pv=new THREE.Vector3();
+// v2.03 sets the readability look for whoever is being fought (see RDB)
+RDB.v=new THREE.Vector3();RDB.m=new THREE.Matrix4();
+function rdAcc(tt){const id=BD.id,b=B,v=RDB.v;// where the signature item is right now, in the world
+ if(id==='warden'&&W3L.g&&W3L.g.visible&&W3L.ring){let c=W3L.rdc;if(!c)W3L.g.traverse(o=>{if(o.isMesh&&o.material===W3L.ring)c=W3L.rdc=o});if(c){W3L.g.updateMatrixWorld(true);c.getWorldPosition(v);_cr.setFromMatrixColumn(c.matrixWorld,2);return _cr.dot(_pv.copy(cam.position).sub(v))>0?v:null}}// not while his chest is turned away
+ else if(id==='oath'&&O3L.g&&O3L.g.visible){const h=O3L.fit&&O3L.fit.find(x=>/HeadTop/.test(x.name));if(h){O3L.g.updateMatrixWorld(true);return h.getWorldPosition(v)}}
+ else if(id==='wraith'&&R3L.g&&R3L.g.visible&&!(R3L.dz>.3)){const Z=R3L,D=Z.data;// the scythe's lit edge: the middle of the unlit points on her scythe
+  if(Z.rda===undefined){Z.rda=null;const r=D.H.parts.bolt,q=[0,0,0,0];let hb=-1;for(let i=r[0]*3;i<r[1]*3;i++){const w=D.idx[i],n=D.H.bones[D.si[w*4]].n;if(/scythe/.test(n)){hb=D.si[w*4];q[0]+=D.pos[w*3];q[1]+=D.pos[w*3+1];q[2]+=D.pos[w*3+2];q[3]++}}if(q[3])Z.rda={b:hb,p:new THREE.Vector3(q[0]/q[3],q[1]/q[3],q[2]/q[3]),i:new THREE.Matrix4().fromArray(D.H.inv[hb])}}
+  if(Z.rda){Z.g.updateMatrixWorld(true);return v.copy(Z.rda.p).applyMatrix4(Z.rda.i).applyMatrix4(Z.bones[Z.rda.b].matrixWorld)}}
+ else if(GKV&&GKV.sp.visible){const V=GKV,g=(V.b.rows[V.curRow]||[])[V.curFi],sc=V.sp.scale.y/V.b.FH;let x,y;if(id==='squire'){x=34;y=52}else if(g&&g.gl){x=g.gl[0];y=g.gl[1]}else return null;
+  _cr.setFromMatrixColumn(cam.matrixWorld,0);v.copy(V.sp.position).addScaledVector(_cr,(x-40)*sc*(V.flip?-1:1));_cr.setFromMatrixColumn(cam.matrixWorld,1);return v.addScaledVector(_cr,(77-y)*sc)}
+ return null}
+function rdTick(tt,run){const R=RDB,U=R.U,on=R.on&&run&&BD&&B&&UI!=='cast'&&UI!=='hub'&&UI!=='armory';R.pOn.value=0;if(GKV)GKV.rdOn.value=0;if(R.gl)R.gl.visible=false;U.rdK.value=0;U.rdM.value=0;U.rdL.value.setRGB(0,0,0);if(!on)return;
+ const c=R.k[BD.id]||(BD.duo?R.k.choir:0)||R.def,o=B.dead&&!B.duo?.5:1;U.rdC.value.set(R.rim[arI()]||R.rim[0]);U.rdK.value=c.r*o;U.rdM.value=c.n||0;if(c.nc)U.rdN.value.set(c.nc);U.rdL.value.copy(U.rdC.value).multiplyScalar(c.l);
+ if(GKV)GKV.rdOn.value=GKV.flip?-1:1;const V=curBossSpr();R.pOn.value=V&&V!==GKV&&V.flip?-1:1;
+ for(const Z of [W3L,O3L,G3L,S3L,D3L,C3L,R3L,E3L,Y3L,K3L])if(Z.g&&Z.g.visible){rdMat(Z.mat);rdShell(Z,!B.dead&&!RED&&!Z.mat.transparent)}
+ const Zf=BD.id==='warden'?W3L:BD.id==='oath'?O3L:null;if(bContact.visible&&Zf&&Zf.g&&Zf.g.visible&&Zf.fit){const a=Zf.fit.find(x=>x.name==='LeftFoot'),b=Zf.fit.find(x=>x.name==='RightFoot');if(a&&b){a.getWorldPosition(R.v);const x=R.v.x,z=R.v.z;b.getWorldPosition(R.v);bContact.position.x=(x+R.v.x)/2;bContact.position.z=(z+R.v.z)/2}}// under his real feet
+ if(bContact.visible&&(BD.id==='wraith'||BD.id==='seraph'))bContact.scale.multiplyScalar(.85);
+ if(c.a&&!B.dead){const p=rdAcc(tt);if(p){const g=R.gl||(R.gl=glow(0xffffff,1,.5),S.add(R.gl),R.gl),k=BD.id==='dain'?.45+.3*Math.sin(tt*6.1)*Math.sin(tt*2.3)+.25*Math.sin(tt*17):.88+.12*Math.sin(tt*2.4);// Dain's lantern never quite catches
+   g.material.color.set(c.a[0]);g.scale.setScalar(c.a[1]);g.material.opacity=c.a[2]*Math.max(.4,k)*(B.s==='wind'?1.35:1);_cr.copy(cam.position).sub(p).normalize();g.position.copy(p).addScaledVector(_cr,.6);g.visible=true}}}
 function curBossSpr(){if(GKV&&GKV.sp.visible)return GKV;if(BCUR&&BCUR.sp.visible)return BCUR;for(const k in BSPR)if(BSPR[k].sp.visible)return BSPR[k];return null}
 function camTop(){return innerWidth<innerHeight?CAMF.top:CAMF.topL}
 // v1.22c (Alonzo: "fix the camera cutting him off"): the live 3D Warden is wider than his sprite's centre line and reaches toward
@@ -7702,8 +7746,8 @@ function bossArrow(){const el=$('barrow');
 // silhouette drawn on top when the hero stands behind the boss sprite. renderOrder stays below the telegraphs' 19–20.
 const heroRing=new THREE.Group();{const mk=(a,b,o)=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=2;heroRing.add(m);return m};heroRing.userData.o=mk(.62,.74,.55);heroRing.userData.i=mk(.55,.58,.3);heroRing.position.y=.045;heroRing.visible=false;S.add(heroRing)}
 const _hc=new THREE.Color(),_hw=new THREE.Color(1,1,1);
-function silFor(V){if(V.sil)return V.sil;const col={value:new THREE.Color()},m=new THREE.SpriteMaterial({map:V.tex,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false,opacity:0});
- m.onBeforeCompile=sh=>{sh.uniforms.silCol=col;sh.fragmentShader='uniform vec3 silCol;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=silCol;')};
+function silFor(V){if(V.sil)return V.sil;const col={value:new THREE.Color()},m=new THREE.SpriteMaterial({map:V.tex,transparent:true,alphaTest:RDB.on?.02:.5,depthTest:false,depthWrite:false,opacity:0}),im=V.tex.image;
+ m.onBeforeCompile=sh=>{sh.uniforms.silCol=col;sh.fragmentShader='uniform vec3 silCol;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=silCol;'+(RDB.on?'{vec2 q=vec2('+(1/im.width).toFixed(7)+','+(1/im.height).toFixed(7)+');float n=min(min(texture2D(map,vUv+vec2(q.x,0.)).a,texture2D(map,vUv-vec2(q.x,0.)).a),min(texture2D(map,vUv+vec2(0.,q.y)).a,texture2D(map,vUv-vec2(0.,q.y)).a));if(n>.5)diffuseColor.a*=.24;}':''))};
  const s=new THREE.Sprite(m);s.renderOrder=18;s.visible=false;S.add(s);V.sil={s,m,col,a:0};return V.sil}
 function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR[h.id];
  const show=run&&V&&V.sp.visible&&!P.fell&&!P.dead;heroRing.visible=!!show;
@@ -7715,7 +7759,7 @@ function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR
   const a=_pv.copy(bp).addScaledVector(_cr,-sx*cx*.7).project(cam),ax=a.x,ay=a.y,b2=_pv.copy(bp).addScaledVector(_cr,sx*(1-cx)*.7);b2.y+=sy*(1-cy)*.85;b2.project(cam);const bx=b2.x,byT=b2.y;
   const hp=_pv.set(P.pos.x,.9,P.pos.z).project(cam),x0=Math.min(ax,bx),x1=Math.max(ax,bx);
   behind=hp.x>x0&&hp.x<x1&&hp.y>ay-.02&&hp.y<byT&&cam.position.distanceTo(bp)<cam.position.distanceTo(P.pos)}
- const S1=silFor(V);S1.a+=((behind?.6:0)-S1.a)*(1-Math.exp(-12*dt));S1.s.visible=S1.a>.02;
+ const S1=silFor(V);S1.a+=((behind?(RDB.on?.95:.6):0)-S1.a)*(1-Math.exp(-12*dt));S1.s.visible=S1.a>.02;
  if(S1.s.visible){S1.s.position.copy(V.sp.position);S1.s.scale.copy(V.sp.scale);S1.s.center.copy(V.sp.center);S1.m.rotation=V.mat.rotation;S1.col.value.copy(_hc).lerp(_hw,.25);S1.m.opacity=S1.a}}
 // v2.02 (§46a) INTRO_FIT: every boss intro frames the whole boss, front three-quarter, in the part of the screen the name card leaves free. The shot is
 // solved from the boss's real outline (sampled model points, or the drawn pixels of a sprite), so new bosses fit by themselves. INTRO_FIT.on=false: v2.01's shot.

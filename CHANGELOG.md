@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.03 bosses read at a glance (§46b of the review fixes)
+Alonzo, asked to approve §46a and start §46b: "Whatever u think should be done do it". Looks only: no fight rules, timings, damage or saves changed.
+- **Edge light:** every fighter has a pale rim on the side facing the light (near-white, one tone per arena, never red). Dark bosses also have their blacks lifted.
+- **Pale Wraith:** steps out of the green light and reads bone white against it.
+- **One glow each:** Aldric's bell, Dain's lantern (a guttering ember, it never quite catches), the Oath's crown, the Wraith's scythe edge, the Warden's core. The Squire's blue is brighter; what looked like a shield is his cape, he has no shield.
+- **Fixed, older bug:** the Warden's eclipse core was exported 100 times too small and off his body, so it had never been visible on his 3D model (since v1.22). It is back on his chest, in fights and in the lineup. The small bell for his back has the same fault and is still hidden.
+- **Shadows:** soft shadows under every boss and hero. The Warden's and the Oath's now sit under their feet. The hero's stretched shadow in the hub is short and stays attached.
+- **Hero behind a boss:** a clear outline with a faint fill, instead of a solid slab that hid small foes.
+- **Checked** in all 20 fights (before and after photos), full fights to the death in both layouts, the hub and the lineup. Not checked on a real phone.
+
 ## 2026-12-29: v2.02 boss intros and hints (§46a of the review fixes)
 Alonzo sent `docs/46-BOSS-ARENA-REVIEW-FIXES.md` (five phases, one at a time, approval after each). This is phase A. Presentation only: no fight rules, timings, damage or saves changed.
 - **Intros:** the camera now works out its shot from the boss's real outline, so the whole body fits, front three-quarter, in both phone layouts. All 20 fights checked. The name moved to the left (landscape) or the bottom (portrait), and the health bars and the hero are hidden until the fight starts. Knights are no longer dimmed out behind their portraits.
