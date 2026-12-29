@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.06 Ser Caspian matches his portrait (§46e, proof; Cast lineup only)
+Alonzo approved §46d ("Approved"). Looks only. Players still meet today's Caspian until he approves the new one.
+- **New sprite,** drawn in code like the heroes (not a voxel model): slim build, pale silver plate over a dark suit, short swept hair, cracked half-mask with cyan eyes, the white lily, cloth torn and blowing behind him, a longer-looking thin rapier with a cyan edge. His back view is drawn too.
+- **Same poses, frame counts and timings:** he is drawn in the poses the fight already uses. Hitbox, moves, damage and parry windows weren't touched. His blade is drawn a few pixels longer; its real reach is the same.
+- **Cast lineup:** a new "Ser Caspian (gatekeeper)" entry shows him between Aldric and Branna. "Look" swaps new and today's. The lineup's Bosses list opens on him for now.
+- Checked: test fights with him in portrait and landscape (thrust, dash, guard, a kill), no errors; the other five knights, the Squire and both Vaels are pixel-identical to v2.05.
+- Not checked on a real phone. `KNEW.caspian.live=true` puts him in the fight; `KNEW.ok=false` removes him. Rollback tag `pre-46e`.
+
 ## 2026-12-29: v2.05 each arena has its own landmark (§46d of the review fixes)
 Alonzo approved §46c ("Approved"). Looks only: floors, bridges, hole sizes and colliders are identical (checked by comparing the layout data with the pass on and off).
 - **Landmarks:** Cathedral: bell towers and an eclipse window. Molten Deep: a furnace arch with great wheels. Vale: a moonlit gate between stacked coffins. Lantern Street: a row of lit houses with a clock house. Sanctum: a huge broken rose window. Stormcrown: a giant broken crown. One gap in the arcade opens toward it in the four church-like arenas and the finale.

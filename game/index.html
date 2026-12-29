@@ -3066,7 +3066,7 @@ const HM=HEROES.map(makeHero);
 // v0.57 cosmetic layers (§26a): helms, capes and colours are drawn into the hero sprites. mkSpr(id,cos) sets COS while the
 // builder runs; builders skip their class headgear for headgear() and bend their cape hem with capeAdj/capeLen. Helm colours sit in
 // palette slots 26-34 and fur in 35-38 (cosPAL); colours recolour the armour, cape and accent ramps at paint time (cosOver).
-let COS=null,SPR_OK=false;
+let COS=null,SPR_OK=false,KNB='';// KNB (v2.06): the knight whose own body buildVaelRows draws (KNEW below), '' = Vael's
 const hgOn=()=>!!(COS&&COS.helm&&COS.helm!=='class'),capeK=()=>(COS&&COS.cape)||'class',capeNone=()=>capeK()==='none',
  capeLen=()=>({royal:4,coat:3,tatter:-1}[capeK()]||0),
  capeAdj=(i,u)=>{const k=capeK();return k==='tatter'?(i%2?-7:5)*(1+(i*7%3)*.35):k==='coat'?-15*Math.max(0,1-Math.abs(u-.5)*4.5):0};
@@ -3207,11 +3207,59 @@ function heroSet(build){const f=build(false),b=build(true),{finish}=K_,rows={},o
  f.post&&f.post(rows);return {FW:SPR_FW,FH:SPR_FH,OY:SPR_OY,OX:SPR_OX,PAL:f.PAL,order,rows,trail:f.trail,acc:f.acc}}
 const ORDER=['idle','run','s1','s2','s3','heavy','roll','hurt','death','kick'];
 
+// ================= SER CASPIAN (v2.06, §46e) · slim silver duelist =================
+// Drawn from Alonzo's portrait in Vael's own poses, so every row, frame count and timing is the one the fight already uses. Only his look differs:
+// long thin legs, a narrow waist, pale plate over a dark under-suit, torn cloth trailing behind him, short swept hair, a cracked half-mask, a white lily, a long thin rapier.
+function caspianBody(q0,back){const {blob,seg,poly,put,body}=K_,curl=!!q0.curl,q=curl?q0:Object.assign({},q0,{oy:(q0.oy||0)-4}),{g,hx,hy,P,limb}=body(q),sh=P(3.6,-17),shB=P(-3.6,-17);
+ const AR=[3,4,5,5],AD=[2,3,4,4],DK=[39,40,41,42],CR=[6,7,8,9],HM=[26,28,29,29],HA=[30,31,32,33],f=q.flut||0,cl=q.cape||0,fl=.3+cl*.7;
+ const L=(x0,y0,x1,y1,w,c)=>seg(g,...P(x0,y0),...P(x1,y1),w,[c,c],false);
+ const leg=(a,b,dx,far)=>{const R=far?AD:AR,[k,e]=limb([hx+dx,hy-1],a,-b,13,13,4.4,DK),m=(o,t,u)=>[o[0]+(t[0]-o[0])*u,o[1]+(t[1]-o[1])*u],h=[hx+dx,hy-1];
+  seg(g,...m(h,k,.3),...m(h,k,.86),5,R);seg(g,...m(k,e,.18),...m(k,e,.84),4.4,R);blob(g,k[0]+.6,k[1],2.7,2.6,R);put(g,k[0]+1,k[1]-1,far?4:5);blob(g,e[0]+1.6,e[1]-.6,3.6,1.9,[39,39,40,41])};
+ // torn cloth: a dark layer from the shoulders, a pale one from the waist, and loose ribbons, all blown back
+ const rag=(x0,y0,x1,y1,ax,ay,bx,by,n,d,r)=>{const pts=[[ax,ay]];for(let i=0;i<=n;i++){const u=i/n,o=i%2?-d*(1+(i*5%3)*.35):0;pts.push([x0+(x1-x0)*u-o*.35,y0+(y1-y0)*u+o+Math.sin(f+i*1.9)*1.3])}pts.push([bx,by]);poly(g,pts,r)};
+ const rib=(o,len,dy,r,w)=>{let [x,y]=o;const n=6;for(let i=0;i<n;i++){const u=(i+1)/n,x2=o[0]-len*u,y2=o[1]+dy*u+Math.sin(f*1.1+i*1.25)*2.1*u;seg(g,x,y,x2,y2,Math.max(1.1,w*(1-u*.75)),r,false);x=x2;y=y2}};
+ const cloth=over=>{if(curl)return;const gy=Math.min(74,hy+20),w=over?P(5,-3):P(1,-4),wb=P(-5,-5),sb=P(-6,-17);
+  if(over){rag(hx+7-cl*4,gy-1,hx-17-cl*13,gy-8-cl*11,...P(5,-17),...sb,8,8,[39,40,41,42]);rag(hx+6-cl*5,gy-5,hx-20-cl*13,gy-13-cl*11,...w,...wb,8,7,CR);
+   L(2,-3,1-cl*8,12-cl*2,1,7);seg(g,...P(-1,-3),hx-7-cl*9,hy+13-cl*4,1,[7,7],false);seg(g,...P(-3,-3),hx-13-cl*11,hy+9-cl*7,1,[7,7],false)}
+  else{rag(hx+5-cl*3,gy-2,hx-23-cl*11,gy-12-cl*11,...P(3,-15),...sb,9,9,[39,40,41,42]);rag(hx-3-cl*4,gy-5,hx-24-cl*10,gy-13-cl*11,...w,...wb,7,7,CR);
+   seg(g,...P(-3,-3),hx-12-cl*10,hy+10-cl*6,1,[7,7],false);seg(g,...P(-3,-4),hx-18-cl*10,hy+4-cl*8,1,[7,7],false)}
+  rib(P(-5,-14),17+cl*8,7-fl*8,[40,41,42],2.6);rib(P(-5,-5),23+cl*6,3-fl*9,[7,8,9],2.8)};
+ const arm=(o,a,e,far)=>{const R=far?DK:AR,[k,h]=limb(o,a,e,8.5,8.5,3.8,DK);if(!far)seg(g,o[0]+(k[0]-o[0])*.45,o[1]+(k[1]-o[1])*.45,k[0],k[1],3.6,R);seg(g,k[0]+(h[0]-k[0])*.12,k[1]+(h[1]-k[1])*.12,k[0]+(h[0]-k[0])*.8,k[1]+(h[1]-k[1])*.8,4.2,R);if(!far)blob(g,k[0],k[1],2.2,2.2,R);blob(g,h[0],h[1],2,2,far?DK:AR);return h};
+ const hold=()=>{q.hand=arm(sh,q.aF??.3,q.eF??.25,false)};
+ const rapier=()=>{if(q.sw==null)return;const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),h=q.hand,sl=(q.sl||0)*.35,at=(u,v)=>[h[0]+dx*(u-sl)-dy*v,h[1]+dy*(u-sl)+dx*v],S=(u0,v0,u1,v1,w,r)=>seg(g,...at(u0,v0),...at(u1,v1),w,r,false),len=(q.slen||34)*1.12;
+  S(-5,0,2,0,2,[40,41,42]);blob(g,...at(-5.8,0),1.5,1.5,[14,15,16,17],false);
+  S(3,0,len-12,0,1.6,[17,17]);S(4,1,len-14,1,1,[36,36]);S(len-13,0,len+1,0,1,[17,17]);
+  S(2.6,-5.5,2.6,4.5,1.4,[15,16,17]);S(2.6,-5.5,-.5,-6.4,1.2,[16,17]);S(2,4.4,-3,4.2,1,[15,16]);S(-3,4.2,-5.4,1.4,1,[15,16]);blob(g,...at(2.8,0),2.6,2.6,[15,16,17,17],false);
+  g.tip=[...at(4,0),...at(len+1,0)]};
+ const lily=(x,y)=>{const c=P(x,y);for(let i=0;i<6;i++){const a=i*1.047-.5,r=i%2?3.4:4.6;seg(g,c[0],c[1],c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,1.5,[9,5,29],false)}for(const [a,b] of [[0,0],[1,0],[0,-1]])put(g,c[0]+a,c[1]+b,37)};
+ const plate=(o,k,far)=>{const R=far?AD:AR;poly(g,[[o[0]-k*4,o[1]-4],[o[0]+k*2,o[1]-4.6],[o[0]+k*7.4,o[1]-2.8],[o[0]+k*5.6,o[1]+2],[o[0]-k*2.6,o[1]+2.6]],R);poly(g,[[o[0]-k*1.6,o[1]+1],[o[0]+k*5.4,o[1]+.4],[o[0]+k*4.4,o[1]+5],[o[0]-k*1.2,o[1]+5.4]],R);seg(g,o[0]-k*2,o[1]-3.4,o[0]+k*6,o[1]-2.6,1,[5,5],false)};
+ if(!back)cloth(false);
+ if(q.swBack){hold();rapier()}
+ leg(q.lB??-.15,q.kB??.1,-2.4,true);arm(shB,q.aB??-.1,q.eB??.3,true);
+ leg(q.lF??.2,q.kF??.12,1.8,false);
+ poly(g,[P(-4,-10),P(4.4,-10),P(4.2,0),P(-4,0)],DK);L(-3,-7,3.4,-6.4,1,41);L(-3,-4.6,3.4,-4,1,41);
+ poly(g,[P(-6.4,-20),P(7,-20),P(6.8,-13.5),P(3.6,-8),P(-2.6,-8.4),P(-6,-13)],AR);
+ if(!back){L(3,-18.5,2.4,-9.6,1,3);L(-4.6,-12.6,-1.6,-9.6,1.4,3);L(-2.4,-12,5.6,-12.6,1,4);L(-2,-9,3.4,-9,1,2);L(-3.4,-17.6,-3.4,-13.6,1.2,2)}else{L(.5,-19,.5,-9.6,1,3);L(-4,-16,5,-16,1,5)}
+ L(-4.4,-2.6,4.6,-2,1.8,20);
+ if(!back){poly(g,[P(-1.6,-2.6),P(-5.6,-2.6),[hx-9.6-cl*3,hy+6.6],[hx-3.4,hy+8.4]],AR);poly(g,[P(2.4,-2),P(5.4,-2),[hx+7.6,hy+4.4],[hx+3.8,hy+6]],AR);const t=P(1,-1.6);seg(g,t[0],t[1],t[0]+(q.tab||0)*.6,hy+11,1.8,[20,8,9],false)}
+ if(back)cloth(true);
+ // high collar, then the head
+ poly(g,[P(-6.8,-24),P(-3,-21.6),P(3.6,-21.4),P(7,-23),P(6,-18.6),P(-5,-18.4)],AR);L(-6,-23.4,-3,-21.2,1,5);
+ if(!back){poly(g,[P(0,-28),P(6,-28),P(5.6,-23.8),P(3.4,-22),P(.6,-23.4)],[43,43,44,44],false);
+  poly(g,[P(5.4,-33),P(1,-34.8),P(-4,-33.4),P(-6.6,-29.6),P(-8.4,-26),P(-4.8,-25.8),P(-4.4,-22.6),P(-1,-24.6),P(.4,-28),P(4,-30.4)],HA);L(-1,-33.4,-5.6,-29,1,33);L(1.4,-33.4,-3.4,-27,1,30);L(3.6,-33.6,-.6,-31,1,33);
+  poly(g,[P(1,-31.4),P(4.2,-32.4),P(5.8,-35.8),P(7.2,-31.6),P(7.6,-27),P(6.2,-23.6),P(5.2,-26),P(1,-26)],HM,false);L(4.4,-32,3.4,-29.4,1,26);L(3.4,-29.4,5.2,-28.6,1,27);
+  for(const [x,c] of [[1.8,37],[2.8,38],[5.4,37],[6.4,38]])put(g,...P(x,-27),c);put(g,...P(2.3,-26),36);put(g,...P(5.9,-26),36)}
+ else{poly(g,[P(5,-33),P(1,-35),P(-4,-33.6),P(-6.6,-29.6),P(-9.6,-26),P(-5.6,-24.6),P(-6,-21),P(-1.6,-23),P(-.4,-20),P(2.4,-23),P(4.6,-20.6),P(6,-25.4),P(6.4,-30)],HA);for(const [a,b,c,d] of [[-1,-34,-5,-27],[1.6,-34,-1,-25],[4,-33,3.4,-25]])L(a,b,c,d,1,33);L(.4,-33,-3,-24,1,30);L(3,-33,1.6,-23.4,1,30);L(-3.4,-32,-7,-26,1,31);L(4.6,-33,5.8,-35.6,1.6,28)}
+ plate(shB,-1,true);if(!q.swBack&&!curl&&!back)lily(8,-19.6);
+ if(!q.swBack){hold();rapier()}plate(sh,back?1:-.35,false);
+ return g}
 // ================= VAEL · fallen knight · crimson =================
 function buildVaelRows(back){const {blob,seg,poly,put,body}=K_,PI=Math.PI,N=VB;
  const PAL=['','#07050a','#17131c','#27222e','#3a3443','#5a5368','#0d0a10','#1a141f','#29202e','#3a2e40','#4a0e18','#8e1c2c','#e0404e','#ff8f90','#24222a','#424049','#77757f','#b9b7c3','#9089a8','#2e1d14','#4a3020','#2a2430','#3e3646','#5a5068','#7a7088','#6a6470'];
  if(N)Object.assign(PAL,{2:'#1b1c25',3:'#343744',4:'#565b6c',5:'#8f97aa',6:'#100c14',7:'#1f1826',8:'#30263a',9:'#453850',10:'#6a5c46',11:'#a8956e',12:'#ddcfa6',13:'#fff6d8',15:'#4e505c',16:'#8e909c',17:'#dcdce6',18:'#b4bccc',21:'#2c2622',22:'#4e443c',23:'#7c6e60',24:'#c8b98e',25:'#f2e7c4'});
- function draw(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
+ if(KNB==='caspian')PAL.x=['#0b0b14','#1b1b28','#2d2d3e','#4a4a60','#a88470','#e0bca4'];// slots 39-44: dark under-suit, skin
+ const draw=KNB==='caspian'?q=>caspianBody(q,back):vaelBody;
+ function vaelBody(q){const {g,hx,hy,P,limb,sh,shB}=body(q);
   const leg=(a,b,dx,r)=>{const [k,f]=limb([hx+dx*(N?1.6:1),hy-1],a,-b,11,11,N?8:6,r);blob(g,k[0]+.8,k[1],N?3.6:2.6,N?3.2:2.4,r);blob(g,f[0]+2,f[1]-.5,4,2.2,r);return f};
   const sword=()=>{if(q.sw==null)return;const a=q.sw,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx,h=q.hand;
    seg(g,h[0]-dx*4,h[1]-dy*4,h[0]+dx*2,h[1]+dy*2,3,LR);blob(g,h[0]-dx*5,h[1]-dy*5,1.8,1.8,SR,false);
@@ -4167,7 +4215,7 @@ ART_BOSS.toll={p1:{rows:{idle:[0,6],move:[6,6],w_slam:[12,3],a_slam:[15,3],w_swi
 for(const [id,ax] of [['choirw',130],['choirr',119]])ART_BOSS[id]={p1:{rows:{idle:[0,6],move:[6,6],w_thrust:[12,3],a_thrust:[15,3],w_sweep:[18,3],a_sweep:[21,3],w_cast:[24,3],a_cast:[27,3],stagger:[30,2],death:[32,4],idleB:[36,6],moveB:[42,6]},R:6},p2:{rows:{idle:[0,6],move:[6,6],w_thrust:[12,3],a_thrust:[15,3],w_sweep:[18,3],a_sweep:[21,3],w_cast:[24,3],a_cast:[27,3],stagger:[30,2],death:[32,4],idleB:[36,6],moveB:[42,6]},R:6},FW:250,FH:244,C:8,ax,ay:230,file:id,wsc:.86,ownU:1,arch:{thrust:'thrust',sweep:'sweep',cast:'cast',swipe:'sweep',dash:'thrust',nova:'cast'},fx:[1,.9,.9]};
 // v0.48 knight souls (hub NPCs, Cast lineup for approval): one sheet each from art/pipeline/souls.py; idle and talk loops, front only.
 const SOULDEF={aldric:[144,173,81,165],branna:[138,170,71,162],caspian:[127,168,78,156],dain:[138,172,88,164],elian:[144,202,76,191],fenwick:[172,172,87,164]};for(const k in SOULDEF){const [FW,FH,ax,ay]=SOULDEF[k];ART_BOSS['soul_'+k]={p1:{rows:{idle:[0,8],talk:[8,8]},R:2},FW,FH,C:8,ax,ay,file:'soul_'+k,mini:1,ghost:1,wsc:.44,arch:{},fx:[.8,.88,1]}}
-const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3},{id:'choirw',n:'Choir of Two',r:.5,arena:4,pair:'choirr'},{id:'kite',n:'The Kite Knight',r:1.1,arena:5,spr:'toll'},{id:'oath',n:'The Oath Unbroken',r:1,arena:0},{id:'grave',n:'The Gravedigger',r:1.35,arena:2},{id:'slag',n:'Slag Hound Alpha',r:1.5,arena:1},...['aldric','branna','caspian','dain','elian','fenwick'].map((k,i)=>({id:'soul_'+k,n:'Ser '+k[0].toUpperCase()+k.slice(1)+', redeemed',r:.5,arena:i,soul:1}))];
+const MINIS=[{id:'acolyte',n:'The Candle Acolyte',r:.55,arena:0},{id:'toll',n:'The Toll Collector',r:1,arena:3},{id:'choirw',n:'Choir of Two',r:.5,arena:4,pair:'choirr'},{id:'kite',n:'The Kite Knight',r:1.1,arena:5,spr:'toll'},{id:'oath',n:'The Oath Unbroken',r:1,arena:0},{id:'grave',n:'The Gravedigger',r:1.35,arena:2},{id:'slag',n:'Slag Hound Alpha',r:1.5,arena:1},{id:'gk_caspian',kn:'caspian',n:'Ser Caspian',r:.5,arena:2},...['aldric','branna','caspian','dain','elian','fenwick'].map((k,i)=>({id:'soul_'+k,n:'Ser '+k[0].toUpperCase()+k.slice(1)+', redeemed',r:.5,arena:i,soul:1}))];
 // v1.09 LAZY_ART: boss sheets load when first asked for (artImg), not all at startup; the forge waits only for heroes,
 // start() waits behind the forge overlay for the fight's own sheets (artGate), and the rest load in the background in the hub.
 // LAZY_ART=false brings back loading everything up front.
@@ -4355,7 +4403,7 @@ function kVox(Z){const D=Z.data,H=D.H,P=D.pos,X=Object.assign({size:KVOX.size,ji
  Z.vox[0].castShadow=true;Z.voxI={cubes:nb,verts:bg.attributes.position.count,ms:Math.round(performance.now()-t0)}}
 // the Kite Knight in the Cast lineup: his moves in turn, or walking round all eight directions with the Turn button
 const CASTK=[['Standing','idle',0,1,2.8,[.5,.08,2.2,.1,.15]],['Hovering','hover',0,2,3.4,[.92,.34,5.5]],['Passing cut','swoop',0,2,2.6,[1,.1,9,.08,1]],['Falling blade','attack',.05,.5,2.6,[.55,.1,4,.3]],['Storm cut','thrust',.1,.61,2.6,[.5,.08,4,.15]],['Walking, wing torn','walk',0,1,3.6,[.28,.06,2.2,0,.15],1],['Death','dead',.05,.98,2.6,[.35,.04,2,-.15,.1]]];
-$('castVox').addEventListener('click',()=>{if(castList()[castB].id==='dragon'&&y3lOn()){KVOX.yOn=!KVOX.yOn;try{localStorage.setItem('ih193-kvoxy',KVOX.yOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='seraph'&&e3lOn()){KVOX.eOn=!KVOX.eOn;try{localStorage.setItem('ih189-kvoxe',KVOX.eOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='wraith'&&r3lOn()){KVOX.nOn=!KVOX.nOn;try{localStorage.setItem('ih170-kvoxr',KVOX.nOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='colossus'&&c3lOn()){KVOX.cOn=!KVOX.cOn;try{localStorage.setItem('ih167-kvoxc',KVOX.cOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='beast'&&d3lOn()){KVOX.dOn=!KVOX.dOn;try{localStorage.setItem('ih151-kvoxd',KVOX.dOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='slag'){KVOX.sOn=!KVOX.sOn;try{localStorage.setItem('ih148-kvoxs',KVOX.sOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='warden'){KVOX.wOn=!KVOX.wOn;try{localStorage.setItem('ih136-kvoxw',KVOX.wOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='oath'){KVOX.oOn=!KVOX.oOn;try{localStorage.setItem('ih138-kvoxo',KVOX.oOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='grave'){KVOX.gOn=!KVOX.gOn;try{localStorage.setItem('ih140-kvoxg',KVOX.gOn?'1':'0')}catch(e){}return}KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
+$('castVox').addEventListener('click',()=>{if(castList()[castB].kn){castKnew=!castKnew;return}if(castList()[castB].id==='dragon'&&y3lOn()){KVOX.yOn=!KVOX.yOn;try{localStorage.setItem('ih193-kvoxy',KVOX.yOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='seraph'&&e3lOn()){KVOX.eOn=!KVOX.eOn;try{localStorage.setItem('ih189-kvoxe',KVOX.eOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='wraith'&&r3lOn()){KVOX.nOn=!KVOX.nOn;try{localStorage.setItem('ih170-kvoxr',KVOX.nOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='colossus'&&c3lOn()){KVOX.cOn=!KVOX.cOn;try{localStorage.setItem('ih167-kvoxc',KVOX.cOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='beast'&&d3lOn()){KVOX.dOn=!KVOX.dOn;try{localStorage.setItem('ih151-kvoxd',KVOX.dOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='slag'){KVOX.sOn=!KVOX.sOn;try{localStorage.setItem('ih148-kvoxs',KVOX.sOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='warden'){KVOX.wOn=!KVOX.wOn;try{localStorage.setItem('ih136-kvoxw',KVOX.wOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='oath'){KVOX.oOn=!KVOX.oOn;try{localStorage.setItem('ih138-kvoxo',KVOX.oOn?'1':'0')}catch(e){}return}if(castList()[castB].id==='grave'){KVOX.gOn=!KVOX.gOn;try{localStorage.setItem('ih140-kvoxg',KVOX.gOn?'1':'0')}catch(e){}return}KVOX.on=!KVOX.on;try{localStorage.setItem('ih135-kvox',KVOX.on?'1':'0')}catch(e){}});
 $('castPak').addEventListener('click',()=>{const Z={warden:W3L,oath:O3L,grave:G3L}[castList()[castB].id]||K3L;if(kpOn(Z)&&Z.pt&&!Z.tn){Z.tn=true;return}Z.tn=false;Z.po=!kpOn(Z);try{localStorage.setItem(kpKey(Z),Z.po?'1':'0')}catch(e){}});
 // the Slag Hound in the Cast lineup (v1.48): label, clip, from, to, seconds shown, [when the cracks start to flare, when the hit lands], turn (the tail sweep is shown from behind); Phase 2 = its hide cracked open
 const CASTS=[['Standing','idle',null,1,3.2],['Stalking','walk',null,1,3.4],['Running','run',null,1,3],['Bite, two snaps','bite',0,1,2.5,[.06,.60]],['Pounce','pounce',0,1,2.8,[.08,.66]],['Tail sweep','tail',0,1,2.4,[.08,.46],2.6],['Howl','howl',0,1,3.2,[.15,.72]],['Stunned','stun',null,1,2.6],['Death','death',0,1,4.4]];
@@ -7569,10 +7617,23 @@ const KSPR_ON=true,KSPR={aldric:{cape:'class',a:['#121216','#24242c','#3c3c48','
  dain:{cape:'tatter',a:['#0e0a0a','#1e1414','#302222','#4a3434'],c:['#0c0808','#1a1010','#2a1a1a','#3e2626'],t:['#3a0606','#701010','#b02020','#e04040']},
  elian:{cape:'tatter',a:['#141418','#2a2a32','#4a4a56','#7a7a88'],c:['#5a4a3a','#a89a86','#dcd2c0','#f4ecdc'],t:['#5a0a10','#a01822','#e0b040','#ffe080']},
  fenwick:{cape:'tatter',a:['#0a0e1c','#18223c','#2c3e66','#4e6a9e'],c:['#080c18','#121a30','#1e2a48','#2e3e66'],t:['#2a3448','#5a6a8a','#a8b8d0','#e8f0ff']}},GKVS={};
-function kSpr(bd){const K=KSPR_ON&&KSPR[bd.id],key=K?bd.id:'_';if(GKV&&GKV.pid===bd.id)return;if(GKV){GKV.sp.visible=GKV.sh.visible=false}
- let V=GKVS[key];if(!V){V=GKVS[key]=mkSpr('vael',K?{helm:'kn_'+bd.id,cape:K.cape}:null);V.trail.visible=false;V.slotK=''}
- let over=bd.kit;if(K){const W=WPNS.find(w=>w.inh===bd.id),o=Object.assign({},bd.kit);K.a.forEach((c,i)=>o[2+i]=c);K.c.forEach((c,i)=>o[6+i]=c);K.t.forEach((c,i)=>o[10+i]=c);if(W&&W.look)Object.assign(o,W.look.pal);over=o;if(W)wpnSlot(V,W.shape)}
- sprPaint(V,over);V.pid=bd.id;GKV=V}// v1.26 test start for a boss that isn't on the map yet: press and hold the word Settings for 1.5 s. Counts as a trial fight, so nothing is saved.
+// v2.06 (§46e) knights redrawn to match their portraits, one at a time. live:false = Cast lineup only; ok:false removes them all
+const KNEW={ok:true,caspian:{live:false,a:['#2c2a34','#77727a','#bdb7b2','#f6f0e6'],c:['#37333c','#7c7472','#bdb09f','#ebe1cd'],t:['#2a4a50','#5a9aa0','#9ee0e0','#e8ffff'],h:{26:'#4e4a50',27:'#8c8686',28:'#d8d2c8',29:'#fffaf0',30:'#36424e',31:'#62768a',32:'#93a8ba',33:'#d4e2ea',36:'#3fa39c',37:'#4fe6d4',38:'#d8fff8'}}};
+const knNew=id=>!!(KNEW.ok&&KNEW[id]);
+function kBuild(bd,nw){const K=KSPR_ON&&KSPR[bd.id],Q=K&&nw&&knNew(bd.id)?KNEW[bd.id]:null,key=K?bd.id+(Q?'+':''):'_';
+ let V=GKVS[key];if(!V){KNB=Q?bd.id:'';try{V=GKVS[key]=mkSpr('vael',K?{helm:'kn_'+bd.id,cape:K.cape}:null)}finally{KNB=''}V.trail.visible=false;V.slotK=''}
+ if(V.pid!==bd.id){let over=bd.kit;if(K){const W=WPNS.find(w=>w.inh===bd.id),o=Object.assign({},bd.kit),C=Q||K;C.a.forEach((c,i)=>o[2+i]=c);C.c.forEach((c,i)=>o[6+i]=c);C.t.forEach((c,i)=>o[10+i]=c);if(W&&W.look)Object.assign(o,W.look.pal);if(Q)Object.assign(o,Q.h);over=o;if(W)wpnSlot(V,W.shape)}
+  sprPaint(V,over);V.pid=bd.id}return V}
+function kSpr(bd){const nw=knNew(bd.id)&&KNEW[bd.id].live;if(GKV)GKV.sp.visible=GKV.sh.visible=false;GKV=kBuild(bd,nw)}
+// the lineup's knight entry: the redrawn knight between Aldric and Branna; "Look" swaps him with today's
+const CKN=[['idle',3],['run',2.6],['s1',1.5],['s2',1.5],['s3',1.6],['heavy',1.8],['hurt',1.4],['death',2.2]],CKNN={idle:'guard',run:'walking',s1:'thrust 1',s2:'thrust 2',s3:'lunge',heavy:'heavy thrust',hurt:'staggered',death:'falling'};let castKnew=true;
+function castKnights(dt,tt){const id=castList()[castB].kn,cv=$('castVox');castBT+=dt;const T=CKN[castBI%CKN.length];if(!castTurn&&castBT>T[1]){castBT=0;castBI++}const m=castTurn?['idle',9]:CKN[castBI%CKN.length],tn=castTurn?Math.floor(castBT/1.3)%4:0;
+ cv.hidden=false;cv.textContent='Look: '+(castKnew?'new':'today');$('castP2').hidden=true;bContact.visible=false;
+ ['aldric',id,'branna'].forEach((k,j)=>{const V=kBuild(GKS.find(g=>g.id===k),castKnew),o=(j-1)*1.55,me=j===1;V.sp.visible=V.sh.visible=true;const fz=me?.9:0;V.sp.position.set(o+fz,0,.6-o+fz);V.sh.position.set(o+fz,.035,.6-o+fz);V.sp.scale.set(V.b.FW*.048,V.b.FH*.048,1);V.sh.scale.set(1.5,1,.9);V.mat.opacity=1;V.mat.color.setRGB(1,1,1);V.mat.rotation=0;V.back=tn===1||tn===2;V.flip=tn===2||tn===3;
+  let row=me?m[0]:'idle';const pr=V.slotK+'_'+row;if(V.rowI[pr]!=null)row=pr;const n=V.b.rows[row].length,lp=/idle$|run$/.test(row),fi=lp?Math.floor(tt*(row.endsWith('run')?10:5)+j)%n:/death$/.test(row)?Math.min(n-1,Math.floor(castBT/.22)):/hurt$/.test(row)?Math.floor(tt*3)%2:castBT<.55?0:castBT<.75?1:2;setFrame(V,row,Math.min(n-1,fi),V.flip)});
+ for(const k in SPR)SPR[k].sp.visible=SPR[k].sh.visible=false;// Vael normally stands beside a boss for scale; not next to three knights
+ $('castLbl').textContent=castList()[castB].n+' (gatekeeper) · '+(castTurn?'turning':CKNN[m[0]])}
+// v1.26 test start for a boss that isn't on the map yet: press and hold the word Settings for 1.5 s. Counts as a trial fight, so nothing is saved.
 const GRAVE_TEST=false;let gvT=0;if(GRAVE_TEST){const h=$('sheet').querySelector('h2'),off=()=>clearTimeout(gvT);h.style.touchAction='none';h.style.userSelect=h.style.webkitUserSelect='none';h.addEventListener('contextmenu',e=>e.preventDefault());
  h.addEventListener('pointerdown',()=>{off();gvT=setTimeout(()=>{if(UI!=='hub'&&UI!=='menu')return;$('sheet').hidden=true;descFight(2,'side',1)},1500)});for(const e of ['pointerup','pointercancel','pointerleave'])h.addEventListener(e,off)}
 function descFight(ch,k,test){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:k==='tree'?TREEB:null;
@@ -7635,10 +7696,10 @@ function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.
   else if(b.s==='rec'&&A&&V.krt<.36){row=sw;fi=Math.min(2,1+Math.floor(V.krt/.18))}
   else if(sp>.35){V.kmph=(V.kmph||0)+dt*11*Math.min(1.3,Math.max(.5,sp/2.5));row='run';fi=Math.floor(V.kmph)%NR('run')}}
  if(V.slotK&&V.rowI[V.slotK+'_'+row]!=null)row=V.slotK+'_'+row;setFrame(V,row,fi,V.flip);const fl=b.flash>0?1+Math.min(1,b.flash*6):1;V.mat.color.setRGB(fl,fl*.9,fl*.82);o3lDraw(V,b,dt,tt,run,sc,sp)}
-function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(S3L.g)S3L.g.visible=false;if(D3L.g)d3Hide();if(C3L.g)c3Hide();if(R3L.g)r3Hide();if(E3L.g)e3Hide();if(Y3L.g)y3Hide();if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){kpBtn(castMode==='bosses'&&castList()[castB].id==='warden'?W3L:null);$('castVox').hidden=!(castMode==='bosses'&&castList()[castB].id==='warden'&&KVOX.ok&&KVOX.wOk&&w3lLive());$('castVox').textContent='Look: '+(KVOX.wOn?'voxel':'smooth');K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;if(GKV)GKV.sp.visible=GKV.sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
+function bossSprite(dt,tt,run){const bm=BMod,b=B;if(W3L.g)W3L.g.visible=false;if(O3L.g)O3L.g.visible=false;if(G3L.g)G3L.g.visible=false;if(S3L.g)S3L.g.visible=false;if(D3L.g)d3Hide();if(C3L.g)c3Hide();if(R3L.g)r3Hide();if(E3L.g)e3Hide();if(Y3L.g)y3Hide();if(K3L.g)K3L.g.visible=false;if(BSPR.toll)BSPR.toll.mat.visible=true;if(UI==='cast'&&(castMode!=='bosses'||castList()[castB].id!=='kite')){kpBtn(castMode==='bosses'&&castList()[castB].id==='warden'?W3L:null);$('castVox').hidden=!(castMode==='bosses'&&castList()[castB].id==='warden'&&KVOX.ok&&KVOX.wOk&&w3lLive());$('castVox').textContent='Look: '+(KVOX.wOn?'voxel':'smooth');K3L.cast=null}if(!(DUO&&DUO.rend)){for(const k in BSPR)BSPR[k].sp.visible=false;for(const k in GKVS)GKVS[k].sp.visible=GKVS[k].sh.visible=false}if(!FORGED)return;if(run&&b&&b.dead&&b.flash>0)b.flash=Math.max(0,b.flash-dt);// v1.02: the boss update stops at death, so the killing blow's white flash used to stay on the body
  const on=bossSprOn&&UI!=='armory'&&UI!=='hub'&&!(UI==='cast'&&castMode==='heroes');BM.forEach(x=>hide3D(x,bossSprOn));if(!on)return;
  if(UI!=='cast'&&BD&&BD.kit&&GKV)return knightSprite(GKV,dt,tt,run);
- if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);if(UI==='cast'&&castList()[castB].id==='oath')return castOath(dt,tt);if(UI==='cast'&&castList()[castB].id==='grave')return castGrave(dt,tt);if(UI==='cast'&&castList()[castB].id==='slag')return castSlag(dt,tt);if(UI==='cast'&&castList()[castB].id==='beast'&&d3lOn())return castDemon(dt,tt);if(UI==='cast'&&castList()[castB].id==='colossus'&&c3lOn())return castCol(dt,tt);if(UI==='cast'&&castList()[castB].id==='wraith'&&r3lOn())return castWraith(dt,tt);if(UI==='cast'&&castList()[castB].id==='seraph'&&e3lOn())return castSeraph(dt,tt);if(UI==='cast'&&castList()[castB].id==='dragon'&&y3lOn())return castWyrm(dt,tt);
+ if(UI==='cast'&&castList()[castB].kn)return castKnights(dt,tt);if(UI==='cast'&&castList()[castB].id==='kite')return castKite(dt,tt);if(UI==='cast'&&castList()[castB].id==='oath')return castOath(dt,tt);if(UI==='cast'&&castList()[castB].id==='grave')return castGrave(dt,tt);if(UI==='cast'&&castList()[castB].id==='slag')return castSlag(dt,tt);if(UI==='cast'&&castList()[castB].id==='beast'&&d3lOn())return castDemon(dt,tt);if(UI==='cast'&&castList()[castB].id==='colossus'&&c3lOn())return castCol(dt,tt);if(UI==='cast'&&castList()[castB].id==='wraith'&&r3lOn())return castWraith(dt,tt);if(UI==='cast'&&castList()[castB].id==='seraph'&&e3lOn())return castSeraph(dt,tt);if(UI==='cast'&&castList()[castB].id==='dragon'&&y3lOn())return castWyrm(dt,tt);
  // v1.36: the lineup opened before a boss's art had loaded showed a red square for good; wait for it (artReady also starts the load)
  if(UI==='cast'){const c=castList()[castB];if(c.id!=='kite'&&!(artReady(c.id)&&(!c.pair||artReady(c.pair)))){bContact.visible=false;castBT=0;$('castLbl').textContent=c.n.replace('The ','')+' · loading';return}}
  const V=getBSpr(UI==='cast'?castB:sel.b,UI==='cast'?castP2:(run&&b.p2),UI!=='cast'&&BD&&BD.spr||undefined);if(UI==='cast')return castBoss(V,dt,tt);if(!(DUO&&DUO.rend))BCUR=V;
@@ -7676,7 +7737,7 @@ function bossIntro(V,b,dt,tt){const k=1-G.intro/3.2,id=V.id,LF=(r,f)=>[r,Math.fl
  if(id==='wraith'){if(k<.45)return['emerge',Math.min(2,Math.floor(k/.15))];return['w_cast',2]}
  if(V.ifx<1&&k>.35){V.ifx=1;sfx('boom');shock(b.pos.x,b.pos.z,5,BMod.fx,.4);G.shake=.7}
  return k<.35?['w_slam',Math.min(2,Math.floor(k/.12))]:['a_slam',0]}
-let castTurn=false,castP2=false,castMode='heroes',castB=0,castBI=0,castBT=0;
+let castTurn=false,castP2=false,castMode='heroes',castB=Math.max(0,castList().findIndex(c=>c.kn)),castBI=0,castBT=0;// while a knight waits for approval, the lineup's bosses open on him (v2.06)
 function castBoss(V,dt,tt){castBT+=dt;const rows=V.b.order.filter(k=>!/[BS]$/.test(k)),row=castTurn?'move':rows[castBI%rows.length],n=V.b.rows[row].length,loop=/idle|move|flap|hover|glide|talk/.test(row),per=row==='flap'?.1:.16;
  if(!castTurn&&castBT>(loop?3:n*per+1.2)){castBT=0;castBI++}
  V.sp.scale.set(V.b.FW*.04*(V.b.wsc||1),V.b.FH*.04*(V.b.wsc||1),1);V.sp.position.set(0,/flap|hover|glide|dive|flare/.test(row)&&!/seraph/.test(V.id)?1.6:0,.6);let tm=1;if(castTurn){const ang=Math.floor(castBT/1.1)*PI/4;tm=bFace(V,ang,dt,true)}else{V.flip=false;V.back=V.side=false;V.turnT=0;V.vf=null}
@@ -7935,7 +7996,7 @@ function updateCam(dt,tt){
   CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO);fogFollow()}
  else if(UI==='hub'){// follow the hero from the fight camera's angle, a little closer; with a panel open, frame the bonfire
   if(hubPanel){if(inRoom()){const R=RDEF[ROOMS.cur];tmp.set(R.ox+.8,.9,R.oz-1.2)}else tmp.set(0,.9,-1.5)}else tmp.set(P.pos.x,.9,P.pos.z-.4);camT.lerp(tmp,1-Math.exp(-5*dt));const por=innerWidth<innerHeight;cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar(hubPanel?(por?.95:1.05):(por?.82:.88)))}
- else if(UI==='cast'){const bo=castMode==='bosses';const kc=bo&&castList()[castB].id==='kite';camT.set(0,kc?1.7:bo?3:.6,bo?.6:1.2);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar((innerWidth<innerHeight?.95:.7)*(kc?1.05:bo?1.55:1)))}
+ else if(UI==='cast'){const bo=castMode==='bosses';const kc=bo&&castList()[castB].id==='kite',kn=bo&&castList()[castB].kn;camT.set(0,kc?1.7:kn?1.2:bo?3:.6,bo?.6:1.2);cam.position.copy(camT).add(tmp.copy(CO0).multiplyScalar((innerWidth<innerHeight?.95:.7)*(kc?1.05:kn?(innerWidth<innerHeight?.95:.85):bo?1.55:1)))}
  else if(UI==='armory'){const lp=innerWidth>innerHeight&&innerHeight<=600,por=!lp&&(innerWidth<innerHeight||innerWidth<=820);if(lp){const d=7.2,hw=d*Math.tan(cam.fov*PI/360)*cam.aspect,k=hw*.56;camT.set(k,1.25,0);cam.position.set(k,1.7,d)}else{camT.set(0,por?-.56:1.1,0);cam.position.set(0,1.5,por?11:5.6)}}
  else{const a=.75+Math.sin(tt*.12)*.45;camT.set(1.4,1.1,3.6);const r=innerWidth<innerHeight?12:9;cam.position.set(camT.x+Math.cos(a)*r,camT.y+3.2,camT.z+Math.sin(a)*r);
   // landscape phones: the menu panel covers the left half, so slide the scene into the right half
