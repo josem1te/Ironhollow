@@ -29,6 +29,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #hud.on{display:block}
 .boss{max-width:560px;margin:0 auto 10px;padding:0 64px;text-align:center}
 .boss b{font-family:Cinzel,serif;font-size:15px;text-shadow:0 2px 6px #000}
+#hud>*{transition:opacity .3s}#hud.inb>*:not(#quit){opacity:0}
 .boss{transition:opacity .3s}#hud.bunder .boss{opacity:.4}
 .bar{position:relative;height:10px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.22);overflow:hidden;margin-top:4px}
 .bar i{position:absolute;inset:0 auto 0 0;width:100%}
@@ -188,6 +189,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #intro h2{font-size:clamp(34px,7vw,64px);color:var(--ink);text-shadow:0 0 30px rgba(0,0,0,.9);opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s}
 #intro p{font:600 14px Inter;color:var(--gold);opacity:0;transition:opacity .8s .4s;margin:8px 0 0}
 #intro.on h2{opacity:1;transform:scale(1)}#intro.on p{opacity:1}#intro #ititle{font:700 clamp(15px,2.6vw,20px) Cinzel,serif;color:var(--ink);letter-spacing:.06em;margin-top:2px}
+/* v2.02 (§46a): the name card leaves the boss clear */
+@media (orientation:portrait){#intro.fit #iport{left:-3vw;top:auto;bottom:24vh;height:56vh;max-width:74vw;object-position:left bottom;transform:translateX(-16px)}#intro.fit.on #iport{transform:none}}
+#intro.fit{background:linear-gradient(transparent 58%,rgba(0,0,0,.7) 80%);padding-bottom:calc(58px + env(safe-area-inset-bottom))}#intro.fit h2{font-size:clamp(30px,6.4vw,54px);text-align:center;margin:0 12px}#intro.fit>h2,#intro.fit>p{position:relative;z-index:1;text-shadow:0 0 4px #000,0 1px 10px #000,0 0 22px #000}
+@media (orientation:landscape){#intro.fit{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 38%,transparent 56%);align-items:flex-start;padding-left:calc(26px + env(safe-area-inset-left))}#intro.fit>h2,#intro.fit>p{max-width:42vw!important;text-align:left;margin-left:0!important;margin-right:0!important;padding:0!important}#intro.fit h2{font-size:clamp(28px,5vw,54px);line-height:1.08}#intro.fit.hp>h2,#intro.fit.hp>p{margin-left:25vw!important;max-width:33vw!important}}
 #intro small{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));font-size:12px;color:var(--dim)}
 #stamp{position:fixed;left:0;right:0;top:38%;text-align:center;z-index:4;pointer-events:none;font:900 clamp(38px,8vw,72px) Cinzel,serif;color:var(--gold);text-shadow:0 0 30px rgba(232,194,90,.6);opacity:0;transition:opacity .5s}
 /* v0.47 redemption scene: letterbox bars, then the caption */
@@ -2180,7 +2185,7 @@ const CSTAT=[{b:'warden',r:[40,775,180,1085],f:[110,1085],p:[240,1135],li:7},{b:
 const PROOM={
  hall:{n:'Great Hall',img:'hub_hall',W:1376,H:1856,k:62,C:[692,1162],ox:0,oz:130,top:170,bot:1550,amb:[1.05,.86,.74],rim:0xffa050,
   walk:[[700,738],[1332,1052],[1332,1272],[1000,1392],[930,1372],[430,1378],[200,1322],[150,1292],[150,1085],[318,1012],[330,918],[450,858],[600,783]],
-  sol:[[653,968,1.35],[962,1155,2.4],[505,918,.55],[581,898,.55],[752,910,.55],[541,1045,.55],[751,1040,.55],[597,1006,.35],[702,1004,.35],[515,965,.5],[530,1005,.5],[543,905,.4],[666,904,.4],[752,955,.5],[752,995,.5],[844,1250,.35],[1095,1250,.35],[1150,1162,.35],[455,988,.38],[1140,965,.4],[1292,1048,.36],[265,1064,.38],[140,1268,.44],[500,782,.36],[345,885,.4]],
+  sol:[[653,968,1.35],[962,1155,2.55],[505,918,.55],[581,898,.55],[752,910,.55],[541,1045,.55],[751,1040,.55],[597,1006,.35],[702,1004,.35],[515,965,.5],[530,1005,.5],[543,905,.4],[666,904,.4],[752,955,.5],[752,995,.5],[844,1250,.35],[1095,1250,.35],[1150,1162,.35],[455,988,.38],[1140,965,.4],[1292,1048,.36],[265,1064,.38],[140,1268,.44],[500,782,.36],[345,885,.4]],
   // v0.62: every prop is its own cut-out (id = its alpha in hub_hall_fg.webp, from art/pipeline/hubpaint.py), sorted by its own foot point
   occ:[{n:'chair2',r:[540,798,621,919],f:[581,888],id:16},{n:'chair3',r:[703,815,799,939],f:[752,900],id:32},{n:'chair1',r:[458,838,553,942],f:[505,908],id:48},{n:'fire',r:[565,840,742,1022],f:[653,968],id:64},{n:'sidetable',r:[428,922,482,1000],f:[455,988],id:80},{n:'chair5',r:[700,982,802,1072],f:[751,1040],id:96},{n:'chair4',r:[490,968,592,1079],f:[541,1045],id:112},{n:'ashkeeper',r:[224,905,310,1072],f:[265,1064],id:128},{n:'table',r:[800,940,1123,1254],f:[962,1155],id:144},{n:'stool3',r:[1125,1108,1176,1183],f:[1150,1162],id:160},{n:'stool1',r:[818,1200,870,1272],f:[844,1250],id:176},{n:'stool2',r:[1067,1200,1123,1273],f:[1095,1250],id:192},
    // chairs facing the camera are split at the seat: their seat front and arms (…f) stand at the chair's front edge, so a seated hero sits between back and arms
@@ -2188,7 +2193,7 @@ const PROOM={
   // chairs: [cut-out, floor point under the seat, backs to the camera?]
   // v0.77 (§36 pass 7a): the war table's three stools sit too; a 5th value 't' means face the table and open the Descent map once seated (STOOL_MAP)
   chairs:[['chair1',505,918,0],['chair2',581,898,0],['chair3',752,910,0],['chair4',541,1045,1],['chair5',751,1040,1],['stool1',844,1250,0,'t'],['stool2',1095,1250,0,'t'],['stool3',1150,1162,0,'t']],
-  st:[0,1,2,3,4].map(i=>({id:'sit',ci:i,n:'A chair by the fire',s:'Sit',p:[[505,918],[581,898],[752,910],[541,1045],[751,1040]][i],css:'#ffb060'})).concat(STOOL_MAP?[5,6,7].map(i=>({id:'sit',ci:i,n:'A stool at the war table',s:'Sit: open the map',p:[[844,1250],[1095,1250],[1150,1162]][i-5],css:'#ff4a5a'})):[]).concat([{id:'gate',n:'War table',s:'The Descent: choose your path down',p:[962,1258],css:'#ff4a5a'},{id:'gate',n:'The Descent',s:'Choose your path down',p:[948,838],css:'#ff4a5a'}]),
+  st:[0,1,2,3,4].map(i=>({id:'sit',ci:i,n:'A chair by the fire',s:'Sit',p:[[505,918],[581,898],[752,910],[541,1045],[751,1040]][i],css:'#ffb060'})).concat(STOOL_MAP?[5,6,7].map(i=>({id:'sit',ci:i,n:'A stool at the war table',s:'Sit: open the map',p:[[844,1250],[1095,1250],[1150,1162]][i-5],css:'#ff4a5a'})):[]).concat([{id:'gate',n:'War table',s:'The Descent: choose your path down',p:[962,1258],tb:[962,1155,2.55],css:'#ff4a5a'},{id:'gate',n:'The Descent',s:'Choose your path down',p:[948,838],css:'#ff4a5a'}]),
   doors:[{to:'armory',p:[448,868]},{to:'shrine',p:[1188,1000]},{to:'forge',p:[262,1318]},{to:'cast',p:[1262,1262]}],
   sp:{def:[640,1185,PI/4],armory:[452,928,PI/4],shrine:[1150,1022,0],forge:[300,1292,PI],cast:[1222,1252,-PI/2]},
   fx:[[632,905,1.2,0xff9a40],[190,935,1.5,0xff7a30],[948,958,.5,0xffd080],[1068,765,.45,0xffd080],[800,612,.45,0xffd080],[104,872,.45,0xffd080],[1150,940,.4,0xffd080],[1284,905,.4,0xffd080],[618,1528,.4,0xffd080],[498,688,.4,0xffd080],[466,940,.35,0xffd080]]},
@@ -2250,7 +2255,7 @@ function paintBuild(k){const R=PROOM[k];if(R.g)return;const g=new THREE.Group();
  for(const [u,v,s,c] of R.fx){const f=glow(c,s,.5);pScr(R,u,v,30,f.position);f.userData={s,b:Math.random()*6};g.add(f);R.fxs.push(f)}
  if(R.fire){const w=pW(R,R.fire[0],R.fire[1]);for(let i=0;i<14;i++){const e=glow(0xffa040,.12,.9);e.userData={p:Math.random()*3,x:w.x,z:w.z};g.add(e);R.emb.push(e)}}
  liveBuild(R,k);const ring=(u,v,css,r0,r1)=>{const w=pW(R,u,v),m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(css),transparent:true,opacity:.3,depthWrite:false,fog:false}));m.position.set(w.x,.03,w.z);g.add(m);ringCue(m,r0<.5);return [m,w]};
- for(const s of R.st){const [m,w]=ring(s.p[0],s.p[1],s.css,.6,.72);RTG.push({id:s.id,ci:s.ci,room:k,n:s.n,s:s.s,css:s.css,px:w.x,pz:w.z,ring:m,paint:1})}
+ for(const s of R.st){const [m,w]=ring(s.p[0],s.p[1],s.css,.6,.72);RTG.push({id:s.id,ci:s.ci,room:k,n:s.n,s:s.s,css:s.css,px:w.x,pz:w.z,ring:m,paint:1,tb:s.tb&&Object.assign(pW(R,s.tb[0],s.tb[1]),{r:s.tb[2]})})}
  for(const d of R.doors){const css=d.to==='hall'?'#e8c25a':RDEF[d.to].css,[m,w]=ring(d.p[0],d.p[1],css,.32,.5);RTG.push({to:d.to,room:k,n:d.to==='hall'?'Great Hall':RDEF[d.to].n,s:'Enter',css,px:w.x,pz:w.z,ring:m,door:1,paint:1})}}
 
 // ---------- v0.60 living layers on the painted rooms. Everything here is rendering and sound only.
@@ -5039,11 +5044,13 @@ function artNeed(){const L=[castList()[sel.b].id];if(FOE&&FOE.bd){if(FOE.bd.spr)
 let ARTW=0;function artGate(ti){if(!LAZY_ART)return false;const L=artNeed();if(L.every(artReady))return false;if(ARTW)return true;ARTW=1;
  const fo=$('forge');fo.hidden=false;fo.classList.remove('done');fbi.style.width='60%';fgl.textContent='Forging '+castList()[sel.b].n.replace('The ','');
  const w=()=>{if(L.every(artReady)){for(const id of L)if(ART_BOSS[id])for(const p2 of [0,1])getBSpr(0,p2,id);ARTW=0;fo.classList.add('done');setTimeout(()=>fo.hidden=true,300);start(ti);return}setTimeout(w,80)};w();return true}
+// v2.02 (§46a): nothing written by the last fight or the hall (tip, toast, tutorial line, reveal) may show in the next intro
+function hintClear(){clearTimeout(tT);$('toast').classList.remove('on','tip','side');$('toast').textContent='';$('tut').classList.remove('on');$('dyl').classList.remove('on')}
 function start(ti){
  if(RUN||TRIAL)FOE=null;
  if(artGate(ti))return;
  if(UI==='hub'){leaveHub();UI='menu'}
- clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
+ hintClear();clearWorld();resetActors(ti);if(bossSprOn)getBSpr(sel.b,1);
  G={ti,T:TIERS[ti],t:0,over:false,run:true,q:null,qt:0,stop:0,shake:0,stuns:0,dtk:0,par:0,intro:3.2,cine:0,dm:1,stm:1,cdm:1,rlm:1,pwm:1};
  if(RUN){const bo=RUN.boons;G.dm=1+.15*bo.dmg;G.stm=1+.25*bo.st;G.cdm=Math.pow(.75,bo.cd);G.rlm=1+.5*bo.rally;G.pwm=1+.4*bo.parry;P.max+=20*bo.hp;P.hp=P.max;P.flasks+=bo.flask;P.ic+=2*bo.item}
  if(FOE&&FOE.k!=='boss'){const c=FOE.ch;B.hp=B.max=Math.round(B.max*(1+DTUNE.hp*c));G.fdm=1+DTUNE.dmg*c;if(BD.spd)B.spd*=BD.spd}
@@ -5061,7 +5068,7 @@ function start(ti){
  if(RUN&&RUN.hard&&RUN.i>0&&RUN.hp!=null){P.hp=Math.max(1,Math.min(P.max,RUN.hp));P.flasks=Math.min(P.flasks,RUN.fl+1)}
  G.trial=(!!TRIAL||!!(FOE&&FOE.test))&&!RUN;
  if(SAVE.lost&&SAVE.lost.b===sel.b&&!G.trial)mkStain(SAVE.lost.x,SAVE.lost.z);
- {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':FOE.k==='tree'?(forestOn()?'a stand-in for the Hart':'grey trunks, no art yet'):'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
+ {const gk=FOE&&FOE.k==='gk';$('iname').textContent=gk?'Ser '+BD.n:BD.n;$('ititle').textContent=gk?(STORY.epi[BD.id]||''):(STORY.title[BD.id]||'');const im=$('iport'),src=gk&&GPORT[BD.id];im.hidden=!src;$('intro').classList.toggle('hp',!!src);if(src)im.src=src}$('ilore').textContent=BLORE[BD.id]||'';$('iarena').textContent=BD.arena+(RUN?` · Pilgrimage ${RUN.i+1} of 6`:'')+(G.pur?' · Purist':'')+(G.trial?' · Trial':'')+(FOE?' · '+(FOE.k==='gk'?'Gatekeeper':FOE.k==='side'?'Side path':FOE.k==='squire'?'Prologue':FOE.k==='fin'?'Finale':FOE.k==='tree'?(forestOn()?'a stand-in for the Hart':'grey trunks, no art yet'):'Beyond the fog'):'');$('intro').hidden=false;$('intro').classList.toggle('fit',INTRO_FIT.on);$('intro').classList.remove('on');setTimeout(()=>$('intro').classList.add('on'),350);
  $('rest').hidden=true;unlockAudio();ambient(forestOn()?'forest':BOSSES[sel.b].id);setTimeout(()=>sfx('roar'),400);
  lagB=1;lagP=1;
  {const rl=BNAME_ROLE?({gk:'Gatekeeper',side:'Side path',squire:'Prologue'})[FOE&&FOE.k]:G.T.n;$('bname').textContent=BD.n+(rl?' · '+rl:'')}$('sn').textContent=HEROES[sel.h].sk.split(' ').pop();
@@ -5072,11 +5079,12 @@ function start(ti){
 // v1.03 the boss bar shows the foe's role (Gatekeeper, Side path, Prologue) instead of the difficulty; main bosses and the Oath show just their name. BNAME_ROLE=false brings back the difficulty.
 const BNAME_ROLE=true;
 // v1.63 tips come two short sentences at a time: each new try at the same foe shows the next part, so nothing is lost and dying teaches. TIP_PART=false shows the whole tip
-const TIP_PART=true;
+const TIP_PART=true,TIP_WALK=2600;// v2.02: walking also clears the tip, once there was time to read it (ms)
 function tipPart(){if(!TIP_PART||!BD)return G.tip;const L=[];for(const s of G.tip.match(/[^.]+\.(?:\s|$)/g)||[G.tip]){const u=s.trim(),l=L[L.length-1];if(l&&(l+' '+u).length<=96)L[L.length-1]=l+' '+u;else L.push(u)}const N=SAVE.tn||(SAVE.tn={}),i=N[BD.id]||0;N[BD.id]=i+1;saveS();return L[i%L.length]}
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(CAMF.wide&&innerWidth<innerHeight){G.cw=CAMF.wP;G.cz=G.czT=CAMF.z0}if(G.tip)toast(tipPart(),5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
-function toMenu(){pauseOff(1);if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub()}}
+function toMenu(){const mp=!!(DEV_MAP&&HUB.on&&DESC.on&&FOE&&FOE.test&&FOE.k!=='tree');pauseOff(1);if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub();if(mp){useStation('gate');$('desc').scrollTop=DESC.top||0}}}
+const DEV_MAP=true;// v2.02 (§46a): leaving a practice fight opens the Descent map again, where it was left
 // ---------- hub logic (v0.23). The old menu stays behind the "Hub" setting.
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
@@ -5117,6 +5125,8 @@ function hubUse(){if(!hubNear)return;if(hubNear.id==='rest'){restStart();return}
 $('hprompt').addEventListener('click',hubUse);
 $('hset').addEventListener('click',()=>{$('sheet').hidden=false});
 addEventListener('keydown',e=>{if(UI!=='hub'||e.repeat)return;if(SPK){if(['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();talkNext()}else if(e.code==='Escape')talkEnd();return}if(hubPanel){if(e.code==='Escape')closeHubPanel();return}if(hubNear&&['Enter','KeyE','Space','KeyJ'].includes(e.code)){e.preventDefault();hubUse()}});
+// v2.02 (§46a) TABLE_FIX: the war table answers from any side (tb = its middle and radius), and stools or walls can't squeeze the hero into it
+const TABLE_FIX=true;
 function upHub(dt,tt){
  if(UI!=='hub'||!P)return;const p=P;let mx=0,my=0;
  if(!hubPanel&&!SPK){mx=J.x;my=J.y;if(K.KeyA||K.ArrowLeft)mx-=1;if(K.KeyD||K.ArrowRight)mx+=1;if(K.KeyW||K.ArrowUp)my-=1;if(K.KeyS||K.ArrowDown)my+=1}
@@ -5125,7 +5135,7 @@ function upHub(dt,tt){
  const A=Math.SQRT1_2,wx=A*(mx+my),wz=A*(my-mx);p.moving=ml>.15;
  if(p.moving){$('ctl').classList.add('walked');const sp=HEROES[sel.h].spd*.8;p.pos.x+=wx*sp*dt;p.pos.z+=wz*sp*dt;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
   if(ROOMS.walk){const w=ROOMS.walk,sp=HEROES[sel.h].spd*.7;w.t-=dt;p.pos.x+=Math.sin(w.a)*sp*dt;p.pos.z+=Math.cos(w.a)*sp*dt;p.face=w.a;p.moving=true;if(w.t<=0)ROOMS.walk=null}
- for(const o of (paintCurR()?paintCurR().solW||[]:inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
+ for(let it=0;it<(TABLE_FIX?3:1);it++)for(const o of (paintCurR()?paintCurR().solW||[]:inRoom()?RDEF[ROOMS.cur].sol:hubSolid)){if(o.art&&!HUBART.on)continue;const dx=p.pos.x-o.x,dz=p.pos.z-o.z,d=Math.hypot(dx,dz),m=o.r+.45;if(d<m&&d>1e-4){p.pos.x=o.x+dx/d*m;p.pos.z=o.z+dz/d*m}}
  if(HUBART.mode!=='old')for(const n of NPCS){const w=npcPos(n),dx=p.pos.x-w.x,dz=p.pos.z-w.z,d=Math.hypot(dx,dz),m=.8;if(d<m&&d>1e-4){p.pos.x=w.x+dx/d*m;p.pos.z=w.z+dz/d*m}}
  if(SOULP)for(const s of SOULP){if(!s.on||s.sit)continue;const dx=p.pos.x-s.x,dz=p.pos.z-s.z,d=Math.hypot(dx,dz),m=.75;if(d<m&&d>1e-4){p.pos.x=s.x+dx/d*m;p.pos.z=s.z+dz/d*m}}
   if(paintCurR())paintClamp(p,paintCurR());
@@ -5134,7 +5144,7 @@ function upHub(dt,tt){
  else{const d=Math.hypot(p.pos.x,p.pos.z),m=HUBR-.3;if(d>m){p.pos.x*=m/d;p.pos.z*=m/d}}
  hubPos.x=p.pos.x;hubPos.z=p.pos.z;hubPos.face=p.face;
  let near=null,nd=1.5;for(const s of HUBST){const d=Math.hypot(p.pos.x-s.px,p.pos.z-s.pz);if(d<nd){nd=d;near=s}cueTick(s.ring,d,s===near||d<1.5,tt,s.id==='gate'&&beaconOn());s.ring.material.opacity=s===near||d<1.5?.75+.25*Math.sin(tt*6):.3+.08*Math.sin(tt*2+s.x)}
- if(roomsOn())for(const o of RTG){if(o.room!==ROOMS.cur||o.off)continue;const d=Math.hypot(p.pos.x-o.px,p.pos.z-o.pz);if(o.to){o.dd=d;if(d<.6&&p.moving&&!ROOMS.busy&&!ROOMS.hold&&!hubPanel&&!SPK)goRoom(o.to);continue}if(o.id==='sit'&&soulInChair(o.ci))continue;if(d<nd){nd=d;near=o}}
+ if(roomsOn())for(const o of RTG){if(o.room!==ROOMS.cur||o.off)continue;let d=Math.hypot(p.pos.x-o.px,p.pos.z-o.pz);if(o.to){o.dd=d;if(d<.6&&p.moving&&!ROOMS.busy&&!ROOMS.hold&&!hubPanel&&!SPK)goRoom(o.to);continue}if(o.id==='sit'&&soulInChair(o.ci))continue;if(TABLE_FIX&&o.tb){const e=Math.hypot(p.pos.x-o.tb.x,p.pos.z-o.tb.z)-o.tb.r-.45;if(e<.75)d=Math.min(d,.9+Math.max(0,e)*.6)}if(d<nd){nd=d;near=o}}
  if(SOULP&&!SPK)for(const s of SOULP){if(!s.on||s.arr)continue;const d=Math.hypot(p.pos.x-s.x,p.pos.z-s.z);if(d<1.5&&d<nd){nd=d;near=s.tg}}
   if(SPK||ROOMS.busy)near=null;
   if(near!==hubNear){hubNear=near;const b=$('hprompt');b.hidden=!near||!!hubPanel;if(near){$('hpn').textContent=near.n;$('hps').textContent=near.id==='armory'&&DAIS_ON?daisLine():near.s;b.style.setProperty('--c',near.css)}}
@@ -5258,7 +5268,7 @@ $('svX').addEventListener('click',()=>{$('svBox').hidden=true;SVO=null;$('svTxt'
 $('arInfo').addEventListener('click',e=>{if(e.target.closest('#trial'))startTrial()});
 $('arInfo').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;const lk=LOOK[HEROES[sel.h].id];if(b.dataset.off)lk.off=b.dataset.off;else delete lk.off;saveLook();sfx('echo');drawAr()});
 $('est').addEventListener('click',e=>{if(e.target.closest('[data-tlog]')){tlogCopy();return}const b=e.target.closest('[data-drop]');if(!b||!G||!G.drop||G.drop.done)return;const d=G.drop;d.done=1;if(b.dataset.drop==='take'){(SAVE.wr||(SAVE.wr={}))[d.w]=d.ab;saveS()}sfx('echo');const c=b.closest('.drop');if(c)c.querySelector('.drow').outerHTML='<p>'+(b.dataset.drop==='take'?'Swapped.':'Kept yours.')+'</p>'});
-$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='map'){toMenu();if(HUB.on)useStation('gate');return}if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='fin'&&FOE){descFight(6,'fin');return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
+$('erow').addEventListener('click',e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='map'){toMenu();if(HUB.on&&$('desc').hidden)useStation('gate');return}if(k==='ar'){TRIAL=null;toMenu();if(HUB.on)leaveHub();openAr();return}if(k==='run'){const t=RUN.tier;RUN=newRun(t,RUN.hard);sel.b=0;start(t);return}if(k==='fin'&&FOE){descFight(6,'fin');return}if((k==='fog'||k==='side')&&FOE){descFight(FOE.ch,k==='fog'?'boss':'side');return}if(k==='retry')start(G.ti);else if(k==='next')start(G.ti+1);else toMenu()});
 
 let tT;const TIPSIDE=true;function toast(m,ms,tip){const t=$('toast');t.textContent=m;t.classList.toggle('tip',!!tip);t.classList.toggle('side',!!tip&&TIPSIDE);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 function flashV(){const v=$('vig');v.classList.toggle('soft',OPTS.rf);v.classList.add('on');setTimeout(()=>v.classList.remove('on'),70)}
@@ -7396,7 +7406,7 @@ const GRAVE_TEST=false;let gvT=0;if(GRAVE_TEST){const h=$('sheet').querySelector
  h.addEventListener('pointerdown',()=>{off();gvT=setTimeout(()=>{if(UI!=='hub'&&UI!=='menu')return;$('sheet').hidden=true;descFight(2,'side',1)},1500)});for(const e of ['pointerup','pointercancel','pointerleave'])h.addEventListener(e,off)}
 function descFight(ch,k,test){{const t=$('toast');if(/^The Ashkeeper/.test(t.textContent))t.classList.remove('on')}const c=CH[ch],bd=k==='gk'?c.gk:k==='side'?c.side:k==='squire'?SQUIRE:k==='fin'?OATH:k==='tree'?TREEB:null;
  if(bd&&bd.kit)kSpr(bd);
- if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd,test};sel.b=k==='fin'?0:ch;save();if(k==='squire'||k==='fin'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
+ if(TRIAL){TRIAL=null;revertLook()}RUN=null;FOE={ch,k,bd,test};sel.b=k==='fin'?0:ch;save();if(k==='squire'||k==='fin'){FOE.ph=sel.h;sel.h=Math.max(0,HEROES.findIndex(h=>h.id==='vael'))}if(!$('desc').hidden)DESC.top=$('desc').scrollTop;$('desc').hidden=true;hubPanel=null;start(k==='squire'?0:descS().ti??1)}
 let JOUR=false,JBOOK=false;
 // v0.96 Armory dais: standing at it previews what the current hero carries. DAIS_ON=false brings back the plain label.
 const DAIS_ON=true;function daisLine(){const h=HEROES[sel.h],lk=LOOK[h.id],W=WPNS.find(w=>w.id===lk.wpn),ab=W&&wabOf(W)&&WABIL.find(a=>a.id===wabOf(W)),off=offOk(h)?WPNS.find(w=>w.id===lk.off):null;return h.n+': '+(W?W.n:'')+(wLvl(lk.wpn)?' +'+wLvl(lk.wpn):'')+(off?' \u00b7 off-hand '+off.n:'')+(ab?' \u00b7 '+ab.n:'')}
@@ -7682,8 +7692,8 @@ function camFit(dt){const por=innerWidth<innerHeight,mx=por?CAMF.maxP:CAMF.maxL,
 // off-screen pointer: when the boss is fully out of view, an arrow at the screen edge points toward it
 function bossArrow(){const el=$('barrow');
  // HUD: the boss bar turns see-through while the boss's head is under it; the boss tip leaves on the first attack, dodge or parry
- $('hud').classList.toggle('bunder',!!(G&&G.run&&!G.over&&!(G.intro>0)&&G.headY>camTop()-.04));
- if(G&&G.tipAt&&performance.now()-G.tipAt>(TIPSIDE?500:1200)&&(P.atk||P.dodge||P.parry)){G.tipAt=0;const t=$('toast');if(t.classList.contains('tip'))t.classList.remove('on')}if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under&&!(BD.id==='kite'&&B.y>2))){el.style.display='none';return}
+ $('hud').classList.toggle('inb',INTRO_FIT.on&&!!(G&&G.run&&G.intro>0));$('hud').classList.toggle('bunder',!!(G&&G.run&&!G.over&&!(G.intro>0)&&G.headY>camTop()-.04));
+ if(G&&G.tipAt&&performance.now()-G.tipAt>(TIPSIDE?500:1200)&&(P.atk||P.dodge||P.parry||P.moving&&performance.now()-G.tipAt>TIP_WALK)){G.tipAt=0;const t=$('toast');if(t.classList.contains('tip'))t.classList.remove('on')}if(!(G&&G.run&&!G.over&&!(G.intro>0)&&!(G.cine>0)&&!B.dead&&!B.under&&!(BD.id==='kite'&&B.y>2))){el.style.display='none';return}
  const bs=curBossSpr(),by=bs?bs.sp.position.y:0,bh=bs?bs.sp.scale.y*(1-bs.sp.center.y):3,v=_pv.set(B.pos.x,by+bh*.5,B.pos.z).project(cam);let x=v.x,y=v.y;if(v.z>1){x=-x;y=-y}
  if(Math.abs(x)<1.02&&Math.abs(y)<1.02&&v.z<=1){el.style.display='none';return}
  const k=Math.max(Math.abs(x)/.86,Math.abs(y)/.8),px=(x/k*.5+.5)*innerWidth,py=(-y/k*.5+.5)*innerHeight;
@@ -7707,8 +7717,29 @@ function heroFind(dt){const run=!!(G&&G.run&&!(G.intro>0)),h=HEROES[sel.h],V=SPR
   behind=hp.x>x0&&hp.x<x1&&hp.y>ay-.02&&hp.y<byT&&cam.position.distanceTo(bp)<cam.position.distanceTo(P.pos)}
  const S1=silFor(V);S1.a+=((behind?.6:0)-S1.a)*(1-Math.exp(-12*dt));S1.s.visible=S1.a>.02;
  if(S1.s.visible){S1.s.position.copy(V.sp.position);S1.s.scale.copy(V.sp.scale);S1.s.center.copy(V.sp.center);S1.m.rotation=V.mat.rotation;S1.col.value.copy(_hc).lerp(_hw,.25);S1.m.opacity=S1.a}}
+// v2.02 (§46a) INTRO_FIT: every boss intro frames the whole boss, front three-quarter, in the part of the screen the name card leaves free. The shot is
+// solved from the boss's real outline (sampled model points, or the drawn pixels of a sprite), so new bosses fit by themselves. INTRO_FIT.on=false: v2.01's shot.
+const INTRO_FIT={on:true,d:0,x:0,y:0,G:null,a0:.92,a1:.4,pit:.3,n:170};const _if=[0,1,2,3].map(()=>new THREE.Vector3());
+function sprEdges(V){const t=V.tex,im=t.image;if(!im||!im.width)return null;const c=V.ifc||(V.ifc={}),w=Math.abs(t.repeat.x),x0=t.repeat.x<0?t.offset.x-w:t.offset.x,k=x0.toFixed(4)+','+t.offset.y.toFixed(4);if(c[k])return c[k];
+ const W=im.width,H=im.height,sw=Math.round(w*W),sh=Math.round(t.repeat.y*H),cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,Math.round(x0*W),Math.round((1-t.offset.y-t.repeat.y)*H),sw,sh,0,0,64,64);const d=x.getImageData(0,0,64,64).data;let a=64,b=0,u=64,v=0;
+ for(let i=0;i<4096;i++)if(d[i*4+3]>60){const q=i%64,z=i>>6;a=Math.min(a,q);b=Math.max(b,q+1);u=Math.min(u,z);v=Math.max(v,z+1)}return c[k]=b?[a/64,b/64,1-v/64,1-u/64,t.repeat.x<0]:null}
+function introPts(){const L=[],Z=w3lZ();if(Z.g&&Z.g.visible){let m=null;Z.g.traverse(o=>{if(o.isSkinnedMesh&&o.visible&&(!m||o.geometry.attributes.position.count>m.geometry.attributes.position.count))m=o});
+  if(m){Z.g.updateMatrixWorld(true);const n=m.geometry.attributes.position.count,st=Math.max(1,Math.floor(n/INTRO_FIT.n));for(let i=0;i<n;i+=st){const v=new THREE.Vector3().fromBufferAttribute(m.geometry.attributes.position,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);if(isFinite(v.x+v.y+v.z)&&v.y>-.3)L.push(v)}}if(L.length>8)return L;L.length=0}
+ _cr.setFromMatrixColumn(cam.matrixWorld,0);const up=_if[3].setFromMatrixColumn(cam.matrixWorld,1),vs=[];if(GKV&&GKV.sp.visible)vs.push(GKV);for(const k in BSPR)if(BSPR[k].sp.visible&&!vs.includes(BSPR[k]))vs.push(BSPR[k]);
+ for(const V of vs){const e=sprEdges(V)||[.2,.8,.05,.9],q=V.sp,a=e[4]?1-e[1]:e[0],b=e[4]?1-e[0]:e[1];for(const x of [a,b])for(const y of [e[2],e[3]])L.push(new THREE.Vector3().copy(q.position).addScaledVector(_cr,(x-q.center.x)*q.scale.x).addScaledVector(up,(y-q.center.y)*q.scale.y))}return L}
+function introCam(dt){const F=INTRO_FIT,L=introPts();if(!L.length)return false;const por=innerWidth<innerHeight,hp=$('intro').classList.contains('hp'),k=1-G.intro/3.2,a=B.face+F.a0+(F.a1-F.a0)*k,ty=Math.tan(cam.fov*PI/360),tx=ty*cam.aspect;
+ const cp=Math.cos(F.pit),bk=_if[0].set(Math.sin(a)*cp,Math.sin(F.pit),Math.cos(a)*cp),rt=_if[1].set(Math.cos(a),0,-Math.sin(a)),up=_if[2].crossVectors(bk,rt);
+ // free part of the screen, -1..1: landscape keeps the left for the name (and the knight's portrait); portrait keeps the bottom
+ const [x0,x1,y0,y1]=por?(hp?[.36,.97,.02,.78]:[-.9,.9,-.22,.8]):hp?[.2,.95,-.8,.86]:[-.06,.95,-.84,.88],O=B.pos,P3=L.map(v=>{const x=v.x-O.x,y=v.y,z=v.z-O.z;return[x*rt.x+z*rt.z,x*up.x+y*up.y+z*up.z,x*bk.x+y*bk.y+z*bk.z]});
+ const fit=d=>{let xl=-1e9,xh=1e9,yl=-1e9,yh=1e9;for(const [X,Y,Z] of P3){const D=d-Z;if(D<.5)return null;xl=Math.max(xl,X-x1*tx*D);xh=Math.min(xh,X-x0*tx*D);yl=Math.max(yl,Y-y1*ty*D);yh=Math.min(yh,Y-y0*ty*D)}return xl<=xh&&yl<=yh?[(xl+xh)/2,(yl+yh)/2,xl,xh,yl,yh]:null};
+ let lo=3,hi=60;for(let i=0;i<14;i++){const m=(lo+hi)/2;if(fit(m))hi=m;else lo=m}const want=Math.max(hi,6.5)*(1.12-.1*k),c=fit(want)||[0,2];
+ const e=F.G===G?1-Math.exp(-7*dt):1;F.G=G;F.d+=(Math.max(want,0)-F.d)*(want>F.d?Math.max(e,.35):e);F.x+=(c[0]-F.x)*e;F.y+=(c[1]-F.y)*e;
+ if(F.d<hi)F.d=hi+.01;{const q=fit(F.d);if(q){F.x=Math.max(q[2],Math.min(q[3],F.x));F.y=Math.max(q[4],Math.min(q[5],F.y))}}// ease, but never at the cost of a cropped wing or arm
+ cam.position.set(O.x,0,O.z).addScaledVector(rt,F.x).addScaledVector(up,F.y).addScaledVector(bk,F.d);cam.position.y=Math.max(.6,cam.position.y);camT.copy(cam.position).sub(bk);
+ {const V=SPR[HEROES[sel.h].id];if(V){V.sp.visible=V.sh.visible=false;if(V.sil)V.sil.visible=false}}return true}// the shot is the boss's: no stray half of the hero at the edge (he is drawn again the next frame)
 function updateCam(dt,tt){
- if(G&&G.run&&G.intro>0){const k=1-G.intro/3.2,a=B.face+.9-k*1.5,wz=w3lIntroZ(),zs=Math.max(1,B.r/1.6,wz),r=(9-k*2.5)*zs;camT.set(B.pos.x,(1.6+k*.8)*zs*(wz?W3L.iy:1),B.pos.z);cam.position.set(B.pos.x+Math.sin(a)*r,(2+k*2.2)*zs,B.pos.z+Math.cos(a)*r)}
+ if(G&&G.run&&G.intro>0&&INTRO_FIT.on&&introCam(dt)){}
+ else if(G&&G.run&&G.intro>0){const k=1-G.intro/3.2,a=B.face+.9-k*1.5,wz=w3lIntroZ(),zs=Math.max(1,B.r/1.6,wz),r=(9-k*2.5)*zs;camT.set(B.pos.x,(1.6+k*.8)*zs*(wz?W3L.iy:1),B.pos.z);cam.position.set(B.pos.x+Math.sin(a)*r,(2+k*2.2)*zs,B.pos.z+Math.cos(a)*r)}
  else if(G&&G.run){const cn=G.cine>0,w=RED?.92:cn?.5:camAim(dt);tmp.set(P.pos.x+(B.pos.x-P.pos.x)*w,0,P.pos.z+(B.pos.z-P.pos.z)*w);camT.lerp(tmp,1-Math.exp(-6*dt));
   const zt=cn?0:RED?.35:camFit(dt);G.cz=(G.cz||0)+(zt-(G.cz||0))*(1-Math.exp(-2.5*dt));G.cy=(G.cy||0)+((cn?0:G.cyT||0)-(G.cy||0))*(1-Math.exp(-3*dt));
   CO.lerp(tmp.copy(CO0).multiplyScalar((cn?.5:(BD.id==='dragon'?1.3:1)*(B.fly?1.25:1))*(1+G.cz)),1-Math.exp(-(cn?8:3)*dt));cam.position.copy(camT).add(CO);fogFollow()}

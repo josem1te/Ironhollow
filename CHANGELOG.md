@@ -2,6 +2,17 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.02 boss intros and hints (§46a of the review fixes)
+Alonzo sent `docs/46-BOSS-ARENA-REVIEW-FIXES.md` (five phases, one at a time, approval after each). This is phase A. Presentation only: no fight rules, timings, damage or saves changed.
+- **Intros:** the camera now works out its shot from the boss's real outline, so the whole body fits, front three-quarter, in both phone layouts. All 20 fights checked. The name moved to the left (landscape) or the bottom (portrait), and the health bars and the hero are hidden until the fight starts. Knights are no longer dimmed out behind their portraits.
+- **Hints:** the last fight's hint stayed on screen through the next intro. The tutorial's "Drag on the left" line did the same. Both are cleared when a fight starts.
+- **Hint box:** already sat at the side since v1.01. It now also leaves when you walk (after 2.6 seconds, so it can be read).
+- **Practice fights** (Developer mode) go back to the Descent map when you leave. Normal fights still go to the hub.
+- **War table:** its prompt shows from every side, not only the front. Its solid edge now matches the painting, and the stools can't squeeze the hero into it.
+- **Compromises:** side bosses have no one-line title because none is written (story text needs approval). In portrait the knights stand small beside their portraits. A tip can't show in the intro at all now.
+- **Switches:** `INTRO_FIT.on`, `DEV_MAP`, `TABLE_FIX`. Rollback tag `pre-46a`.
+- **Checked:** 20 intros at 844x390 and 390x844, some at 740x360, three practice fights in a row, a normal fight, the tutorial, the table from 12 sides. No page errors. Not checked on a real phone.
+
 ## 2026-12-29: v2.01 the drowned forest, the arena (Developer mode only)
 Alonzo: "Build the forest arena". Step 2 of `docs/DROWNED-FOREST-BRIEF.md`: the tree test is now fought in the drowned forest. Looks and sound only: the floor's size, the trees' places and every rule are the same as v2.00. All made in code, no credits.
 - **Water:** ankle-deep and dark, over silt. Feet stand under it. Everything that moves makes rings: you, him, a roll, a falling trunk. It mirrors the trunks, you and him. Past the edge the bottom drops away to black, marked by a line of foam and roots.
