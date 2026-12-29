@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.12 the Drowned Hart in the Cast lineup
+Alonzo: "Build it!!" Looks only: he isn't in any fight yet, and waits for Alonzo's approval.
+- **The model:** his Meshy model with darker colours (blackened bark and hide, cold iron, black-green moss, grey bone), as about 19,800 voxel cubes. No Meshy credits spent on this step.
+- **Two heads:** the elk has a jaw and one glowing eye, the other socket is smashed. The knight has his own neck and arms. His face stays hidden while he sleeps; in phase 2 he sits up and his eyes light.
+- **The lamp** hangs from a bough on a chain and swings by itself with every move. **The hunting bow** is caught in the boughs on the other side.
+- **Fourteen poses:** asleep, waking, standing, walking, galloping, charging, antler sweep, rearing and stomping, tearing up a tree, the knight grabs, screams, awake, stunned, and going back to sleep (his death: he lies down where he lay, and the lamp goes out last).
+- **Fixed on the way:** the arms were fused to the ribs and stretched like webbing; the forest's water used the wrong fog in the lineup.
+- **Checked:** every pose, both phases, turning, voxel and smooth, upright and sideways, with his small file missing and with both missing, every other boss in the lineup, a forest fight and a Storm Wyrm fight. Not measured on a phone.
+
 ## 2026-12-29: v2.11 the building paths are finished and on for players
 Alonzo: "Finish the building paths." Gameplay change, built to his approved brief (`docs/BUILDING-PATHS-BRIEF.md`).
 - **Shrine page:** a Building paths section. Tap Earth, Fire or Ice to choose what the wall button raises; changing is free. Steps cost 600 and 1,200 embers and stay bought.
