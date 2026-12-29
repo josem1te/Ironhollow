@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.04 red means danger, everywhere (§46c of the review fixes)
+Alonzo approved §46b ("Approved"). Looks only: sizes, damage and timings are unchanged. Full table in `docs/DANGER-COLOUR-AUDIT.md`.
+- **Shockwave rings** wore each boss's colour (orange, violet, gold). All are red with a pale foot now.
+- **Lava pools, ground fire and paw prints** have a red rim with a pale edge, drawn out to where they really hurt. Overlapping pools share one outline.
+- **The closing arena edge** after a minute has a red and pale border, and so do the lava pits as they rise.
+- **Molten Deep:** lava sea, falls, pits and furnace mouth are darker, so only danger is bright.
+- **Seraph's halo** is white-gold. Its gold was brightened past the limit and came out lime.
+- **Stormcrown's puddles** are pale and see-through, with raindrop rings.
+- **Checked:** 6 chapters in portrait, some in landscape, a colour-blind simulation, three full fights, the off switch (`DANGER.on=false`). Not on a real phone.
+
 ## 2026-12-29: v2.03 bosses read at a glance (§46b of the review fixes)
 Alonzo, asked to approve §46a and start §46b: "Whatever u think should be done do it". Looks only: no fight rules, timings, damage or saves changed.
 - **Edge light:** every fighter has a pale rim on the side facing the light (near-white, one tone per arena, never red). Dark bosses also have their blacks lifted.

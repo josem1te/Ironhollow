@@ -921,6 +921,10 @@ function onGround(x,z,pad){pad=pad||0;const L=LAY;if(!L)return true;
  for(const c of L.c)if(Math.hypot(x-c[0],z-c[1])<c[2]-pad)return true;
  for(const b of L.b){const sg=segD(x,z,{ax:b[0],az:b[1],bx:b[2],bz:b[3]});if(sg.d<b[4]/2-pad)return true}
  return false}
+// v2.04 DANGER (§46c): red means it hurts, on every floor. Rolling shockwaves, lava and fire on the ground and the closing edge of the arena used to wear
+// the boss's colour; now they carry the warnings' red with a pale edge (amber with high-contrast zones on). Looks only: sizes and timing are the same.
+// Molten Deep's lava is darker, the Seraph's halo white-gold (it clipped to lime), Stormcrown's puddles paler. DANGER.on=false brings back v2.03
+const DANGER={on:true,pale:new THREE.MeshBasicMaterial({color:0xffe6dc,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,depthTest:false})};
 function platform(g,c,L){
  const R0=L.c[0][2],side=c.lay?layStone(M(c.side,{roughness:1}),'rock',0,0,c.lay):M(c.side,{roughness:1}),topM=M(c.f[0],{roughness:.95,flatShading:false});if(c.lay)layStone(topM,'seam',0,0,c.lay);
  const p=mesh(new THREE.CylinderGeometry(R0,R0-1.8,2.4,28),side,0,-1.3,0,g);p.receiveShadow=true;
@@ -944,7 +948,7 @@ function platform(g,c,L){
   for(let i=0;i<4;i++){const f=i/3,rk=mesh(dod(.18+Math.random()*.15),side,x1+(x2-x1)*f+(Math.random()-.5)*.4,-.02,z1+(z2-z1)*f,g);rk.position.x+=Math.sin(ang)*(w/2-.15)*(i%2?1:-1);rk.position.z+=Math.cos(ang)*(w/2-.15)*(i%2?1:-1)}});
  const pitM=new THREE.MeshBasicMaterial({color:c.pit||0x020103});
  L.h0=L.h.map(h=>h[2]);L.pm=[];L.pitMat=pitM;L.h.forEach(([x,z,r])=>{const pm=new THREE.Mesh(new THREE.CircleGeometry(1,28).rotateX(-PI/2),pitM);pm.scale.set(r,1,r);pm.position.set(x,-.015,z);g.add(pm);L.pm.push(pm);
-  if(c.pit){const gl=glow(c.pit,r*3,.5);gl.position.set(x,.5,z);g.add(gl)}
+  if(c.pit){const gl=glow(DANGER.on&&c.pit===0xff5a0a?0x7a2c10:c.pit,r*3,.5);gl.position.set(x,.5,z);g.add(gl)}
   for(let i=0;i<11;i++){const a=i/11*PI*2+Math.random()*.3,rk=mesh(dod(.2+Math.random()*.2),side,x+Math.cos(a)*(r+.05),-.04,z+Math.sin(a)*(r+.05),g);rk.scale.y=.6}});
 }
 const mouthAng=L=>L.b.map(b=>Math.atan2(b[1],b[0]));
@@ -1121,7 +1125,7 @@ function buildMoltenGothic(g,ai,L){
  platform(g,{side:0x221818,under:0x170f0f,f:[0x140e0e,0x140e0e,0x140e0e],plain:1,notiles:1,lay:'molten',pit:0xff5a0a},L);
  const stone=layStone(M(0x3a302e,{roughness:1}),'wall',0,0,'molten'),K=gothKit(g,L,4243,{lay:'molten',stone,stoneD:M(0x221a1a,{roughness:1}),ember:0x260803}),rnd=K.rnd,R0=K.R0,nos=K.nos;
  const LV=liveKit(g,{dc:0x5a4a48,p2c:0xff2a0a,dawn:0xa86a4a,dh:6,dy:3});// v0.69 living arena
- const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),layStone(new THREE.MeshBasicMaterial({color:0xff4a0a}),'lava',0,0,'molten'));lava.position.y=-4;g.add(lava);LV.lava=lava.material;
+ const lava=new THREE.Mesh(new THREE.PlaneGeometry(320,320).rotateX(-PI/2),layStone(new THREE.MeshBasicMaterial({color:0xff4a0a}),'lava',0,0,'molten'));lava.position.y=-4;g.add(lava);LV.lava=lava.material;LV.pit=L.pitMat;
  const crust=K.inst(dod(1),M(0x2a1a16,{roughness:1}),60);for(let i=0;i<46;i++){const a=rnd()*PI*2,r=24+rnd()*40;K.put(crust,Math.cos(a)*r,-4,Math.sin(a)*r,1+rnd()*2.5,.28,1+rnd()*2.5,rnd()*3)}
  K.floor(()=>{const k=rnd();return K.C.setHex(k<.08?0x2a2222:k<.2?0x3a2e2c:0x322827).multiplyScalar(.94+rnd()*.1)},3.75);
  K.cracks(new THREE.MeshBasicMaterial({color:0x8a2a10}),30);
@@ -1158,7 +1162,7 @@ function buildMoltenGothic(g,ai,L){
  for(let i=0;i<3;i++){const a=i/3*PI*2+.4,l=new THREE.PointLight(0xff5a1a,1.5,14,2);l.position.set(Math.cos(a)*12,1.5,Math.sin(a)*12);g.add(l);LV.br.push({l,li:1.5,c:0xff5a1a})}
  layDepth(g,L,9403,stone,'molten');
  // the lava sea, lavafalls and furnace mouth pulse slowly, run hotter in phase 2 and cool when the Colossus falls
- LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd);L.lava.color.setHex(0xff4a0a).multiplyScalar(k);L.fall.color.setHex(0xff4a0a).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
+ LV.ext=(L,dt,tt)=>{const k=(.9+.1*Math.sin(tt*.6))*(1+.25*L.p2)*(1-.5*L.dd),lc=DANGER.on?0xa4421c:0xff4a0a;if(LAY&&LAY.rm)for(const g of LAY.rm)if(g)g.visible=doomMesh.visible;if(L.pit)L.pit.color.setHex(DANGER.on&&!doomMesh.visible?0x9a3c18:0xff5a0a);L.lava.color.setHex(lc).multiplyScalar(k);L.fall.color.setHex(lc).multiplyScalar(k*(.92+.08*Math.sin(tt*3.1)));L.hot.color.setHex(DANGER.on?0xc4602a:0xff6a1a).multiplyScalar(k*(.8+.2*FLK(tt,.7)/.78))};
  addAmb(g,ai,48,i=>glow(i%3?0xff7a2a:0xffc04a,.32,1),'rise',48);addAmb(g,ai,12,()=>glow(0x5a2a1a,6,.14,true),'fog',50);addAmb(g,ai,14,()=>glow(0x6a5a5a,.2,.6,true),'ash',40);
  K.done()}
 // Vale of the Dead (Wraith): a moonlit cloister cemetery. Pale, even flagstones (no dark patches: the Wraith's shadow hunts the
@@ -4314,6 +4318,7 @@ function e3Stain(m){const f=m.onBeforeCompile;m.onBeforeCompile=sh=>{if(f)f(sh);
  m.customProgramCacheKey=()=>'e3s'+(f?f.toString().length:0);m.needsUpdate=true}
 function e3lVox(){const Z=E3L,g=Z.g,want=KVOX.ok&&KVOX.eOk&&KVOX.eOn;if(!Z.hd){const H=Z.data.H,pt=H.parts,ms=[],B=n=>Z.bones.find(b=>b.name===n);g.traverse(o=>{if(o.isSkinnedMesh)ms.push(o)});
   const g0=ms[0].geometry,x=new THREE.BufferGeometry(),gm=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});for(const k in g0.attributes)x.setAttribute(k,g0.attributes[k]);x.setIndex(g0.index);x.setDrawRange(pt.bolt[0]*3,(pt.bolt[1]-pt.bolt[0])*3);g0.setDrawRange(0,pt.bolt[0]*3);kvScan(gm,.10);const e=new THREE.SkinnedMesh(x,gm);e.bind(ms[0].skeleton,ms[0].bindMatrix);e.frustumCulled=false;g.add(e);
+  if(DANGER.on){const ca=x.attributes.color,A=ca.array;let n=0;for(let i=pt.bolt[0]*3;i<pt.bolt[1]*3;i++){const j=g0.index.array[i]*3;if(A[j]>240&&A[j+1]>215&&A[j+2]<190){A[j]=255;A[j+1]=214;A[j+2]=140;n++}}Z.gold=n;ca.needsUpdate=true}
   const lp=n=>new THREE.Vector3().fromArray(H.bones.find(b=>b.n===n).lp);Z.hd={gm,e,ha:['haloA','haloB'].map(n=>({b:B(n),p:lp(n)}))}}
  voxFor(Z,want,()=>{KVOX.eOk=false});Z.hd.e.visible=true;if(!Z.fz){Z.fz=1;e3Stain(Z.mat)}
  // her outline is pushed back in depth, so it runs round her shape and never over the thin feathers
@@ -5610,10 +5615,14 @@ function slash(x,z,face,r0,r1,len,c,y){const g=new THREE.RingGeometry(r0,r1,20,1
 function spikeAt(x,z){const m=new THREE.Mesh(BD.id==='wraith'?handG:spikeG,BMod.spike);m.position.set(x,0,z);m.scale.set(BD.id==='colossus'?1.3:1,.01,BD.id==='colossus'?1.3:1);m.rotation.y=Math.random()*3;m.rotation.z=(Math.random()-.5)*.3;m.castShadow=true;S.add(m);fxs.push({m,t:0,d:.9,k:'spike'})}
 // v1.95 (approved plan: one accent, pale blue-white; warnings stay red): the Wyrm's breath, flight fire, lightning and lamp. Colours only
 const WYC={d:0x4a8cff,m:0x7ab4ff,l:0xdcf0ff,hex:0x9ccaff};
-function pool(x,z,r,life,fire){const bl=fire===2;/* 2: the Wyrm's blue-white flames */const g=new THREE.Group();const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:bl?0x060a16:fire?0x1e0a06:0xff5a0a,transparent:true,opacity:fire?.55:.9,depthWrite:false}));m.scale.set(r,1,r);m.position.y=.04+Math.random()*.01;g.add(m);const gl=glow(bl?WYC.d:0xff6a1a,r*(fire?1.6:2.2),fire?.35:.6);gl.position.y=.4;g.add(gl);
+const dRed=()=>OPTS.tel?0xffc21a:0xff2a3a;
+function dRing(m){if(!DANGER.on)return m;const q=m.material;q.color.set(dRed());q.depthTest=false;q.opacity=.72;m.renderOrder=19;const e=new THREE.Mesh(cylG,DANGER.pale);e.scale.set(1.004,.16,1.004);e.position.y=-.33;e.renderOrder=19;m.add(e);return m}
+// a red rim round ground that burns, out to where it really hurts (r+.2). The discs lie under every pool, so pools that overlap share one outline
+function dRim(g,r){if(!DANGER.on)return null;return [[r+.27,0xffe6dc,1.2],[r+.2,dRed(),1.3]].map(([R,c,o])=>{const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:c,transparent:true,depthWrite:false}));m.scale.set(R,1,R);m.position.y=.035;m.renderOrder=o;g.add(m);return m})}
+function pool(x,z,r,life,fire){const bl=fire===2;/* 2: the Wyrm's blue-white flames */const g=new THREE.Group();const m=new THREE.Mesh(poolG,new THREE.MeshBasicMaterial({color:DANGER.on?(bl?0x2c0a18:fire?0x3a0a08:0xb82410):bl?0x060a16:fire?0x1e0a06:0xff5a0a,transparent:true,opacity:fire?.55:.9,depthWrite:false}));if(DANGER.on)m.renderOrder=1.4;m.scale.set(r,1,r);m.position.y=.04+Math.random()*.01;g.add(m);const gl=glow(bl?WYC.d:DANGER.on?0xff3a1a:0xff6a1a,r*(fire?1.6:2.2),fire?.35:.6);gl.position.y=.4;g.add(gl);
  // v0.28: the Wyrm's fire leaves scorched ground with licking flames, not a molten pool (same damage area and timing)
  const fl=[];if(fire)for(let k=0;k<8;k++){const f=glow(k%3===0?(bl?WYC.l:0xffd070):k%2?(bl?WYC.d:0xff4a1a):bl?WYC.m:0xff8a2a,1,1);const a=Math.random()*PI*2,rr=Math.random()*r*.85;f.position.set(Math.cos(a)*rr,.3,Math.sin(a)*rr);f.userData={p:Math.random()*9,s:.9+Math.random()*.6,v:1+Math.random()*.9};g.add(f);fl.push(f)}
- g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0,o0:fire?.55:.9,o1:fire?.3:.45,fl})}
+ if(DANGER.on)for(const f of [gl,...fl])f.renderOrder=1.5;g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0,o0:DANGER.on?.96:fire?.55:.9,o1:fire?.3:DANGER.on?.32:.45,fl,rg:dRim(g,r),lv:DANGER.on&&!fire})}
 // a fire particle sent from one point toward another (the Wyrm's mouth to the ground)
 function jet(fx,fy,fz,tx,ty,tz,c,sz,life){const m=glow(c,sz*(.7+Math.random()*.6),1);m.position.set(fx,fy,fz);S.add(m);const L=life*(.8+Math.random()*.4),sp=(.85+Math.random()*.3)/L;parts.push({m,vx:(tx-fx)*sp,vy:(ty-fy)*sp,vz:(tz-fz)*sp,l:L,L,g:0,s0:m.scale.x})}
 
@@ -6271,7 +6280,7 @@ function exec(tele){
   if(dist(P.pos,b.pos)<R2+.4&&P.inv<=0)hurt(26,b.pos,true);
   walls.slice().forEach(w=>{if(Math.hypot(w.x-b.pos.x,w.z-b.pos.z)<R2+1.2)dmgWall(w,2)});
   if(BD.id==='colossus')pool(b.pos.x+Math.sin(b.face)*1.6,b.pos.z+Math.cos(b.face)*1.6,2.4,4.5);
- if(BD.id==='toll'){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.renderOrder=19;m.position.set(b.pos.x,.35,b.pos.z);S.add(m);rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false,max:14})}
+ if(BD.id==='toll'){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.renderOrder=19;m.position.set(b.pos.x,.35,b.pos.z);S.add(dRing(m));rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false,max:14})}
   b.s='rec';b.t=1.15*T.rec;
  }else if(k==='swipe'){
   const wr=BD.id==='wraith',R2=b.r+(wr?3.9:BD.kit?2.6:3.4),arc=wr?1.35:BD.kit?1:1.15;sfx('heavy');slash(b.pos.x,b.pos.z,b.face,b.r*.6,R2,arc*2,BMod.fx,1.4);
@@ -6358,7 +6367,7 @@ function exec(tele){
   let dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z;const l=Math.hypot(dx,dz)||1;let x=P.pos.x+dx/l*2.8,z=P.pos.z+dz/l*2.8;if(!onGround(x,z,b.r*.5)){x=P.pos.x-dx/l*2.8;z=P.pos.z-dz/l*2.8;if(!onGround(x,z,b.r*.5)){x=b.pos.x;z=b.pos.z}}if(ansFire(b.pos.x,b.pos.z,x,z)){ansBalk(b,T);return}
   burst(b.pos.x,2,b.pos.z,BMod.fx,12,3,.7);b.pos.set(x,0,z);b.face=Math.atan2(P.pos.x-x,P.pos.z-z);b.vis=1;burst(x,2,z,BMod.fx,12,3,.7);
   b.chained=true;startMove('swipe',tele,true);b.chained=true;
- }else if(k==='summon'){sfx('roar');for(let j=0;j<2;j++){const a=b.face+(j?1:-1)*PI/2;spawnMin('shade',b.pos.x+Math.sin(a)*2.4,b.pos.z+Math.cos(a)*2.4)}flash(b.pos.x,2.5,b.pos.z,BMod.fx,5);b.s='rec';b.t=.7}else if(k==='howl'){sfx('roar');shock(b.pos.x,b.pos.z,6,BMod.fx,.45);flash(b.pos.x,3,b.pos.z,BMod.fx,6);G.shake=Math.max(G.shake,.6);const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:BMod.fx,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.renderOrder=19;m.position.set(b.pos.x,.35,b.pos.z);S.add(m);rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false});b.frenzy=6;BMod.eye.color.set(0xff3a2a);{const n=1+G.T.tier;for(let j=0;j<n;j++){const a=b.face+PI/2+(j%2?PI:0)+(j>1?.6:0);spawnMin('hound',b.pos.x+Math.sin(a)*2.6,b.pos.z+Math.cos(a)*2.6)}}num(b.pos.x,5,b.pos.z,'Frenzied','crit big');b.s='rec';b.t=.6}else if(k==='burrow'){b.s='act';b.under=true;b.vis=0;b.ut=0;b.ph=0;bShadow.material.color.set(0x0a2a2a)}
+ }else if(k==='summon'){sfx('roar');for(let j=0;j<2;j++){const a=b.face+(j?1:-1)*PI/2;spawnMin('shade',b.pos.x+Math.sin(a)*2.4,b.pos.z+Math.cos(a)*2.4)}flash(b.pos.x,2.5,b.pos.z,BMod.fx,5);b.s='rec';b.t=.7}else if(k==='howl'){sfx('roar');shock(b.pos.x,b.pos.z,6,BMod.fx,.45);flash(b.pos.x,3,b.pos.z,BMod.fx,6);G.shake=Math.max(G.shake,.6);const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:BMod.fx,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));m.renderOrder=19;m.position.set(b.pos.x,.35,b.pos.z);S.add(dRing(m));rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false});b.frenzy=6;BMod.eye.color.set(0xff3a2a);{const n=1+G.T.tier;for(let j=0;j<n;j++){const a=b.face+PI/2+(j%2?PI:0)+(j>1?.6:0);spawnMin('hound',b.pos.x+Math.sin(a)*2.6,b.pos.z+Math.cos(a)*2.6)}}num(b.pos.x,5,b.pos.z,'Frenzied','crit big');b.s='rec';b.t=.6}else if(k==='burrow'){b.s='act';b.under=true;b.vis=0;b.ut=0;b.ph=0;bShadow.material.color.set(0x0a2a2a)}
  else{b.s='act';b.t=0;b.n=0;if(k==='ring')G.shake=Math.max(G.shake,.4)}
 }
 function actUpdate(dt,spd,tele){
@@ -6448,7 +6457,7 @@ function actUpdate(dt,spd,tele){
   if(b.t<=0&&b.n<1){const n=4+T.tier;for(let i=0;i<n;i++){const a=b.face+(i/n)*PI*2;mkOrb(b.pos.x+Math.sin(a)*(b.r+.6),b.pos.z+Math.cos(a)*(b.r+.6),a,5.5*b.spd,0x7ff0e0,1.7,4.5,14)}b.n=1;b.t=.4}
   else if(b.n>=1&&b.t<=0){b.s='rec';b.t=.9*T.rec}
  }else{
-  if(b.t<=0&&b.n<2){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:BMod.fx,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}));m.position.set(b.pos.x,.35,b.pos.z);S.add(m);rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false});b.n++;b.t=.6}
+  if(b.t<=0&&b.n<2){const m=new THREE.Mesh(cylG,new THREE.MeshBasicMaterial({color:BMod.fx,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}));m.position.set(b.pos.x,.35,b.pos.z);S.add(dRing(m));rings.push({m,x:b.pos.x,z:b.pos.z,r:b.r,hit:false});b.n++;b.t=.6}
   else if(b.n>=2&&b.t<=0){b.s='rec';b.t=1*T.rec}
  }
 }
@@ -6475,9 +6484,10 @@ function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.
  if(!r.hit&&P.inv<=0&&Math.abs(Math.hypot(P.pos.x-r.x,P.pos.z-r.z)-r.r)<.55){r.hit=true;HITK='ring';hurt(20,{x:r.x,z:r.z},false)}
  if(r.r>(r.max||32)){S.remove(r.m);r.m.material.dispose();rings.splice(i,1)}}}
 function upPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.l-=dt;const k=Math.min(1,q.l/.5);q.m.children[0].material.opacity=(q.o0||.9)*k;q.m.children[1].material.opacity=((q.o1||.45)+.15*Math.sin(q.l*9))*k;
+ if(q.rg)for(const m of q.rg)m.material.opacity=k;if(q.lv){const w=.5+.5*Math.sin(G.t*7+q.x);q.m.children[0].material.color.setRGB(.52+.26*w,.10+.09*w,.05+.02*w)}
  if(q.fl)for(const f of q.fl){const u=f.userData,c=((q.L-q.l)*u.v+u.p)%1;f.position.y=.2+c*1.5;f.material.opacity=k*Math.min(1,(1-c)*1.6);const s=u.s*(1-c*.55)*(1+.18*Math.sin(q.l*17+u.p));f.scale.set(s*.75,s*1.5,1)}
  if(Math.hypot(P.pos.x-q.x,P.pos.z-q.z)<q.r+.2&&!P.dodge){q.tick-=dt;if(q.tick<=0){q.tick=.5;if(q.paw)G.lastHit={k:'paw',d:Math.max(1,Math.round(5*G.T.dmg))};scorch(5)}}
- if(q.l<=0){S.remove(q.m);q.m.children[0].material.dispose();pools.splice(i,1)}}}
+ if(q.l<=0){S.remove(q.m);q.m.children[0].material.dispose();if(q.rg)for(const m of q.rg)m.material.dispose();pools.splice(i,1)}}}
 function upWalls(dt){upIce(dt);for(const w of walls)if(!w.ice&&!w.tr&&w.rise<1){w.rise=Math.min(1,w.rise+dt*7);const k=w.rise;w.m.position.y=-2.6+2.6*(k<1?Math.min(1.08,Math.sin(k*PI*.6)*1.1):1);if(Math.random()<.5)burst(w.x+(Math.random()-.5)*3*Math.cos(w.m.rotation.y),.1,w.z-(Math.random()-.5)*3*Math.sin(w.m.rotation.y),0x9a8270,1,2,.7,true)}}
 let hzs=[],mins=[],bombs=[],stain=null;
 function bolt(x,z,col){col=col||WYC.hex;let px=x,pz=z;for(let y=0;y<14;y+=.7){const nx=x+(Math.random()-.5)*.9,nz=z+(Math.random()-.5)*.9;const sp=glow(col,.9,1);sp.position.set(nx,y,nz);S.add(sp);fxs.push({m:sp,t:0,d:.32,k:'flash',S:1.1,own:1})}
@@ -6625,17 +6635,17 @@ function upMinions(dt,tt){
   const f=q.flash>0?.9:0;o.mats.forEach(m=>m.emissive.setRGB(f,f,f));
  }}
 const DOOM=[{n:'The crimson miasma spreads.',c:0x7a1020,a:.6,p:0xff4a5a},{n:'The lava rises.',c:0xff4a0a,a:.94,p:0xffa040,lava:1},{n:'The grave fog rolls in.',c:0x4ab8a8,a:.55,p:0xbff0e8},{n:'The blood mist descends.',c:0x6a1a2a,a:.6,p:0xc06070},{n:'Holy fire consumes the sanctum.',c:0xd8902a,a:.6,p:0xffe0a0},{n:'The storm closes in.',c:0x3a3a5a,a:.7,p:0xb0c0ff}];
-const doomU={rs:{value:99},col:{value:new THREE.Color()},a:{value:.6},t:{value:0}};
+const doomU={rs:{value:99},col:{value:new THREE.Color()},a:{value:.6},t:{value:0},dr:{value:new THREE.Color(0,0,0)}};
 const doomMesh=new THREE.Mesh(new THREE.PlaneGeometry(150,150).rotateX(-PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:doomU,
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
- fragmentShader:'uniform float rs;uniform vec3 col;uniform float a;uniform float t;varying vec2 vW;void main(){float d=length(vW);float n=sin(vW.x*1.3+t*1.7)*.35+sin(vW.y*1.1-t*1.3)*.35+sin((vW.x+vW.y)*.7+t)*.3;float e=d-rs-n*.7;if(e<0.)discard;float edge=1.-smoothstep(0.,1.4,e);vec3 c=col*(1.+edge*.9+n*.2);gl_FragColor=vec4(c,a*(.7+edge*.3));}'}));
+ fragmentShader:'uniform float rs;uniform vec3 col;uniform float a;uniform float t;uniform vec3 dr;varying vec2 vW;void main(){float d=length(vW);float n=sin(vW.x*1.3+t*1.7)*.35+sin(vW.y*1.1-t*1.3)*.35+sin((vW.x+vW.y)*.7+t)*.3;float e=d-rs-n*.7;if(e<0.)discard;float edge=1.-smoothstep(0.,1.4,e);vec3 c=col*(1.+edge*.9+n*.2);gl_FragColor=vec4(c,a*(.7+edge*.3));if(dr.x+dr.y>0.){if(e<.12)gl_FragColor=vec4(1.,.9,.86,.9);else if(e<.55)gl_FragColor=vec4(dr,.9);}}'}));
 doomMesh.position.y=.07;doomMesh.visible=false;doomMesh.renderOrder=2;S.add(doomMesh);
 function upDoom(dt){if(trOn())return;const D=DOOM[sel.b],start=60;doomU.t.value=G.t;
  if(G.t<start-8)return;
  if(!G.dw){G.dw=1;toast(D.n+' Kill him before it reaches you.',3200)}
  if(G.t<start)return;
- const k=G.t-start;G.rs=Math.max(4.5,40-k*.48);doomU.rs.value=G.rs;doomU.col.value.set(D.c);doomU.a.value=D.a;doomMesh.visible=true;
- if(D.lava&&LAY.h0)LAY.h.forEach((q,j)=>{q[2]=Math.min(LAY.h0[j]+3,LAY.h0[j]+k*.035);LAY.pm[j].scale.set(q[2],1,q[2])});
+ const k=G.t-start;G.rs=Math.max(4.5,40-k*.48);doomU.rs.value=G.rs;doomU.col.value.set(D.c);doomU.a.value=D.a;if(DANGER.on)doomU.dr.value.set(dRed());doomMesh.visible=true;
+ if(D.lava&&LAY.h0)LAY.h.forEach((q,j)=>{q[2]=Math.min(LAY.h0[j]+3,LAY.h0[j]+k*.035);LAY.pm[j].scale.set(q[2],1,q[2]);if(DANGER.on){const A=LAY.rm||(LAY.rm=[]);if(!A[j]){const g=new THREE.Group();[[1,1.09,dRed()],[1.09,1.12,0xffe6dc]].forEach(([a,b,c])=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false}));m.renderOrder=2;g.add(m)});g.position.set(q[0],.04,q[1]);LAY.pm[j].parent.add(g);A[j]=g}A[j].scale.set(q[2],1,q[2])}});
  const pa=Math.atan2(P.pos.z,P.pos.x);for(let n=0;n<2;n++){const a=pa+(Math.random()-.5)*2.2,r=G.rs+.5+Math.random()*3;if(D.lava)burst(Math.cos(a)*r,.2,Math.sin(a)*r,D.p,1,.8,.4,false,.7,-2);else burst(Math.cos(a)*r,.3+Math.random(),Math.sin(a)*r,D.p,1,.4,2.4,true,1.4,-.3)}
  const pd=Math.hypot(P.pos.x,P.pos.z),inD=pd>G.rs&&!P.dead;
  $('doomv').style.boxShadow=inD?`inset 0 0 90px 30px ${D.lava?'rgba(255,90,20,.45)':'rgba(120,200,190,.35)'}`:'';
@@ -6702,7 +6712,7 @@ function pawTex(){if(_paw)return _paw;const c=document.createElement('canvas');c
  _paw=new THREE.CanvasTexture(c);_paw.magFilter=THREE.NearestFilter;return _paw}
 function pawPrint(x,z,a,life){const g=new THREE.Group(),r=.78,m=new THREE.Mesh(pawG,new THREE.MeshBasicMaterial({map:pawTex(),transparent:true,depthWrite:false}));m.scale.set(r*2,1,r*2);m.rotation.y=a+PI;m.position.y=.05;g.add(m);const gl=glow(0xf06a18,r*2,.22);gl.position.y=.35;g.add(gl);
  const fl=[];for(let k=0;k<3;k++){const f=glow(k%2?0xff8a2a:0xffb850,1,1),q=Math.random()*PI*2;f.position.set(Math.cos(q)*r*.5,.3,Math.sin(q)*r*.5);f.userData={p:Math.random()*9,s:.6+Math.random()*.35,v:1+Math.random()*.8};g.add(f);fl.push(f)}
- g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0,o0:.95,o1:.16,fl,paw:1});for(const f of fl)f.material.color.multiplyScalar(.6)}
+ g.position.set(x,0,z);S.add(g);pools.push({m:g,x,z,r,l:life,L:life,tick:0,o0:.95,o1:.16,fl,paw:1,rg:dRim(g,r)});if(DANGER.on){m.renderOrder=1.4;for(const f of [gl,...fl])f.renderOrder=1.5}for(const f of fl)f.material.color.multiplyScalar(.6)}
 const HNDW={hbite(b,tele,quick,t0){b.t=(quick?.42:.62)*tele;b.tel=t0('cone',b.r+3.1,1.7);sfx(quick?'crack':'growl',.5)},
  hpounce(b,tele,quick){b.t=(quick?.8:.95)*tele;b.tel=mkTele('circle',HND.land);const l=new THREE.Mesh(new THREE.PlaneGeometry(b.r*1.3,1).rotateX(-PI/2).translate(0,0,.5),tMat(.22,OPTS.tel?0xffc21a:0));l.renderOrder=19;b.tel.add(l);b.tel.userData.path=l;sfx('growl');houndAim(b)},
  htail(b,tele,quick,t0){b.t=.62*tele;b.tel=t0('cone',b.r+3.8,2.5);b.tel.rotation.y=b.face+PI},
@@ -7073,17 +7083,18 @@ function stormBuild(){const g=new THREE.Group(),r=()=>Math.random();g.visible=fa
   P0.forEach(([x,z,s],i)=>{for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){pos.push(x+u*s*1.25,.012,z+v*s);uv.push(u,v);sd.push(i*3.7+1)}const k=i*4;ix.push(k,k+2,k+1,k,k+3,k+2)});
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setAttribute('sd',new THREE.Float32BufferAttribute(sd,1));geo.setIndex(ix);
   for(let i=0;i<4;i++)STM.rip.push(new THREE.Vector4(0,0,9,0));
-  STM.pu=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{t:{value:0},lf:{value:0},rn:{value:1},dw:{value:0},bl:{value:new THREE.Vector3()},rip:{value:[]}}]);STM.pu.rip.value=STM.rip;STM.pu.lyO=LYU.lyO;
+  STM.pu=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{t:{value:0},lf:{value:0},rn:{value:1},dw:{value:0},bl:{value:new THREE.Vector3()},rip:{value:[]}}]);STM.pu.rip.value=STM.rip;STM.pu.lyO=LYU.lyO;STM.pu.dg={value:DANGER.on?1:0};
   const m=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:STM.pu,transparent:true,depthWrite:false,fog:true,side:THREE.DoubleSide,vertexShader:'attribute float sd;varying vec2 u;varying vec3 w;varying float s;\n#include <fog_pars_vertex>\nvoid main(){u=uv;s=sd;w=position;vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <fog_vertex>\n}',
-   fragmentShader:`uniform float t,lf,rn,dw,lyO;uniform vec3 bl;uniform vec4 rip[4];varying vec2 u;varying vec3 w;varying float s;
+   fragmentShader:`uniform float t,lf,rn,dw,lyO,dg;uniform vec3 bl;uniform vec4 rip[4];varying vec2 u;varying vec3 w;varying float s;
 #include <fog_pars_fragment>
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 void main(){float a=atan(u.y,u.x),e=length(u)+.15*sin(a*2.+s)+.10*sin(a*3.-s*2.)+.03*sin(a*7.+s*5.);if(e>.86)discard;
  vec2 q=w.xz;float k=.5+.5*sin((q.x+q.y)*2.6+sin((q.x-q.y)*1.1+s)*1.3+t*.5);k=floor(k*3.99)/3.;vec3 c=mix(vec3(.19,.24,.33),vec3(.34,.42,.55),k*k*k);c+=.09*smoothstep(.76,.84,e);if(lyO>.5){float g=.5+.5*sin((q.x+q.y)*1.1+sin((q.x-q.y)*2.7+s)*.8+t*.35),v=.4+.6*step(.4,h(floor(vec2(q.x-q.y,t*1.5))));k=step(.93,g)*v*.55;c=mix(vec3(.13,.17,.24),vec3(.20,.25,.34),smoothstep(-4.,4.,(q.x+q.y)-(s-1.)*.2));c+=vec3(.16,.20,.26)*k;c+=.10*smoothstep(.78,.80,e)*step(.4,h(floor(q*3.)));}
- vec2 ce=floor(q*1.6),f=fract(q*1.6)-.5;float ph=fract(t*1.5+h(ce)),d=length(f);c+=rn*.20*(1.-ph)*step(abs(d-ph*.45),.05)*step(.45,h(ce+floor(t*1.5+h(ce))));
+ if(dg>.5){float L=dot(c,vec3(.3,.5,.2));c=mix(vec3(L),c,.45)*1.05+vec3(.155,.165,.18);}
+ vec2 ce=floor(q*1.6),f=fract(q*1.6)-.5;float ph=fract(t*1.5+h(ce)),d=length(f);c+=rn*(.20+.12*dg)*(1.-ph)*step(abs(d-ph*.45),.05)*step(.45,h(ce+floor(t*1.5+h(ce))));
  for(int i=0;i<4;i++){float R=distance(q,rip[i].xy),g=rip[i].z*7.;c+=rip[i].w*.32*max(0.,1.-rip[i].z)*smoothstep(.4,0.,abs(R-g));c+=rip[i].w*.16*max(0.,1.-rip[i].z)*smoothstep(.3,0.,abs(R-g*.6));}
  c+=vec3(.55,.68,.9)*lf*(.45+.55*k);c+=vec3(.25,.42,.7)*bl.z*smoothstep(7.,0.,distance(q,bl.xy))*(.4+.6*k);c+=vec3(.42,.34,.2)*dw*k;
- gl_FragColor=vec4(c,.85);
+ gl_FragColor=vec4(c,.85-.25*dg);
  #include <fog_fragment>
 }`}));m.frustumCulled=false;m.renderOrder=1;g.add(m)}
  // sparks that run out along jagged cracks where he lands: thin quads, black (= unseen) until lit
