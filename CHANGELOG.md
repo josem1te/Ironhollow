@@ -2,6 +2,19 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.11 the building paths are finished and on for players
+Alonzo: "Finish the building paths." Gameplay change, built to his approved brief (`docs/BUILDING-PATHS-BRIEF.md`).
+- **Shrine page:** a Building paths section. Tap Earth, Fire or Ice to choose what the wall button raises; changing is free. Steps cost 600 and 1,200 embers and stay bought.
+- **Unlocks:** Earth from the start, Fire once Ser Branna's soul is at the fire, Ice once Ser Caspian's is. The win screen says so; older saves get one message in the hub.
+- **Upgrades.** Earth: Bounce, then Shrapnel (a broken wall throws its stone at the boss). Fire: Fuel (swings and shots through fire carry it), then Flare (parry beside a fire wall and it erupts). Ice: Shards (breaking ice chills everything close), then Black ice (a boss that crosses the slick floor stumbles).
+- **Home paths:** Vael earth, Ashka fire, Isolde ice: 4 less stamina.
+- **Limits:** walls, bounce, shrapnel, fuel and flare together never pass 8% of a boss's health in a fight (the tornado's 10% is separate, as before) and never kill. One slip or stumble every 8 seconds. Purist fights use step 1 only; the Pilgrimage uses the steps you own.
+- **The bosses' answers from v1.80 are now live for players too**, including the Demon King's thrown wall on the earth path.
+- **Added beyond the brief:** a fire wall burns through the Kite Knight's lightning line, since fire blocks nothing and the line had no other wall answer. Boss tips that mention walls now fit the chosen path.
+- Developer mode opens every path; its practice fights have every step. The old test choice is replaced by the Shrine's.
+- First guesses to tune by playing: shrapnel 2%, fuel 0.8% a hit, flare 2.5%, slick 9 s.
+- Checked: each upgrade's numbers, the limits, buying, locked paths, saving, both orientations, Purist, Pilgrimage, both Choir knights, small foes, the off switch, and short real fights against all six bosses on all three paths; no page errors. Not checked on a real phone. `PATH.live=false` puts it back to Developer mode only. Rollback tag `pre-paths-live`.
+
 ## 2026-12-29: v2.10 voxel Ser Fenwick is in his fight
 Alonzo approved him ("Let's do it!"). Looks only: hitbox, moves, damage, timings and parry windows are unchanged.
 - If his files can't load, the old Fenwick fights instead.

@@ -1,6 +1,6 @@
 # Building paths: brief
 
-Status: **approved by Alonzo 2026-12-28, with all four recommendations.** Step 1 (Fire) is built (v1.73; v1.74 opened it to every hero and foe), Developer mode only, waiting for him to try it. (Written after "each wall should be like a path, you could go the earth path or a fire path maybe even an ice one"). Costs no Meshy credits.
+Status: **finished in v2.11 (2026-12-29) and on for players.** **approved by Alonzo 2026-12-28, with all four recommendations.** Step 1 (Fire) is built (v1.73; v1.74 opened it to every hero and foe), Developer mode only, waiting for him to try it. (Written after "each wall should be like a path, you could go the earth path or a fire path maybe even an ice one"). Costs no Meshy credits.
 
 ## What it's for
 Shaping the battlefield is Ironhollow's signature, and today it is one move: every hero raises the same earth wall. Paths turn it into a choice that changes how you fight.

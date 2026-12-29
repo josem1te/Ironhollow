@@ -129,6 +129,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 #shr .abl{display:grid;gap:6px}#shr .ab{text-align:left;padding:8px 10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink)}
 #shr .ab b{display:block;font-size:14px}#shr .ab small{font-size:12px;color:var(--dim)}#shr .ab.on{border-color:#7ab4ff;background:rgba(122,180,255,.14)}#shr .ab.on b::after{content:' · equipped';color:#9cc4ff;font-weight:500;font-size:12px}
 #shr .pil{width:100%;margin-top:14px}
+#shr .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}#shr .ptab{--c:#c8a878;min-height:52px;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink);text-align:center}#shr .fire{--c:#ffe2a0}#shr .ice{--c:#c4e2f6}
+#shr .ptab b{display:block;font-size:15px}#shr .ptab small{font-size:12px;color:var(--dim)}#shr .ptab.vw{border-color:var(--c)}#shr .ptab.on{background:rgba(255,255,255,.1)}#shr .ptab.on small{color:var(--c);font-weight:700}
+#shr .pbox{--c:#c8a878;margin-top:6px;padding:8px 12px;border:1px solid var(--c);border-radius:12px;background:rgba(255,255,255,.03)}#shr .pbox.fire{--c:#ffe2a0}#shr .pbox.ice{--c:#c4e2f6}#shr .plk{color:var(--c)}
+#shr .pst{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);color:var(--dim)}#shr .pst i{flex:none;width:26px;height:26px;line-height:24px;text-align:center;font-style:normal;font-weight:700;border:1px solid rgba(255,255,255,.3);border-radius:50%}#shr .pst.own i{border-color:var(--c);color:var(--c)}#shr .pst span{flex:1;min-width:0}#shr .pst b{display:block;font-size:14px;color:var(--ink)}#shr .pst small{font-size:12px}#shr .pst em{flex:none;font-style:normal;font-size:12px}#shr .pst .btn{flex:none;min-height:44px;padding:6px 10px;font-size:13px}
 </style>
 <style>
 #hubui{position:fixed;inset:0;z-index:4;pointer-events:none}#hubui[hidden]{display:none}
@@ -318,7 +322,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
   <p class="proto">Best times save on this device</p>
 </div></div>
 <div id="fadeX"></div>
-<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="treego" hidden>Start the tree test</button><button class="tog" id="pathbtn" hidden>Building path (test): earth</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="stormbtn">Living storm (test): on</button><button class="tog" id="forbtn">Tree test floor (test): drowned forest</button><button class="tog" id="laybtn">Environment layers (test): on</button><button class="tog" id="ffbtn">Falling fire (test): on</button><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 earth walls at once; a fourth knocks down the oldest) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
+<div id="sheet" hidden><div class="sheetIn"><div class="vhead"><h2>Settings</h2><button class="btn pri" id="sheetX">Done</button></div><div id="devSec" hidden><div class="sets"><button class="tog" id="devbtn">Developer mode: off</button><button class="tog" id="devgo" hidden>Open the fight map</button><button class="tog" id="treego" hidden>Start the tree test</button><button class="tog" id="pathbtn" hidden>Building path (test): earth</button><button class="tog" id="dawnbtn" hidden>After the end (test): off</button></div><p class="keys sv" id="devnote" hidden>Every fight on the Descent map is open. Fights you haven't reached yet are practice: they earn nothing, cost nothing and leave your progress as it is.</p></div><div class="sets" id="devTg"><button class="tog" id="stormbtn">Living storm (test): on</button><button class="tog" id="forbtn">Tree test floor (test): drowned forest</button><button class="tog" id="laybtn">Environment layers (test): on</button><button class="tog" id="ffbtn">Falling fire (test): on</button><button class="tog" id="hubbtn">Hub: on</button><button class="tog" id="hubartbtn">Hub art: new</button><button class="tog" id="roomsbtn">Hub rooms: on</button><button class="tog" id="paintbtn">Hub art: painted</button><button class="tog" id="bedbtn">Hub sound: rooms</button><button class="tog" id="footbtn">Boss footwork: on</button><button class="tog" id="descbtn">War table: Descent</button><button class="tog" id="sidebtn">Boss side views: on</button><button class="tog" id="arenabtn">Arena look: Gothic</button><button class="tog" id="bfxbtn">Boss look: retro sprite</button><button class="tog" id="w3dbtn">Warden: 3D model</button><button class="tog" id="bhbtn">Big hits: lit</button></div><div class="sets"><button class="tog" id="sndbtn">Sound: on</button><button class="tog" id="musbtn">Music: on</button><button class="tog" id="fsbtn" hidden>Full screen: off</button><button class="tog" id="instbtn" hidden>Install app</button><button class="tog" id="pxbtn">Pixel look: on</button></div><h3 class="lab">Comfort</h3><div class="sets"><label class="slide">Screen shake <input type="range" id="optShake" min="0" max="100" step="10"> <b id="optShakeV">100%</b></label><button class="tog" id="optHs">Hitstop: on</button><button class="tog" id="optNum">Damage numbers: on</button><button class="tog" id="optFl">Reduce flashing: off</button><button class="tog" id="optTel">Danger zones: red</button><button class="tog" id="optHap" hidden>Vibration: on</button></div><h3 class="lab">Your save</h3><p class="keys sv">Each place you play keeps its own save: this page, the website and the home-screen app. Copy a save code here and load it in the other place to carry your progress over, or keep it somewhere as a backup.</p><div class="sets"><button class="tog" id="svCopy">Copy save code</button><button class="tog" id="svLoad">Load a save code</button></div><div id="svBox" hidden><textarea id="svTxt" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a save code here"></textarea><p class="keys sv" id="svMsg"></p><div class="sets"><button class="tog pri" id="svGo" hidden>Replace my progress</button><button class="tog" id="svX">Close</button></div></div><h3 class="lab">Controls</h3><p class="keys">Phone: drag on the left to move. Tap Attack for combos, hold to charge a heavy. Skill, Dodge and Raise wall (up to 3 at once; a fourth replaces the oldest; choose earth, fire or ice at the Shrine) sit beside it, the flask by your health bar heals. Keyboard: WASD move, J or Space attack (hold to charge), L parry, K or Shift dodge, Q skill, E wall, R flask, F item.</p></div></div>
 <style>
 .arw{position:fixed;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .arw[hidden]{display:none}
@@ -496,7 +500,16 @@ const chOpen=i=>i===0?sqSeen():!!descS().boss[BOSSES[i-1].id],descDone=()=>BOSSE
 // never changes. The released game keeps the climb: set DEV.ok=false before release and the setting disappears.
 const DEV={ok:true,on:false};try{DEV.on=DEV.ok&&localStorage.getItem('ih128-dev')==='1'}catch(e){}
 // v1.73 the building path under test (see BUILDING PATHS further down)
-const PATH={ok:true,k:0,ks:['earth','fire','ice'],cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null};try{PATH.k=Math.max(0,Math.min(2,+localStorage.getItem('ih173-path')||0))}catch(e){}
+const PATH={ok:true,k:0,ks:['earth','fire','ice'],cost:22,max:3,life:24,uses:3,gap:1.4,hit:.012,cap:.08,touch:1,lb:null,live:true,
+ // v2.11 for players (docs/BUILDING-PATHS-BRIEF.md): live:false = Developer mode only again. home = who builds for less, price = embers for steps 2 and 3, open = whose soul opens it.
+ home:['vael','ashka','isolde'],less:4,price:[0,600,1200],open:[null,['branna','Ser Branna'],['caspian','Ser Caspian']],v:-1,
+ // the upgrades. Shares of his full health, all inside cap: shrap = one broken wall, fuel = one fuelled hit (at most every fuelCd s), flare = one eruption (within near of the hero, reaching out)
+ shrap:.02,fuel:.008,fuelCd:.4,flare:.025,near:3,out:3.4,shard:3.2,slick:9,trip:1.3,
+ n:['Earth','Fire','Ice'],d:['A stone wall. It stops shots and stuns a boss that charges into it.','A wall of fire. It burns a boss that walks through it, but blocks nothing.','A sheet of ice. It is cheap and stops one hit. A boss that charges into it slips.'],
+ st:[['Wall','Up to three stand at once. Each takes three hits.'],['Bounce','A boss’s shots that hit your wall fly back at him.'],['Shrapnel','A wall that breaks throws its stone at the boss.'],['Fire wall','Three around a boss become a tornado.'],['Fuel','Your swings and shots through the fire carry it with them.'],['Flare','Parry beside a fire wall and it erupts.'],['Sheet','Three around a boss freeze him solid.'],['Shards','Breaking ice chills everything close by.'],['Black ice','The floor stays slick where ice broke. A boss that crosses it stumbles.']]};
+const pathS=()=>{if(!SAVE.path){let k=0;try{if(DEV.on)k=Math.max(0,Math.min(2,+localStorage.getItem('ih173-path')||0))}catch(e){}SAVE.path={k,s:[1,1,1]}}return SAVE.path};
+const pathOpen=k=>!k||DEV.on||!!(PATH.live&&descS().gk[PATH.open[k][0]]);// Developer mode opens all three
+const pathCur=()=>{const k=pathS().k;return pathOpen(k)?k:0};
 function descNode(ch,k){const D=descS(),c=CH[ch];if(k==='squire')return D.squire.squire?'done':'cur';if(!chOpen(ch))return'lock';const gk=!!D.gk[c.gk.id];
  if(k==='gk')return gk?'done':'cur';if(k==='side')return c.side.soon?'soon':!gk?'lock':D.side[c.side.id]?'done':'open';return!gk?'lock':D.boss[c.boss.id]?'done':'cur'}
 
@@ -5293,7 +5306,10 @@ function start(ti){
 const BNAME_ROLE=true;
 // v1.63 tips come two short sentences at a time: each new try at the same foe shows the next part, so nothing is lost and dying teaches. TIP_PART=false shows the whole tip
 const TIP_PART=true,TIP_WALK=2600;// v2.02: walking also clears the tip, once there was time to read it (ms)
-function tipPart(){if(!TIP_PART||!BD)return G.tip;const L=[];for(const s of G.tip.match(/[^.]+\.(?:\s|$)/g)||[G.tip]){const u=s.trim(),l=L[L.length-1];if(l&&(l+' '+u).length<=96)L[L.length-1]=l+' '+u;else L.push(u)}const N=SAVE.tn||(SAVE.tn={}),i=N[BD.id]||0;N[BD.id]=i+1;saveS();return L[i%L.length]}
+// a tip that talks about walls is wrong on the fire or ice path: that sentence is swapped for one that's true there [fire, ice]
+const PTIP={warden:['Fire barely burns his stone. Roll aside when he charges.','Raise ice in his charge path. He slips on it.'],colossus:['He eats fire walls. Earth or ice serves better here.','Ice melts near him, but the steam slows him down.'],wraith:['She will not blink across a fire wall.','A sheet of ice stops one of her soul orbs.'],dragon:['His wings blow fire walls out.','A sheet of ice catches one lightning bolt.'],slag:['Fire won’t stop its pounce. Roll aside.','When it crouches, raise ice in its path and it slips.'],kite:['A fire wall burns the lightning line through.','A sheet of ice cuts the lightning line.']};
+function pathTip(t){const k=pathFire()?1:pathOn(2)?2:0,r=k&&PTIP[BD.id];if(!r)return t;let done=0;const o=(t.match(/[^.]+\.(?:\s|$)/g)||[t]).map(q=>q.trim()).filter(q=>{if(!/\bwalls?\b|stone/i.test(q))return true;if(done)return false;done=1;return true}).map(q=>/\bwalls?\b|stone/i.test(q)?r[k-1]:q);if(!done)o.push(r[k-1]);return o.join(' ')}
+function tipPart(){if(BD&&G.tip===BD.tip)G.tip=pathTip(G.tip);if(!TIP_PART||!BD)return G.tip;const L=[];for(const s of G.tip.match(/[^.]+\.(?:\s|$)/g)||[G.tip]){const u=s.trim(),l=L[L.length-1];if(l&&(l+' '+u).length<=96)L[L.length-1]=l+' '+u;else L.push(u)}const N=SAVE.tn||(SAVE.tn={}),i=N[BD.id]||0;N[BD.id]=i+1;saveS();return L[i%L.length]}
 function endIntro(){if(!G||G.intro<=0)return;G.intro=0;$('intro').hidden=true;$('ctl').classList.remove('intro');if(CAMF.wide&&innerWidth<innerHeight){G.cw=CAMF.wP;G.cz=G.czT=CAMF.z0}if(G.tip)toast(tipPart(),5200,true);G.tipAt=performance.now()}
 $('intro').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
 function toMenu(){const mp=!!(DEV_MAP&&HUB.on&&DESC.on&&FOE&&FOE.test&&FOE.k!=='tree');pauseOff(1);if(G)G.run=false;RUN=null;if(FOE&&FOE.ph!=null)sel.h=FOE.ph;FOE=null;TUT=null;$('tut').classList.remove('on');if(TRIAL){TRIAL=null;revertLook()}clearTimeout(tT);$('toast').classList.remove('on');$('intro').hidden=true;$('ctl').classList.remove('intro');$('hud').classList.remove('bunder');$('rest').hidden=true;ambient(SND.ctx?'menu':null);clearWorld();resetActors(0);$('hud').classList.remove('on');$('ctl').classList.remove('on');$('end').hidden=true;$('menu').hidden=false;drawMenu();if(HUB.on){ROOMS.cur='hall';Object.assign(hubPos,{x:0,z:3.4,face:PI});enterHub();if(mp){useStation('gate');$('desc').scrollTop=DESC.top||0}}}
@@ -5302,7 +5318,7 @@ const DEV_MAP=true;// v2.02 (§46a): leaving a practice fight opens the Descent 
 const HUB={on:true};try{HUB.on=localStorage.getItem('ih23-hub')!=='off'}catch(e){}
 const hubPos={x:0,z:3.4,face:PI};let hubNear=null;
 function drawHubUI(){hubSigils();$('hech').textContent=SAVE.echo+' embers';$('hquick').innerHTML=HUBST.map(s=>`<button data-st="${s.id}" style="--c:${s.css}"><i></i>${s.n}</button>`).join('')+`<button data-st="cast" style="--c:#c8c0d0"><i></i>Cast lineup</button>`}
-function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI();roomShow();if(inRoom()&&P){camT.set(P.pos.x,.9,P.pos.z-.4)}}
+function enterHub(){UI='hub';MODE.ui='menu';hubPanel=null;hubNear=null;$('menu').hidden=true;$('end').hidden=true;$('hud').classList.remove('on');$('hubui').hidden=false;$('hprompt').hidden=true;$('ctl').classList.remove('intro','panel');$('ctl').classList.add('on','hubm');resetActors(0);drawHubUI();roomShow();pathHub();if(inRoom()&&P){camT.set(P.pos.x,.9,P.pos.z-.4)}}
 function leaveHub(){talkEnd();$('hubui').hidden=true;$('ctl').classList.remove('on','hubm','panel');showHub(false);hubPanel=null;hubNear=null;J.x=J.y=0;J.id=null;$('base').style.display='none';if(P)P.moving=false}
 // a station opens its panel; the menu sheet slides over the courtyard and its Back button returns here
 function useStation(id){talkEnd();if(UI!=='hub')return;sfx('echo');
@@ -5310,24 +5326,33 @@ function useStation(id){talkEnd();if(UI!=='hub')return;sfx('echo');
  if(id==='forge'){if(roomsOn())arTab='wpn';leaveHub();openAr();return}
  if(id==='cast'){leaveHub();openCast();return}
  hubPanel=id;P.moving=false;J.x=J.y=0;$('hprompt').hidden=true;$('ctl').classList.add('panel');$('hubui').hidden=true;
- if(id==='shrine'){drawShrine();$('shr').hidden=false;return}
+ if(id==='shrine'){PATH.v=-1;drawShrine();$('shr').hidden=false;return}
  if(id==='gate'&&DESC.on){JOUR=false;JBOOK=false;drawDesc();$('desc').hidden=false;return}
  if(id==='journal'){JOUR=true;JBOOK=true;drawDesc();$('desc').hidden=false;$('dBody').scrollTop=0;sfx('stir',.5);return}
  drawMenu();$('menu').hidden=false;goView('fight')}
 function closeHubPanel(){hubPanel=null;$('menu').hidden=true;$('shr').hidden=true;$('desc').hidden=true;$('hubui').hidden=false;$('ctl').classList.remove('panel');goView('home');drawHubUI()}
 hubClose=closeHubPanel;
 // ---------- Shrine panel (v0.25)
-function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('shech').textContent=SAVE.echo+' embers';
+function drawShrine(){const L=SAVE.lvl||0,cap=lvlCap(),sn=slotsN(),on=abOn();$('shech').textContent=SAVE.echo+' embers';if(PATH.v<0)PATH.v=pathCur();
  let h=`<h2>Level ${L} <small>of ${LVL.max} · cap ${cap}</small></h2><p>${L?`<b>+${LVL.hp*L} max health</b> from levels. `:''}${sn} of ${LVL.slots.length} ability slots open.</p><div class="lvb">`;
  if(L>=LVL.max)h+='<p><b>Highest level reached.</b></p>';
  else if(L>=cap)h+=`<p><b>Level cap reached.</b> Fell another boss to raise the level cap (each one raises it by 2).</p>`;
  else{const c=LVL.cost(L),ns=LVL.slots.indexOf(L+1);h+=`<p>Next: <b>level ${L+1}</b>, +${LVL.hp} max health${ns>=0?`, and <b>opens ability slot ${ns+1}</b>`:''}.</p><button class="btn pri" id="lvUp" ${SAVE.echo>=c?'':'disabled'}>Level up · ${c} embers</button>`}
- h+=`</div><h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?shrAbil().find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
+ h+='</div>'+pathHTML()+`<h3>Ability slots</h3><div class="sslots">${LVL.slots.map((l,i)=>{const a=i<sn&&on[i]?shrAbil().find(x=>x.id===on[i]):null;return i>=sn?`<div class="sslot lk">Opens at level ${l}</div>`:a?`<button class="sslot on" data-ab="${a.id}">${a.n}</button>`:`<div class="sslot">Empty</div>`}).join('')}</div>`;
  h+=`<h3>Abilities</h3><p>${sn?'Tap to equip or remove. Changes apply from the next fight.':'Reach level 1 to open your first slot.'}</p><div class="abl">${shrAbil().map(a=>`<button class="ab ${on.includes(a.id)?'on':''}" data-ab="${a.id}" ${sn?'':'disabled'}><b>${a.n}</b><small>${a.d}</small></button>`).join('')}</div>`;
  if(DESC.on&&!descDone())h+='<p class="pilh">The Pilgrimage opens once all six souls are redeemed in the Descent.</p>';else h+=`<button class="btn pil" id="shPil">Pilgrimage: all six bosses, back to back ›</button>`;
  $('shBody').innerHTML=h}
+// v2.11 the paths at the Shrine: tap one to walk it (free), buy its steps with embers. A locked one can be looked at.
+function pathHTML(){if(!PATH.ok||!PATH.live)return'';const Q=pathS(),v=PATH.v,cur=pathCur(),op=pathOpen(v),me=HEROES[sel.h],c=['','fire','ice'],hm=HEROES.find(x=>x.id===PATH.home[v]).n.split(' ')[0];
+ return `<h3 id="pathH">Building paths</h3><p>What your wall button raises, for every hero. Changing path is free.</p><div class="ptabs">${PATH.n.map((n,k)=>`<button class="ptab ${c[k]} ${k===cur?'on':''} ${k===v?'vw':''}" data-pt="${k}"><b>${n}</b><small>${k===cur?'Chosen':pathOpen(k)?'Open':'Locked'}</small></button>`).join('')}</div>
+ <div class="pbox ${c[v]}"><p><b>${PATH.d[v]}</b></p><p>${pathCost(v)} stamina${me.id===PATH.home[v]?` (4 less: ${me.n} is at home on this path)`:`. ${hm} is at home here and pays 4 less`}.</p>${op?'':`<p class="plk">Opens once ${PATH.open[v][1]}’s soul rests at the fire.</p>`}
+ ${[0,1,2].map(i=>{const [n,d]=PATH.st[v*3+i],own=(Q.s[v]||1)>i,nx=(Q.s[v]||1)===i;return `<div class="pst ${own&&op?'own':''}"><i>${i+1}</i><span><b>${n}</b><small>${d}</small></span>${!op||i===0?'':own?'<em>Owned</em>':nx?`<button class="btn pri" data-pb="${i}" ${SAVE.echo>=PATH.price[i]?'':'disabled'}>${PATH.price[i]} embers</button>`:`<em>${PATH.price[i]} embers</em>`}</div>`}).join('')}</div>${DEV.on?'<p>Developer mode opens every path, and practice fights have every step.</p>':''}`}
+function pathClick(e){const t=e.target.closest('[data-pt]'),b=e.target.closest('[data-pb]'),Q=pathS();
+ if(t){const k=+t.dataset.pt;PATH.v=k;if(pathOpen(k)&&Q.k!==k){Q.k=k;saveS();sfx(['wall','fire','ice'][k],.6)}else sfx('echo',.4);PATH.lab&&PATH.lab()}
+ else if(b){const i=+b.dataset.pb,v=PATH.v;if(b.disabled||!pathOpen(v)||(Q.s[v]||1)!==i||SAVE.echo<PATH.price[i])return true;SAVE.echo-=PATH.price[i];Q.s[v]=i+1;saveS();sfx('echo');toast(PATH.n[v]+': '+PATH.st[v*3+i][0]+' learned',2200)}
+ else return false;const y=$('shr').scrollTop;drawShrine();$('shr').scrollTop=y;return true}
 $('shBack').addEventListener('click',()=>closeHubPanel());
-$('shBody').addEventListener('click',e=>{
+$('shBody').addEventListener('click',e=>{if(pathClick(e))return;
  if(e.target.closest('#lvUp')){const L=SAVE.lvl||0,c=LVL.cost(L);if(L>=lvlCap()||SAVE.echo<c)return;SAVE.echo-=c;SAVE.lvl=L+1;saveS();sfx('echo');{const s=HUBST.find(x=>x.id==='shrine');burst(s.x,1.4,s.z,0x7ab4ff,20,3,.5)}toast('Level '+(L+1)+(LVL.slots.includes(L+1)?' · a new ability slot opens':''),2200);drawShrine();return}
  if(e.target.closest('#shPil')){$('shr').hidden=true;drawMenu();$('menu').hidden=false;goView('pil');return}
  const b=e.target.closest('[data-ab]');if(!b||b.disabled)return;const id=b.dataset.ab;let a=abOn();
@@ -5747,8 +5772,8 @@ const OPCUE={bells:[[.1,220,.2],[.9,330,.11],[1.5,277,.13],[2.1,440,.07],[2.5,22
 function opSound(o){const c=SND.ctx;(OPCUE[o.k]||[]).forEach((q,i)=>{if(o.t>q[0]&&!o.cue[i]){o.cue[i]=1;if(!o.busy&&o.t<q[0]+.6)opBell(q[1],q[2],o.k==='boy'?1.6:4)}});if(o.k==='bell'&&o.t>1.45&&!o.cue.b){o.cue.b=1;if(!o.busy)bellToll(1)}if(o.air&&c&&o.cue.a!==1){o.cue.a=1;o.air.g.gain.setTargetAtTime(OPAIR[o.k]||0,c.currentTime,1.2)}}
 addEventListener('resize',opSize);$('opn').addEventListener('click',opTap);$('opnS').addEventListener('click',e=>{e.stopPropagation();opEnd()});
 addEventListener('keydown',e=>{if(!OPN||OPN.end)return;if(e.code==='Tab')return;e.stopImmediatePropagation();if(e.repeat)return;if(e.code==='Escape'){e.preventDefault();opEnd()}else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();au();const c=SND.ctx;if(c&&c.state==='suspended')c.resume();if(document.activeElement===$('opnS'))opEnd();else opTap()}},true);
-{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;$('treego').hidden=!DEV.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+PATH.ks[PATH.k];$(k).classList.toggle('fire',PATH.k===1);$(k).classList.toggle('ice',PATH.k===2)}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;
- for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{PATH.k=(PATH.k+1)%3;try{localStorage.setItem('ih173-path',PATH.k)}catch(e){}lab();toast(['Earth is on. Projectiles that hit your stone wall fly back at the boss.','Fire is on, for every hero and every fight. Raise three fire walls around the boss for a tornado.','Ice is on, for every hero and every fight. Cheap, quick, and gone in one hit. A boss that charges into it slips. Three around him freeze him solid.'][PATH.k],4000)});
+{const lab=()=>{$('devSec').hidden=!DEV.ok;$('devnote').hidden=!DEV.on;$('devTg').hidden=!DEV.on;$('devbtn').textContent='Developer mode: '+(DEV.on?'on':'off');$('devgo').hidden=!DEV.on||!DESC.on;$('treego').hidden=!DEV.on;if(!DEV.on)DAWN.force=null;$('dawnbtn').hidden=!DEV.on;for(const k of ['pathbtn','pPath']){$(k).hidden=!DEV.on||!PATH.ok;$(k).textContent='Wall button (test): raises '+PATH.ks[pathCur()];$(k).classList.toggle('fire',pathCur()===1);$(k).classList.toggle('ice',pathCur()===2)}$('dawnbtn').textContent='After the end (test): '+({dawn:'Last Bell',night:'Long Night'}[DAWN.force]||'off')};lab();DAWN.lab=lab;PATH.lab=lab;
+ for(const k of ['pathbtn','pPath'])$(k).addEventListener('click',()=>{const Q=pathS();Q.k=(pathCur()+1)%3;saveS();lab();toast(['Earth is on: the stone wall. Practice fights have every upgrade.','Fire is on, for every hero and every fight. Raise three fire walls around the boss for a tornado.','Ice is on, for every hero and every fight. Cheap, quick, and gone in one hit. A boss that charges into it slips. Three around him freeze him solid.'][pathS().k],4000)});
  $('dawnbtn').addEventListener('click',()=>{if(UI!=='hub'||!paintOn()){toast('Open this from the painted hub.',3000);return}DAWN.force=DAWN.force==='dawn'?'night':DAWN.force?null:'dawn';lab();$('sheet').hidden=true});
  $('devbtn').addEventListener('click',()=>{DEV.on=!DEV.on;try{localStorage.setItem('ih128-dev',DEV.on?'1':'0')}catch(e){}lab();if(!$('desc').hidden)drawDesc()});
  $('treego').addEventListener('click',()=>{if(UI!=='hub'){toast('Start this from the hub.',2400);return}$('sheet').hidden=true;if(hubPanel)closeHubPanel();descFight(1,'tree',1)});
@@ -5841,7 +5866,10 @@ function teleUpd(k){const t=B.tel;if(!t)return;const u=t.userData;for(const f of
 // before it goes out, gap = seconds before the same wall can burn him again.
 let fences=[],husks=[];const FEN={};
 // every hero, every fight while the test switch is on
-const pathOn=k=>PATH.ok&&PATH.k===k&&DEV.on&&!!G,pathFire=()=>pathOn(1);
+// how many steps of a path count in this fight: Purist only the first, Developer mode's practice fights all three
+const pathStep=k=>!G||G.pur?1:DEV.on&&G.trial?3:Math.max(1,Math.min(3,pathS().s[k]||1));
+const pathCost=k=>(k===2?ICE.cost:PATH.cost)-(PATH.live&&HEROES[sel.h].id===PATH.home[k]?PATH.less:0);
+const pathOn=k=>PATH.ok&&(PATH.live||DEV.on)&&!!G&&pathCur()===k,pathUp=(k,n)=>pathOn(k)&&pathStep(k)>=n,pathFire=()=>pathOn(1);
 const FCOL=[0xfffbe6,0xffefb4,0xffdc8a,0xf0bc5c,0xb07c34,0x4a3018].map(c=>new THREE.Color(c));
 function fenceKit(){if(FEN.box)return;FEN.box=new THREE.BoxGeometry(1,1,1);FEN.ash=new THREE.MeshBasicMaterial({color:0x0d0a0c});FEN.fire=new THREE.MeshBasicMaterial({color:0xffffff})}
 // the fire is instanced cubes, like the tornado's: nine tongues in a row, each with its own height and sway, over a glowing seam in the scorched floor.
@@ -5862,7 +5890,7 @@ function fenceLook(g){
   f.instanceMatrix.needsUpdate=true;f.instanceColor.needsUpdate=true};
  g.add(ash,f);scorch(0);tick(1,.1,0);return{ms:[ash,f],tick,scorch}}
 function fenceBuild(){
- if(P.st<PATH.cost){toast('Not enough stamina for a fire wall',1200);return}
+ if(P.st<pathCost(1)){toast('Not enough stamina for a fire wall',1200);return}
  fenceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
  for(const dd of [2.2,3.2]){
   const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd;
@@ -5872,7 +5900,7 @@ function fenceBuild(){
   const px=Math.cos(f),pz=-Math.sin(f),g=new THREE.Group(),lk=fenceLook(g),gl=glow(0xffe6b0,3.4,.16);gl.position.y=.7;g.add(gl);
   g.position.set(x,0,z);g.rotation.y=f;S.add(g);
   fences.push({x,z,m:g,lk,gl,rise:0,t:0,n:PATH.uses,cd:0,fz:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6});
-  useSt(PATH.cost);sfx('fire',1);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
+  useSt(pathCost(1));sfx('fire',1);P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;G.fnN=(G.fnN||0)+1;
   G.shake=Math.max(G.shake,.08);burst(x,.3,z,0xffe2a0,14,3.4,.34,false,.7,-1);return;
  }
 }
@@ -5955,25 +5983,25 @@ function iceLook(g){const o=new THREE.Object3D(),N=ISH.length,mk=(q,m,n)=>{const
  rime=q=>{A.forEach((v,i)=>{const u=Math.max(0,Math.min(1,q*2.6-Math.abs(v[0])*.7));o.position.set(v[0],.02,v[1]);o.rotation.set(0,v[4],0);o.scale.set(v[2]*u+.0001,.03,v[3]*u+.0001);o.updateMatrix();rm.setMatrixAt(i,o.matrix)});rm.instanceMatrix.needsUpdate=true};
  tick(0);rime(0);return{ms:[f,e,rm],f,e,rm,tick,rime}}
 function iceBuild(){
- if(P.st<ICE.cost){toast('Not enough stamina for ice',1200);return}
+ if(P.st<pathCost(2)){toast('Not enough stamina for ice',1200);return}
  iceKit();const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
  for(const [dd,any] of [[2.2],[3.2],[1.5],[2.2,1],[1.5,1]]){// clear of him if it can; else right under him, where it breaks at once and chills. With earth's distance rule it could hardly rise in sword range
   const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd,px=Math.cos(f),pz=-Math.sin(f),w={x,z,ice:1,hp:1,rise:0,t:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6,nx:fx,nz:fz};
   let near=false;duoBoth(()=>{if(!B.dead&&!gone()&&segD(B.pos.x,B.pos.z,w).d<B.r+WT+.3)near=true});if(near&&!any||!onGround(x,z,1)||walls.some(v=>Math.hypot(v.x-x,v.z-z)<1.4))continue;
   if(walls.filter(w=>!w.tr).length>=ICE.max)breakWall(walls.find(w=>!w.tr));
   const g=new THREE.Group();w.m=g;w.lk=iceLook(g);g.position.set(x,0,z);g.rotation.y=f;S.add(g);walls.push(w);icm.push({x,z,w,t:ICE.stay});
-  useSt(ICE.cost);sfx('ice');sfx('chime',.35);P.atk={kind:'build',t:0,dur:.2,hits:[]};P.hold=false;G.icN=(G.icN||0)+1;
+  useSt(pathCost(2));sfx('ice');sfx('chime',.35);P.atk={kind:'build',t:0,dur:.2,hits:[]};P.hold=false;G.icN=(G.icN||0)+1;
   G.shake=Math.max(G.shake,.1);burst(x,.3,z,0xdff2ff,12,3.4,.3,false,.6,2);return;
  }
 }
 function iceDrop(w){S.remove(w.m);for(const m of w.lk.ms)m.dispose()}
-function iceClear(){for(const w of walls)if(w.ice)for(const m of w.lk.ms)m.dispose();for(const b of icb){if(b.w)iceDrop(b.w);S.remove(b.f);b.f.dispose()}icb=[];icm=[];tombClear()}
+function iceClear(){for(const w of walls)if(w.ice)for(const m of w.lk.ms)m.dispose();for(const b of icb){if(b.w)iceDrop(b.w);S.remove(b.f);b.f.dispose()}icb=[];icm=[];tombClear();pathClear()}
 // it bursts into flying splinters; the rime on the floor stays a moment
 function iceBits(p,w){const n=p.length,f=new THREE.InstancedMesh(ICE.geo,ICE.mat,n);f.frustumCulled=false;S.add(f);icb.push({w,f,t:0,o:new THREE.Object3D(),c:p.map(v=>v.concat([Math.random()*6,(Math.random()-.5)*16,.12+Math.random()*.12,.45+Math.random()*.6]))})}
 function iceBreak(w){w.lk.f.visible=w.lk.e.visible=false;const n=20,a=w.m.rotation.y,p=[];
  for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,q=Math.random()*PI*2,v=1.5+Math.random()*3.5;p.push([w.x+Math.cos(a)*u*1.6,.4+Math.random()*2,w.z-Math.sin(a)*u*1.6,Math.cos(q)*v,2.5+Math.random()*4.5,Math.sin(q)*v])}
- iceBits(p,w);sfx('ice');sfx('shing',.8);burst(w.x,1.2,w.z,0xe6f5ff,14,4.5,.34,true);G.shake=Math.max(G.shake,.14)}
-function upIce(dt){hurlTick(dt);iceTomb(dt);if(ANS.ok&&BD.id==='colossus'&&!G.over)for(const w of walls.slice())if(w.ice&&w.rise>=1)ansMelt(w,dt);for(const w of walls)if(w.ice&&w.t<.34){w.t+=dt;const q=Math.min(1,w.t/.34);w.rise=q;w.lk.rime(q);w.lk.tick(q)}else if(w.ice&&Math.random()<dt*1.6)burst(w.x+(Math.random()-.5)*2.4,.5+Math.random()*2,w.z+(Math.random()-.5)*2.4,0xeef8ff,1,.35,.16,false,1.1,.6);
+ iceBits(p,w);sfx('ice');sfx('shing',.8);burst(w.x,1.2,w.z,0xe6f5ff,14,4.5,.34,true);G.shake=Math.max(G.shake,.14);if(!G.over&&!TOMB.q){if(pathUp(2,2))shardGo(w);if(pathUp(2,3))slickGo(w)}}
+function upIce(dt){pathTick(dt);hurlTick(dt);iceTomb(dt);if(ANS.ok&&BD.id==='colossus'&&!G.over)for(const w of walls.slice())if(w.ice&&w.rise>=1)ansMelt(w,dt);for(const w of walls)if(w.ice&&w.t<.34){w.t+=dt;const q=Math.min(1,w.t/.34);w.rise=q;w.lk.rime(q);w.lk.tick(q)}else if(w.ice&&Math.random()<dt*1.6)burst(w.x+(Math.random()-.5)*2.4,.5+Math.random()*2,w.z+(Math.random()-.5)*2.4,0xeef8ff,1,.35,.16,false,1.1,.6);
  for(const b of icb.slice()){b.t+=dt;const o=b.o,k=Math.min(1,Math.max(0,(1.1-b.t)/.4));b.c.forEach((v,i)=>{v[4]-=17*dt;v[0]+=v[3]*dt;v[1]+=v[4]*dt;v[2]+=v[5]*dt;if(v[1]<.08){v[1]=.08;v[4]=Math.abs(v[4])*.3;v[3]*=.6;v[5]*=.6;v[7]*=.5}v[6]+=v[7]*dt;o.position.set(v[0],v[1],v[2]);o.rotation.set(v[6],i,v[6]*.7);o.scale.set(v[8]*k+.0001,v[9]*k+.0001,v[8]*k+.0001);o.updateMatrix();b.f.setMatrixAt(i,o.matrix)});b.f.instanceMatrix.needsUpdate=true;
   if(b.t>1.15)b.f.visible=false;const L=b.used?.3:ICE.stay;if(b.w&&b.t>L)b.w.lk.rime(Math.max(0,1-(b.t-L)/.6));if(b.t>L+.6&&b.t>1.15){icb.splice(icb.indexOf(b),1);if(b.w)iceDrop(b.w);S.remove(b.f);b.f.dispose()}}}
 // v1.79 THE ICE TOMB, the ice path's answer to the fire tornado. Three ice walls round him, standing or broken less than ICE.stay seconds ago (their
@@ -5988,7 +6016,7 @@ function iceTomb(dt){
  if(IT){const w=IT,b=w.b;w.t+=dt;if(!frozen(b)){tombBreak();return}tombPose(Math.min(1,w.t/.32))}
  if(!IT&&TOMB.ok&&!G.over&&icm.length>2)duoBoth(()=>{const b=B;if(IT||b.dead||gone()||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'))return;const f=tombPick(b);if(!f)return;
   if((b.icN||0)>=twistHalf(b)){if(!G.icTip){G.icTip=1;toast(twistHalf(b)===1?'The ice will take him once more, when he is weaker.':'The ice has taken him all it can this fight.',2600)}return}tombStart(b,f)})}
-function tombStart(b,f){b.icN=twistHalf(b);G.icT=(G.icT||0)+1;for(const m of f){if(walls.includes(m.w))breakWall(m.w);const e=icb.find(q=>q.w===m.w);if(e)e.used=1}icm=[];
+function tombStart(b,f){b.icN=twistHalf(b);G.icT=(G.icT||0)+1;TOMB.q=1;for(const m of f){if(walls.includes(m.w))breakWall(m.w);const e=icb.find(q=>q.w===m.w);if(e)e.used=1;for(const q of slk)if(q.w===m.w)q.t=Math.max(q.t,PATH.slick-.4)}TOMB.q=0;icm=[];
  killTele();b.s='stun';b.stunType='ice';b.t=BD.weak==='frost'?TOMB.weak:TOMB.hold;b.ch=0;b.skT=0;b.zc=0;b.cn=0;b.chained=false;b.vis=1;
  const c=[],r=b.r,big=Math.max(0,Math.min(1,(r-.95)/.5)),R0=r*(1.08+.45*(1-big)),R1=r*(1.32+.45*(1-big));// small foes: a wider ring that doesn't lean over them
  for(let i=0;i<TOMB.n;i++){const a=(i+Math.random()*.5)/TOMB.n*PI*2,o=i%2;c.push({x:Math.sin(a)*(o?R1:R0),z:Math.cos(a)*(o?R1:R0),h:(o?.75:1.2)*(.55+r)*(.8+Math.random()*.4)*Math.max(.3,1.3-.95*(Math.sin(a)+Math.cos(a))/1.414-(1-big)*(.45+.3*(Math.sin(a)+Math.cos(a))/1.414)),w:(o?.32:.44)*(.75+r*.25),lx:-Math.sin(a)*(o?-.12:.3*big-.08*(1-big)),lz:-Math.cos(a)*(o?-.12:.3*big-.08*(1-big)),d:.45+Math.random()*.2})}
@@ -6015,7 +6043,7 @@ const ansFire=(x0,z0,x1,z1)=>ANS.ok&&fences.some(w=>w.rise>=.5&&w.n>0&&segX(x0,z
 function ansPast(b){const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,l=Math.hypot(dx,dz)||1;return[P.pos.x+dx/l*2.8,P.pos.z+dz/l*2.8]}
 // she tried to blink through a fire wall: she is thrown back where she was
 function ansBalk(b,T){b.vis=1;const again=G.t<(b.skN||0);b.s='rec';b.t=(again?.5:ANS.balk)*T.rec;if(!again){b.skN=G.t+ICE.cd;G.balks=(G.balks||0)+1}burst(b.pos.x,2,b.pos.z,0xffe2a0,14,4,.45);sfx('fire',1);sfx('crack');ansSay(b.pos.x,b.pos.z,'Turned back')}
-function ansSwords(b,ca,sa){if(!ANS.ok||!pathOn(0)||!BNC.ok)return;for(const w of walls.slice()){if(w.ice||w.rise<.5)continue;if(!b.pts.some(q=>Math.abs((w.x-q.x)*ca-(w.z-q.z)*sa)<1.9))continue;
+function ansSwords(b,ca,sa){if(!ANS.ok||!pathUp(0,2)||!BNC.ok)return;for(const w of walls.slice()){if(w.ice||w.rise<.5)continue;if(!b.pts.some(q=>Math.abs((w.x-q.x)*ca-(w.z-q.z)*sa)<1.9))continue;
  mkOrb(w.x,w.z,0,BNC.spd,0xffe9c0,0,2.6,0);const o=orbs[orbs.length-1];o.m.position.y=2.4;dmgWall(w,1);orbBounce(o,o.m.position);const bl=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,1.9),new THREE.MeshBasicMaterial({color:0xfff2d0}));bl.rotation.y=o.a;o.m.add(bl)}}
 function ansDive(b){if(!ANS.ok)return false;const ic=walls.filter(w=>w.ice&&w.rise>=.5&&segD(b.pos.x,b.pos.z,w).d<ANS.dive);if(!ic.length)return false;for(const w of ic)breakWall(w);iceChill(b,1);if(G.t<(b.skN||0))return false;b.skN=G.t+ICE.cd;
  killTele();b.fly=false;b.y=0;b.s='stun';b.stunType='stagger';b.t=ANS.down;G.downs=(G.downs||0)+1;sfx('boom');sfx('ice');buzz(40);G.shake=Math.max(G.shake,.6);G.stop=Math.max(G.stop||0,.1);shock(b.pos.x,b.pos.z,3,0xcfe8ff);num(b.pos.x,4.6,b.pos.z,'Grounded','crit big');return true}
@@ -6036,7 +6064,7 @@ function hurlTick(dt){const h=HURL;if(!h)return;const b=h.b,c=ANS.hurl,m=h.w.m;
  for(const w of walls)if(w.rise>=.5&&segD(x,z,w).d<1){breakWall(w);ansSay(x,z,'Wall stopped it');G.hurlSt=(G.hurlSt||0)+1;hurlEnd();return}
  if(!h.hit&&!P.dead&&P.inv<=0&&m.position.y<2.6&&Math.hypot(P.pos.x-x,P.pos.z-z)<c.w){h.hit=true;HITK='hurl';hurt(c.d,{x:x-h.sx,z:z-h.sz},true);hurlEnd();return}
  if(h.tr>=c.len-1||!onGround(x,z,0))hurlEnd()}
-function iceChill(b,q){b.ch=Math.max(b.ch||0,ICE.chill*(BD.weak==='frost'?1.5:1));if(!q)num(b.pos.x,3.8,b.pos.z,'Chilled','crit')}
+function iceChill(b,q){q=q||(b.ch||0)>ICE.chill*(BD.weak==='frost'?1.5:1)*.95;b.ch=Math.max(b.ch||0,ICE.chill*(BD.weak==='frost'?1.5:1));if(!q)num(b.pos.x,3.8,b.pos.z,'Chilled','crit')}
 // he hit it at speed. Returns false when he slipped too recently: the ice still breaks, he keeps going.
 function iceSkid(b,w,vx,vz){const again=G.t<(b.skN||0);breakWall(w);iceChill(b,!again);if(again)return false;b.skN=G.t+ICE.cd;const l=Math.hypot(vx,vz)||1;b.skx=vx/l;b.skz=vz/l;b.skT=ICE.slide;b.skd=Math.random()<.5?1:-1;b.air=false;b.y=0;b.zc=0;b.cn=0;killTele();b.s='rec';b.t=ICE.rec*G.T.rec;
  G.skids=(G.skids||0)+1;sfx('crack');buzz(30);G.shake=Math.max(G.shake,.45);G.stop=Math.max(G.stop||0,.07);num(b.pos.x,5,b.pos.z,'Slipped','crit big');return true}
@@ -6044,27 +6072,65 @@ function iceRam(b,dt,ox,oz){
  if(b.skT>0){if(b.s!=='rec')b.skT=0;else{const k=b.skT/ICE.slide;b.skT-=dt;b.pos.x+=b.skx*ICE.push*k*dt;b.pos.z+=b.skz*ICE.push*k*dt;b.face+=b.skd*2.6*k*dt;if(Math.random()<.5)burst(b.pos.x,.2,b.pos.z,0xdff2ff,1,2,.3,true)}}
  if(b.dead||gone()||b.fly||b.air||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='act'))return;const mx=b.pos.x-ox,mz=b.pos.z-oz,v=Math.hypot(mx,mz)/Math.max(dt,.001);
  for(const w of walls.slice())if(w.ice&&w.rise>=.5&&segD(b.pos.x,b.pos.z,w).d<b.r+WT){if(b.s==='act'&&v>7){if(iceSkid(b,w,mx,mz))return}else{breakWall(w);iceChill(b)}}}
+// v2.11 BUILDING PATHS, steps 2 and 3 of each path (docs/BUILDING-PATHS-BRIEF.md). All damage goes through pathHurt: together with the fence and the
+// bounce never more than PATH.cap of his health in a fight, never the killing blow. No stumble more than once every ICE.cd seconds (b.skN).
+let shr=[],slk=[];
+function pathHurt(b,share){const n=Math.min(Math.round(b.max*share),Math.floor(b.max*PATH.cap-(b.fnD||0)),b.hp-1);if(b.dead||!(n>0))return 0;b.hp-=n;b.fnD=(b.fnD||0)+n;G.fnD=(G.fnD||0)+n;b.flash=Math.max(b.flash,.08);num(b.pos.x,3.6,b.pos.z,n,'fence');return n}
+const pathMul=()=>fireMul(BD)*(ANS.ok&&BD.id==='warden'?ANS.stone:1);
+// Earth 3, shrapnel: the pieces fly at the boss that broke it (not when a fourth wall knocks down the oldest)
+function shrapGo(w){if(G.over||B.dead)return;const c=[];for(let i=0;i<7;i++){const u=i/6*2-1,m=new THREE.Mesh(AG.box,new THREE.MeshStandardMaterial({color:0xa89c90,roughness:1})),q=.24+Math.random()*.26;m.scale.set(q*1.3,q,q);m.position.set(w.x+(w.bx-w.ax)/2*u,.5+Math.random()*1.8,w.z+(w.bz-w.az)/2*u);S.add(m);c.push({m,x:m.position.x,y:m.position.y,z:m.position.z,d:i*.025,h:.7+Math.random()})}
+ shr.push({b:B,c,t:0});G.shN=(G.shN||0)+1;sfx('crack')}
+// Fire 2, fuel: a shot that crosses a fence, or a swing with one between him and the hero (or right beside the hero)
+function fuelShot(s,p,l){const x=p.x-Math.sin(s.ang)*(l+.05),z=p.z-Math.cos(s.ang)*(l+.05),w=fences.find(w=>w.rise>=.5&&w.n>0&&segX(x,z,p.x,p.z,w.ax,w.az,w.bx,w.bz));if(!w)return;s.fu=1;w.fz=Math.max(w.fz,.7);const g=glow(0xffe2a0,1.5,.9);s.m.add(g);burst(p.x,p.y,p.z,0xffe2a0,8,2.4,.34,false,.5,-1);sfx('fire',.5)}
+function fuelSwing(){const w=fences.find(w=>w.rise>=.5&&w.n>0&&(segD(P.pos.x,P.pos.z,w).d<.9||segX(P.pos.x,P.pos.z,B.pos.x,B.pos.z,w.ax,w.az,w.bx,w.bz)));if(w&&fuelHit(B.pos.x,B.pos.z))w.fz=Math.max(w.fz,.7)}
+function fuelHit(x,z){const b=B,m=pathMul();if(b.dead||!m||G.t<(b.fuT||0))return 0;b.fuT=G.t+PATH.fuelCd;const n=pathHurt(b,PATH.fuel*m);if(n){G.fuN=(G.fuN||0)+1;burst(x,1.6,z,0xffe2a0,10,3.4,.38,false,.5,-1);flash(x,1.6,z,0xffe2a0,2);sfx('fire',.6)}return n}
+// Fire 3, flare: the nearest fence beside a parry goes up all at once
+function flareGo(){let w=null,d=PATH.near;for(const q of fences){const e=segD(P.pos.x,P.pos.z,q).d;if(q.rise>=.5&&q.n>0&&e<d){d=e;w=q}}if(!w)return;const x=w.x,z=w.z;fenceOut(w);const h=husks[husks.length-1];h.k=2.1;h.d=.75;G.flN=(G.flN||0)+1;
+ sfx('explode',.6);sfx('fire',1);buzz([20,20,50]);G.shake=Math.max(G.shake,.5);flash(x,1.6,z,0xffe2a0,7,.3);shock(x,z,PATH.out,0xffe2a0,.35);num(x,4.2,z,'Flare','crit');
+ for(let i=0;i<22;i++){const u=Math.random();jet(w.ax+(w.bx-w.ax)*u,.3,w.az+(w.bz-w.az)*u,w.ax+(w.bx-w.ax)*u+(Math.random()-.5)*3,3.5+Math.random()*3,w.az+(w.bz-w.az)*u+(Math.random()-.5)*3,0xffd890,.6,.45)}
+ for(const q of mins)if(!q.dead&&segD(q.pos.x,q.pos.z,w).d<PATH.out)hitMin(q,30,0,0);
+ duoBoth(()=>{const b=B;if(b.dead||gone()||(b.y||0)>2.5||segD(b.pos.x,b.pos.z,w).d>PATH.out+b.r)return;if(!fireMul(BD)){num(b.pos.x,3.6,b.pos.z,'No burn','crit');return}pathHurt(b,PATH.flare*pathMul())})}
+// Ice 2, shards: whatever is close when it breaks is chilled; small foes freeze for a moment
+function shardGo(w){const R=PATH.shard;G.sdN=(G.sdN||0)+1;burst(w.x,1,w.z,0xe6f5ff,12,7,.3,true);duoBoth(()=>{const b=B;if(!b.dead&&!gone()&&(b.y||0)<3&&segD(b.pos.x,b.pos.z,w).d<b.r+R)iceChill(b)});
+ for(const q of mins)if(!q.dead&&segD(q.pos.x,q.pos.z,w).d<q.r+R){q.s='stag';q.t=Math.max(q.t,1.4);num(q.pos.x,1.9,q.pos.z,'Chilled','crit')}}
+// Ice 3, black ice: a dark slick stays where the sheet stood. The first boss to walk onto it stumbles, and it cracks.
+function slickGo(w){const V=[],C=[],n=16,a=w.m.rotation.y,ca=Math.cos(a),sa=Math.sin(a),pt=[];for(let i=0;i<n;i++){const q=i/n*PI*2,k=.86+Math.random()*.26,x=Math.cos(q)*2.15*k,z=Math.sin(q)*1.15*k;pt.push([w.x+x*ca+z*sa,w.z-x*sa+z*ca])}
+ const put=(k0,k1,c0)=>{for(let i=0;i<n;i++){const A=pt[i],D=pt[(i+1)%n],f=(q,k)=>[w.x+(q[0]-w.x)*k,.03,w.z+(q[1]-w.z)*k],a0=f(A,k0),a1=f(A,k1),b0=f(D,k0),b1=f(D,k1),c=i%5===0?[.42,.56,.66]:c0;for(const v of [a0,b1,a1,a0,b0,b1]){V.push(...v);C.push(...c)}}};put(0,.55,[.07,.13,.19]);put(.55,.9,[.1,.18,.25]);put(.9,1,[.5,.64,.74]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=1;S.add(m);
+ slk.push({w,m,x:w.x,z:w.z,ax:w.ax,az:w.az,bx:w.bx,bz:w.bz,t:0})}
+function slickDrop(q){S.remove(q.m);q.m.geometry.dispose();q.m.material.dispose()}
+function slickTrip(q,b,mx,mz){const l=Math.hypot(mx,mz)||1;b.skN=G.t+ICE.cd;b.skx=mx/l;b.skz=mz/l;b.skT=.32;b.skd=Math.random()<.5?1:-1;b.zc=0;b.cn=0;killTele();b.t=Math.max(b.s==='rec'?b.t:0,PATH.trip*G.T.rec);b.s='rec';q.t=Math.max(q.t,PATH.slick-.5);
+ G.trN=(G.trN||0)+1;sfx('crack');sfx('ice',.6);buzz(25);G.shake=Math.max(G.shake,.3);burst(b.pos.x,.3,b.pos.z,0xdff2ff,12,3.4,.32,true);num(b.pos.x,5,b.pos.z,'Stumbled','crit')}
+function pathTick(dt){
+ for(const q of slk.slice()){q.t+=dt;q.m.material.opacity=Math.max(0,Math.min(1,q.t*4,(PATH.slick-q.t)*2))*.82;if(q.t>=PATH.slick){slk.splice(slk.indexOf(q),1);slickDrop(q)}}
+ duoBoth(()=>{const b=B,mx=b.pos.x-(b.slx??b.pos.x),mz=b.pos.z-(b.slz??b.pos.z),v=Math.hypot(mx,mz)/Math.max(dt,.001);b.slx=b.pos.x;b.slz=b.pos.z;
+  if(!slk.length||G.over||P.grab||b.dead||gone()||b.air||b.fly||(b.y||0)>1||v<.6||v>30||G.t<(b.skN||0)||!(b.s==='chase'||b.s==='rec'||b.s==='act'&&v>7))return;
+  const q=slk.find(q=>q.t>.5&&q.t<PATH.slick-.5&&segD(b.pos.x,b.pos.z,q).d<b.r*.6+.6);if(q)slickTrip(q,b,mx,mz)});
+ for(const h of shr.slice()){h.t+=dt;const b=h.b,T=.42;let on=false;for(const c of h.c){const u=Math.max(0,Math.min(1,(h.t-c.d)/T)),e=u*u*(1.6-.6*u);if(u<1)on=true;c.m.visible=u<1;c.m.position.set(c.x+(b.pos.x-c.x)*e,c.y+((b.y||0)+1.7-c.y)*e+Math.sin(u*PI)*c.h,c.z+(b.pos.z-c.z)*e);c.m.rotation.x+=dt*14;c.m.rotation.y+=dt*9}
+  if(!h.hit&&h.t>=T){h.hit=1;if(!G.over&&!b.dead&&!b.under){pathHurt(b,PATH.shrap);sfx('boom',.7);G.shake=Math.max(G.shake,.22);burst(b.pos.x,(b.y||0)+1.7,b.pos.z,0xa89888,14,5,.42,true)}}
+  if(!on){shr.splice(shr.indexOf(h),1);for(const c of h.c){S.remove(c.m);c.m.material.dispose()}}}}
+function pathClear(){for(const q of slk)slickDrop(q);for(const h of shr)for(const c of h.c){S.remove(c.m);c.m.material.dispose()}slk=[];shr=[]}
 // ---------- earthbending walls
 function build(){
  if(pathFire()){fenceBuild();return}
  if(pathOn(2)){iceBuild();return}
- if(P.st<22){toast('Not enough stamina for a wall',1200);return}
+ if(P.st<pathCost(0)){toast('Not enough stamina for a wall',1200);return}
  const f=P.face,fx=Math.sin(f),fz=Math.cos(f);
  for(const dd of [2.2,3.2]){
   const x=P.pos.x+fx*dd,z=P.pos.z+fz*dd;
   if(!onGround(x,z,1)||Math.hypot(x-B.pos.x,z-B.pos.z)<B.r+1.8)continue;
   if(walls.some(w=>Math.hypot(w.x-x,w.z-z)<1.4))continue;
-  if(walls.filter(w=>!w.tr).length>=3)breakWall(walls.find(w=>!w.tr));
+  if(walls.filter(w=>!w.tr).length>=3)breakWall(walls.find(w=>!w.tr),1);
   const px=Math.cos(f),pz=-Math.sin(f);// along the wall
   const mat=M(ARENAS[arI()].rock,{roughness:1}),g=new THREE.Group();
   for(let i=0;i<3;i++){const c=new THREE.Mesh(chunkG[i],mat);c.position.x=(i-1)*1.08;c.scale.y=.85+Math.random()*.3;c.rotation.z=(i-1)*-.06;c.rotation.y=(Math.random()-.5)*.2;c.castShadow=c.receiveShadow=true;g.add(c)}
   g.position.set(x,-2.6,z);g.rotation.y=f;S.add(g);
   walls.push({x,z,m:g,mat,hp:3,rise:0,ax:x-px*1.6,az:z-pz*1.6,bx:x+px*1.6,bz:z+pz*1.6,nx:fx,nz:fz});
-  useSt(22);sfx('wall');P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;
+  useSt(pathCost(0));sfx('wall');P.atk={kind:'build',t:0,dur:.28,hits:[]};P.hold=false;
   G.shake=Math.max(G.shake,.22);burst(x,.2,z,0x9a8270,16,4,.8,true);shock(x,z,2.2,0xd8b890,.22);return;
  }
 }
-function breakWall(w){const i=walls.indexOf(w);if(i<0)return;if(w.tr){trBroken(w);return}if(w.ice){walls.splice(i,1);iceBreak(w);return}S.remove(w.m);w.mat.dispose();walls.splice(i,1);burst(w.x,1,w.z,0x9a8270,18,5,.8,true);stormBits(w.x,1,w.z,9,5,.3,0x8a7e76)}
+function breakWall(w,own){const i=walls.indexOf(w);if(i<0)return;if(w.tr){trBroken(w);return}if(w.ice){walls.splice(i,1);iceBreak(w);return}if(!own&&pathUp(0,3))shrapGo(w);S.remove(w.m);w.mat.dispose();walls.splice(i,1);burst(w.x,1,w.z,0x9a8270,18,5,.8,true);stormBits(w.x,1,w.z,9,5,.3,0x8a7e76)}
 function dmgWall(w,n){if(w.tr){trChip(w,n);return}w.hp-=n;if(w.hp<=0)breakWall(w);else{w.mat.color.multiplyScalar(.78);w.m.children.forEach((c,i)=>{if(i===w.hp)c.scale.y*=.6})}}
 
 // ---------- player
@@ -6072,7 +6138,7 @@ const PP_ON=true,PP={win:.08,stun:1,heal:.08};
 function parryWin(){return(G.ti===0?.3:G.ti===1?.24:.19)*(G.pwm||1)}
 function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.parry.t;if(t<.03||t>.03+parryWin())return false;
  const sx=src.x-p.pos.x,sz=src.z-p.pos.z;if(Math.abs(angDiff(p.face,Math.atan2(sx,sz)))>1.6)return false;
- const pf=PP_ON&&t<=.03+PP.win;p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;furyAdd(pf?FURY.parry+FURY.perfect:FURY.parry);if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
+ const pf=PP_ON&&t<=.03+PP.win;p.parry=null;p.inv=Math.max(p.inv,.4);G.par++;furyAdd(pf?FURY.parry+FURY.perfect:FURY.parry);if(BRAND&&BRAND.g===G)brandBreak();if(waOn('w_riposte'))G.rip=G.t+2;if(pathUp(1,3))flareGo();sfx('clang');slow(.3);G.shake=Math.max(G.shake,.4);const fx=p.pos.x+Math.sin(p.face)*.8,fz=p.pos.z+Math.cos(p.face)*.8;flash(fx,1.3,fz,0xffe08a,4.5,.25);burst(fx,1.3,fz,0xffe08a,18,6,.4);shock(fx,fz,1.6,0xffe08a,.2);
  if(pf){// v0.91 perfect parry (Alonzo: "Perfect parry"): parrying in the first PP.win seconds of the window. A big gold ring, a longer stun,
   // full stamina back and part of your lost (rally) health back. PP_ON=false removes it.
   G.ppf=(G.ppf||0)+1;sfx('clang',.6);sfx('crack',.35);slow(.45);bhParry(fx,fz);G.shake=Math.max(G.shake,.6);buzz([20,30,40]);p.st=100;flash(fx,1.3,fz,0xffd040,8,.35);shock(fx,fz,3.4,0xffd040,.35);shock(fx,fz,2.2,0xfff4c0,.25);burst(fx,1.3,fz,0xffd040,30,9,.5);
@@ -6207,7 +6273,7 @@ function meleeB(reach,arc,dmg,poise){
  const dx=B.pos.x-P.pos.x,dz=B.pos.z-P.pos.z,d=Math.hypot(dx,dz)||.01;
  if(d-B.r>reach)return;
  if(Math.abs(angDiff(P.face,Math.atan2(dx,dz)))>arc&&d>B.r+.6)return;
- hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);wLearnHit();if(waOn('w_leech')&&!P.dead)P.hp=Math.min(P.max,P.hp+2);
+ hitBoss(dmg,poise,P.pos.x+dx/d*(d-B.r*.7),P.pos.z+dz/d*(d-B.r*.7),curI().id!=='none'?curI().hex:HEROES[sel.h].hex,poise>=20,heroEl());infBuild(dmg);if(pathUp(1,2))fuelSwing();wLearnHit();if(waOn('w_leech')&&!P.dead)P.hp=Math.min(P.max,P.hp+2);
 }
 function shoot(from,ang,spd,dmg,poise,life,kind,o){
  const g=new THREE.Group(),c=o.c||HEROES[sel.h].hex,sc=o.sc||1;
@@ -6227,7 +6293,7 @@ function impact(s,x,z){
 function upShots(dt){
  for(let i=shots.length-1;i>=0;i--){const s=shots[i],p=s.m.position;
   if(s.home&&!B.dead&&!gone()){const want=Math.atan2(B.pos.x-p.x,B.pos.z-p.z);s.ang+=Math.max(-s.home*dt,Math.min(s.home*dt,angDiff(s.ang,want)))}
-  p.x+=Math.sin(s.ang)*s.spd*dt;p.z+=Math.cos(s.ang)*s.spd*dt;s.m.rotation.y=s.ang;s.l-=dt;
+  p.x+=Math.sin(s.ang)*s.spd*dt;p.z+=Math.cos(s.ang)*s.spd*dt;s.m.rotation.y=s.ang;s.l-=dt;if(!s.fu&&fences.length&&pathUp(1,2))fuelShot(s,p,s.spd*dt);
   s.trail-=dt;
   if(s.kind==='fire'){for(const ch of s.m.children)ch.scale.setScalar(ch.userData.s0||(ch.userData.s0=ch.scale.x));s.m.children.forEach(ch=>ch.scale.multiplyScalar(.85+Math.random()*.3));if(s.trail<=0){s.trail=.03;burst(p.x,p.y,p.z,Math.random()<.5?0xff6a1a:0xffb040,1,.8,.4*s.sc,false,.35,-2);if(Math.random()<.35)smoke(p.x,p.y,p.z,1,0x241a1a,.8*s.sc)}}
   else if(s.kind==='eclipse'){s.m.scale.setScalar(s.sc*(1+(.5-s.l)*1.1));s.m.children[0].material.opacity=Math.min(.85,s.l*3);if(s.trail<=0){s.trail=.025;burst(p.x+(Math.random()-.5)*2,p.y,p.z+(Math.random()-.5)*2,Math.random()<.5?0x8a50ff:0x1a0c28,1,.4,.4,false,.3,0)}}
@@ -6236,7 +6302,7 @@ function upShots(dt){
   let dead=s.l<=0||Math.hypot(p.x,p.z)>60;
   if(!dead)for(const q of mins){if(q.dead||(s.hm&&s.hm.includes(q)))continue;if(Math.hypot(p.x-q.pos.x,p.z-q.pos.z)<q.r+.35){hitMin(q,Math.round(s.dmg*(s.kind==='knife'?2:1)),Math.sin(s.ang)*7,Math.cos(s.ang)*7);if(s.aoe){impact(s,p.x,p.z);aoeMins(p.x,p.z,s.aoe,Math.round(s.dmg*.7))}else impact(s,p.x,p.z);bhShot(s,p.x,p.z);if(!s.pierce){dead=true;break}(s.hm=s.hm||[]).push(q)}}
   if(!dead&&trOn()&&trShot(s,p))dead=true;
-  if(!dead)duoBoth(()=>{if(!dead&&!s.hit&&!B.dead&&grounded()&&Math.hypot(p.x-B.pos.x,p.z-B.pos.z)<B.r+(B.fly?1:.3)){s.hit=true;hitBoss(s.dmg,s.poise,p.x,p.z,s.c,s.poise>=20,s.kind==='knife'?'phys':heroEl());if(s.kind!=='knife')infBuild(s.dmg);if(s.burn)burnBoss(s.burn);impact(s,p.x,p.z);bhShot(s,p.x,p.z);if(!s.pierce)dead=true}});
+  if(!dead)duoBoth(()=>{if(!dead&&!s.hit&&!B.dead&&grounded()&&Math.hypot(p.x-B.pos.x,p.z-B.pos.z)<B.r+(B.fly?1:.3)){s.hit=true;hitBoss(s.dmg,s.poise,p.x,p.z,s.c,s.poise>=20,s.kind==='knife'?'phys':heroEl());if(s.kind!=='knife')infBuild(s.dmg);if(s.burn)burnBoss(s.burn);if(s.fu||pathUp(1,2)&&fences.some(w=>w.rise>=.5&&w.n>0&&segX(p.x,p.z,B.pos.x,B.pos.z,w.ax,w.az,w.bx,w.bz)))fuelHit(p.x,p.z);/* a fence under a wide boss counts too */impact(s,p.x,p.z);bhShot(s,p.x,p.z);if(!s.pierce)dead=true}});
   if(dead){S.remove(s.m);shots.splice(i,1)}}
  for(let i=bombs.length-1;i>=0;i--){const q=bombs[i];q.t+=dt;const k=Math.min(1,q.t/q.d);q.m.position.set(q.x0+(q.tx-q.x0)*k,1.3+Math.sin(k*PI)*3.2-1.2*k,q.z0+(q.tz-q.z0)*k);q.m.rotation.x+=dt*10;if(Math.random()<.5)burst(q.m.position.x,q.m.position.y,q.m.position.z,0xffa040,1,.5,.35,false,.25,0);
   if(k>=1){S.remove(q.m);bombs.splice(i,1);const x=q.tx,z=q.tz;impact({kind:'fire',aoe:2.6,c:0xff8a3a,sc:1},x,z);aoeMins(x,z,2.6,30);duoBoth(()=>{if(!gone()&&!B.dead&&Math.hypot(B.pos.x-x,B.pos.z-z)<B.r+2.6){hitBoss(30,20,x,z,0xff8a3a,true,'fire');burnBoss(3)}});}}
@@ -6660,7 +6726,7 @@ function upOrbs(dt){for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],p=o.m.posi
  if(o.back){if(orbBack(o,p,dt)){S.remove(o.m);orbs.splice(i,1);continue}}else if(o.home){const want=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);o.a+=Math.max(-o.home*dt,Math.min(o.home*dt,angDiff(o.a,want)))}
  p.x+=Math.sin(o.a)*o.spd*dt;p.z+=Math.cos(o.a)*o.spd*dt;o.l-=dt;o.m.children[0].rotation.x+=dt*6;
  let dead=o.l<=0||Math.hypot(p.x,p.z)>60;
- if(!dead)for(const w of walls)if(!o.back&&w.rise>=.5&&segD(p.x,p.z,w).d<WT+.3){const bn=!w.ice&&pathOn(0)&&BNC.ok;dmgWall(w,1);if(bn){orbBounce(o,p);break}dead=true;burst(p.x,1.4,p.z,0xffffff,6,3,.5);break}
+ if(!dead)for(const w of walls)if(!o.back&&w.rise>=.5&&segD(p.x,p.z,w).d<WT+.3){const bn=!w.ice&&pathUp(0,2)&&BNC.ok;dmgWall(w,1);if(bn){orbBounce(o,p);break}dead=true;burst(p.x,1.4,p.z,0xffffff,6,3,.5);break}
  if(!dead&&!o.back&&P.inv<=0&&Math.hypot(p.x-P.pos.x,p.z-P.pos.z)<.85){HITK='orbs';hurt(o.dmg,p,false);dead=true}
  if(dead){S.remove(o.m);orbs.splice(i,1)}}}
 function upRings(dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=7.5*B.spd*dt;r.m.scale.set(r.r,1.2,r.r);
@@ -7134,7 +7200,8 @@ function kiteAct(b,k,dt,spd,tele,T){b.at+=dt;const dx=P.pos.x-b.pos.x,dz=P.pos.z
  if(b.ph===0){const q=Math.min(1,b.at/.6),e=q*q*(3-2*q);b.pos.lerpVectors(b.from,b.to,e);b.y=4.6*e;if(q>=1){b.ph=1;b.at=0;kLineOn();sfx('crack');num(P.pos.x,3,P.pos.z,'Tethered','crit');if(tipOnce('kline'))toast('The line is tied to you. Raise a wall across it, or run in close.',4200)}return}
  if(b.ph===3){b.y=Math.max(0,4.6*(1-b.at/.45));if(b.y<=0){b.fly=false;b.s='rec';b.t=b.sl?1.6*T.rec:1.1*T.rec;burst(b.pos.x,.3,b.pos.z,0x8a8a94,10,4,.5,true,.5,5)}return}
  b.y=4.6+Math.sin(G.t*3)*.15;
- if(wallBlocks(b.pos.x,b.pos.z,P.pos.x,P.pos.z)){for(const w of walls.slice())if(w.ice&&segX(b.pos.x,b.pos.z,P.pos.x,P.pos.z,w.ax,w.az,w.bx,w.bz))breakWall(w);kiteDown(b);b.s='stun';b.stunType='stagger';b.t=2.9;G.stuns++;sfx('thunder');sfx('boom');G.shake=Math.max(G.shake,.6);G.stop=.1;bolt(b.pos.x,b.pos.z,KITE.blue);shock(b.pos.x,b.pos.z,3,KITE.blue,.35);num(b.pos.x,5,b.pos.z,'Line cut','crit big');return}
+ const fw=fences.find(w=>w.rise>=.5&&w.n>0&&segX(b.pos.x,b.pos.z,P.pos.x,P.pos.z,w.ax,w.az,w.bx,w.bz));/* v2.11: fire burns the line through */if(fw){fw.n--;fw.fz=1}
+ if(fw||wallBlocks(b.pos.x,b.pos.z,P.pos.x,P.pos.z)){for(const w of walls.slice())if(w.ice&&segX(b.pos.x,b.pos.z,P.pos.x,P.pos.z,w.ax,w.az,w.bx,w.bz))breakWall(w);kiteDown(b);b.s='stun';b.stunType='stagger';b.t=2.9;G.stuns++;sfx('thunder');sfx('boom');G.shake=Math.max(G.shake,.6);G.stop=.1;bolt(b.pos.x,b.pos.z,KITE.blue);shock(b.pos.x,b.pos.z,3,KITE.blue,.35);num(b.pos.x,5,b.pos.z,'Line cut','crit big');return}
  if(b.ph===1){const k1=Math.min(1,b.at/(KITE.line*tele));kLineSet(b,k1,-1);
   if(b.at>.5&&d<b.r+2.1){b.sl=1;b.ph=3;b.at=0;kLineOff();sfx('crack');num(b.pos.x,4,b.pos.z,'Line slack','crit big');return}
   if(k1>=1){b.ph=2;b.at=0;sfx('thunder');flash(b.pos.x,b.y+2,b.pos.z,0xffffff,5,.2)}return}
@@ -7708,10 +7775,13 @@ $('dBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.id==='dPur'){PUR.on=!PUR.on;try{localStorage.setItem('ih26-pur',PUR.on?'on':'off')}catch(e){}drawDesc();return}
  if(t.dataset.k)descFight(+t.dataset.ch,t.dataset.k,t.classList.contains('dev')?1:0)});
 $('dBack').addEventListener('click',()=>closeHubPanel());
+// tells the player once that a path has opened: on that knight's win screen, or on the way into the hub for saves that were already past it
+function pathNews(id){if(!PATH.ok||!PATH.live)return'';const k=PATH.open.findIndex(o=>o&&o[0]===id);return k>0&&!G.trial&&tipOnce('path'+k)?` The ${PATH.n[k].toLowerCase()} path opens at the Shrine.`:''}
+function pathHub(n0){if(!PATH.ok||!PATH.live)return;setTimeout(()=>{if(UI!=='hub'||hubPanel||SPK)return;if($('toast').classList.contains('on')){if((n0||0)<8)pathHub((n0||0)+1);return}/* never over another message */const D=descS(),n=[1,2].filter(k=>D.gk[PATH.open[k][0]]&&!(SAVE.tips||{})['path'+k]);if(!n.length)return;n.forEach(k=>tipOnce('path'+k));toast(`New at the Shrine: your wall button can raise ${n.map(k=>PATH.ks[k]).join(' or ')} now.`,5200)},3200)}
 function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',''),D=descS(),b=[],B_=(a,t,p)=>`<button class="btn ${p?'pri':''}" data-a="${a}">${t}</button>`;$('tut').classList.remove('on');
  if(f.k==='squire'){if(won){$('eh').textContent='The Squire falls';$('es').textContent='"Ser Vael... did we win?" A memory fragment drops from his hand: the first of seven.'}else{$('eh').textContent='Not yet';$('es').textContent="At the edge of death, the Ashkeeper's voice pulls you back to the Hollow Rest."}$('erow').innerHTML=B_('rest',won?'Rise in the Hollow Rest':'Wake in the Hollow Rest',1);return}
  if(won){
-  if(f.k==='gk'){$('eh').textContent='Ser '+nm+' falls';$('es').textContent=`“${STORY.dying[f.bd.id]||''}” Ser ${nm}'s soul goes to rest at the fire. The fog gate to ${c.boss.n} stands open.`;b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
+  if(f.k==='gk'){$('eh').textContent='Ser '+nm+' falls';$('es').textContent=`“${STORY.dying[f.bd.id]||''}” Ser ${nm}'s soul goes to rest at the fire. The fog gate to ${c.boss.n} stands open.`+pathNews(f.bd.id);b.push(B_('fog','Enter the fog',1));if(!c.side.soon&&!D.side[c.side.id])b.push(B_('side','Take the side path'))}
   else if(f.k==='side'){const fr=G.frag&&STORY.frag.find(x=>x[0]===G.frag);$('es').textContent=`${nm} has fallen.`+(fr?` A memory fragment: ${fr[2].toLowerCase()}. Read it in the journal at the war table (${fragHas(D).length} of 7).`:'');b.push(B_('fog','Enter the fog',1))}
   else{$('eh').textContent=nm+' redeemed';$('es').textContent=`${c.boss.n}'s soul is freed.`+(f.ch<5?` ${CH[f.ch+1].boss.arena} lies below.`:' All six souls are redeemed.')}}
  else{if(f.k==='fin'){$('es').textContent+=' You wake in the Hollow Rest. The cathedral waits.';b.push(B_('fin','Climb again',1))}
@@ -8052,7 +8122,7 @@ function hud(dt){
  lagB=Math.max(bh,lagB-dt*.3);lagP=Math.max(ph,lagP-dt*.3);
  el.bhp.style.width=bh*100+'%';{const w=$('bhp2w'),on=!!(DUO&&DUO.alive);if(w.style.display!==(on?'':'none'))w.style.display=on?'':'none';if(on)$('bhp2').style.width=DUO.o.hp/DUO.o.max*100+'%'}el.blag.style.width=lagB*100+'%';el.bpo.style.width=B.poise/B.maxPoise*100+'%';{const I=effI(),bw=$('bstw');bw.style.visibility=I.id==='none'?'hidden':'';if(I.id!=='none'){const bi=$('bst');bi.style.width=Math.min(1,(B.bu||0)/(100*(1+.2*G.T.tier)))*100+'%';bi.style.background=B.fb>0?'#9ae6ff':I.col}}
  el.php.style.width=ph*100+'%';el.prl.style.left=ph*100+'%';el.prl.style.width=Math.min(1-ph,(P.rally||0)/P.max)*100+'%';el.plag.style.width=lagP*100+'%';el.pst.style.width=P.st+'%';el.bW.hidden=!offOk(HEROES[sel.h]);if(FURY_ON){el.pfu.style.width=(G.fury||0)+'%';el.fbar.classList.toggle('on',!!G.fready)}else el.fbar.hidden=true;
- {const f=pathFire(),ic=pathOn(2),lb=f?'fire':ic?'ice':'wall';if(PATH.lb!==lb){PATH.lb=lb;$('wl').innerHTML='Raise<br>'+lb;el.bB.classList.toggle('fire',f);el.bB.classList.toggle('ice',ic)}el.wc.textContent=(f?fences:walls.filter(w=>!w.tr)).length+' of 3 up'};el.bB.classList.toggle('no',P.st<(pathOn(2)?ICE.cost:22));
+ {const f=pathFire(),ic=pathOn(2),lb=f?'fire':ic?'ice':'wall';if(PATH.lb!==lb){PATH.lb=lb;$('wl').innerHTML='Raise<br>'+lb;el.bB.classList.toggle('fire',f);el.bB.classList.toggle('ice',ic)}el.wc.textContent=(f?fences:walls.filter(w=>!w.tr)).length+' of 3 up'};el.bB.classList.toggle('no',P.st<pathCost(pathFire()?1:pathOn(2)?2:0));
  el.bS.style.setProperty('--p',P.cd/HEROES[sel.h].cd);el.sc.textContent=FURY_ON&&G.fready?'fury':P.cd>0?Math.ceil(P.cd)+'s':'ready';
  el.fc.textContent='Flask '+P.flasks;el.fl.classList.toggle('no',P.flasks<1);{const it=ITEMS.find(x=>x.id===LOOK[HEROES[sel.h].id].item);el.ic.textContent=it.n+' '+P.ic;el.it.classList.toggle('no',P.ic<1);el.it.style.setProperty('--ic',it.col)}
 }
@@ -8064,7 +8134,7 @@ function loop(now){
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upFences(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
- else if(G&&G.over&&(TW||fences.length||husks.length||icb.length||IT||HURL)){upFences(gd);upIce(gd)}// after the last blow the fire dies down instead of freezing in the air
+ else if(G&&G.over&&(TW||fences.length||husks.length||icb.length||IT||HURL||slk.length||shr.length)){upFences(gd);upIce(gd)}// after the last blow the fire dies down instead of freezing in the air
  if(G&&G.paused)gd=0;upHub(dt,tt);upFx(gd);upAmb(dt,tt);stormTick(gd,tt);ffDraw(tt);trTick(gd);forestTick(gd,tt);layTick(gd,tt);animModels(gd,tt);heroFind(dt);updateCam(dt,tt);paintTick(dt,tt);redTick(dt,tt);bhTick(dt);hud(dt);
  if(PAINT.view)R.render(S,pcam);else if(pixel&&rt){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postS,postC)}else R.render(S,cam);
 }
