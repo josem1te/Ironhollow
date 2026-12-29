@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.08 voxel Ser Caspian is in his fight
+Alonzo picked the voxel over the sprite ("Let's do voxel"). Looks only: hitbox, moves, damage, timings and parry windows are unchanged.
+- He salutes in his intro, and turns, lunges, guards and kneels as the voxel model for every player.
+- If his files can't load, the old Caspian fights instead.
+- The lineup's third look is now called "old".
+- Checked: a real fight through the win, its reward and the Wraith after him; both orientations; both missing-file cases; no errors. Not checked on a real phone. `KN3.caspian.live=false` puts the old one back. Rollback tag `pre-caspian-live`.
+
 ## 2026-12-29: v2.07 Ser Caspian as a voxel model (trial; Cast lineup only)
 Alonzo's idea ("What if we meshy for these as well?"), approved with a limit of 60 credits; 44 spent. Players still meet today's Caspian.
 - **Model:** picture, 3D model and skeleton from Meshy, made from his portrait. Built in code: warm silver, dark joints, cracked mask, cyan eyes, hair locks, lily, rapier with a line of light, torn cloth and ribbons that move.
