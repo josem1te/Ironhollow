@@ -2,6 +2,19 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.13 the Drowned Hart's fight (Developer mode only)
+Alonzo: "Approved" (the Hart's look). Step 4 of the forest brief. Gameplay change, but only in Developer mode: Settings, "Fight the Drowned Hart (test)". It saves nothing.
+- **Entrance:** he lies in the water like a fallen tree, then stands up. Trees in front of him fade while his name is on screen.
+- **His moves:** antler sweep (can be parried, sometimes twice), a charge along a red line, a stomp all round him, and the trees: he tears one loose and holds it in his antlers, then swings or throws it. Hit him hard while he pulls and he lets go.
+- **Trees against him:** stand in front of a trunk, step out of his charge, and it falls on his back and pins him.
+- **Half health:** he drives his antlers into the water, four thorned trees stand up, and the knight in his back wakes. Thorned trees pin him 3.5 seconds instead of 2.5 and hurt you more (28 instead of 20). New moves: the knight's grab (can't be parried, roll) and a scream that breaks roots out of the floor where you stand, three times.
+- **Death:** he lies down again. The end screen waits for it.
+- **Strength:** set for after the Storm Wyrm, at the level of a last-chapter side boss. First numbers, for Alonzo's playtest.
+- **Two new clips** in his model: a mirrored antler sweep and the throw. His files are now `hart3d_v2.json` and `hart3d_v2_rp.bin`, so phones can't use an old saved copy.
+- **Ghosts of your deaths** work in this fight, ready for when it goes on the map.
+- **Checked:** all four heroes can roll through every one of his five own moves; four full-speed half-minute fights with him never getting stuck or leaving the floor; tree tearing, swinging, throwing, ramming and pinning; ghosts killed by a falling tree and by the charge; both files missing one at a time and together; the old stand-in; four other bosses; upright and sideways. No page errors. Not measured on a phone.
+- **Switch:** `TREES.hart=false` brings the stand-in back.
+
 ## 2026-12-29: v2.12 the Drowned Hart in the Cast lineup
 Alonzo: "Build it!!" Looks only: he isn't in any fight yet, and waits for Alonzo's approval.
 - **The model:** his Meshy model with darker colours (blackened bark and hide, cold iron, black-green moss, grey bone), as about 19,800 voxel cubes. No Meshy credits spent on this step.

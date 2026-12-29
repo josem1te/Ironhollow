@@ -4,7 +4,7 @@ Reads art/models/hart-walk.glb (body + skeleton, from hart_rig.py), hart-stag-ru
 Made here: bones for the knight's head and arms, the elk's jaw, the boughs and the cloak; the swinging lamp; the hunting bow; the glow; every pose.
 Index ranges: body, then sword (lamp cage, chain, bow: a clean mesh), then bolt (everything that glows), whose vertex colours are codes:
 r = the light's own number, g = what it is (0 the elk's eye, .25 the knight's eyes, .5 foxfire, .75 the lamp).
-Then pack with kite_pack.html?m=hart3d; always do both."""
+Then pack with kite_pack.html?m=hart3d; always do both, then rename the two files to hart3d_v2.json and hart3d_v2_rp.bin (the names the game loads; use a new number if clip names change)."""
 import bpy,sys,json,math,struct,base64
 import numpy as np
 from mathutils.kdtree import KDTree
@@ -273,6 +273,17 @@ CL={
 # he doesn't fall: he looks up, folds his legs, lies down where he once lay, and the light goes out of him
 'death':(6.4,keys([(0,S_(),'s'),(.5,S_(z=-.05,y=.05,rx=-4,n=-24,h=2,j=18,kx=-26,aL=(30,40,0,16,20),aR=(26,42,0,16,20),b=8,tr=5),'o'),(1.3,S_(z=-.03,y=.03,rx=-2,n=-18,h=6,j=6,kx=-14,aL=(20,14,0,10,0),aR=(16,14,0,10,0),b=3,tr=2),'s'),(2.2,S_(z=-.20,y=-.02,rx=9,n=20,h=-4,j=2,kx=20,b=-2,tr=-4,FL=(.03,-.05,0),FR=(-.03,.0,0)),'s'),(3.3,{**LIE,'n':30,'nz':8,'h':-6,'hz':4,'hy':0,'j':1,'kx':26},'s'),(4.7,dict(LIE),'s'),(6.4,{**LIE,'z':-.55,'n':67,'kx':42,'aL':(-14,0,0,-6,0),'aR':(-14,0,0,-14,0),'b':-8},'s')])),
 }
+# the same move the other way round (only what it adds to the standing pose is mirrored, so it still starts and ends in it)
+def mir(p):
+    o=dict(p)
+    for k in('x','ry','rz','sy','sz','nz','hy','hz','tz','tl','ky','kz'):
+        if k in p:o[k]=2*ST.get(k,0)-p[k]
+    for a,b in(('FL','FR'),('RL','RR')):
+        d=lambda k:np.array(p.get(k,(0,0,0)),float)-np.array(ST.get(k,(0,0,0)));da,db=d(a),d(b);f=np.array([-1,1,1]);o[a]=tuple(np.array(ST[a])+db*f);o[b]=tuple(np.array(ST[b])+da*f)
+    return o
+CL['hook2']=(1.7,lambda t,f=CL['hook'][1]:mir(f(t)))
+# throwing what he carries: head and shoulders go back, then everything snaps forward and down (it leaves him at .86)
+CL['toss']=(1.6,keys([(0,S_(),'s'),(.52,S_(y=.10,z=.02,rx=-14,n=-30,h=16,nz=0,hz=0,j=8,kx=-8,aL=(40,20,0,16,10),aR=(34,22,0,16,10),tr=8,b=7,FL=(.03,-.06,.04),FR=(-.03,.02,0),pFL=12),'o'),(.68,S_(y=.11,z=.02,rx=-16,n=-33,h=17,nz=0,hz=0,j=9,kx=-10,aL=(42,22,0,16,10),aR=(36,24,0,16,10),tr=9,b=8,FL=(.03,-.06,.05),FR=(-.03,.02,0),pFL=14),'l'),(.86,S_(y=-.12,z=-.08,rx=9,n=30,h=-14,nz=0,hz=0,j=5,kx=22,aL=(60,8,0,6,0),aR=(56,8,0,6,0),tr=-7,b=-8,FL=(.03,-.18,0),FR=(-.03,-.10,0)),'i'),(1.08,S_(y=-.11,z=-.08,rx=8,n=36,h=-14,nz=0,hz=0,j=4,kx=24,aL=(30,4,0,6,0),aR=(28,4,0,6,0),tr=-4,b=-4,FL=(.03,-.18,0),FR=(-.03,-.10,0)),'o'),(1.6,S_(),'s')]))
 # ---------- everything into the game's space (y up, facing +z), feet on the ground
 oy=.12;gx=0.
 AX=np.array([[1,0,0],[0,0,1],[0,-1,0]],float)
