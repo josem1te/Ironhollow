@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.07 Ser Caspian as a voxel model (trial; Cast lineup only)
+Alonzo's idea ("What if we meshy for these as well?"), approved with a limit of 60 credits; 44 spent. Players still meet today's Caspian.
+- **Model:** picture, 3D model and skeleton from Meshy, made from his portrait. Built in code: warm silver, dark joints, cracked mask, cyan eyes, hair locks, lily, rapier with a line of light, torn cloth and ribbons that move.
+- **Moves:** guard, advance, thrust, cut, long lunge, raised guard, heavy cut, stagger, a salute before the fight and a kneeling death.
+- **Cast lineup:** "Look" goes voxel, sprite, today. Default is voxel.
+- **Fight:** wired and tested but off. `KN3.caspian.live=true` turns it on. Hitbox, moves, damage and timings are untouched.
+- Small file: 144 KB. Checked: lineup and full test fights in portrait and landscape with him on and off, plus the Warden, the Oath and Fenwick, no errors. Not checked on a real phone. Rollback tag `pre-voxel-caspian`.
+
 ## 2026-12-29: v2.06 Ser Caspian matches his portrait (§46e, proof; Cast lineup only)
 Alonzo approved §46d ("Approved"). Looks only. Players still meet today's Caspian until he approves the new one.
 - **New sprite,** drawn in code like the heroes (not a voxel model): slim build, pale silver plate over a dark suit, short swept hair, cracked half-mask with cyan eyes, the white lily, cloth torn and blowing behind him, a longer-looking thin rapier with a cyan edge. His back view is drawn too.
