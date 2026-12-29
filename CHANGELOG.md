@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-29: v2.10 voxel Ser Fenwick is in his fight
+Alonzo approved him ("Let's do it!"). Looks only: hitbox, moves, damage, timings and parry windows are unchanged.
+- If his files can't load, the old Fenwick fights instead.
+- Checked: a real fight through the win, its reward and the Storm Wyrm after; a full test fight in landscape; missing files; the lineup. Not checked on a real phone. `KN3.fenwick.live=false` puts the old one back. Rollback tag `pre-fenwick-live`.
+
 ## 2026-12-29: v2.09 Ser Fenwick as a voxel model (Cast lineup only), Caspian's hands fixed
 Looks only: hitboxes, moves, damage, timings and parry windows are unchanged.
 - **Fenwick** stands in the Cast lineup, made from Alonzo's portrait: navy plate with raised silver edges, a jagged crown, a plume, a torn cape and a broad curved storm blade. Three sets of lightning take turns along the blade (slower with Reduce flashing on). The Look button switches between voxel and old.
