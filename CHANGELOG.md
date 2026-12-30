@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.24 the character style is live on Vael and the Warden (looks only)
+Alonzo, on the v2.23 proof: "I like it".
+- **Vael** has the new look everywhere: hub, Armory, lineup, every fight, and his Echo. His edge light is the same against every boss.
+- **The Hollow Warden** has it in his fight, his intro and the lineup.
+- **Nobody else changed.** The next character needs its own approval first.
+- The Warden's two sets of blocks now build in separate steps, so no single loading step does both.
+- Checked with Developer mode off: hub, Armory, lineup, all six boss fights, a loss, the Echo and a win. All 18 Warden moves still match with the style on and off. Smoothness on a phone is not measured.
+- `STY.live=false` goes back to the v2.23 test. Tag before this: `pre-style-live`.
+
 ## 2026-12-30: v2.23 one character style, proof on two (§49a; looks only, Developer mode only)
 Alonzo's §49a: characters read clunky because three ways of drawing them live side by side. **Waiting for his approval; nothing is rolled out.**
 - **`docs/CHARACTER-STYLE.md`** sets one style for every character: block size, outline, palette, shape, edge light, floor shadow and pose rate, with the rules that couldn't be applied.

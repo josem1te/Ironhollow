@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: proof on two characters only (Vael and the Hollow Warden), waiting for Alonzo's approval. No rollout before that.**
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.**
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -45,4 +45,6 @@ All numbers live in `STY` in `game/index.html`.
 `art/reference/style-lock-colour.png` (before on top, after below), `style-lock-grey.png` (the same in greyscale), `style-lock-fight.png` (portrait lineup and a real fight). Wren, Ser Caspian and the Magma Colossus are untouched in all of them.
 
 ## See it on the phone
-Settings, Developer mode on. Then Cast lineup, **Style proof**: "Show" swaps new and today, "Colour" turns colour off. A practice or real Warden fight as Vael also uses it; the switch is "Character style proof (Warden fight)" in Settings.
+Vael wears it everywhere and the Warden wears it in his fights. To compare: Settings, Developer mode on, then Cast lineup, **Style proof**: "Show" swaps new and old, "Colour" turns colour off. The switch is "Character style (Vael and the Warden)" in Settings.
+
+In the painted hub rooms Vael keeps the blocks and outline but not the edge light, scanlines or shadow rules: those rooms light him from their own fires.
