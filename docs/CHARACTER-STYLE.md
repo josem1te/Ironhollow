@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26.
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus is a test since v2.27.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -39,6 +39,9 @@ All numbers live in `STY` in `game/index.html`.
 - **Isolde's halo** keeps its ring and main points, but the finest shards on one side run together at this block size.
 - **Head size on Wren, Isolde and Ashka**. Antlers, halo and stakes are part of their outline, so measured with them their heads are over the 33% limit. Without them they look about right, but I judged that by eye, not by measuring.
 - **Weapon length on Isolde and Ashka**. They cast with their hands and hold nothing at rest.
+- **Shoulders on the Magma Colossus** (test). They are 68% of his height, over the 55% limit. That width is his approved shape, so it stays.
+- **Head size on the Magma Colossus** (test). His face is 30% bigger, about 24% of his height with the hood above it. Any bigger and it covers the furnace.
+- **Weapon length on the Magma Colossus** (test). He fights with his fists.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
 
 ## What changes about looks already approved

@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.27 the Magma Colossus in the character style (looks only, waiting for approval)
+Alonzo: "Yes let's get magma colossus upgraded".
+- **A test, not live.** Players still fight today's Colossus. The new one shows in the Cast lineup, where his own "Style: new/old" button compares the two, and in his real fight while Developer mode is on (it follows that button).
+- **What changed on him:** smaller blocks with whole areas of stone in one shade in place of speckle, a one-block outline, pale edge light, his bronze skull face 30% bigger with dark sockets, and a dark iron furnace grate so the fire shows through it.
+- **Same moves.** All 18 (both phases) were compared in fresh pages with the style on and off: wind-ups, hits, damage and warning shapes are identical.
+- 12,643 blocks became 20,612. In the test renderer his fight ran about 6% slower (89 to 95 ms a frame); a phone hasn't been measured.
+- The lineup's buttons wrap onto a second row instead of being squeezed.
+- The Warden's style code now serves any block boss: one line per boss in `STY.bs`. Tag before this: `pre-style-colossus`.
+
 ## 2026-12-30: v2.26 the character style is live on Wren, Isolde and Ashka (looks only)
 Alonzo: "Approved".
 - **All four heroes** now share one style, everywhere, with their Echoes. The Hollow Warden has had it since v2.24.
