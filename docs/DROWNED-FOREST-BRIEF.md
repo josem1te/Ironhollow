@@ -14,7 +14,7 @@ A flooded dead forest where every tree can be broken, and whoever breaks it firs
 
 ## The place
 - Black trunks in ankle-deep, still water. Fog between them, and pale light from the eclipse. Roots, a sunken hunters' shrine, old hunting charms hanging from branches.
-- Water doesn't slow you. It shows ripples where things move, including the boss in the fog.
+- Water doesn't slow you (changed in v2.22 at Alonzo's word: the three deep pools do, the rest of the floor still doesn't). It shows ripples where things move, including the boss in the fog.
 - **One accent colour:** a pale yellow-green rot-glow (foxfire). No other boss has it. Attack warnings stay the only red.
 
 ## The trees

@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.22 the deep water is live for players
+Alonzo: "Make the deep water live".
+- **The real hunt for the Drowned Hart** now has the three deep pools, with Developer mode off. Speeds and the "Bogged down" opening are as in v2.21.
+- `DEEP.live=false` limits them to Developer mode again. The Settings switch (Developer mode) is now called "Deep water in the forest". Tag before this: `pre-deep-live`.
+
 ## 2026-12-30: v2.21 deep water in the drowned forest (a gameplay change, test, Developer mode only)
 Alonzo, choosing between slowing water and Ser Branna: "Water that slows for sure".
 - **Three deep pools** in the Drowned Hart's forest, blue-green, with reeds, bulrushes and lily pads round them. They look different from the black drop past the forest's edge on purpose.
