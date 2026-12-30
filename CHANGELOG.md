@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.17 the Cathedral's chains are live for players
+Alonzo: "Let's make them live for now, we can always tweak it down the road".
+- **On for everyone:** the hanging chains, the straining silent bells and the Warden's chain swing are now part of his real fight. In the other fights in the Eclipse Cathedral the chains only sway and rattle.
+- **Switches:** `CHN.live=false` takes them away from players again. "Cathedral chains" in Settings (Developer mode) still turns them off for testing.
+- **Open to tuning:** damage (`CHN.dmg`, 22 before scaling), first use (`CHN.first`, 8 s) and the wait between tears (`CHN.cd`, 16 s).
+- **Checked with Developer mode off:** Vael in portrait and Wren in landscape through to a win, a parry, a roll, and Aldric's fight. No page errors. Not measured on a phone.
+
 ## 2026-12-30: v2.16 the Cathedral's chains (test, Developer mode only)
 Alonzo: "Let's build the chains and go from there". Step 1 of his Living World ideas, built into the Eclipse Cathedral we already have, because there is no §47 arena.
 - **Hanging chains:** four iron gallows on the far rim, each with a real hanging chain. They sway, rattle when someone passes or hits them, and jump when the Warden slams. The two great bells in the towers strain on their own chains and never sound.
