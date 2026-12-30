@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.29 the Pale Wraith in the character style (looks only, waiting for approval)
+Alonzo: "Style the Wraith".
+- **A test, not live.** Players still fight today's Wraith. The new one shows in the Cast lineup, where her "Style: new/old" button compares the two, and in her real fight while Developer mode is on (it follows that button).
+- **What changed on her:** a skull you can read (dark eye sockets, nose and mouth), 25% bigger, inside a clear veil; a linen robe in folds instead of speckle, burnt dark at the hem; pale bone hands; the coffin lid in plain dark iron; a one-block outline and pale edge light.
+- **What stayed:** her ragged robe, her teal light and the way she breaks apart. She now breaks apart in whole blocks. The lid's small bronze ornament is hard to see now that the lid is iron.
+- **Same moves.** All 18 (both phases) were compared with the style on and off, twice: wind-ups, hits, damage and warning shapes are identical.
+- 11,830 blocks became 15,496. In the test renderer her fight ran about 11% slower (80 to 89 ms a frame); a phone hasn't been measured.
+- The lineup's Style button now shows only on a boss that is still a test. Tag before this: `pre-style-wraith`.
+
 ## 2026-12-30: v2.28 the character style is live on the Magma Colossus (looks only)
 Alonzo: "Approved".
 - **Players now fight the new Colossus**, in both phases, and see him in the Cast lineup. His "Style: new/old" button is gone.

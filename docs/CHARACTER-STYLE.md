@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28.
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28. The Pale Wraith is a lineup test since v2.29, waiting for approval.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -42,6 +42,8 @@ All numbers live in `STY` in `game/index.html`.
 - **Shoulders on the Magma Colossus**. They are 68% of his height, over the 55% limit. That width is his approved shape, so it stays.
 - **Head size on the Magma Colossus**. His face is 30% bigger, about 24% of his height with the hood above it. Any bigger and it covers the furnace.
 - **Weapon length on the Magma Colossus**. He fights with his fists.
+- **Iron and cloth shades on the Pale Wraith**. She is pale by design, so her robe, veil and hands use their own linen and bone shades (five each). Only her coffin lid uses the shared iron.
+- **Clean silhouette on the Pale Wraith**. Her hem keeps breaking into loose blocks, because that is her approved look.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
 
 ## What changes about looks already approved
