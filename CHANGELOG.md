@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.28 the character style is live on the Magma Colossus (looks only)
+Alonzo: "Approved".
+- **Players now fight the new Colossus**, in both phases, and see him in the Cast lineup. His "Style: new/old" button is gone.
+- The Developer mode switch is now "Character style (heroes, Warden, Colossus)" and still brings back the old look for all of them.
+- His moves are the ones compared in v2.27; nothing about them changed. Smoothness on Alonzo's phone still to check.
+- `STY.bs.colossus.live=false` turns him back into a test. Tag before this: `pre-style-colossus-live`.
+
 ## 2026-12-30: v2.27 the Magma Colossus in the character style (looks only, waiting for approval)
 Alonzo: "Yes let's get magma colossus upgraded".
 - **A test, not live.** Players still fight today's Colossus. The new one shows in the Cast lineup, where his own "Style: new/old" button compares the two, and in his real fight while Developer mode is on (it follows that button).
