@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.19 the Cathedral's pews shatter (test, Developer mode only)
+Alonzo: "Build the pews". Looks and sound only: a pew never blocks or hurts anyone, and no attack changed.
+- **Eight old wooden pews** stand either side of the sigil, facing the rose window. Two are already cracked.
+- **They break:** a slam nearby, his body, his charge, the swung chain, a raised wall, a kick, a heavy hit, an arrow or spell, or just walking through one. A far slam or a light hit only cracks it: it sags with a crack.
+- **The planks stay:** they tumble, settle flat and lie there until the next attempt. Later slams make them jump, and feet kick them. Some fall into the pits.
+- **Two new sounds:** wood cracking, wood smashing.
+- **Fixed while testing:** fallen planks first looked bright orange, like a warning. They are darker and narrower now.
+- **Checked:** portrait and landscape, a long automatic fight to a win, the reset on the next attempt, Aldric's fight, melee, kick, shots, raised wall, walking through. No errors. With Developer mode off there are no pews. Not measured on a phone.
+- Switch: "Cathedral pews (test)" in Settings, with Developer mode on. Tag before this work: `pre-pews`. Picture: `art/reference/cathedral-pews-preview.png`.
+
 ## 2026-12-30: v2.18 voxel Ser Elian is live in her fight
 Alonzo, on whether Elian's new look is approved for real fights: "Looks good".
 - **Elian fights as the voxel model** in her own gatekeeper fight (rendering only: health, attacks and timings are unchanged). `KN3.elian.live=false` brings the old sprite back.
