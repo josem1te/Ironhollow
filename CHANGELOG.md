@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.21 deep water in the drowned forest (a gameplay change, test, Developer mode only)
+Alonzo, choosing between slowing water and Ser Branna: "Water that slows for sure".
+- **Three deep pools** in the Drowned Hart's forest, blue-green, with reeds, bulrushes and lily pads round them. They look different from the black drop past the forest's edge on purpose.
+- **In a pool the hero** walks at 70% speed and rolls 75% as far. Rolling is just as safe as before; attacks, parries and walls are unchanged. He stands waist deep.
+- **In a pool the Hart** moves at 72% speed. If a charge ends in one he is "Bogged down" and stays open for 1.6 s instead of 1 s.
+- **A one-time tip** explains it the first time the hero wades in.
+- **Fixed while testing:** his charge was slowed by the water too at first, so his body took longer to pass over the hero than a roll protects, and he hit through good rolls. The charge now keeps full speed. The reeds also showed with the pools turned off; fixed.
+- **Checked:** walk and roll speeds, the bogged charge, every attack dodged from inside a pool, the charge 8 times per hero, a long fight, a win, other fights, portrait and landscape. No page errors. Players without Developer mode see no pools. Not measured on a phone.
+- Switch: "Deep water in the forest (test)" in Settings, with Developer mode on. Tag before this work: `pre-deep-water`. Picture: `art/reference/deep-water-preview.png`.
+
 ## 2026-12-30: v2.20 the Cathedral's pews are live for players
 Alonzo: "Let's have them go live".
 - **Every fight in the Eclipse Cathedral** now has the shattering pews: the Warden and Ser Aldric, with Developer mode off. Still looks and sound only.
