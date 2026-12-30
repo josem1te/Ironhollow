@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.16 the Cathedral's chains (test, Developer mode only)
+Alonzo: "Let's build the chains and go from there". Step 1 of his Living World ideas, built into the Eclipse Cathedral we already have, because there is no §47 arena.
+- **Hanging chains:** four iron gallows on the far rim, each with a real hanging chain. They sway, rattle when someone passes or hits them, and jump when the Warden slams. The two great bells in the towers strain on their own chains and never sound.
+- **The Warden's new move (a gameplay change):** he walks to a chain, pulls, tears it loose and swings it twice in a red arc. 22 damage a swing before the usual scaling. Ways out: hit him hard while he pulls and he lets go; stand right against him, where the chain passes over; roll; parry, which stuns him and drops it; or let a raised stone wall catch it, which staggers him. Three hits or two kicks break a hanging chain before he gets it. A torn or broken chain is gone until the next attempt.
+- **Not for players yet:** `CHN.live=false`. The switch is "Cathedral chains (test)" in Settings, shown with Developer mode on.
+- **Checked:** each way out, portrait and landscape, a free fight to a win, and that nothing changes with Developer mode off. No page errors. Not measured on a phone.
+- **Not built from §48a:** pews that shatter.
+
 ## 2026-12-30: v2.15 Ser Elian as a voxel model (Cast lineup only) and the Living World ideas
 Alonzo: "Here's some ideas first and then let's do elian".
 - **Ideas:** his Living World document is saved as `docs/48-LIVING-WORLD.md` with a review under it. Not built. It needs his decision on the great bell and on its missing §47 arena.
