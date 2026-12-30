@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.20 the Cathedral's pews are live for players
+Alonzo: "Let's have them go live".
+- **Every fight in the Eclipse Cathedral** now has the shattering pews: the Warden and Ser Aldric, with Developer mode off. Still looks and sound only.
+- `PEWS.live=false` limits them to Developer mode again. The Settings switch (Developer mode) is now called "Cathedral pews". Tag before this: `pre-pews-live`.
+
 ## 2026-12-30: v2.19 the Cathedral's pews shatter (test, Developer mode only)
 Alonzo: "Build the pews". Looks and sound only: a pew never blocks or hurts anyone, and no attack changed.
 - **Eight old wooden pews** stand either side of the sigil, facing the rose window. Two are already cracked.
