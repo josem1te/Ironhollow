@@ -1,0 +1,48 @@
+# Character style: one look for every character
+
+§49a, 2026-12-30. **Status: proof on two characters only (Vael and the Hollow Warden), waiting for Alonzo's approval. No rollout before that.**
+
+Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
+
+## Why the cast looked clunky (measured)
+| | Vael before | Warden before | Both now |
+|---|---|---|---|
+| Size of one block | .04 (0.6 screen pixels, so about 4 in 10 of his pixels were dropped and he shimmered when moving) | .138 (2 screen pixels) | **.08 (just over 1 screen pixel)** |
+| Outline | 1 of his small pixels | a quarter of a block | **one block** |
+| Edge light | none in fights | bright, twice as thick as his outline | **one block, same side** |
+| Scanlines | none | strong | **the same light ones** |
+| Colour under red arena light | kept his own | went pink | **both keep 80% of their own** |
+| Standing pose | 5 a second | smooth, 60 a second | **6 a second** |
+
+## The spec
+Sizes are in world units. A hero is about 2.7 tall and a phone in portrait shows about 15 pixels per unit.
+
+1. **Block:** .08 for everyone, however big they are. A big boss gets more blocks, not bigger ones.
+2. **Outline:** one block thick, near-black `#07050a`, all the way round, against any floor.
+3. **Palette:** blackened iron first (`#15151b #25262f #3c3e4b #626776 #a0a6b6`), then dark cloth (`#1a1119 #2b1a25 #402633`) and dull bronze (`#33261a #6a4a2c #a8763c`). **One bright accent per character.** Saturated red belongs to attack warnings and nothing else: not cloth, not eyes, not phase 2.
+   - Vael: pale gold (visor and the crown on his cape). The Warden: the amber eclipse in his chest; in phase 2 it burns white-gold.
+4. **Shape:** head with crown or helm 25 to 33% of standing height. Shoulders 45 to 55% of height. A held weapon 50 to 60% of its owner's height.
+5. **Edge light:** from the upper left of the screen, one block, in the arena's tone, full strength (half on a fallen boss).
+6. **Body light:** 80% the character's own colours, 20% the arena's. Brighter toward the upper left and on top faces, in 10 steps rather than a smooth blend.
+7. **Shadow on the floor:** soft oval, 1.4 times the shoulder width, 77% as deep as it is wide, 64% dark, square to the camera.
+8. **Movement:** standing 6 poses a second, walking and running 12. **Attacks, stuns and deaths keep their full rate**, because players time parries by them.
+9. **Scanlines:** every other line 12% darker, the rest 4% lighter.
+
+All numbers live in `STY` in `game/index.html`.
+
+## Rules that could not be applied
+- **Weapon length, on the Warden.** He holds no weapon; his stone fist is it. The rule is left off him rather than bent to fit. Any boss without a held weapon will be the same.
+- **Block size, exactly .08, on the Warden in fights.** The harder tiers make him bigger on purpose and his blocks grow with him: .075 on the easiest tier, .084 in the middle, .091 on the hardest. Fixing it exactly would mean a separate set of blocks per tier.
+- **Edge light at one block, on the Warden's legs and right side.** Light from the upper left doesn't reach them, so against dark floor only his outline marks that side. That follows the spec; it is a little less bright than the all-round edge he has today.
+- **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
+
+## What changes about looks already approved
+- The Warden's **red tabard is now dark wine**, and his **phase 2 is white-gold instead of red** (rule 3).
+- The Warden's **head is 25% larger** (rule 4: it was 22% of his height, now about 26%).
+- Vael loses some **fine detail in his armour** in exchange for a steadier, bolder shape (rule 1).
+
+## Pictures
+`art/reference/style-lock-colour.png` (before on top, after below), `style-lock-grey.png` (the same in greyscale), `style-lock-fight.png` (portrait lineup and a real fight). Wren, Ser Caspian and the Magma Colossus are untouched in all of them.
+
+## See it on the phone
+Settings, Developer mode on. Then Cast lineup, **Style proof**: "Show" swaps new and today, "Colour" turns colour off. A practice or real Warden fight as Vael also uses it; the switch is "Character style proof (Warden fight)" in Settings.

@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.23 one character style, proof on two (§49a; looks only, Developer mode only)
+Alonzo's §49a: characters read clunky because three ways of drawing them live side by side. **Waiting for his approval; nothing is rolled out.**
+- **`docs/CHARACTER-STYLE.md`** sets one style for every character: block size, outline, palette, shape, edge light, floor shadow and pose rate, with the rules that couldn't be applied.
+- **Applied to Vael and the Hollow Warden only.** Both now use the same block size (.08), the same one-block outline and edge light, the same scanlines and the same iron.
+- **The Warden** loses saturated red: his tabard is dark wine and his phase 2 burns white-gold. His head is 25% larger.
+- **Cast lineup, "Style proof"** shows both beside Wren, Ser Caspian and the Magma Colossus, with buttons for new or today and for greyscale.
+- **Checked:** all 18 of the Warden's moves (both phases) give the same wind-up, hit time, damage and warning shape with the style on and off. No page errors.
+- **Cost:** the Warden's second set of blocks takes about 0.2 s, while he loads. Painting Vael takes about 3 ms longer on a PC. He goes from 5,352 to 15,274 blocks; not measured on a phone.
+- Switches: `STY.live` (false = Developer mode only), `STY.ok=false` removes it. Tag before this: `pre-49a`.
+
 ## 2026-12-30: v2.22 the deep water is live for players
 Alonzo: "Make the deep water live".
 - **The real hunt for the Drowned Hart** now has the three deep pools, with Developer mode off. Speeds and the "Bogged down" opening are as in v2.21.
