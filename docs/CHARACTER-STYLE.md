@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka can be seen in it since v2.25, as a Developer mode test.
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -36,9 +36,9 @@ All numbers live in `STY` in `game/index.html`.
 - **Weapon length, on the Warden.** He holds no weapon; his stone fist is it. The rule is left off him rather than bent to fit. Any boss without a held weapon will be the same.
 - **Block size, exactly .08, on the Warden in fights.** The harder tiers make him bigger on purpose and his blocks grow with him: .075 on the easiest tier, .084 in the middle, .091 on the hardest. Fixing it exactly would mean a separate set of blocks per tier.
 - **Edge light at one block, on the Warden's legs and right side.** Light from the upper left doesn't reach them, so against dark floor only his outline marks that side. That follows the spec; it is a little less bright than the all-round edge he has today.
-- **Isolde's halo** (test) keeps its ring and main points, but the finest shards on one side run together at this block size.
-- **Head size on Wren, Isolde and Ashka** (test). Antlers, halo and stakes are part of their outline, so measured with them their heads are over the 33% limit. Without them they look about right, but I judged that by eye, not by measuring.
-- **Weapon length on Isolde and Ashka** (test). They cast with their hands and hold nothing at rest.
+- **Isolde's halo** keeps its ring and main points, but the finest shards on one side run together at this block size.
+- **Head size on Wren, Isolde and Ashka**. Antlers, halo and stakes are part of their outline, so measured with them their heads are over the 33% limit. Without them they look about right, but I judged that by eye, not by measuring.
+- **Weapon length on Isolde and Ashka**. They cast with their hands and hold nothing at rest.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
 
 ## What changes about looks already approved
@@ -50,6 +50,6 @@ All numbers live in `STY` in `game/index.html`.
 `art/reference/style-lock-colour.png` (before on top, after below), `style-lock-grey.png` (the same in greyscale), `style-lock-fight.png` (portrait lineup and a real fight). Wren, Ser Caspian and the Magma Colossus are untouched in all of them.
 
 ## See it on the phone
-Vael wears it everywhere and the Warden wears it in his fights. To compare: Settings, Developer mode on, then Cast lineup, **Style proof**: "Show" swaps new and old, "Colour" turns colour off. The switch is "Character style (Vael and the Warden)" in Settings.
+All four heroes wear it everywhere and the Warden wears it in his fights. To compare: Settings, Developer mode on, then Cast lineup, **Style proof**: "Colour" turns colour off, and the Settings switch below brings back the old look. The switch is "Character style (heroes and the Warden)" in Settings.
 
-In the painted hub rooms Vael keeps the blocks and outline but not the edge light, scanlines or shadow rules: those rooms light him from their own fires.
+In the painted hub rooms the heroes keep the blocks and outline but not the edge light, scanlines or shadow rules: those rooms light them from their own fires.

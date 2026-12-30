@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.26 the character style is live on Wren, Isolde and Ashka (looks only)
+Alonzo: "Approved".
+- **All four heroes** now share one style, everywhere, with their Echoes. The Hollow Warden has had it since v2.24.
+- The test switch for the three is gone. The Developer mode switch "Character style (heroes and the Warden)" still brings back the old look for all of them.
+- Hidden heroes are repainted one per frame, so loading never repaints all four at once.
+- `STY.live2` lists the approved heroes; take one out to bring back that hero's old look. Tag before this: `pre-heroes-live`.
+
 ## 2026-12-30: v2.25 sitting fixed; the character style on Wren, Isolde and Ashka (test)
 Alonzo: "Style the heroes, and fix the sitting too".
 - **Sitting, live for players.** In the three chairs that face you, heroes sat too high and looked cut off at the waist, because the front of the chair hid their legs. They now sit on the front edge with their feet on the floor. Checked with all four heroes in four of the five chairs and on a stool.
