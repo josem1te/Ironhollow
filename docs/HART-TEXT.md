@@ -1,6 +1,6 @@
 # The Drowned Hart: story text and reward
 
-Status: **DRAFT, waiting for Alonzo's approval (2026-12-29).** None of this is in the game. The fight itself was approved 2026-12-29 (v2.13).
+Status: **approved by Alonzo 2026-12-30, in the game since v2.14** (`HUNT`, `STORY`, `SMITH_GIVE` in `game/index.html`). The fight itself was approved 2026-12-29 (v2.13).
 
 ## Who the knight was (never told to the player outright)
 A knight of the Hollow Order with no name left. He found an elk dying in the flood and knelt to end its pain. In Ironhollow nothing can die, so the blow didn't end it. He stayed with it, trying, until the roots took them both. That is why he is on its back, and why its face is torn.

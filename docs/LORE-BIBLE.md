@@ -62,6 +62,9 @@ In the Hollow Rest's forge works **the First Smith**, the oldest smith in Ironho
 - Lines so far (Alonzo's): "Steel remembers. So do I." Once Branna's soul sits at the fire: "Branna. You dug too deep, girl. Sit."
 - He never names his student. If he speaks more later, the teacher's grief is under it, never said outright.
 
+## The Drowned Hart (added Dec 30, approved by Alonzo)
+In the drowned forest an elk lay dying in the flood. A nameless knight of the Hollow Order knelt to end its pain. Nothing can die in Ironhollow, so the blow didn't end it; he stayed and kept trying until the roots took them both. Even mercy doesn't work here. Never told outright. The bow in its branches was Wren's sister's: nobody says so.
+
 ## Memory fragments: seven
 1. **The Squire's fragment (prologue):** the night the Order rode out under the Eclipse.
 2. **Six fragments,** one from each side path: the bargain seen from six angles (the bell, the forge, the graves, the street, the hymn, the storm). Each is concrete, and none tells the whole truth.

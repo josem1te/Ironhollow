@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.14 the hunt is on the map, with its story and Wren's bow
+Alonzo: "Appoved" (the Hart's fight), then "Let's do it" (his story text and the bow, `docs/HART-TEXT.md`). Step 5, the last step of the forest brief. **On for players.** Gameplay change.
+- **The hunt:** a new section on the Descent map, between chapter 6 and the finale. It opens when the Storm Wyrm is redeemed. It counts toward neither ending and holds no fragment.
+- **The words:** the map notes, the title "What the Water Kept", the knight's dying line, Wren's two lines, the Ashkeeper's line and the journal entry, all as approved. Nobody says whose bow it is.
+- **The reward:** the First Smith makes **The Last Hart**, a bow for Wren: 18% slower than the Storm longbow, arrows 20% harder. A charged shot plants a foxfire root where it lands; 0.8 seconds later it breaks out and hurts what stands there (10 damage before bonuses, three at most, never the hero). It has its own look: pale antler with tines and foxfire tips. It teaches no ability and doesn't drop in copies. Any hero earns embers, as for a side boss.
+- **Losing:** "Try the hunt again" or back to the Hollow Rest. Embers dropped there stay in the forest.
+- **Two short game messages added beyond the approved text:** "A hunt has opened on the map." (after the Wyrm) and "The First Smith can use what is left of its crown." (after the Hart).
+- **Checked:** locked, open, lost, retried and won, from the map; the lines once each; the Smith's hand-over for old and new weapons; all four heroes; the bow in portrait and landscape; the Wyrm's and the Colossus's fights. No page errors. Not measured on a phone.
+- **Switch:** `HUNT.ok=false` takes the hunt off the map.
+
 ## 2026-12-29: v2.13 the Drowned Hart's fight (Developer mode only)
 Alonzo: "Approved" (the Hart's look). Step 4 of the forest brief. Gameplay change, but only in Developer mode: Settings, "Fight the Drowned Hart (test)". It saves nothing.
 - **Entrance:** he lies in the water like a fallen tree, then stands up. Trees in front of him fade while his name is on screen.

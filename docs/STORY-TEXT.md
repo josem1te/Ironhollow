@@ -88,3 +88,6 @@ Seated souls say one of these to each other now and then. The second set is what
 | Dain | I can still smell the lamp oil. Every road, every night. / Don't look at me like that, Elian. I know what I lit. | Rest. The road will still be dark tomorrow. |
 | Elian | Hum it with me. Just the first line, then let it stop. / A hymn that never ends isn't a hymn. It's a wound. | Close your eyes. I'll keep the quiet for you. |
 | Fenwick | Did someone say my name? Say it again. / The storm's still in my ears. Less, here. | Good. Sit. Tell me if I start to forget again. |
+
+## The hunt: the Drowned Hart (v2.14)
+All of it is in `docs/HART-TEXT.md`.
