@@ -7919,8 +7919,8 @@ const KN3={caspian:{file:'caspian3d.json',pf:'caspian3d_rp.bin',pl:true,live:tru
   key:(A,kc)=>A==='swipe'?(kc?'cut2':'cut1'):/^(dash|charge|kthrust|kbolt)$/.test(A||'')?'bolt':/^(storm|e_thring|nova)$/.test(A||'')?'storm':'heavy',
   R:{cut1:{c:'cut1',s:0,ap:.33,im:.417,e:.96,D:.13},cut2:{c:'cut2',s:0,ap:.33,im:.417,e:.96,D:.13},bolt:{c:'bolt',s:0,ap:.35,im:.433,e:.96,D:.10},storm:{c:'storm',s:0,ap:.333,im:.411,e:.96,D:.16},heavy:{c:'heavy',s:0,ap:.50,im:.575,e:.96,D:.14,air:.50}},
   cast:[['stance','idle',null,1,3],['striding','walk',null,1,2.4],['cut','cut1',0,1,1.6],['back cut','cut2',0,1,1.6],['lightning dash','bolt',0,1,1.7],['calling the storm','storm',0,1,2.3],['falling strike','heavy',0,1,2.1],['before the fight','salute',0,1,3],['staggered','stun',null,1,2],['fallen','death',0,.99,4]]},
- // v2.15 Ser Elian: live:false = Cast lineup only until Alonzo approves
- elian:{file:'elian3d.json',pf:'elian3d_rp.bin',pl:true,live:false,vx:{size:.045,jit:.004,form:1,con:1.06,gain:1,out:.020},on:true,sc:1.78,lit:1,un:.98,blend:.12,out:.012,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0,w:1.7,
+ // v2.15 Ser Elian (approved 2026-12-30, live since v2.18): live:false = Cast lineup only
+ elian:{file:'elian3d.json',pf:'elian3d_rp.bin',pl:true,live:true,vx:{size:.045,jit:.004,form:1,con:1.06,gain:1,out:.020},on:true,sc:1.78,lit:1,un:.98,blend:.12,out:.012,ready:false,st:0,g:null,cur:null,bw:1,yaw:0,y0:0,ih:0,iref:3,vf:null,wp:0,w:1.7,
   key:(A,kc)=>A==='swipe'?(kc?'sweep':'jab'):/^(dash|charge|kthrust|kbolt)$/.test(A||'')?'lunge':'hymn',
   R:{jab:{c:'jab',s:0,ap:.327,im:.418,e:.96,D:.13},sweep:{c:'sweep',s:0,ap:.33,im:.417,e:.96,D:.13},lunge:{c:'lunge',s:0,ap:.341,im:.422,e:.96,D:.10},hymn:{c:'hymn',s:0,ap:.347,im:.421,e:.96,D:.18}},
   cast:[['singing','idle',null,1,3.4],['walking','walk',null,1,2.6],['thrust','jab',0,1,1.5],['sweep','sweep',0,1,1.6],['long thrust','lunge',0,1,1.8],['the hymn','hymn',0,1,2.4],['before the fight','salute',0,1,3.1],['staggered','stun',null,1,2],['the last line','death',0,.99,4]]}};

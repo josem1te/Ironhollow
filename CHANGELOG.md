@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.18 voxel Ser Elian is live in her fight
+Alonzo, on whether Elian's new look is approved for real fights: "Looks good".
+- **Elian fights as the voxel model** in her own gatekeeper fight (rendering only: health, attacks and timings are unchanged). `KN3.elian.live=false` brings the old sprite back.
+- **If her files fail to load,** the old sprite fights instead, as with Caspian and Fenwick.
+- **Checked:** a real fight won in portrait, all her moves and her fall in landscape, the Seraph's fight after her, missing files, and the Cast lineup. No page errors. Not measured on a phone.
+- **Still on the old look:** Branna, Aldric and Dain.
+
 ## 2026-12-30: v2.17 the Cathedral's chains are live for players
 Alonzo: "Let's make them live for now, we can always tweak it down the road".
 - **On for everyone:** the hanging chains, the straining silent bells and the Warden's chain swing are now part of his real fight. In the other fights in the Eclipse Cathedral the chains only sway and rattle.
