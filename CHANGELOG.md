@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.25 sitting fixed; the character style on Wren, Isolde and Ashka (test)
+Alonzo: "Style the heroes, and fix the sitting too".
+- **Sitting, live for players.** In the three chairs that face you, heroes sat too high and looked cut off at the waist, because the front of the chair hid their legs. They now sit on the front edge with their feet on the floor. Checked with all four heroes in four of the five chairs and on a stool.
+- **Wren, Isolde and Ashka in the shared style, Developer mode only, waiting for approval.** The lineup's "Style proof" now shows all four heroes and the Warden; "Show" swaps the three between new and old. The Settings switch "The same style on Wren, Isolde and Ashka (test)" puts it in fights and the hub. It starts off.
+- **New rules in `docs/CHARACTER-STYLE.md`** for thin parts and for colours that lean toward iron. Vael and the Warden are not affected by them.
+- `STY.live2` lists the approved heroes. Tag before this: `pre-style-heroes`.
+
 ## 2026-12-30: v2.24 the character style is live on Vael and the Warden (looks only)
 Alonzo, on the v2.23 proof: "I like it".
 - **Vael** has the new look everywhere: hub, Armory, lineup, every fight, and his Echo. His edge light is the same against every boss.

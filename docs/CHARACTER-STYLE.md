@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.**
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka can be seen in it since v2.25, as a Developer mode test.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -27,6 +27,8 @@ Sizes are in world units. A hero is about 2.7 tall and a phone in portrait shows
 7. **Shadow on the floor:** soft oval, 1.4 times the shoulder width, 77% as deep as it is wide, 64% dark, square to the camera.
 8. **Movement:** standing 6 poses a second, walking and running 12. **Attacks, stuns and deaths keep their full rate**, because players time parries by them.
 9. **Scanlines:** every other line 12% darker, the rest 4% lighter.
+10. **Thin parts** (antlers, halo, stakes; added v2.25): no edge light where a part is less than about four blocks thick, only its dark outline, and gaps between two points stay open. Without this they turn into pale blobs.
+11. **Colours that lean toward iron** (added v2.25): each hero's own cloth and armour moves 20 to 30% toward blackened iron at the same brightness. Colours picked in the Armory are never changed.
 
 All numbers live in `STY` in `game/index.html`.
 
@@ -34,6 +36,9 @@ All numbers live in `STY` in `game/index.html`.
 - **Weapon length, on the Warden.** He holds no weapon; his stone fist is it. The rule is left off him rather than bent to fit. Any boss without a held weapon will be the same.
 - **Block size, exactly .08, on the Warden in fights.** The harder tiers make him bigger on purpose and his blocks grow with him: .075 on the easiest tier, .084 in the middle, .091 on the hardest. Fixing it exactly would mean a separate set of blocks per tier.
 - **Edge light at one block, on the Warden's legs and right side.** Light from the upper left doesn't reach them, so against dark floor only his outline marks that side. That follows the spec; it is a little less bright than the all-round edge he has today.
+- **Isolde's halo** (test) keeps its ring and main points, but the finest shards on one side run together at this block size.
+- **Head size on Wren, Isolde and Ashka** (test). Antlers, halo and stakes are part of their outline, so measured with them their heads are over the 33% limit. Without them they look about right, but I judged that by eye, not by measuring.
+- **Weapon length on Isolde and Ashka** (test). They cast with their hands and hold nothing at rest.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
 
 ## What changes about looks already approved
