@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-30: v2.15 Ser Elian as a voxel model (Cast lineup only) and the Living World ideas
+Alonzo: "Here's some ideas first and then let's do elian".
+- **Ideas:** his Living World document is saved as `docs/48-LIVING-WORLD.md` with a review under it. Not built. It needs his decision on the great bell and on its missing §47 arena.
+- **Elian:** made from the approved portrait: open singing mouth under the visor, broken gold halo, ragged white robe lined with crimson, stole and tabard, choir spear. Moves: thrust, sweep, long thrust, a hymn with the spear raised for the light attacks, a bowed head before the fight, one last line at the end. 44 Meshy credits (picture 9, model 30, skeleton 5), the approved amount.
+- **Not in fights yet:** `KN3.elian.live=false`. Tested in her fight through a test-only switch: every move, a real win, portrait and landscape, no page errors. Not measured on a phone.
+
 ## 2026-12-30: v2.14 the hunt is on the map, with its story and Wren's bow
 Alonzo: "Appoved" (the Hart's fight), then "Let's do it" (his story text and the bow, `docs/HART-TEXT.md`). Step 5, the last step of the forest brief. **On for players.** Gameplay change.
 - **The hunt:** a new section on the Descent map, between chapter 6 and the finale. It opens when the Storm Wyrm is redeemed. It counts toward neither ending and holds no fragment.
