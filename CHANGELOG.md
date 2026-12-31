@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.43 the rest of the cast in the character style (lineup test)
+Alonzo: "Style ser Elian as well as the rest of the cast". Looks only, waiting for his approval: players still meet the old looks.
+- **Voxel models:** Ser Elian, the Gravedigger, the Kite Knight, the Slag Hound and the Drowned Hart, same method as Fenwick, each with its own materials and one accent.
+- **Painted side bosses:** the Candle Acolyte, the Toll Collector and the Choir of Two have redrawn sheets (`game/*_st.png`, made by `art/pipeline/style_sheets.py`; the paintings are untouched). The Choir's phase 2 wings are dried crimson instead of bright red, because bright red belongs to attack warnings. The Acolyte's hood is dark inside; it used to be a hole that showed the floor.
+- **Drawn knights:** Aldric, Branna, Dain and the Squire are drawn in blocks. Dain's red trim becomes his lantern's amber and the Squire's blue is duller. This is a stand-in until they get voxel models.
+- **Where to see it:** Cast lineup, bosses, "Style: new/old". The four drawn knights share one entry at the end. Developer mode's practice fights show it too.
+- **Checked:** every move of all 12 gives the same timings, hits and damage with the style on and off; frozen, broken coffin, torn wing and death; landscape; missing files fall back to the old look; the six main bosses still run; players' own fights unchanged. No errors. The Drowned Hart is about 7% slower on the test machine, the others about the same. The smoke script couldn't run here (missing Python module), so the fights were run with the session's own scripts. Not tried on a phone.
+- **Left alone:** the souls at the fire, which are ghosts on purpose.
+- Undo: `live:false` is already set for each in `STY.bs`, `STY.ps` and `STY.kn`. Rollback tag: `pre-style-elian`.
+
 ## 2026-12-31: v2.42 Ser Fenwick's new style is live
 Alonzo, on the lineup test: "Looking amazing". The new look now shows in his real fight. Looks only.
 - **Checked as a player (Developer mode off):** lineup, intro, fight, a loss and the switch in portrait and landscape; a win with his dying line and saved progress in portrait. No errors. Not tried on a phone.
