@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.30 the character style is live on the Pale Wraith (looks only)
+Alonzo: "I like it, let's use her".
+- **Players now fight the new Wraith**, in both phases, and see her in the Cast lineup. Her "Style: new/old" button is gone.
+- The Developer mode switch is now "Character style (heroes, Warden, Colossus, Wraith)" and still brings back the old look for all of them.
+- Her moves are the ones compared in v2.29; nothing about them changed. Smoothness on Alonzo's phone still to check.
+- `STY.bs.wraith.live=false` turns her back into a test. Tag before this: `pre-style-wraith-live`.
+
 ## 2026-12-30: v2.29 the Pale Wraith in the character style (looks only, waiting for approval)
 Alonzo: "Style the Wraith".
 - **A test, not live.** Players still fight today's Wraith. The new one shows in the Cast lineup, where her "Style: new/old" button compares the two, and in her real fight while Developer mode is on (it follows that button).

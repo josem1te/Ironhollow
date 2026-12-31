@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28. The Pale Wraith is a lineup test since v2.29, waiting for approval.
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28. The Pale Wraith was approved 2026-12-31 and is live since v2.30.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
