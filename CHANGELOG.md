@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.40 Ser Caspian's new look is live
+Approved by Alonzo ("Approve Caspian"). Players now meet him in the character style in his fight. Looks only: moves, timings and damage are the ones checked in v2.39.
+- His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.
+- **Checked as a player:** lineup, intro, fight, a loss and the switch in portrait and landscape; a win with his dying line and saved progress in portrait. Fenwick keeps his old look. No errors. Not tried on a phone.
+- Still in the older look: Fenwick, Elian, the sprite knights, the side bosses and the Hart.
+- Rollback tag: `pre-style-caspian-live`.
+
 ## 2026-12-31: v2.39 Ser Caspian in the character style (lineup test)
 Alonzo asked for Caspian next. Looks only, waiting for his approval: players still meet the old look in his fight.
 - **What changed:** his silver plate is now solid shapes with dark joints instead of speckle, with a dark suit under it, darker slate hair, an ivory mask with dark sockets and a crack, and a torn linen cloak over a dark lining. Cyan (eyes, lily, blade) is his only accent. He also gets the near-black outline, the pale edge light, the floor shadow and the stepped idle and walk.

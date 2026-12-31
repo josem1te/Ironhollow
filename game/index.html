@@ -603,7 +603,7 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
   px:(k,n,x,y,z,i)=>k==='i'&&/^(neck2|head|maw)/.test(n)?['i',Math.max(0,i-1)]:k==='o'&&/^tail/.test(n)?['o',Math.max(0,i-1)]:null},/* a darker face so the eyes stand out, duller plates down the tail */
  /* Ser Caspian: aged silver plate over a dark suit, an ivory mask, slate hair, torn linen over a dark lining. One accent: the cyan of his eyes, lily and blade. cls = what a block is made of, from its own colour;
     px = the plates, mask and folds drawn block by block (u rows and a columns are in his resting pose, .045 each). grate = the hilt and blade */
- caspian:{live:false,hd:'Head',head:1,sw:1.5,sn:3,push:.5,own:['s'],by:[[/./,'s']],grate:['#3c3e4b','#a0a6b6','#e6eceb'],Q:{i:[.35,.8],c:[.4,.8],b:[.35,.8],s:[.08,.3,.6,.88],h:[.12,.45,.82],m:[.1,.3,.7],l:[.15,.45,.8]},
+ caspian:{live:true,hd:'Head',head:1,sw:1.5,sn:3,push:.5,own:['s'],by:[[/./,'s']],grate:['#3c3e4b','#a0a6b6','#e6eceb'],Q:{i:[.35,.8],c:[.4,.8],b:[.35,.8],s:[.08,.3,.6,.88],h:[.12,.45,.82],m:[.1,.3,.7],l:[.15,.45,.8]},
   ram:{s:['#262731','#4b4d59','#777a87','#a6a9b3','#d8dbdf'],h:['#1f232c','#3b444f','#606c79','#94a2ae'],m:['#2b282d','#8f867d','#d6cdbe','#fffaf0'],l:['#34312f','#605a52','#91887a','#c0b6a4'],c:['#0f0f16','#1a1a24','#292a38']},
   cls:(r,g,b,n)=>{const L=r*.3+g*.59+b*.11;return/^rb/.test(n)?L<78?'c':'l':/^(Head|neck)/.test(n)?b>r+4?'h':L<60?'i':'m':L<72?'i':'s'},
   px:(k,n,x,y,z,i,w2,s)=>{const u=y/.045,a=Math.abs(x)/.045,d=z/.045,r=Math.floor(y/s),R=/^Right/.test(n);
