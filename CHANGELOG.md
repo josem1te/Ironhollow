@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.37 the Oath Unbroken in the character style (lineup test)
+Alonzo asked for the Oath next. Looks only, waiting for his approval: players still meet the old look in the finale.
+- **What changed:** blackened iron plates with clear lines, a plain dark cloak with a bronze hem, a belt and tabard. Aged gold is his one accent.
+- **Crown and eyes are new.** Turning him into blocks had lost the thin spires of his crown, and his glowing eyes had never shown at all (the model file put them at his feet, far too small). Both are now built on his head. The eyes turn white in phase 2.
+- His head tips back a little, like the voxel knights', so his face looks up at the camera.
+- The intro camera now leaves room for the crown.
+- **Checked:** all 17 results (every move, both phases) are identical with the style on and off. Portrait and landscape, intro, freezing, death, the Style button and the switch: no errors. As smooth as before here. Not tried on a phone.
+- Rollback tag: `pre-style-oath`.
+
 ## 2026-12-31: v2.36 the Storm Wyrm's new look is live
 Approved by Alonzo. Players now fight him in the character style, in both phases. All four heroes and all six main bosses now share one style. Looks only: moves, timings and damage are the ones checked in v2.35.
 - His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.
