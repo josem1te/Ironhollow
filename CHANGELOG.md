@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.35 the Storm Wyrm in the character style (lineup test, waiting for Alonzo)
+The last of the six main bosses still in the old style. Looks only. Players still see his old look.
+- **Look:** blackened iron hide, slate wing skin, old bone for horns, neck plates and claws, a darker face so his eyes stand out. His one accent is the light of the names on his wings, which all wake in phase 2 as before.
+- **Where to see it:** Cast lineup, The Storm Wyrm, the "Style: new/old" button; also in his Developer mode practice fight.
+- **Checked:** every move in both phases, style on and off, twice each: identical results. (A first run differed in two moves; that was the falling fire test, which is random, and it was off for the repeats.) 13 poses, 8 angles, flight, death, portrait and landscape, no errors. Speed here about the same (77 and 79 ms a frame), though he has more blocks (16,241 to 22,092). Not tried on a phone.
+- Rollback tag: `pre-style-wyrm`.
+
 ## 2026-12-31: v2.34 the Crimson Seraph's new look is live
 Approved by Alonzo ("Donit"). Players now fight her in the character style, in both phases. Her "Style: new/old" button is gone; the Character style switch in Settings brings back the old look for everyone. Looks only: moves, timings and damage are the ones checked in v2.33.
 - **Checked as a player:** portrait and landscape, intro, both phases, a loss, a win, the switch off and on, the other restyled bosses. No errors. Not tried on a phone.

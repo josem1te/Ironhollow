@@ -46,6 +46,8 @@ All numbers live in `STY` in `game/index.html`.
 - **Iron and cloth shades on the Demon King** (approved 2026-12-31, live since v2.32). His hide, fur, claws and robe use their own ashen, grey, bone and dark violet shades (five each, four for the robe). His crown uses its own near-black iron with a bronze band.
 - **Iron and cloth shades on the Crimson Seraph** (approved 2026-12-31, live since v2.34). Her feathers use five bone shades, her ribbons run from ash black to pale linen, and her trim stays gold.
 - **No red in phase 2, on the Crimson Seraph.** Her soaked wings are Alonzo's pick and her name, so they stay, in a dull dark crimson that is darker than any warning.
+- **Iron and cloth shades on the Storm Wyrm** (v2.35, lineup test). His wing skin uses five slate-blue shades of its own, and his horns, neck plates and claws four old bone shades. His hide is the shared iron.
+- **Head size on the Storm Wyrm.** Only 12% bigger, because the model's head was already enlarged when he was built.
 - **Head size on the Crimson Seraph.** Only 12% bigger, because her helm was already about a quarter of her height.
 - **Clean silhouette on the Pale Wraith**. Her hem keeps breaking into loose blocks, because that is her approved look.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
