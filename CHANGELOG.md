@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.31 the Demon King in the character style (looks only, lineup test)
+Alonzo: "Style the king".
+- **Where to see it:** Cast lineup, Demon King, with a "Style: new/old" button. Also in Developer mode's practice fights. Players still fight the old look until he approves it.
+- **What changed:** the shared block size, black outline and edge light; a skull you can read under the crown; violet eyes; horns that go from iron to bone; a thin bronze crown band; a pale fur mantle; darker ashen hide; bone claws. His ribs, violet-white fire and burning robe work as before.
+- **Found on the way:** his glowing eyes have been hidden in the block look ever since he was built (v1.51), because they were switched off together with the smooth model. They are lit in the new style only; the old look is unchanged.
+- **Checked:** all eight angles, his lineup poses, both phases, portrait and landscape fights, winning, buttons; the Warden and Colossus still have their style. All 16 move results (8 moves, both phases) match exactly with the style on and off, twice. Blocks went from 9,564 to 14,180; about 5% slower in the test renderer (65 to 68 ms a frame). The landscape camera frames his bigger crown very slightly wider. Not measured on a phone.
+- Rollback tag: `pre-style-king`. Picture: `art/reference/style-king-preview.png`.
+
 ## 2026-12-31: v2.30 the character style is live on the Pale Wraith (looks only)
 Alonzo: "I like it, let's use her".
 - **Players now fight the new Wraith**, in both phases, and see her in the Cast lineup. Her "Style: new/old" button is gone.

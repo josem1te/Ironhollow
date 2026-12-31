@@ -43,6 +43,7 @@ All numbers live in `STY` in `game/index.html`.
 - **Head size on the Magma Colossus**. His face is 30% bigger, about 24% of his height with the hood above it. Any bigger and it covers the furnace.
 - **Weapon length on the Magma Colossus**. He fights with his fists.
 - **Iron and cloth shades on the Pale Wraith**. She is pale by design, so her robe, veil and hands use their own linen and bone shades (five each). Only her coffin lid uses the shared iron.
+- **Iron and cloth shades on the Demon King** (v2.31, lineup test). His hide, fur, claws and robe use their own ashen, grey, bone and dark violet shades (five each, four for the robe). His crown uses its own near-black iron with a bronze band.
 - **Clean silhouette on the Pale Wraith**. Her hem keeps breaking into loose blocks, because that is her approved look.
 - **Shoulders on Vael.** His cape hides them from most angles, so his cape width counts as his shoulder width (51%).
 
