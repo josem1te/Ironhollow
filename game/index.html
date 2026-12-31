@@ -602,7 +602,7 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
   ram:{w:['#0a0c15','#121622','#1c2234','#313b54','#5f6c86'],o:['#4a4236','#857a64','#b8ac90','#e2d9c0']},
   px:(k,n,x,y,z,i)=>k==='i'&&/^(neck2|head|maw)/.test(n)?['i',Math.max(0,i-1)]:k==='o'&&/^tail/.test(n)?['o',Math.max(0,i-1)]:null},/* a darker face so the eyes stand out, duller plates down the tail */
  /* the Oath Unbroken: blackened iron, a plain dark cloak, and one accent: the crown's gold and the eyes under it. px: his face (the model only had a gold ring with a hole), belt, cloak folds and hem */
- oath:{live:false,hd:'Head',head:1.3,sw:2.6,tilt:.6,push:.5,gold:true,own:['-'],by:[[/./,null]],Q:{i:[.2,.55,.9,.98],c:[.4,.8],b:[.35,.8],g:[.15,.5,.82]},ram:{g:['#5a3d1e','#94672c','#c8923e','#efc066'],c:['#120f1c','#1e1a2c','#2f2940']},
+ oath:{live:true,hd:'Head',head:1.3,sw:2.6,tilt:.6,push:.5,gold:true,own:['-'],by:[[/./,null]],Q:{i:[.2,.55,.9,.98],c:[.4,.8],b:[.35,.8],g:[.15,.5,.82]},ram:{g:['#5a3d1e','#94672c','#c8923e','#efc066'],c:['#120f1c','#1e1a2c','#2f2940']},
   px:(k,n,x,y,z,i,w2,s)=>{const r=Math.floor(y/s),c=Math.floor(x/s),a=Math.abs(c),d=z/s;
    if(/^Head|^head/.test(n)&&r>=44||a<=4&&r>=46){if(r>=49)return['i',0];if(d<2)return['i',1];return['i',r>45?(a>2?2:0):a>1?2:1]}
    if(r>=40)return['i',a>7?3:Math.min(2,Math.max(1,i))];
@@ -7710,7 +7710,7 @@ function pewTick(dt){const on=pewOn();if(!PWX){if(!on)return;pewBuild()}PWX.im.v
    if(p.y<=f&&p.y>-.7&&onGround(p.x,p.z,0)){p.y=f;const hard=p.vy<-3;p.vy=hard?-p.vy*.28:0;const q=Math.exp(-dt*(hard?3:7));p.vx*=q;p.vz*=q;p.wa*=q;p.wb*=q*.8;p.wc*=q*.8;
     const e=1-Math.exp(-dt*14),tb=Math.round(p.b/PI)*PI,tc=Math.round(p.c/PI)*PI;p.b+=(tb-p.b)*e;p.c+=(tc-p.c)*e;if(!p.vy&&Math.hypot(p.vx,p.vz)<.12&&Math.abs(tb-p.b)+Math.abs(tc-p.c)<.03){p.b=tb;p.c=tc;p.st=2}}}}
  if(!PWX.dirty)return;PWX.dirty=false;let i=0;for(const w of PWX.w)for(const p of w.p){const d=p.d,S=p.st===3?0:PEWS.sc;PWX.im.setMatrixAt(i++,_wm.compose(_wp.set(p.x,p.y,p.z),_wq.setFromEuler(_we.set(p.b,p.a,p.c)),_ws.set(d[3]*S,d[4]*S,d[5]*S)))}PWX.im.instanceMatrix.needsUpdate=true}
-{const lab=()=>$('stybtn').textContent='Character style (heroes, all six main bosses): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
+{const lab=()=>$('stybtn').textContent='Character style (heroes, main bosses, the Oath): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('deepbtn').textContent='Deep water in the forest: '+(DEEP.on?'on':'off');lab();$('deepbtn').addEventListener('click',()=>{DEEP.on=!DEEP.on;try{localStorage.setItem('ih221-deep',DEEP.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('pewbtn').textContent='Cathedral pews: '+(PEWS.on?'on':'off');lab();$('pewbtn').addEventListener('click',()=>{PEWS.on=!PEWS.on;try{localStorage.setItem('ih219-pews',PEWS.on?'1':'0')}catch(e){}lab()})}
 // ---------- v1.96 the living storm (test, Alonzo: "fire falls from the sky type stuff, like physics"). Stormcrown Ruins, gothic look, fights only.

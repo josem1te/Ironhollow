@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.38 the Oath Unbroken's new look is live
+Approved by Alonzo ("Let's do it"). Players now meet him in the character style in the finale, in both phases. Looks only: moves, timings and damage are the ones checked in v2.37.
+- His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.
+- **Checked as a player:** portrait and landscape, intro, both phases, a loss, a win with his dying line, the switch, the lineup. No errors. Not tried on a phone.
+- Still in the older look: the voxel knights (Caspian, Elian, Fenwick), the sprite knights and the side bosses.
+- Rollback tag: `pre-style-oath-live`.
+
 ## 2026-12-31: v2.37 the Oath Unbroken in the character style (lineup test)
 Alonzo asked for the Oath next. Looks only, waiting for his approval: players still meet the old look in the finale.
 - **What changed:** blackened iron plates with clear lines, a plain dark cloak with a bronze hem, a belt and tabard. Aged gold is his one accent.
