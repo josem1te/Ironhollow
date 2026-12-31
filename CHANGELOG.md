@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.42 Ser Fenwick's new style is live
+Alonzo, on the lineup test: "Looking amazing". The new look now shows in his real fight. Looks only.
+- **Checked as a player (Developer mode off):** lineup, intro, fight, a loss and the switch in portrait and landscape; a win with his dying line and saved progress in portrait. No errors. Not tried on a phone.
+- Undo: `STY.bs.fenwick.live=false`. Rollback tag: `pre-style-fenwick-live`.
+
 ## 2026-12-31: v2.41 Ser Fenwick in the character style (lineup test)
 Alonzo asked for Fenwick next. Looks only, waiting for his approval: players still meet the old look in his fight.
 - **What changed:** dark storm-navy plates in solid shapes, with worn silver only where a plate ends (it used to sit in random patches). The helm is navy with a silver crest instead of solid silver. The plume and torn cloak are calmer. Ice-blue lightning on his eyes and blade is his only accent. He also gets the near-black outline, the pale edge light, the floor shadow and the stepped idle and walk.

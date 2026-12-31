@@ -603,7 +603,7 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
   px:(k,n,x,y,z,i)=>k==='i'&&/^(neck2|head|maw)/.test(n)?['i',Math.max(0,i-1)]:k==='o'&&/^tail/.test(n)?['o',Math.max(0,i-1)]:null},/* a darker face so the eyes stand out, duller plates down the tail */
  /* Ser Fenwick: storm-navy plate with thin worn-silver edges, a navy helm with a silver crest, a navy plume and a torn cloak with a few ash-grey strips. One accent: the ice-blue lightning on his eyes and blade.
     n plate, s silver edge, i dark suit, d cloak, l its pale strips, f plume */
- fenwick:{live:false,hd:'Head',head:1,sw:1.75,push:.5,sn:3,own:['n'],by:[[/./,'n']],grate:['#2b3040','#6d7890','#dfe9f6'],Q:{i:[.35,.8],n:[.1,.35,.65,.9],s:[.12,.45,.85],d:[.15,.5,.85],l:[.15,.5,.85],f:[.12,.4,.7,.92],c:[.4,.8],b:[.35,.8]},
+ fenwick:{live:true,hd:'Head',head:1,sw:1.75,push:.5,sn:3,own:['n'],by:[[/./,'n']],grate:['#2b3040','#6d7890','#dfe9f6'],Q:{i:[.35,.8],n:[.1,.35,.65,.9],s:[.12,.45,.85],d:[.15,.5,.85],l:[.15,.5,.85],f:[.12,.4,.7,.92],c:[.4,.8],b:[.35,.8]},
   ram:{n:['#0e1220','#1b243c','#2d3a5a','#43547a','#66789c'],s:['#262a37','#4b5163','#7d8596','#c2c9d4'],d:['#090c18','#121830','#1c2747','#2c3b64'],l:['#1d2130','#353b4f','#525a70','#7b8398'],f:['#0e142a','#1b274b','#2c3d6d','#50628f','#8c9ab8']},
   cls:(r,g,b,n)=>{const L=r*.3+g*.59+b*.11,k=+(/^rb(\d+)/.exec(n)||[])[1];return k>6?'f':k>=0?L>62?'l':'d':L<17?'i':L>84?'s':'n'},
   px:(k,n,x,y,z,i,w2,s)=>{const u=y/.045,X=x/.045,a=Math.abs(X),d=z/.045,c=+(/^rb(\d+)/.exec(n)||[])[1];
