@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.41 Ser Fenwick in the character style (lineup test)
+Alonzo asked for Fenwick next. Looks only, waiting for his approval: players still meet the old look in his fight.
+- **What changed:** dark storm-navy plates in solid shapes, with worn silver only where a plate ends (it used to sit in random patches). The helm is navy with a silver crest instead of solid silver. The plume and torn cloak are calmer. Ice-blue lightning on his eyes and blade is his only accent. He also gets the near-black outline, the pale edge light, the floor shadow and the stepped idle and walk.
+- **Where to see it:** Cast lineup, bosses, Ser Fenwick, "Style: new/old". Developer mode's practice fight shows it too.
+- **Checked:** all his moves give the same timings, hits and damage with the style on and off, in both halves of his health; intro, triple dash, frozen, death, the switches, Caspian and Elian unchanged; portrait and two landscape sizes; no slower than before on the test machine. No errors. Not tried on a phone.
+- Picture: `art/reference/style-fenwick-preview.png`. Rollback tag: `pre-style-fenwick`.
+
 ## 2026-12-31: v2.40 Ser Caspian's new look is live
 Approved by Alonzo ("Approve Caspian"). Players now meet him in the character style in his fight. Looks only: moves, timings and damage are the ones checked in v2.39.
 - His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.
