@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.36 the Storm Wyrm's new look is live
+Approved by Alonzo. Players now fight him in the character style, in both phases. All four heroes and all six main bosses now share one style. Looks only: moves, timings and damage are the ones checked in v2.35.
+- His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.
+- **Checked as a player:** portrait and landscape, intro, both phases, a loss, a win, the switch, the lineup. No errors. Not tried on a phone.
+- Still in the older look: the Oath, the voxel knights (Caspian, Elian, Fenwick), the sprite knights and the side bosses.
+- Rollback tag: `pre-style-wyrm-live`.
+
 ## 2026-12-31: v2.35 the Storm Wyrm in the character style (lineup test, waiting for Alonzo)
 The last of the six main bosses still in the old style. Looks only. Players still see his old look.
 - **Look:** blackened iron hide, slate wing skin, old bone for horns, neck plates and claws, a darker face so his eyes stand out. His one accent is the light of the names on his wings, which all wake in phase 2 as before.

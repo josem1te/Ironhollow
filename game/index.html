@@ -598,7 +598,7 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
    if((r===68||r===69)&&y<2.98)return['b',z>.35&&a%2===0?2:z>0?1:0];
    if(r>78)return['h',Math.min(4,Math.max(1,r-79>>1))];return['k',Math.min(r>69?3:1,i)]}},
  /* the Storm Wyrm: blackened iron hide, slate wing skin with paler struts, old horn (horn = the blocks painted horn keep out of the iron). His one accent is the light of the names he has eaten */
- dragon:{live:false,hd:'neck2',head:1.12,sw:4.4,push:.9,own:['w'],horn:'o',by:[[/^w[LR]0/,'w'],[/./,null]],Q:{i:[.22,.58,.84,.96],c:[.4,.8],b:[.35,.8],w:[.22,.6,.86,.965],o:[.12,.45,.8]},
+ dragon:{live:true,hd:'neck2',head:1.12,sw:4.4,push:.9,own:['w'],horn:'o',by:[[/^w[LR]0/,'w'],[/./,null]],Q:{i:[.22,.58,.84,.96],c:[.4,.8],b:[.35,.8],w:[.22,.6,.86,.965],o:[.12,.45,.8]},
   ram:{w:['#0a0c15','#121622','#1c2234','#313b54','#5f6c86'],o:['#4a4236','#857a64','#b8ac90','#e2d9c0']},
   px:(k,n,x,y,z,i)=>k==='i'&&/^(neck2|head|maw)/.test(n)?['i',Math.max(0,i-1)]:k==='o'&&/^tail/.test(n)?['o',Math.max(0,i-1)]:null},/* a darker face so the eyes stand out, duller plates down the tail */
  /* the Crimson Seraph: iron armour with bronze, bone feathers, ribbons from ash black to pale linen. dim = parts too thin for the pale edge light. stain = her crimson climbs the feathers block by block, in dull dried tones */
@@ -7687,7 +7687,7 @@ function pewTick(dt){const on=pewOn();if(!PWX){if(!on)return;pewBuild()}PWX.im.v
    if(p.y<=f&&p.y>-.7&&onGround(p.x,p.z,0)){p.y=f;const hard=p.vy<-3;p.vy=hard?-p.vy*.28:0;const q=Math.exp(-dt*(hard?3:7));p.vx*=q;p.vz*=q;p.wa*=q;p.wb*=q*.8;p.wc*=q*.8;
     const e=1-Math.exp(-dt*14),tb=Math.round(p.b/PI)*PI,tc=Math.round(p.c/PI)*PI;p.b+=(tb-p.b)*e;p.c+=(tc-p.c)*e;if(!p.vy&&Math.hypot(p.vx,p.vz)<.12&&Math.abs(tb-p.b)+Math.abs(tc-p.c)<.03){p.b=tb;p.c=tc;p.st=2}}}}
  if(!PWX.dirty)return;PWX.dirty=false;let i=0;for(const w of PWX.w)for(const p of w.p){const d=p.d,S=p.st===3?0:PEWS.sc;PWX.im.setMatrixAt(i++,_wm.compose(_wp.set(p.x,p.y,p.z),_wq.setFromEuler(_we.set(p.b,p.a,p.c)),_ws.set(d[3]*S,d[4]*S,d[5]*S)))}PWX.im.instanceMatrix.needsUpdate=true}
-{const lab=()=>$('stybtn').textContent='Character style (heroes, Warden, Colossus, Wraith, Demon King, Seraph): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
+{const lab=()=>$('stybtn').textContent='Character style (heroes, all six main bosses): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('deepbtn').textContent='Deep water in the forest: '+(DEEP.on?'on':'off');lab();$('deepbtn').addEventListener('click',()=>{DEEP.on=!DEEP.on;try{localStorage.setItem('ih221-deep',DEEP.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('pewbtn').textContent='Cathedral pews: '+(PEWS.on?'on':'off');lab();$('pewbtn').addEventListener('click',()=>{PEWS.on=!PEWS.on;try{localStorage.setItem('ih219-pews',PEWS.on?'1':'0')}catch(e){}lab()})}
 // ---------- v1.96 the living storm (test, Alonzo: "fire falls from the sky type stuff, like physics"). Stormcrown Ruins, gothic look, fights only.
