@@ -591,7 +591,7 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
    if(k==='h')return['h',Math.max(2,i)];
    if(k==='l'){const g=Math.atan2(x,z),e=.10*Math.sin(g*7+1)+.05*Math.sin(g*17);if(/^rb/.test(n)){if(w2>.38)i--;if(y<.34+e)i--;if(y<.06+e)i--}else if(/Shoulder/.test(n)){if(y<1.80+e*.5)i-=2}else if(/Arm/.test(n)&&(r%3+3)%3===0)i--;return['l',Math.max(0,i)]}return null}},
  /* the Demon King: ashen hide, pale fur mantle, near-black violet robe, bone claws, skull and ribs, dark iron crown. grate = the shades of his clean-mesh ribs */
- beast:{live:false,hd:'Head',head:1.25,sw:3.6,robe:true,grate:['#2c272f','#5f565e','#a39a9c'],by:[[/Hand[FGT]/,'h'],[/^Head|^maw/,'k'],[/^C\d/,'c'],[/^Spine|Shoulder|^neck/,'f'],[/./,'s']],Q:{i:[.3,.7,.9,.98],c:[.25,.6,.88],b:[.3,.8],s:[.16,.52,.84,.97],f:[.12,.36,.66,.9],h:[.05,.25,.55,.8],k:[.3,.6,.8,.95]},
+ beast:{live:true,hd:'Head',head:1.25,sw:3.6,robe:true,grate:['#2c272f','#5f565e','#a39a9c'],by:[[/Hand[FGT]/,'h'],[/^Head|^maw/,'k'],[/^C\d/,'c'],[/^Spine|Shoulder|^neck/,'f'],[/./,'s']],Q:{i:[.3,.7,.9,.98],c:[.25,.6,.88],b:[.3,.8],s:[.16,.52,.84,.97],f:[.12,.36,.66,.9],h:[.05,.25,.55,.8],k:[.3,.6,.8,.95]},
   ram:{s:['#121016','#262229','#423c46','#625a64','#8c828a'],f:['#2a272e','#56515a','#85808a','#b0abb2','#dad6d8'],c:['#0f0c15','#1d1728','#30263f','#483a5e'],h:['#2b272c','#7d7478','#aea5a3','#d8d0c8','#f2ece0'],k:['#0e0d12','#1c1b22','#33323c','#575662','#868592']},
   px:(k,n,x,y,z,i,w2,s)=>{const r=Math.floor(y/s),c=Math.floor(x/s),a=c<0?-1-c:c;if(k==='f'){const u=Math.floor(Math.atan2(x,z)*9+Math.abs(x)*4);return['f',Math.max(0,i-((r+u*2)%5===0?2:(r+u*2)%5===1?1:0))]}if(k!=='k')return null;
    if(z>.3&&a<=3&&r>=54&&r<=67&&!(a===3&&r<60)){if((a===1||a===2)&&(r===64||r===65)||a===0&&(r===61||r===62)||a<=1&&(r===58||r===59))return['h',0];if(r===60)return['h',a%2?2:4];return['h',a===3?2:r===66||r===63?4:3]}
@@ -5417,7 +5417,7 @@ function resetActors(ti){
  BMod.eye.color.set(BMod.eyeC);B.frenzy=0;if(BMod.fade){BMod.cv=1;BMod.g.visible=true;BMod.fade.forEach(mm=>mm.opacity=mm.userData.o0)}
  if(UI==='hub'){showHub(true);P.pos.set(hubPos.x,0,hubPos.z);P.face=hubPos.face}
 }
-const gone=()=>B.air||B.under||B.fly;const grounded=()=>!(B.air||B.under);
+const gone=()=>B.air||B.under||B.fly||!!B.fall;const grounded=()=>!(B.air||B.under);
 function clearWorld(){
  BH.t=BH.d=BH.a=BH.h=0;
  if(ECH)ecClear();if(RED)redEnd(true);if(B)killTele();kLineOff();duoTel();DUO=null;if(typeof bContact2!=='undefined')bContact2.visible=false;
@@ -5679,6 +5679,19 @@ const live=()=>G&&G.run&&!G.over;
 function press(k){if(G&&G.intro>0){endIntro();return}if(!live())return;if(k==='atk'){if(!P.hold){P.hold=true;P.chg=0;P.full=false}return}G.q=k;G.qt=G.t}
 function release(k){if(k!=='atk'||!P||!P.hold)return;P.hold=false;if(!live())return;G.q=P.chg>=CHG?'heavy':'atk';G.qt=G.t;P.chg=0}
 const KICK_ON=true,KICK={kb:24,push:1.6,teeter:1.8};
+// v2.32 (Alonzo's friend: "whenever he's trying to kick a mini-boss off the platform it doesn't allow it"): the first kick at an edge makes a knight or side boss teeter, a second one while
+// he is stunned there sends him over. He falls for down seconds, then leaps back onto the floor in up seconds: dmg of his full health, a long opening, and no second fall for cd seconds.
+// Before this the second kick left him standing on air. Not the six chapter bosses, the Oath or the Hart. ok:false = he only teeters. SWING_GUARD: a swing no longer carries the hero over an edge
+const KOFF={ok:true,down:.8,up:.55,dmg:.2,rec:1.6,cd:10},SWING_GUARD=true;
+const koCan=b=>KOFF.ok&&BD.id!=='oath'&&BD.id!=='hart'&&!(G.t<(b.fallN||0))&&b.stunType!=='ice'&&b.stunType!=='pin';
+function koStart(b,ux,uz){killTele();b.s='stun';b.stunType='';b.t=9;b.cn=0;b.vis=1;let x=b.pos.x,z=b.pos.z;for(let i=0;i<14&&!onGround(x,z,b.r*.45+1.2);i++){const nx=x-ux*.3,nz=z-uz*.3;if(!onGround(nx,nz,b.r*.45))break;x=nx;z=nz}
+ b.fall={t:0,x0:b.pos.x,z0:b.pos.z,ux,uz,x,z};num(b.pos.x,4.4,b.pos.z,'Over the edge','crit big');sfx('crumble',.8);burst(b.pos.x+ux,.3,b.pos.z+uz,0x9a8270,16,4,.8,true,.7,8);G.shake=Math.max(G.shake,.35);buzz(60)}
+function koTick(b,dt){const f=b.fall,q=f.t;f.t+=dt;b.flash=Math.max(0,b.flash-dt);b.t=9;
+ if(f.t<KOFF.down){const k=Math.min(1,f.t/.3);b.pos.x=f.x0+f.ux*2.2*k;b.pos.z=f.z0+f.uz*2.2*k;const v=Math.max(0,f.t-.12);b.y=-24*v*v;return}
+ if(q<KOFF.down){if(forestOn()){splash(b.pos.x,b.pos.z,2);sfx('splash')}else sfx('boom',.5);G.shake=Math.max(G.shake,.3)}
+ const u=Math.min(1,(f.t-KOFF.down)/KOFF.up),x1=f.x0+f.ux*2.2,z1=f.z0+f.uz*2.2;b.pos.x=x1+(f.x-x1)*u;b.pos.z=z1+(f.z-z1)*u;b.y=-9*(1-u)+Math.sin(u*PI)*5.5*(.4+.6*u);
+ if(u<1)return;b.fall=null;b.y=0;b.fallN=G.t+KOFF.cd;b.s='rec';b.t=KOFF.rec;b.poise=b.maxPoise;sfx('boom');shock(b.pos.x,b.pos.z,2.6,0xc8b89a,.3);burst(b.pos.x,.3,b.pos.z,0x9a8270,18,5,.8,true,.7,6);num(b.pos.x,5,b.pos.z,'Fell','crit big');
+ hitBoss(b.max*KOFF.dmg,0,b.pos.x,b.pos.z,0xe8d6b0,true,'')}
 const KEYS={KeyX:'swap',KeyG:'kick',KeyJ:'atk',Space:'atk',KeyK:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',KeyQ:'skill',KeyE:'build',KeyL:'parry',KeyR:'flask',KeyF:'item'};
 addEventListener('keydown',e=>{if(e.repeat)return;K[e.code]=1;const a=KEYS[e.code];if(a){press(a);if(e.code==='Space')e.preventDefault()}});
 addEventListener('keyup',e=>{K[e.code]=0;if(KEYS[e.code]==='atk')release('atk')});
@@ -6100,7 +6113,7 @@ function ringed(b,f){if(f.some(w=>Math.hypot(w.x-b.pos.x,w.z-b.pos.z)>TWIST.reac
  const [a,c,d]=f,ar=(c.x-a.x)*(d.z-a.z)-(d.x-a.x)*(c.z-a.z);if(Math.abs(ar)/2<TWIST.area)return false;
  const x=b.pos.x,z=b.pos.z,s=Math.sign(ar);let inside=true,near=99;for(const [u,v] of [[a,c],[c,d],[d,a]]){if(((v.x-u.x)*(z-u.z)-(x-u.x)*(v.z-u.z))*s<0)inside=false;near=Math.min(near,segD(x,z,{ax:u.x,az:u.z,bx:v.x,bz:v.z}).d)}
  if(!inside&&near>TWIST.near)return false;return true}
-function twistReady(b){if(b.dead||b.air||b.under||b.fly||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='stun'))return false;
+function twistReady(b){if(b.dead||b.fall||b.air||b.under||b.fly||(b.y||0)>1||!(b.s==='chase'||b.s==='rec'||b.s==='stun'))return false;
  const f=fences;if(f.length<3||f.some(w=>w.rise<1||w.n<=0))return false;
  if(!ringed(b,f))return false;
  if((b.twN||0)>=twistHalf(b)){if(!G.twTip){G.twTip=1;toast(twistHalf(b)===1?'The tornado will answer once more, when he is weaker.':'The tornado is spent for this fight.',2600)}return false}
@@ -6309,7 +6322,7 @@ function tryParry(src,q){const p=P;if(!p.parry||p.dead)return false;const t=p.pa
  if(q){q.s='stag';q.t=pf?3:2;q.parried=1;num(q.pos.x,2,q.pos.z,pf?'Perfect parry':'Parried','crit')}
  else{killTele();const b=B;b.s='stun';b.stunType='parried';b.t=pf?2.4+PP.stun:2.4;b.poise=b.maxPoise;b.hitP=true;num(b.pos.x,5,b.pos.z,pf?'Perfect parry':'Parried','crit big')}
  return true}
-function vTarget(){const p=P;for(const q of mins)if(!q.dead&&q.parried&&q.s==='stag'&&dist(q.pos,p.pos)<q.r+2.2)return q;if(!B.dead&&!gone()&&B.s==='stun'&&B.stunType==='parried'&&dist(B.pos,p.pos)<B.r+2.6)return B;if(DUO&&DUO.alive){const o=DUO.o;if(!o.dead&&!(o.air||o.under||o.fly)&&o.s==='stun'&&o.stunType==='parried'&&dist(o.pos,p.pos)<o.r+2.6)return o}return null}
+function vTarget(){const p=P;for(const q of mins)if(!q.dead&&q.parried&&q.s==='stag'&&dist(q.pos,p.pos)<q.r+2.2)return q;if(!B.dead&&!gone()&&B.s==='stun'&&B.stunType==='parried'&&dist(B.pos,p.pos)<B.r+2.6)return B;if(DUO&&DUO.alive){const o=DUO.o;if(!o.dead&&!(o.air||o.under||o.fly||o.fall)&&o.s==='stun'&&o.stunType==='parried'&&dist(o.pos,p.pos)<o.r+2.6)return o}return null}
 function canVisceral(){return !!vTarget()}
 function visceral(){const p=P,tg=vTarget();const tp=tg===B?B.pos:tg.pos;p.face=Math.atan2(tp.x-p.pos.x,tp.z-p.pos.z);p.atk={kind:'visceral',t:0,dur:1.05,hits:[.5],tg};p.inv=1.1;p.hold=false;if(tg===B)B.t=Math.max(B.t,1.6);else tg.t=Math.max(tg.t,1.5);G.cine=1.1;slow(.2);$('cue').classList.remove('on')}
 function aimBoss(){P.face=Math.atan2(B.pos.x-P.pos.x,B.pos.z-P.pos.z)}
@@ -6352,7 +6365,7 @@ function upPlayer(dt){
   if(a.t>=a.dur){p.atk=null;if(a.kind!=='build')p.combo=.5}}
  else if(ml>.05){const sp=h.spd*(p.hold?.45:1)*wade(p,DEEP.walk);vx=wx*sp;vz=wz*sp;p.face=lerpAng(p.face,Math.atan2(wx,wz),1-Math.exp(-14*dt))}
  if(p.hold&&wtype('heavy')!=='sword'&&!p.dodge)aimBoss();
- if(EDGE_GUARD&&p.dodge&&onGround(p.pos.x,p.pos.z,0)&&!onGround(p.pos.x+vx*dt,p.pos.z+vz*dt,.15)){vx=0;vz=0}
+ if(EDGE_GUARD&&(p.dodge||SWING_GUARD&&p.atk)&&onGround(p.pos.x,p.pos.z,0)&&!onGround(p.pos.x+vx*dt,p.pos.z+vz*dt,.15)){vx=0;vz=0}
  p.pos.x+=vx*dt;p.pos.z+=vz*dt;p.moving=ml>.05&&!p.dodge&&!p.atk;
  {const nx=p.pos.x+p.kb.x*dt,nz=p.pos.z+p.kb.z*dt;if(onGround(nx,nz,.4)){p.pos.x=nx;p.pos.z=nz}else p.kb.set(0,0,0);p.kb.multiplyScalar(Math.exp(-8*dt))}
  {const px=p.pos.x,pz=p.pos.z,was=onGround(px,pz,0);collide(p.pos,.5,true);if(was&&!onGround(p.pos.x,p.pos.z,.2)){p.pos.x=px;p.pos.z=pz}}
@@ -6387,13 +6400,15 @@ const p=P,h=HEROES[sel.h],w=wtype(a.kind),c=curI().id!=='none'?curI().hex:h.hex,
   // and a knight shoved toward an edge teeters (long stun). It breaks Caspian's guard. Bosses only flinch. KICK_ON=false removes it.
   sfx('kick');chMelee(1.9,1.1);pewMelee(1.9,1.1);const kx=p.pos.x+fx*1.1,kz=p.pos.z+fz*1.1;burst(kx,.4,kz,0x9a8270,8,4,.5,true,.5,4);shock(kx,kz,1.1,0xe8d6b0,.18);G.shake=Math.max(G.shake,.18);
   for(const q of mins){if(q.dead)continue;const mx=q.pos.x-p.pos.x,mz=q.pos.z-p.pos.z,md=Math.hypot(mx,mz)||.01;if(md-q.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(mx,mz)))<=1.1){G.kicks=(G.kicks||0)+1;hitMin(q,6,mx/md*KICK.kb,mz/md*KICK.kb);q.s='stag';q.t=.7}}
-  if(!B.dead&&!gone()){const bx=B.pos.x-p.pos.x,bz=B.pos.z-p.pos.z,bd=Math.hypot(bx,bz)||.01;
+  duoBoth(()=>{if(!B.dead&&!gone()){const bx=B.pos.x-p.pos.x,bz=B.pos.z-p.pos.z,bd=Math.hypot(bx,bz)||.01;
    if(bd-B.r<=1.9&&Math.abs(angDiff(p.face,Math.atan2(bx,bz)))<=1.1){const ux=bx/bd,uz=bz/bd;G.kicks=(G.kicks||0)+1;
     if(B.s==='act'&&(B.atk==='kguard'||B.atk==='gguard')){B.s='stun';B.stunType='';B.t=1.3;B.gHit=0;sfx('crack');num(B.pos.x,4.4,B.pos.z,'Guard broken','crit big');hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
     else if(BD.kit||BD.spr||BD.duo){const nx=B.pos.x+ux*KICK.push,nz=B.pos.z+uz*KICK.push;
-     if(!onGround(nx,nz,B.r*.45)&&B.s!=='stun'){killTele();B.s='stun';B.stunType='';B.t=KICK.teeter;num(B.pos.x,4.4,B.pos.z,'Teetering','crit big');burst(nx,.3,nz,0x9a8270,12,3,.8,true,.6,8);hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
+     const edge=!onGround(nx,nz,B.r*.45);
+     if(edge&&B.s==='stun'){if(koCan(B))koStart(B,ux,uz);else{num(B.pos.x,4.4,B.pos.z,'Braced','crit');hitBoss(5,14,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
+     else if(edge){killTele();if(koCan(B)&&tipOnce('teeter'))toast('Teetering at the edge! Kick again to send them over.',3600,true);B.s='stun';B.stunType='';B.t=KICK.teeter;num(B.pos.x,4.4,B.pos.z,'Teetering','crit big');burst(nx,.3,nz,0x9a8270,12,3,.8,true,.6,8);hitBoss(6,20,B.pos.x,B.pos.z,0xe8d6b0,true,'phys')}
      else{B.pos.x=nx;B.pos.z=nz;hitBoss(5,14,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
-    else hitBoss(4,10,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}
+    else hitBoss(4,10,B.pos.x,B.pos.z,0xe8d6b0,false,'phys')}}});
   return}
  if(a.kind==='throw'){const tp=new THREE.Vector3(p.pos.x+fx*.5,1.3,p.pos.z+fz*.5);
   if(a.it==='knives'){for(let k=0;k<2;k++)shoot(tp,p.face+(k-.5)*.08,30,6,10,.6,'knife',{})}
@@ -6586,7 +6601,7 @@ function duoRender(dt,tt,run){bContact2.visible=false;if(!DUO||!FORGED||UI==='ca
  bContact2.visible=!o.dead;bContact2.position.set(o.pos.x,.03,o.pos.z);bContact2.scale.setScalar(o.r||1)}
 function upBoss(dt){
  const b=B,p=P,T=G.T,ox=b.pos.x,oz=b.pos.z;
- if(b.dead)return;chBoss(b);// v1.94: a blow that killed him earlier in this same frame used to let him act once more, and win() had already cleared the giant and the flight he reached for
+ if(b.dead)return;if(b.fall){koTick(b,dt);return}chBoss(b);// v1.94: a blow that killed him earlier in this same frame used to let him act once more, and win() had already cleared the giant and the flight he reached for
  const dx=p.pos.x-b.pos.x,dz=p.pos.z-b.pos.z,d=Math.hypot(dx,dz),toP=Math.atan2(dx,dz);
  b.flash=Math.max(0,b.flash-dt);b.t-=dt;b.since+=dt;if(b.since>2.5)b.poise=Math.min(b.maxPoise,b.poise+14*dt);
  if(b.burn>0){b.burn-=dt;b.bt-=dt;if(b.bt<=0){b.bt=.5;const v=Math.round(4*(BD.weak==='fire'?1.3:1));b.hp-=v;num(b.pos.x+(Math.random()-.5),3.4,b.pos.z,v,'burn');burst(b.pos.x,2,b.pos.z,0xff7a2a,3,2,.5);if(b.hp<=0){b.hp=0;if(DUO&&DUO.alive){duoFall();return}win();return}}}
@@ -7664,7 +7679,7 @@ function pewTick(dt){const on=pewOn();if(!PWX){if(!on)return;pewBuild()}PWX.im.v
    if(p.y<=f&&p.y>-.7&&onGround(p.x,p.z,0)){p.y=f;const hard=p.vy<-3;p.vy=hard?-p.vy*.28:0;const q=Math.exp(-dt*(hard?3:7));p.vx*=q;p.vz*=q;p.wa*=q;p.wb*=q*.8;p.wc*=q*.8;
     const e=1-Math.exp(-dt*14),tb=Math.round(p.b/PI)*PI,tc=Math.round(p.c/PI)*PI;p.b+=(tb-p.b)*e;p.c+=(tc-p.c)*e;if(!p.vy&&Math.hypot(p.vx,p.vz)<.12&&Math.abs(tb-p.b)+Math.abs(tc-p.c)<.03){p.b=tb;p.c=tc;p.st=2}}}}
  if(!PWX.dirty)return;PWX.dirty=false;let i=0;for(const w of PWX.w)for(const p of w.p){const d=p.d,S=p.st===3?0:PEWS.sc;PWX.im.setMatrixAt(i++,_wm.compose(_wp.set(p.x,p.y,p.z),_wq.setFromEuler(_we.set(p.b,p.a,p.c)),_ws.set(d[3]*S,d[4]*S,d[5]*S)))}PWX.im.instanceMatrix.needsUpdate=true}
-{const lab=()=>$('stybtn').textContent='Character style (heroes, Warden, Colossus, Wraith): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
+{const lab=()=>$('stybtn').textContent='Character style (heroes, Warden, Colossus, Wraith, Demon King): '+(STY.on?'on':'off');lab();$('stybtn').addEventListener('click',()=>{STY.on=!STY.on;try{localStorage.setItem('ih49-style',STY.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('deepbtn').textContent='Deep water in the forest: '+(DEEP.on?'on':'off');lab();$('deepbtn').addEventListener('click',()=>{DEEP.on=!DEEP.on;try{localStorage.setItem('ih221-deep',DEEP.on?'1':'0')}catch(e){}lab()})}
 {const lab=()=>$('pewbtn').textContent='Cathedral pews: '+(PEWS.on?'on':'off');lab();$('pewbtn').addEventListener('click',()=>{PEWS.on=!PEWS.on;try{localStorage.setItem('ih219-pews',PEWS.on?'1':'0')}catch(e){}lab()})}
 // ---------- v1.96 the living storm (test, Alonzo: "fire falls from the sky type stuff, like physics"). Stormcrown Ruins, gothic look, fights only.
@@ -8170,7 +8185,7 @@ function descEnd(won){const f=FOE,c=CH[f.ch],nm=(f.bd||c.boss).n.replace('The ',
   else $('es').textContent+=` You wake in the Hollow Rest, and ${nm} rises again.`}
  b.push(B_('rest','Return to the Hollow Rest',!b.length));$('erow').innerHTML=b.join('')}
 function knightSprite(V,dt,tt,run){const b=B,bm=BMod,sc=(BD.ksc||1.2)*(G&&G.T?G.T.sc:1);V.sp.visible=V.sh.visible=true;
- V.sp.position.set(bm.g.position.x,bm.g.position.y,bm.g.position.z);V.sh.position.set(b.pos.x,.035,b.pos.z);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.sh.scale.set(1.25*sc,1,.75*sc);
+ V.sp.position.set(bm.g.position.x,bm.g.position.y,bm.g.position.z);V.sh.position.set(b.pos.x,b.fall?-50:.035,b.pos.z);V.sp.scale.set(V.b.FW*.04*sc,V.b.FH*.04*sc,1);V.sh.scale.set(1.25*sc,1,.75*sc);
  V.mat.opacity=b.vis??1;sprFace(V,run?b.face:Math.sin(tt*.35)*.5+.5);
  const NR=r=>V.b.rows[r].length,lp=V.klp||(V.klp=new THREE.Vector3()),sp=Math.hypot(b.pos.x-lp.x,b.pos.z-lp.z)/Math.max(dt,1e-3);lp.copy(b.pos);
  if(b.s!==V.kps){V.kps=b.s;V.krt=0;if(b.s==='wind')V.kc=((V.kc||0)+1)%2}V.krt=(V.krt||0)+dt;
@@ -8345,7 +8360,7 @@ function animModels(dt,tt){
  const bm=BMod,bmm=bm.m;
  if(!run){bm.g.position.set(-1,0,-2.5);bm.g.rotation.y=Math.sin(tt*.35)*.5+.5}
  else{bm.g.position.set(b.pos.x,b.y+(b.fl?b.fl.yOff:0),b.pos.z);bm.g.rotation.y=b.face}
- bShadow.visible=run&&(b.air||b.under||b.fly);bContact.visible=!bShadow.visible&&!b.dead&&bm.g.visible!==false&&!(bm.fade&&b.under);bContact.position.set(bm.g.position.x,.03,bm.g.position.z);bContact.scale.setScalar(b.r||1.4);
+ bShadow.visible=run&&(b.air||b.under||b.fly);bContact.visible=!bShadow.visible&&!b.dead&&!b.fall&&bm.g.visible!==false&&!(bm.fade&&b.under);bContact.position.set(bm.g.position.x,.03,bm.g.position.z);bContact.scale.setScalar(b.r||1.4);
  if(bShadow.visible){bShadow.position.x=b.pos.x;bShadow.position.z=b.pos.z;const k=(b.under?1.1+.15*Math.sin(tt*12):Math.max(.35,1-b.y/12))*(b.r/1.6);bShadow.scale.set(k,1,k);bShadow.material.opacity=b.under?.45:.5*Math.max(.25,1-b.y/11);bShadow.material.color.set(b.under?0x0a3a3a:0x000000)}
  if(bm.fade){const v=b.under?0:b.vis;bm.cv=bm.cv==null?1:bm.cv+(v-bm.cv)*(1-Math.exp(-12*dt));for(const mm of bm.fade)mm.opacity=mm.userData.o0*bm.cv;bm.g.visible=bm.cv>.03}
  const hov=bm.hover?bm.hover+Math.sin(tt*2)*.25:0;

@@ -2,6 +2,18 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.32 the Demon King's new look is live, and kicks can send a mini-boss over the edge
+Alonzo: "I think I want him live in the real fight", and a friend found that mini-bosses can't be kicked off the platform.
+- **Demon King:** players now fight the new look in both phases. His "Style: new/old" button is gone; the Developer mode switch still brings back the old look.
+- **Kicking someone over the edge (a gameplay change):**
+  - Before: the first kick at an edge made a knight or side boss teeter. A second kick pushed him onto thin air, where he stayed and kept fighting.
+  - Now: the second kick (or any kick while he is stunned at an edge) sends him over. He falls, loses about 20% of his full health, leaps back onto the floor and is open for a moment. The fall can finish him.
+  - He can't be sent over again for 10 seconds ("Braced"). A one-time tip explains the second kick.
+  - Works on the six gatekeepers, the side bosses, both Choir knights and the Squire. The six chapter bosses, the Oath and the Drowned Hart can't be knocked over.
+- **Also fixed:** a heavy swing next to an edge carried the hero over it. Swings now stop at the edge, as rolls already did. Walking off still costs 30%. Kicks now also reach the second Choir knight.
+- **Checked:** Aldric, Caspian, the Squire and all six side fights (for the Choir, only the lead knight was sent over): over the edge, back on solid floor, braced on a quick repeat, finished by a fall. Main bosses and the Oath stay put. Portrait and landscape, no errors. Not tried on a phone; the 20% and 10 seconds are first guesses (`KOFF`).
+- Rollback tag: `pre-style-king-live`. Switches: `KOFF.ok`, `SWING_GUARD`.
+
 ## 2026-12-31: v2.31 the Demon King in the character style (looks only, lineup test)
 Alonzo: "Style the king".
 - **Where to see it:** Cast lineup, Demon King, with a "Style: new/old" button. Also in Developer mode's practice fights. Players still fight the old look until he approves it.
