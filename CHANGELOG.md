@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.39 Ser Caspian in the character style (lineup test)
+Alonzo asked for Caspian next. Looks only, waiting for his approval: players still meet the old look in his fight.
+- **What changed:** his silver plate is now solid shapes with dark joints instead of speckle, with a dark suit under it, darker slate hair, an ivory mask with dark sockets and a crack, and a torn linen cloak over a dark lining. Cyan (eyes, lily, blade) is his only accent. He also gets the near-black outline, the pale edge light, the floor shadow and the stepped idle and walk.
+- **New for knights:** at his size one block is about one screen pixel, so each block catching the light its own way looked like noise. He is now lit by the average of the blocks around each one.
+- **Where to see it:** Cast lineup, bosses, Ser Caspian, "Style: new/old". Developer mode's practice fight shows it too.
+- **Checked:** all his moves give the same timings, hits and damage with the style on and off, in both halves of his health; intro, guard, dash, frozen, death, the switches, Fenwick and Elian unchanged; portrait and two landscape sizes; same frame time as before on the test machine. No errors. Not tried on a phone.
+- Picture: `art/reference/style-caspian-preview.png`. Rollback tag: `pre-style-caspian`.
+
 ## 2026-12-31: v2.38 the Oath Unbroken's new look is live
 Approved by Alonzo ("Let's do it"). Players now meet him in the character style in the finale, in both phases. Looks only: moves, timings and damage are the ones checked in v2.37.
 - His "Style: new/old" button is gone from the lineup. The Character style switch in Settings brings back the old look for everyone.

@@ -3,6 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
+- **Approve Ser Caspian in the character style?** (v2.39, Cast lineup, "Style: new/old"). Players still see the old look. (asked 2026-12-31)
 - **Check the new Storm Wyrm on his phone** (v2.36): does his fight run smoothly? He has about a third more blocks than before. (asked 2026-12-31)
 - **Check the new Crimson Seraph on his phone** (v2.34): does her fight run smoothly, and do her soaked wings stay easy to tell from red warnings? (asked 2026-12-31)
 - **Try kicking a mini-boss over an edge** (v2.32): do 20% of his health and the 10-second wait feel right? Also check that the new Demon King's fight runs smoothly on his phone. (asked 2026-12-31)
