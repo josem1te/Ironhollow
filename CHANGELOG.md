@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.34 the Crimson Seraph's new look is live
+Approved by Alonzo ("Donit"). Players now fight her in the character style, in both phases. Her "Style: new/old" button is gone; the Character style switch in Settings brings back the old look for everyone. Looks only: moves, timings and damage are the ones checked in v2.33.
+- **Checked as a player:** portrait and landscape, intro, both phases, a loss, a win, the switch off and on, the other restyled bosses. No errors. Not tried on a phone.
+- Rollback tag: `pre-style-seraph-live`.
+
 ## 2026-12-31: v2.33 the Crimson Seraph in the character style (lineup test, waiting for approval)
 - **What changes:** same block size as the others, a dark outline one block thick round every feather, dark iron armour, gold trim, bone-coloured wings, a slightly bigger helm (12%), and standing and drifting in held poses.
 - **What stays:** clean wings in phase 1, soaked in phase 2 with white quills (Alonzo's pick). The crimson is a little darker and duller than before, because bright red belongs to attack warnings.

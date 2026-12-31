@@ -44,7 +44,7 @@ All numbers live in `STY` in `game/index.html`.
 - **Weapon length on the Magma Colossus**. He fights with his fists.
 - **Iron and cloth shades on the Pale Wraith**. She is pale by design, so her robe, veil and hands use their own linen and bone shades (five each). Only her coffin lid uses the shared iron.
 - **Iron and cloth shades on the Demon King** (approved 2026-12-31, live since v2.32). His hide, fur, claws and robe use their own ashen, grey, bone and dark violet shades (five each, four for the robe). His crown uses its own near-black iron with a bronze band.
-- **Iron and cloth shades on the Crimson Seraph** (v2.33, lineup test). Her feathers use five bone shades, her ribbons run from ash black to pale linen, and her trim stays gold.
+- **Iron and cloth shades on the Crimson Seraph** (approved 2026-12-31, live since v2.34). Her feathers use five bone shades, her ribbons run from ash black to pale linen, and her trim stays gold.
 - **No red in phase 2, on the Crimson Seraph.** Her soaked wings are Alonzo's pick and her name, so they stay, in a dull dark crimson that is darker than any warning.
 - **Head size on the Crimson Seraph.** Only 12% bigger, because her helm was already about a quarter of her height.
 - **Clean silhouette on the Pale Wraith**. Her hem keeps breaking into loose blocks, because that is her approved look.
