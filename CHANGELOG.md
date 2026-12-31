@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2026-12-31: v2.33 the Crimson Seraph in the character style (lineup test, waiting for approval)
+- **What changes:** same block size as the others, a dark outline one block thick round every feather, dark iron armour, gold trim, bone-coloured wings, a slightly bigger helm (12%), and standing and drifting in held poses.
+- **What stays:** clean wings in phase 1, soaked in phase 2 with white quills (Alonzo's pick). The crimson is a little darker and duller than before, because bright red belongs to attack warnings.
+- **Where:** Cast lineup, Crimson Seraph, "Style: new/old", and her fight with Developer mode on. Players still see today's look.
+- **Checked:** all her moves in both phases give the same timings, hits and warning shapes with the style on and off. Lineup in both phases, 8 angles in phase 2, 13 poses, the giant double, portrait and landscape, a win, other bosses unchanged, no errors. Speed about the same on this machine; not tried on a phone.
+- Rollback tag: `pre-style-seraph`. Picture: `art/reference/style-seraph-preview.png`.
+
 ## 2026-12-31: v2.32 the Demon King's new look is live, and kicks can send a mini-boss over the edge
 Alonzo: "I think I want him live in the real fight", and a friend found that mini-bosses can't be kicked off the platform.
 - **Demon King:** players now fight the new look in both phases. His "Style: new/old" button is gone; the Developer mode switch still brings back the old look.
