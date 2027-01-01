@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.45 Ser Dain as a voxel model, in the Cast lineup (waiting for approval)
+Alonzo: "Let's make him a bit more gothic", then "Love it".
+- **New Dain, lineup only:** torn hood with a hollow face and amber eyes, shoulder spires, ragged cloak, a broad slab sword with amber runes, and the lantern held out ahead of him, swinging from his fist. Ten moves, including the lantern flare and the lunge through it. He is already in the character style.
+- **His real fight is unchanged:** it still shows the drawn Dain and doesn't load the new files.
+- **Checked:** every move, portrait and landscape, the lineup's buttons, his real fight from intro to win, and a missing model file (falls back to the drawn Dain). No errors. Not tried on a phone.
+- **Weak spots:** the church window on his chest is too small to read at phone size, and his middle is dark.
+- **Meshy:** 53 of 60 approved credits spent (two pictures 18, model 30, skeleton 5). Nothing more to order.
+- Rollback tag: `pre-dain-3d`.
+
 ## 2027-01-01: v2.44 the whole cast in the character style, live; CLAUDE.md trimmed
 Alonzo: "Approve both".
 - **Live for players:** Ser Elian, the Gravedigger, the Kite Knight, the Slag Hound, the Drowned Hart, the Candle Acolyte, the Toll Collector, the Choir of Two, and the drawn knights Aldric, Branna, Dain and the Squire. Looks only.
