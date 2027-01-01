@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.46 voxel Ser Dain is live in his fight
+Alonzo: "Do it".
+- **Live for players:** the new Dain fights on Lantern Street. Looks only: damage, reach, health and timings are unchanged.
+- **Fixed on the way:** the amber glow sat where the drawn Dain held his lantern. It now follows the fire in the new one as it swings.
+- **Checked:** his fight from intro to win, upright and sideways, all his moves, losing at 740x360, the style switch, the Demon King's fight after him, the lineup, and missing model files (the drawn Dain steps in). No errors. Not tried on a phone.
+- **Noticed, not changed:** his intro painting shows a red lantern and blade; in the fight they are amber.
+- Undo: `live:false` in `KN3.dain`. Rollback tag: `pre-dain-live`.
+
 ## 2027-01-01: v2.45 Ser Dain as a voxel model, in the Cast lineup (waiting for approval)
 Alonzo: "Let's make him a bit more gothic", then "Love it".
 - **New Dain, lineup only:** torn hood with a hollow face and amber eyes, shoulder spires, ragged cloak, a broad slab sword with amber runes, and the lantern held out ahead of him, swinging from his fist. Ten moves, including the lantern flare and the lunge through it. He is already in the character style.
