@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.50 the layered lava is live
+Alonzo: "Yes I like it".
+- **Live for players** in the Molten Deep: layered eruptions, lava walls and cracked pools. Looks only.
+- **Checked with Developer mode off:** Branna's and the Colossus's fights to a win, the next arena clean, and the off switch. Not tried on a phone.
+- Undo: `LAV.live=false`. Rollback tag: `pre-lava-live`.
+
 ## 2027-01-01: v2.49 layered lava (test, Developer mode only)
 Alonzo: "make it more layered, like actual lava walls".
 - **Eruptions:** cubes in layers (black crust, orange sheets, bright crest) burst up, throw drops and slump back. They replace the plain cones.
