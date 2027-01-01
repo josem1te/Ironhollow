@@ -584,7 +584,7 @@ ANEW={ok:true,live:true,cast:true,light:true},NEWH={vael:VNEW,wren:WNEW,isolde:I
 const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,lit:.8,shade:[.62,.6,.38],scan:[.12,.04],steps:10,shW:1.4,shD:.77,shO:.64,idle:6,move:12,sw:{vael:1.4,wren:1.15,isolde:1.4,ashka:1.6},live2:{vael:1,wren:1,isolde:1,ashka:1},test:true,/* bosses: live = approved, hd/head = the bone that is his head and how much bigger it gets, sw = shoulder width for the shadow, Q = where his shades split */
  bs:{
  /* Ser Elian: blackened plate with dulled gold rims, ivory choir linen, a stole the colour of dried blood. One accent: the gold of her halo. u and a are blocks of .045 in her resting pose */
- elian:{live:false,hd:'Head',head:1,sw:1.6,sn:3,push:.5,own:['n'],by:[[/./,'n']],grate:['#4a3a26','#8d8a88','#e6e2da'],Q:{n:[.15,.45,.75,.93],i:[.4,.8],g:[.2,.55,.85],l:[.1,.4,.8],r:[.3,.75],c:[.4,.8],b:[.35,.8]},
+ elian:{live:true,hd:'Head',head:1,sw:1.6,sn:3,push:.5,own:['n'],by:[[/./,'n']],grate:['#4a3a26','#8d8a88','#e6e2da'],Q:{n:[.15,.45,.75,.93],i:[.4,.8],g:[.2,.55,.85],l:[.1,.4,.8],r:[.3,.75],c:[.4,.8],b:[.35,.8]},
   ram:{n:['#101117','#1e2029','#30333f','#494e5e','#717889'],g:['#4a331c','#7c5828','#b08238','#deb45e'],l:['#4e473f','#8a7f70','#b5a994','#d3c7b0'],r:['#250f14','#3f181e','#5a2329']},
   cls:(r,g,b,n)=>{const L=r*.3+g*.59+b*.11;return r>80&&b<r*.62&&g>r*.58?'g':r>50&&g<r*.62?'r':L>(/^Head/.test(n)?100:/^rb/.test(n)?70:88)&&r>=b?'l':'n'},
   px:(k,n,x,y,z,i,w2,s)=>{const u=y/.045,X=x/.045,a=Math.abs(X),d=z/.045,c=+(/^rb(\d+)/.exec(n)||[])[1],q=Math.floor(Math.atan2(x,z)*5+99);
@@ -595,14 +595,14 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
    if(/Hand|Foot|Toe/.test(n))return['n',u<1.2?1:2];if(/Arm|Shoulder/.test(n))return['n',u>33.5?3:u>31?2:u>29.6?1:2];if(/Leg/.test(n))return['n',u>9.6&&u<11.4?4:u>11.4&&u<13?1:2];
    return['n',u>27.4?2:1]}},
  /* the Gravedigger: grey felt hat and coat, dirty linen wraps, a tarred coffin with worn iron. One accent: the green lamp at his belt. haft = his spade */
- grave:{live:false,hd:'Head',head:1.1,sw:2.4,push:.5,own:['h'],by:[[/./,'h']],haft:['#33261a','#3c3e4b','#6a7080'],Q:{h:[.12,.45,.8,.95],w:[.15,.5,.82],e:[.5],o:[.2,.55,.85],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
+ grave:{live:true,hd:'Head',head:1.1,sw:2.4,push:.5,own:['h'],by:[[/./,'h']],haft:['#33261a','#3c3e4b','#6a7080'],Q:{h:[.12,.45,.8,.95],w:[.15,.5,.82],e:[.5],o:[.2,.55,.85],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
   ram:{h:['#110f12','#201d20','#343032','#4f4947','#6f665e'],w:['#3c342c','#6b5f4f','#9a8c74','#c6b798'],e:['#5fae62','#c9ffc0'],o:['#0f0c0d','#1e1816','#322720','#4c3b2c']},
   cls:(r,g,b,n)=>{const L=r*.3+g*.59+b*.11;return g>r*1.12&&L>130?'e':b>r*1.04?'i':L>132?'w':/Leg|Hand|ForeArm/.test(n)&&L>84?'w':'h'},
   px:(k,n,x,y,z,i,w2,s)=>{const u=y/.088,a=Math.abs(x)/.088;if(k==='e')return['e',i];if(k==='i'&&/^Hips|^Spine/.test(n))return['i',2];
    if(/^Head/.test(n)){if(u<48.6&&z>0&&a<3.6)return['h',0];if(u>52.6&&u<54)return['w',0];return['h',u>54?2:u>50.6?3:1]}
    if(/Leg/.test(n)&&u<14)return['w',(Math.floor(u/1.5)%2)?1:2];if(/UpLeg|Hips/.test(n)&&k==='h')return['h',Math.min(2,i)];return null}},
  /* the Kite Knight: black armour, wing skin a shade darker than its bones, a dark cape, horn-grey horns. One accent: the blue of his lightning */
- kite:{live:false,hd:'Head',head:1.1,sw:1.9,sn:2,push:.7,own:['n','w','u','d'],by:[[/^[LR]F\d/,'w'],[/^[LR]W\d/,'u'],[/^[LR]T\d/,'w'],[/^C\d/,'d'],[/./,'n']],grate:['#3c3e4b','#8d95a8','#e4ecf6'],Q:{n:[.2,.55,.85,.965],w:[.2,.55,.85],u:[.3,.7,.92],d:[.25,.6,.9],h:[.2,.6],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
+ kite:{live:true,hd:'Head',head:1.1,sw:1.9,sn:2,push:.7,own:['n','w','u','d'],by:[[/^[LR]F\d/,'w'],[/^[LR]W\d/,'u'],[/^[LR]T\d/,'w'],[/^C\d/,'d'],[/./,'n']],grate:['#3c3e4b','#8d95a8','#e4ecf6'],Q:{n:[.2,.55,.85,.965],w:[.2,.55,.85],u:[.3,.7,.92],d:[.25,.6,.9],h:[.2,.6],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
   ram:{n:['#0c0d12','#171922','#262935','#3b404f','#626979'],w:['#0b0b11','#14151e','#20222d','#3a3d4b'],u:['#15161f','#262834','#3d404f','#5f6577'],d:['#0c0b13','#161522','#211f30','#302d42'],h:['#565964','#8b8f9c','#c0c4cf']},
   cls:(r,g,b,n)=>/^[LR][FT]\d/.test(n)?'w':/^[LR]W/.test(n)?'u':/^C\d/.test(n)?'d':/^Head/.test(n)&&r*.3+g*.59+b*.11>105&&b<r*1.16?'h':'n',
   px:(k,n,x,y,z,i,w2,s)=>{const u=y/.088,a=Math.abs(x)/.088,d=z/.088;
@@ -613,12 +613,12 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
    if(/Arm|Shoulder/.test(n))return['n',u>42.4?4:u>41.4?1:u>39?3:u>38?0:2];
    if(u<27.6)return['n',a<2?1:2];if(u<29.4)return['n',0];return['n',a<.9?4:u>40?2:u>35.2&&u<36.6?0:u>32.4&&u<33.6?0:a>6?2:3]}},
  /* the Slag Hound: burnt iron hide, a mane of lighter plates, black muzzle and legs. One accent: the ember in its cracks, eyes and tag */
- slag:{live:false,hd:'head',head:1.08,sw:2.6,push:.5,own:['n','m','k'],by:[[/^(chest|clavicle|spine_08|neck|spine1)/,'m'],[/^(head|maw|ear)/,'k'],[/./,'n']],Q:{n:[.2,.55,.86,.97],m:[.18,.45,.76,.94],k:[.2,.55,.85],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
+ slag:{live:true,hd:'head',head:1.08,sw:2.6,push:.5,own:['n','m','k'],by:[[/^(chest|clavicle|spine_08|neck|spine1)/,'m'],[/^(head|maw|ear)/,'k'],[/./,'n']],Q:{n:[.2,.55,.86,.97],m:[.18,.45,.76,.94],k:[.2,.55,.85],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
   ram:{n:['#0c0c10','#16171d','#24262f','#393c48','#5d6272'],m:['#0f1015','#1d1f28','#30333f','#4c515f','#7d8395'],k:['#0b0b0f','#17181f','#292c37','#444957']},
   cls:(r,g,b,n)=>/^(chest|clavicle|spine_08|neck|spine1)/.test(n)?'m':/^(head|maw|ear)/.test(n)?'k':'n',
   px:(k,n,x,y,z,i)=>{const u=y/.066,d=z/.066;if(k==='m'){if(u<30)return['n',Math.min(2,i)];return['m',Math.max(0,i-(((Math.floor(d+u*.5)%4)+4)%4===0?1:0))]}if(k==='n'&&u<9)return['n',Math.min(2,Math.max(0,i-1))];return null}},
  /* the Drowned Hart: wet dark hide, bark, dull moss, old bone, the drowned knight's rusting plate. One accent: the sick green of his lights */
- hart:{live:false,hd:'head',head:1,sw:3.4,push:.6,own:['h'],by:[[/./,'h']],Q:{h:[.2,.6,.9],o:[.2,.55,.86],m:[.2,.6,.9],k:[.18,.45,.78],n:[.18,.5,.82,.96],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
+ hart:{live:true,hd:'head',head:1,sw:3.4,push:.6,own:['h'],by:[[/./,'h']],Q:{h:[.2,.6,.9],o:[.2,.55,.86],m:[.2,.6,.9],k:[.18,.45,.78],n:[.18,.5,.82,.96],i:[.3,.7,.9,.97],c:[.4,.8],b:[.35,.8]},
   ram:{h:['#0c0c0b','#191713','#28241d','#403a2e'],o:['#15110e','#29221b','#443a2d','#6e6149'],m:['#10140e','#1b2215','#2a3320','#424c2f'],k:['#2c2720','#6b6152','#a3987f','#d6cbae'],n:['#101118','#1f222c','#343846','#525869','#838a9c']},
   cls:(r,g,b,n)=>{const L=r*.3+g*.59+b*.11;return b>r*1.07&&b>g*1.02?'n':g>r*1.07?'m':/^(head|maw|jaw)/.test(n)&&L>56?'k':/^(bg|trk|head)/.test(n)?'o':'h'},
   px:(k,n,x,y,z,i)=>null},
@@ -685,8 +685,8 @@ const STY={ok:true,live:true,on:true,block:.08,n:2,out:'#07050a',rim:1,lift:.05,
  seraph:{live:true,hd:'Head',head:1.12,sw:2.9,dim:'color.b<color.r*1.1&&color.b>color.r*.7?0.:1.',push:.9,stain:true,own:['f'],gold:true,/* own = these keep each block's own shade, so feather lines survive; gold = trim stays gold */grate:['#33261a','#7a5a34','#d6d4d2'],by:[[/^w[LR]\d/,'f'],[/^rb\d/,'r'],[/./,null]],Q:{i:[.22,.58,.84,.965],c:[.4,.8],b:[.35,.8],f:[.08,.30,.62,.90],r:[.26,.60,.79,.90],g:[.12,.45,.80]},
   ram:{g:['#5a3d1e','#94672c','#c8923e','#efc066'],f:['#5b4c40','#8f7c69','#b9a68f','#dac9b2','#f3e6d3'],r:['#131116','#262229','#40353c','#8f8b88','#d2cfca']}}},
  /* v2.43 the drawn knights (Vael's kit sheet in blocks; pal = colours that change with the style: Dain's trim was the warnings' red, now his lantern's amber) and the painted side bosses (redrawn sheets <name>_st.png, art/pipeline/style_sheets.py). live = approved */
- kn:{aldric:{live:false,sw:1.5},branna:{live:false,sw:1.5},dain:{live:false,sw:1.5,pal:{10:'#2a1508',11:'#5f3413',12:'#a8662a',13:'#e0a050'}},squire:{live:false,sw:1.4,pal:{6:'#121a30',7:'#1d2f56',8:'#2f4f86',9:'#5579b0'}}},
- ps:{acolyte:{live:false,sw:1.6},toll:{live:false,sw:3},choir:{live:false,sw:1.5}},
+ kn:{aldric:{live:true,sw:1.5},branna:{live:true,sw:1.5},dain:{live:true,sw:1.5,pal:{10:'#2a1508',11:'#5f3413',12:'#a8662a',13:'#e0a050'}},squire:{live:true,sw:1.4,pal:{6:'#121a30',7:'#1d2f56',8:'#2f4f86',9:'#5579b0'}}},
+ ps:{acolyte:{live:true,sw:1.6},toll:{live:true,sw:3},choir:{live:true,sw:1.5}},
  mute:{wren:.22,isolde:.3,ashka:.3},thin:{wren:1,isolde:1,ashka:1},
  iron:['#15151b','#25262f','#3c3e4b','#626776','#a0a6b6'],cloth:['#1a1119','#2b1a25','#402633'],bronze:['#33261a','#6a4a2c','#a8763c'],ember:0xffb05a,view:false,neu:true,grey:false,S:{value:new THREE.Vector4()}};try{if(localStorage.getItem('ih49-style')==='0')STY.on=false;if(localStorage.getItem('ih228-stytest')==='0')STY.test=false;}catch(e){}
 const VAEL_WK=['eclipse','needle','cleaver','rend','axe','spear','bell','twin','rapier','lantern','choir','curved'],THRUST_WK=['spear','rapier','choir','needle'],CHOP_WK=['axe','bell','twin','cleaver'];let VWK='';const wkOf=id=>{const W=WPNS.find(w=>w.id===id);return W&&W.shape||id};// v0.30: Vael weapons with their own sprite rows (prefix 'rend_' etc.)

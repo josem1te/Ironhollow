@@ -1,6 +1,6 @@
 # Character style: one look for every character
 
-§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. Every other character still waits for its own approval in the lineup.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28. The Pale Wraith was approved 2026-12-31 and is live since v2.30.
+§49a, 2026-12-30. **Status: approved by Alonzo 2026-12-30 ("I like it") for Vael and the Hollow Warden, and live for players since v2.24. The rest of the cast followed one by one, and since v2.44 (2027-01-01) everyone except the souls at the fire is in the style.** Wren, Isolde and Ashka were approved the same day and are live since v2.26. The Magma Colossus was approved the same day and is live since v2.28. The Pale Wraith was approved 2026-12-31 and is live since v2.30.
 
 Looks only. Moves, timings, damage, health, parry windows, warning shapes, saves, grades, fragments and locks are not touched by anything here.
 
@@ -45,10 +45,10 @@ All numbers live in `STY` in `game/index.html`.
 - **Iron and cloth shades on the Pale Wraith**. She is pale by design, so her robe, veil and hands use their own linen and bone shades (five each). Only her coffin lid uses the shared iron.
 - **Iron and cloth shades on the Demon King** (approved 2026-12-31, live since v2.32). His hide, fur, claws and robe use their own ashen, grey, bone and dark violet shades (five each, four for the robe). His crown uses its own near-black iron with a bronze band.
 - **Iron and cloth shades on Ser Caspian** (approved 2026-12-31, live since v2.40). His plate is pale silver by design, so it uses five silver shades of its own, with slate hair, an ivory mask and linen cloth. The suit under the plate uses the shared iron.
-- **Exact block size on the painted side bosses and the drawn knights** (v2.43, lineup test). They are flat pictures, so a block is two picture pixels: .059 on the Acolyte, .066 on the Toll Collector, .069 on the Choir, about .1 on the drawn knights.
+- **Exact block size on the painted side bosses and the drawn knights** (approved 2027-01-01, live since v2.44). They are flat pictures, so a block is two picture pixels: .059 on the Acolyte, .066 on the Toll Collector, .069 on the Choir, about .1 on the drawn knights.
 - **Head size and proportions on the painted side bosses.** The spec's bigger heads would need new paintings, so theirs stay as painted.
 - **Pale edge light on rags and spears of the painted side bosses.** Left off thin parts, or the whole figure turns into white crumbs.
-- **Iron and cloth shades on Elian, the Kite Knight, the Slag Hound, the Drowned Hart and the Gravedigger** (v2.43, lineup test). Each has its own materials (linen, wing skin, mane, moss and bark, felt) with a few shades each.
+- **Iron and cloth shades on Elian, the Kite Knight, the Slag Hound, the Drowned Hart and the Gravedigger** (approved 2027-01-01, live since v2.44). Each has its own materials (linen, wing skin, mane, moss and bark, felt) with a few shades each.
 - **Iron and cloth shades on Ser Fenwick** (approved 2026-12-31, live since v2.42). His plate is storm navy by design, so it uses five dark navy shades of its own, with worn silver edges, a navy plume and a navy cloak with ash-grey strips. The suit uses the shared iron.
 - **Iron and cloth shades on the Crimson Seraph** (approved 2026-12-31, live since v2.34). Her feathers use five bone shades, her ribbons run from ash black to pale linen, and her trim stays gold.
 - **No red in phase 2, on the Crimson Seraph.** Her soaked wings are Alonzo's pick and her name, so they stay, in a dull dark crimson that is darker than any warning.

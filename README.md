@@ -17,7 +17,8 @@ Live prototype: https://claude.ai/artifact/XftNvf6TeeLsNByH64GF8y
 | `src-reference/` | Older standalone versions of the hero and boss sprite code. Everything in them is already inside `index.html`; they're kept only for reference. |
 | `tests/` | A headless smoke test that fights every boss and reports errors. |
 | `docs/` | Roadmap, design decisions, and the original prompt pack. |
-| `CLAUDE.md` | Briefing for Claude Code: architecture, conventions, rules. Claude Code reads this automatically. |
+| `CLAUDE.md` | Briefing for Claude Code: pillars, rules, run order, short code map. Claude Code reads this automatically. |
+| `docs/BUILD-HISTORY.md` | Full build notes for every system. Search it before changing one. |
 
 ## Play it on your computer and phone
 

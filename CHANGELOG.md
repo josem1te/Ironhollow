@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.44 the whole cast in the character style, live; CLAUDE.md trimmed
+Alonzo: "Approve both".
+- **Live for players:** Ser Elian, the Gravedigger, the Kite Knight, the Slag Hound, the Drowned Hart, the Candle Acolyte, the Toll Collector, the Choir of Two, and the drawn knights Aldric, Branna, Dain and the Squire. Looks only.
+- **Checked as a player, Developer mode off:** all 12 fights from intro to win; six of them in landscape (844×390 and 740×360), hurt and lost; the Squire's prologue; the style switch off and on; the lineup; missing files fall back to the old look; the six main bosses. No errors. Not tried on a phone.
+- **Still weak:** the four drawn knights share Vael's body shape, and the Toll Collector and the Choir are busy at phone size.
+- **CLAUDE.md:** about 34,000 tokens down to about 2,000 (estimated from length). The system and version notes moved word for word to `docs/BUILD-HISTORY.md`; pillars, rules, testing and a run order stayed. New build notes go in the history file.
+- **Plugin audit:** accepted, nothing installed. Ponytail is parked for a possible efficiency pass, Elephant-Goldfish for big briefs, both locked to an exact copy if ever tested.
+- **Found, not fixed:** quitting within about 3 seconds of beating a knight and starting another fight shows a stray end screen. It is older than this version.
+- Undo: `live:false` for a character in `STY.bs`, `STY.ps` or `STY.kn`. Rollback tag for everything: `pre-style-cast-live`.
+
 ## 2026-12-31: v2.43 the rest of the cast in the character style (lineup test)
 Alonzo: "Style ser Elian as well as the rest of the cast". Looks only, waiting for his approval: players still meet the old looks.
 - **Voxel models:** Ser Elian, the Gravedigger, the Kite Knight, the Slag Hound and the Drowned Hart, same method as Fenwick, each with its own materials and one accent.
