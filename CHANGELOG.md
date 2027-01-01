@@ -2,6 +2,11 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.55 the phone check
+Alonzo: "Let's do it".
+- **Phone check list** in `docs/PHONE-CHECK.md`: five fights, one question each, in place of about 20 separate checks.
+- **Copy test log now includes smoothness:** frames a second, share of slow frames and the longest hitch, for the last three fights against each foe. Combat is unchanged.
+
 ## 2027-01-01: v2.54 the skeleton Squire is live
 Alonzo: "Make him live".
 - **Live for players:** the voxel Squire in the tutorial. Every knight in the game is now voxel.

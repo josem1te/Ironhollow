@@ -6740,11 +6740,15 @@ let HITK='';const RECAP_ON=true,TLOG_ON=true,HITN={chsweep:'Swung chain',hhook:'
 function hitName(k){if(!k)return 'A hit';if(k.startsWith('e_'))return 'Echo of the '+hitName(k.slice(2)).toLowerCase();return HITN[k]||k[0].toUpperCase()+k.slice(1)}
 function recapHTML(){if(!RECAP_ON||!G.lastHit||P.fell)return '';const H=G.hits||{},top=Object.keys(H).sort((a,b)=>H[b].d-H[a].d)[0],L=G.lastHit;
  return `<div class="tune recap" style="grid-column:1/-1;flex-basis:100%;width:100%;font:13px Inter,sans-serif;color:#f0b0a8;margin-top:6px">Killed by <span style="font-weight:700;color:#ffd8d0">${hitName(L.k)}</span> (${L.d} damage).`+(top&&top!==L.k?` Hurt most by ${hitName(top)}: ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''}.`:top?` It did ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''} this fight.`:'')+'</div>'}
-function tlogAdd(won){if(!TLOG_ON||!G||G.tlg)return;G.tlg=1;const L=SAVE.tlog||(SAVE.tlog=[]),H=G.hits||{};L.push({b:BD.n.replace('The ',''),h:HEROES[sel.h].n,w:won?1:0,t:Math.round(G.t),ti:G.T.n,k:won?'':P.fell?'fell':hitName(G.lastHit&&G.lastHit.k),tr:G.trial?1:0,hp:Math.round(B.hp/B.max*100)});if(L.length>80)L.splice(0,L.length-80);saveS()}
+// v2.55 smoothness: real time between frames while a fight runs. f = frames, ms = their sum, s = frames slower than 30 a second, x = the slowest. Pauses and a switched-off screen don't count
+function smTick(raw){if(!G||!G.run)return;if(G.over||G.paused||G.intro>0||document.hidden){G.smg=0;return}if(!G.smg){G.smg=1;return}if(raw>1000)return;const q=G.sm||(G.sm={f:0,ms:0,s:0,x:0});q.f++;q.ms+=raw;if(raw>34)q.s++;if(raw>q.x)q.x=raw}
+const smTxt=m=>m?m[0]+' frames a second, '+m[1]+'% slow, longest hitch '+m[2]+' ms':'';
+function smLines(L){const by={};for(const r of L)if(r.sm)(by[r.b]||(by[r.b]=[])).push(r);const o=[];for(const b in by){const q=by[b].slice(-3);o.push(b+': '+q.map(r=>smTxt(r.sm)+(r.o?' ('+r.o+')':'')).join(' | '))}return o.length?'\n\nSmoothness (last 3 fights each)\n'+o.join('\n'):''}
+function tlogAdd(won){if(!TLOG_ON||!G||G.tlg)return;G.tlg=1;const L=SAVE.tlog||(SAVE.tlog=[]),H=G.hits||{};L.push({b:BD.n.replace('The ',''),h:HEROES[sel.h].n,w:won?1:0,t:Math.round(G.t),ti:G.T.n,k:won?'':P.fell?'fell':hitName(G.lastHit&&G.lastHit.k),tr:G.trial?1:0,hp:Math.round(B.hp/B.max*100),sm:G.sm&&G.sm.f>60?[Math.round(G.sm.f*1000/G.sm.ms),Math.round(G.sm.s/G.sm.f*100),Math.round(G.sm.x)]:0,o:innerWidth<innerHeight?'upright':'sideways'});if(L.length>80)L.splice(0,L.length-80);saveS()}
 function tlogText(){const L=SAVE.tlog||[],by={};for(const r of L){const o=by[r.b]||(by[r.b]={n:0,w:0,best:0,k:{},hp:[]});o.n++;if(r.w){o.w++;if(!o.best||r.t<o.best)o.best=r.t}else{o.k[r.k]=(o.k[r.k]||0)+1;o.hp.push(r.hp)}}
  const lines=[`Ironhollow test log: ${L.length} fights`];for(const b in by){const o=by[b],ks=Object.keys(o.k).sort((x,y)=>o.k[y]-o.k[x]);lines.push(`${b}: ${o.n} fights, ${o.w} won, ${o.n-o.w} lost`+(o.best?`, best ${fmt(o.best)}`:'')+(ks.length?`. Deaths: `+ks.map(k=>k+' '+o.k[k]).join(', ')+`. Boss health left when you died: ${o.hp.join('%, ')}%`:''))}
  lines.push('Last fights: '+L.slice(-8).map(r=>`${r.b} (${r.h}, ${r.ti}) ${r.w?'won in '+fmt(r.t):'lost to '+r.k}`).join('; '));return lines.join('\n')}
-function tlogCopy(){const tx=tlogText(),ok=()=>toast('Test log copied. Paste it in a message.',2600);try{navigator.clipboard.writeText(tx).then(ok,()=>window.prompt('Copy your test log:',tx))}catch(e){window.prompt('Copy your test log:',tx)}}
+function tlogCopy(){const tx=tlogText()+smLines(SAVE.tlog||[]),ok=()=>toast('Test log copied. Paste it in a message.',2600);try{navigator.clipboard.writeText(tx).then(ok,()=>window.prompt('Copy your test log:',tx))}catch(e){window.prompt('Copy your test log:',tx)}}
 function hurt(n,from,big){
  const p=P;if(p.dead)return;const dmg=Math.round(n*G.T.dmg*(G.fdm||1)*(BD.dmgM||1)*(B.p2?1.1:1)*(p.ward>0?.5:1));
  {const hk=HITK||(p.grab?'grab':B&&B.atk)||'hit';HITK='';G.lastHit={k:hk,d:dmg};const H=G.hits||(G.hits={}),e=H[hk]||(H[hk]={d:0,n:0});e.d+=dmg;e.n++}
@@ -8790,7 +8794,7 @@ function hud(dt){
 let last=performance.now();
 function loop(now){
  requestAnimationFrame(loop);
- const dt=Math.min((now-last)/1000,.05),tt=now/1000;last=now;if(OPN&&OPN.full)return;let gd=dt;
+ const raw=now-last,dt=Math.min(raw/1000,.05),tt=now/1000;last=now;smTick(raw);if(OPN&&OPN.full)return;let gd=dt;
  if(G&&G.slow>0){G.slow-=dt;gd=dt*.3}
  if(G&&G.paused){}else if(G&&G.run&&G.intro>0){G.intro-=dt;if(G.intro<=0){G.intro=1e-9;endIntro()}}
  else if(G&&G.run&&!G.over){if(G.cine>0)G.cine-=dt;if(G.stop>0&&!OPTS.hs)G.stop=0;if(G.stop>0)G.stop-=dt;else{G.t+=gd;upPlayer(gd);ecBoss(gd);duoTick(gd);ecTick(gd);if(TUT)tutTick(gd);upShots(gd);upOrbs(gd);upRings(gd);upPools(gd);upWalls(gd);upFences(gd);upHazards(gd);upMinions(gd,tt);upDoom(gd);upStain(gd,tt)}}
