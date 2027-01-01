@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.52 Ser Aldric and the Toll are live
+Alonzo: "Both go live!! Love it".
+- **Live for players:** voxel Ser Aldric in his fight, and his sound attack, the Toll. His fight tip now says how to answer it.
+- **Portrait repainted** with the bell head, without the bell on his back (intro and Journal). No Meshy credits used.
+- **Checked with Developer mode off:** a win, a loss sideways, his moves running free, and his files missing (the drawn Aldric steps in). Not tried on a phone.
+
 ## 2027-01-01: v2.51 voxel Ser Aldric and the Toll (tests)
 Alonzo: "Make his head a bell, like he's been consumed by it, also I feel like sound should be one of his abilities", then "Lets do it".
 - **Ser Aldric as cubes,** in the Cast lineup and, with Developer mode on, in his fight: a cracked bell for a head with two eyes in the dark, spiked mace, bell shield, torn cloak. 53 of 60 approved Meshy credits spent.
