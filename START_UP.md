@@ -3,6 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
+- **Branna's picture for her voxel model:** yes or no before the model is ordered (`art/reference/branna-picture-2.webp`). Portrait upload and up to 60 Meshy credits approved 2027-01-01; 18 spent, about 35 more planned (model 30, skeleton 5), so no third picture fits. Built in code: two axes, burning braid, cloak, chain. Glow stays amber-orange, not red. (asked 2027-01-01)
 - **Check voxel Dain on your phone** (v2.46, live in his fight): is it smooth, and does the lantern read? His intro painting still shows a red lantern; say if you want it amber. (asked 2027-01-01)
 - **Check the restyled cast on your phone** (v2.44): does the Drowned Hart's hunt still run smoothly (about 7% slower on the test machine), and are the Toll Collector and the Choir of Two too busy to read? (asked 2027-01-01)
 - **Check the new Ser Fenwick on his phone** (v2.42): does his fight run smoothly, and is his cloak too dark from behind? (asked 2026-12-31)
