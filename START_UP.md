@@ -4,7 +4,7 @@ Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
 - **DO THIS ONE FIRST: the phone check** (`docs/PHONE-CHECK.md`): five fights, one question each, then Copy test log. It replaces playing through the separate phone checks below; clear those it answers. (asked 2027-01-01)
-- **Names for the other five bosses:** one attack and one phase-two name each, drafts for his approval, then the hush and names go to them one boss at a time. The Demon King's are live since v2.63. (asked 2027-01-01)
+- **Names for the other five bosses:** one attack and one phase-two name each, drafts in `docs/BOSS-NAMES.md` for his approval, then the hush and names go to them one boss at a time. The Demon King's are live since v2.63. (asked 2027-01-01)
 - **Backlog conflicts (`docs/INTEGRATION-BACKLOG.md`):** Alonzo agrees with them; stay away from those items for now. (2027-01-01)
 - **Check the tougher knights on your phone** (live since v2.57, "Make them live"): do Ser Aldric and the Slag Hound feel like the right length, or should they also hit harder? (asked 2027-01-01)
 - **Read the chapter plan** (`docs/CHAPTERS-PLAN.md`): new bosses as Hunts, one at a time, with the six vows untouched. (asked 2027-01-01)
