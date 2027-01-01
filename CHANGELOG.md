@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.58 tougher main bosses (Developer mode only)
+Alonzo: "Make them tougher and see about adding new combat ideas, maybe make the arenas more difficult as well".
+- **Health** on Knight: Warden 720 to 1,440, Colossus 828 to 1,822, Wraith 612 to 1,071, Demon King 684 to 2,120, Seraph 684 to 1,778, Wyrm 1,152 to 1,958. Poise up 25%, the hit after a parry takes a quarter less. Damage, speed and warnings unchanged.
+- Scripted player, Knight, medians of 4 fights: Warden 75 s, Colossus 77 s, Wraith 74 s, Demon King 60 s, Seraph 65 s, Wyrm 75 s.
+- Players, the finale, free fights and the Pilgrimage are unchanged. The test button is now "Tougher foes (test)".
+- **Combat and arena brief** in `docs/COMBAT-ARENA-BRIEF.md`, waiting for approval.
+
 ## 2027-01-01: v2.57 the tougher knights are live
 Alonzo: "Make them live". Same numbers as v2.56, now for every player. The "Tougher knights (test)" button only counts inside Developer mode.
 

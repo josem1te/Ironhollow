@@ -3,6 +3,7 @@
 Moved out of `CLAUDE.md` word for word on 2027-01-01, to shorten what every session reads. Search it, don't read it whole. Entries are in the order they stood there, not strictly by date. Where two disagree, the highest version number wins, then the code.
 
 ## New notes (newest on top)
+- **v2.58 tougher main bosses (test):** `TUF.boss` holds the health multipliers and `TUF.bLive:false` keeps them to Developer mode. `tufStart()` now runs for every fight with a `FOE`, after the per-chapter step. Tag `pre-tougher-bosses`.
 - **v2.57 tougher knights live:** `TUF.live:true`; `tufOn` reads `TUF.on` (the test button) only in Developer mode. Tag `pre-tougher-live`.
 - **v2.56 tougher gatekeepers and side bosses:** `TUF` (`live:false` until v2.57, `hp` per foe id, `poise`, `rip`), `tufStart()` at the end of the non-boss health step in `start`. It sets `B.hp0` (health before the change), which the visceral's 6% share and `gradeOf` use, and `B.tuf`. A foe missing from `TUF.hp` (the Choir, the Squire, the Hart, the Oath) is untouched. Kicks over an edge, omens, phase 2 and the bleed item are shares of the new `B.max`. Test button `#tufbtn`, key `ih256-tuf`. Tag `pre-tougher`.
 - **v2.55 smoothness in the test log:** `smTick(raw)` at the top of `loop` counts real frame times into `G.sm` while a fight runs (not in intros, pauses, hidden pages or after the end); `tlogAdd` stores `sm:[fps, % over 34 ms, longest ms]` and `o`; `smLines` adds them to the copied text. Tag `pre-phone-check`.
