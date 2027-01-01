@@ -1,4 +1,4 @@
-# Ser Aldric: the bell that ate him (brief, 2027-01-01, WAITING FOR ALONZO'S APPROVAL)
+# Ser Aldric: the bell that ate him (brief, approved 2027-01-01: "Lets do it")
 
 Alonzo: "Make his head a bell, like he's been consumed by it, also I feel like sound should be one of his abilities".
 

@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.51 voxel Ser Aldric and the Toll (tests)
+Alonzo: "Make his head a bell, like he's been consumed by it, also I feel like sound should be one of his abilities", then "Lets do it".
+- **Ser Aldric as cubes,** in the Cast lineup and, with Developer mode on, in his fight: a cracked bell for a head with two eyes in the dark, spiked mace, bell shield, torn cloak. 53 of 60 approved Meshy credits spent.
+- **New attack, the Toll** (Developer mode only, `#tolbtn`): he strikes his own head and waves of sound roll out, two above half health, three below. Roll into them, hide behind a raised wall (each wave cracks it), or parry one back to stagger him.
+- **Players see no change yet.** Checked: each answer, a kill mid-Toll, spacing (at least 12 s, never with his omen), missing files, high contrast, upright and sideways. Not tried on a phone. His portrait still shows the old helm.
+
 ## 2027-01-01: v2.50 the layered lava is live
 Alonzo: "Yes I like it".
 - **Live for players** in the Molten Deep: layered eruptions, lava walls and cracked pools. Looks only.
