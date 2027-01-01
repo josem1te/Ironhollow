@@ -3,7 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
-- **Approve the Squire plan** (`docs/SQUIRE-3D-BRIEF.md`): the look, and up to 60 Meshy credits. (asked 2027-01-01)
+- **Approve the Squire's picture** (`art/reference/squire-picture-1.webp`; plan in `docs/SQUIRE-3D-BRIEF.md`, 9 of 60 credits spent). (asked 2027-01-01)
 - **Check Ser Aldric on your phone** (v2.52, live): is the Toll fair for a first gatekeeper, does the cracked bell sound right, and does he run smoothly? (asked 2027-01-01)
 - **Check the lava on your phone** (v2.50, live): any stutter when the Colossus raises three walls at once, and is the room too busy? (asked 2027-01-01)
 - **Check voxel Branna on your phone** (v2.48, live in her fight): is it smooth, and does she stand out from the orange room? (asked 2027-01-01)

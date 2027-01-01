@@ -1,4 +1,4 @@
-# The Squire: the boy who carried the lamp (brief, 2027-01-01, WAITING FOR ALONZO'S APPROVAL)
+# The Squire: the boy who carried the lamp (brief, 2027-01-01, plan approved 2027-01-01: "Make the picture")
 
 Alonzo: "Let's do squire".
 
@@ -22,3 +22,5 @@ Built on his approved fragment: "Ser Vael carried the King's banner; I carried t
 
 ## Order
 1. Picture, for approval. 2. Model and skeleton. 3. Cast lineup, for approval. 4. Live, then tested as a new player from the opening onward.
+
+**Spent:** 9 of 60. Picture 1 is `art/reference/squire-picture-1.webp`, waiting for approval.
