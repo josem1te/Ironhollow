@@ -4,6 +4,7 @@ Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
 - **DO THIS ONE FIRST: the phone check** (`docs/PHONE-CHECK.md`): five fights, one question each, then Copy test log. It replaces playing through the separate phone checks below; clear those it answers. (asked 2027-01-01)
+- **Decide: main bosses to match?** With v2.57 most main bosses fall faster than their gatekeepers (scripted player, Knight, 3 to 5 fights each, medians): Seraph 18 s, Demon King 20 s, Colossus 24 s, Warden 29 s, Wyrm 41 s, Wraith 51 s. Claude suggests 60 to 90 seconds. (asked 2027-01-01)
 - **Check the tougher knights on your phone** (live since v2.57, "Make them live"): do Ser Aldric and the Slag Hound feel like the right length, or should they also hit harder? (asked 2027-01-01)
 - **Read the chapter plan** (`docs/CHAPTERS-PLAN.md`): new bosses as Hunts, one at a time, with the six vows untouched. (asked 2027-01-01)
 - **Check the Squire on your phone** (v2.54, live): start a fresh tutorial. Does he read as a skeleton, is he smooth, and is the tutorial box easy to read with the phone sideways? Preview `art/reference/squire-voxel-preview.png`. 53 of 60 Meshy credits spent. (asked 2027-01-01)
