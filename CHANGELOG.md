@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.64 the Warden's names live, his hush (test)
+Alonzo: "Approve the names, start with the Warden". All five bosses' names are approved; each goes in with its boss.
+- **Live for players:** "The Bell's Leash" the first time he swings a chain, "He Who Forgot Why" from phase two.
+- **Developer mode only:** his hush. His head sinks, his cracks stay dark, then he rears up as the roar comes. He had no phase-two pose before. Looks and sound only.
+- Checked: full fights with and without Developer mode, retry, pause, death and quitting during the hush, both layouts, Ser Aldric and the Demon King unchanged, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.63 the hush and the Demon King's names are live
 Alonzo: "Approved". For every player: the silence before his phase two, "The Long Walk Home", "What Wore the Crown", and the two stray reds in pale gold for every boss.
 

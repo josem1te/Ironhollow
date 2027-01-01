@@ -4258,6 +4258,8 @@ function w3lPick(V,b,row,fi,run,tt,dt){const n=(V.b.rows[row]||[0]).length,fr=n>
  if(run){const s=b.s;if(s==='rec'&&(W3L.ps==='wind'||W3L.ps==='act')){W3L.imp=0;W3L.ia=ar}else W3L.imp=(W3L.imp==null?9:W3L.imp)+dt;W3L.ps=s}
  if(row==='death'){const f=.25+.7*Math.min(1,run?(V.dtd||0)/1.7:fr),k=Math.max(0,Math.min(1,(f-.33)/.14));return C('falling_down',f,-1.7*k*k*(3-2*k))}
  if(row==='stagger')return C('falling_down',.06+.1*(.5+.5*Math.sin(tt*5)));
+ if(run&&HS)return C('falling_down',.075);// v2.64 the hush: his head sinks
+ if(run&&b.s==='rec'&&G.t-HSR>=0&&G.t-HSR<.6){const R=W3R.cast;return C(R[0],R[1]+(R[2]-R[1])*Math.min(1,(G.t-HSR)*5))}// and he rears up with the roar
  if(run&&b.s==='act'&&CHMV[b.atk])return b.atk==='chsweep'?C('Axe_Spin_Attack',.27+.11*Math.min(1,b.at/CHN.act)):b.ph?C('Attack',.12+.19*Math.min(1,b.at/CHN.rip)+.006*Math.sin(tt*38)):L('Running');
  if(run&&b.s==='wind'&&W3R[ar]){const R=W3R[ar],wt=Math.max(.01,b.wt||.01),rem=Math.max(0,b.t),el=wt-rem,D=Math.min(R[5],wt*.6);
   if(rem>D){const u=Math.min(1,el/Math.max(.01,wt-D));return C(R[0],R[1]+(R[2]-R[1])*(1-(1-u)*(1-u)))}const u=1-rem/D;return C(R[0],R[2]+(R[3]-R[2])*u*u)}
@@ -4276,7 +4278,7 @@ function w3lPick(V,b,row,fi,run,tt,dt){const n=(V.b.rows[row]||[0]).length,fr=n>
  for(let k=0;k<3;k++){const v=HP[f0*3+k]*(1-u)+HP[f0*3+3+k]*u;Z.nh[k]=Z.fh[k]*(1-w)+v*w}Z.hip.position.fromArray(Z.nh);
  Z.yaw=lerpAng(Z.y0,cl.yaw,w)}
 // called for the Warden's sprite each frame (fights and the Cast lineup): poses and places the model, hides the sprite's drawing
-function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;w3lVox();
+function w3lDraw(V,b,row,fi,run,dt,tt,y,p2,fl,tc,cast){if(HS&&run)p2=false;const live=w3lLive();V.mat.visible=!live;if(!live)return;const g=W3L.g;w3lVox();
  const [c,t,dy]=w3lPick(V,b,row,fi,run,tt,dt);w3lApply(c,t,dt);
  const sc=W3L.sc*(cast?1:(G&&G.T?G.T.sc:1));g.position.set(V.sp.position.x,y+dy*sc,V.sp.position.z);g.rotation.y=(V.vf==null?0:V.vf)+W3L.yaw;g.scale.setScalar(sc);
  if(W3L.icam&&W3L.fit&&!cast){const h=W3L.fit.find(b=>/HeadTop/.test(b.name));if(h){g.updateMatrixWorld(true);h.getWorldPosition(_pv);W3L.ih=Math.max(W3L.ih,(_pv.y-g.position.y)/sc+.5)}}
@@ -6739,7 +6741,7 @@ function hitBoss(dmg,poise,x,z,c,heavy,el){
 // v1.01 death recap and test log (Alonzo: "Do all of them"): every hit on the hero is named (HITK is set by hazards, orbs, minions
 // and grabs just before they hurt; otherwise the boss's current move). RECAP_ON shows what killed you; TLOG_ON keeps a log friends can copy.
 let HITK='';const RECAP_ON=true,TLOG_ON=true,HITN={lstr:'The long string',lstand:'Last stand',chsweep:'Swung chain',hhook:'Antler sweep',hrush:'Antler charge',hstomp:'Stomp',hscream:'Thorned roots',tree:'Falling tree',tsweep:'Swung trunk',tthrow:'Thrown trunk',trip:'Torn-up tree',hurl:'Thrown wall',sfire:'Falling fire',hbite:'Snapping bite',hpounce:'Pounce',htail:'Tail sweep',hring:'Run the Ring',paw:'Burning paw prints',kdive:'Falling blade',kpass:'Passing cut',kcut:'Storm cut',kwing:'Wing beat',kline:'Kite line',kspark:'Storm sparks',gslam:'Spade slam',gsweep:'Spade sweep',graves:'Open graves',slam:'Ground slam',swipe:'Swing',charge:'Charge',spikes:'Crystal spikes',leap:'Leap',orbs:'Orbs',ring:'Shockwave ring',geyser:'Lava geyser',fireballs:'Fireballs',burrow:'Burrow',dash:'Lunge',hands:'Grasping hands',souls:'Soul orbs',blink:'Blink strike',summon:'Shades',howl:'Hounds',nova:'Nova',swords:'Light swords',fly:'Dive',avatar:'Avatar',bite:'Bite',tail:'Tail sweep',breath:'Breath',storm:'Lightning',buffet:'Wing buffet',flyrun:'Strafing run',warp:'Warp',eclipse:'Eclipse',slagx:'Slag lines',cross:'Crossings',judg:'Judgment',thring:'Thunder rings',grab:'Grab',brand:'Hellbrand',rend:'Rending combo',rendx:'Rending combo',kbell:'Bell feint',ktoll:'The Toll',kaxe:'Ember axe',kguard:'En garde counter',kflare:'Lantern flare',kthrust:'Long thrust',kbolt:'Lightning dashes',vigil:'Candle vigil',chainx:'Chain hammer',duet:'Duet',minion:'A minion',chandelier:'Falling chandelier',erupt:'Eruption',bolt:'Lightning bolt',fire:'Fire',hit:'A hit'};
-function hitName(k){if(!k)return 'A hit';if(NMS.atk[k]&&nmOn())return NMS.atk[k];if(k.startsWith('e_'))return 'Echo of the '+hitName(k.slice(2)).toLowerCase();return HITN[k]||k[0].toUpperCase()+k.slice(1)}
+function hitName(k){if(!k)return 'A hit';{const x=(NMS.atk[BD.id]||{})[k];if(x&&nmOn())return x}if(k.startsWith('e_')){const q=k.slice(2);return 'Echo of the '+(HITN[q]||q).toLowerCase()}return HITN[k]||k[0].toUpperCase()+k.slice(1)}
 function recapHTML(){if(!RECAP_ON||!G.lastHit||P.fell)return '';const H=G.hits||{},top=Object.keys(H).sort((a,b)=>H[b].d-H[a].d)[0],L=G.lastHit;
  return `<div class="tune recap" style="grid-column:1/-1;flex-basis:100%;width:100%;font:13px Inter,sans-serif;color:#f0b0a8;margin-top:6px">Killed by <span style="font-weight:700;color:#ffd8d0">${hitName(L.k)}</span> (${L.d} damage).`+(top&&top!==L.k?` Hurt most by ${hitName(top)}: ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''}.`:top?` It did ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''} this fight.`:'')+'</div>'}
 // v2.56 tougher gatekeepers and side bosses (Alonzo 2027-01-01: "let's make them a bit more difficult"): more health and poise, and the big hit after a parry takes a smaller share.
@@ -6855,7 +6857,7 @@ function khTick(b){if(b.s==='rec'||b.s==='chase'){if(b.khS!==b.s){b.khS=b.s;b.t*
  if(P.drink&&!P.drink.done&&!P.drink.seen&&!(b.ls===1)&&(b.s==='chase'||b.s==='rec')&&!gone()&&G.t>(b.sipT||0)){P.drink.seen=1;b.sipT=G.t+KH.sip;const d=dist(b.pos,P.pos);b.rend=0;b.cn=0;b.face=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);sfx('roar');startMove(d>b.r+2.6?'dash':'swipe',b.tele*(b.p2?.85:1)*.85,true)}}
 const KMW={lstr(b,tele,quick,t0){const n=b.sn;b.t=(b.sbt||KM.beat)[n]*(G.ti===2?.88:1);b.gl3=0;b.tel=t0('cone',b.r+KM.wide[n],n===2?2.6:2.2)},
  lstand(b,tele,quick,t0){b.t=(b.ls2?KH.warn2:KM.warn)*(G.ti===2?.88:1);b.tel=t0('circle',b.ls2?KH.R:KM.R);sfx('roar');flash(b.pos.x,3,b.pos.z,BMod.fx,5);G.shake=Math.max(G.shake,.5)}};
-function kmPick(d,tele){const b=B;if(!kmOn()||!b.p2||b.ls===1||d>b.r+3.6||G.t<(b.strT||0)||Math.random()>(khOn()?KH.odds:KM.odds))return false;b.strT=G.t+(khOn()?KH.cd:KM.cd);b.sbt=khOn()?KH.beats[Math.random()*KH.beats.length|0]:null;b.sn=0;b.sp=0;startMove('lstr',tele);nmCall('lstr');if(tipOnce('lstr'))toast('Three cuts, each with its own timing. Parry all three to bring him to his knees.',3600,true);return true}
+function kmPick(d,tele){const b=B;if(!kmOn()||!b.p2||b.ls===1||d>b.r+3.6||G.t<(b.strT||0)||Math.random()>(khOn()?KH.odds:KM.odds))return false;b.strT=G.t+(khOn()?KH.cd:KM.cd);b.sbt=khOn()?KH.beats[Math.random()*KH.beats.length|0]:null;b.sn=0;b.sp=0;startMove('lstr',tele);if(tipOnce('lstr'))toast('Three cuts, each with its own timing. Parry all three to bring him to his knees.',3600,true);return true}
 function kmParry(b){b.sp=(b.sp||0)+1;if(b.sn<2){num(b.pos.x,5,b.pos.z,b.sp+' of 3','crit big');b.flash=.12;return true}return false}
 function kmKnees(b){if(b.sp<3)return;b.t=KM.knees;b.knl=1;num(b.pos.x,6,b.pos.z,'To his knees','crit big');shock(b.pos.x,b.pos.z,4,0xffd040,.4);G.shake=Math.max(G.shake,.7)}
 function kmTick(b,dt){if(khOn())khTick(b);if(b.knl&&b.s!=='stun')b.knl=0;
@@ -6905,7 +6907,7 @@ function pick(d,tele){if(TUT_CALM&&TUT&&TUT.i<2){B.t=.5;return}if(B.twin&&DUO&&D
  {const mk=opts[Math.random()*opts.length|0];if(mk==='rend'){b.rend=1;b.rc=0;startMove('swipe',tele)}else startMove(mk,tele)}
 }
 function startMove(k,tele,quick){if(k==='hurl'&&!hurlWall())k='swipe';
- const b=B;b.last=b.atk=k;b.s='wind';const q=quick?.6:1,wr=BD.id==='wraith';
+ nmCall(k);const b=B;b.last=b.atk=k;b.s='wind';const q=quick?.6:1,wr=BD.id==='wraith';
  const t0=(kind,a,c)=>{const t=mkTele(kind,a,c);t.position.x=b.pos.x;t.position.z=b.pos.z;t.rotation.y=b.face;return t};
  if(k==='slam'){b.t=1*tele*q;b.tel=t0('circle',b.r+2.6)}
  else if(k==='swipe'){const bs=BD.id==='beast'||BD.id==='seraph'||!!BD.kit||!!BD.duo;b.t=(bs?.5:.62)*tele*q;b.tel=t0('cone',b.r+(wr?3.9:BD.kit?2.6:bs?3:3.4),wr?2.7:bs?2:2.2);if(BD.kit&&!quick&&Math.random()<(BD.sty?BD.sty.fe:DTUNE.feint))b.t+=.4*tele}
@@ -7148,20 +7150,20 @@ function mkOrb(x,z,a,spd,c,home,life,dmg){const g=new THREE.Group();g.add(new TH
 function fan(n,fire){const b=B,base=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);b.face=base;const cnt=n===1?4:3;
  for(let i=0;i<cnt;i++){const a=base+(i-(cnt-1)/2)*.32;mkOrb(b.pos.x+Math.sin(a)*b.r,b.pos.z+Math.cos(a)*b.r,a,9*b.spd,fire?0xff7a2a:BMod.fx,0,3,14);if(b.fly)orbs[orbs.length-1].m.position.y=1.6}}
 // v2.62 the hush (Alonzo: "do the next 3"): half a second of silence before the boss's phase two. Sound, light and the roar's timing only: his health, state and rest are set at once, exactly as before.
-// One boss first (HSH.id). HSH.dim is how dark it gets; it stays light if a warning is on the floor. The same switch turns two reds that aren't danger to pale gold: the visceral flash and the phase-two shockwave.
-const HSH={ok:true,live:true,on:true,id:'beast',d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
-const hshOn=()=>HSH.ok&&(DEV.on?HSH.on:HSH.live),noRed=(r,g)=>hshOn()?g:r;let HS=null;
+// HSH.who have it live; HSH.test only in Developer mode. HSH.dim is how dark it gets; it stays light if a warning is on the floor. The same switch turns two reds that aren't danger to pale gold: the visceral flash and the phase-two shockwave.
+const HSH={ok:true,live:true,on:true,who:['beast'],test:['warden'],d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
+const hshOn=()=>HSH.ok&&(DEV.on?HSH.on:HSH.live),noRed=(r,g)=>hshOn()?g:r,hshHas=id=>hshOn()&&(HSH.who.includes(id)||DEV.on&&HSH.test.includes(id));let HS=null,HSR=-9;// HSR: when the last roar after a hush came
 function hushSet(q){const c=SND.ctx;if(c&&SND.mst){const g=SND.mst.gain,t=c.currentTime,v=SND.on?.9:0;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(q?0:v,t,q?.03:.012)}$('hush').style.opacity=q&&!hzs.length&&!rings.length&&!(BRAND&&BRAND.tel)?HSH.dim:0}
-function hushEnd(roar){const h=HS;if(!h)return;HS=null;hushSet(0);if(roar)p2Roar()}
+function hushEnd(roar){const h=HS;if(!h)return;HS=null;hushSet(0);if(roar){HSR=G.t;p2Roar()}}
 function hushTick(dt){if(!HS)return;if(HS.G!==G||!G.run||G.over||B.dead||P.dead){hushEnd(false);return}HS.t+=dt;if(HS.t>=HSH.d)hushEnd(true)}
 function p2Roar(){const b=B;sfx('roar');buzz(350);BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,BD.id==='beast'?DK_HEX:noRed(0xff3a3a,0xffe2b0),.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);if(!nmPhase())toast(BD.n+' rages. Phase two.',2500)}
-function phase2(){const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;if(hshOn()&&BD.id===HSH.id){HS={G,t:0};hushSet(1)}else p2Roar()}
+function phase2(){const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;HSR=-9;if(hshHas(BD.id)){HS={G,t:0};hushSet(1)}else p2Roar()}
 // v2.62 names (approved 2027-01-01; docs/48-LIVING-WORLD.md §48e): the first time an attack is used in a try, its name takes the boss's name line for a moment, so nothing covers the fight. Phase two gives the boss a new name there.
-const NMS={ok:true,live:true,on:true,d:2,atk:{lstr:'The Long Walk Home'},p2:{beast:'What Wore the Crown'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
+const NMS={ok:true,live:true,on:true,d:2,atk:{beast:{lstr:'The Long Walk Home'},warden:{chsweep:"The Bell's Leash"}},p2:{beast:'What Wore the Crown',warden:'He Who Forgot Why'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
 const nmOn=()=>NMS.ok&&(DEV.on?NMS.on:NMS.live);let NM={t:0,base:''};
 function nmReset(){NM={t:0,base:$('bname').textContent};$('bname').classList.remove('call')}
 function nmShow(x){const e=$('bname');e.textContent=x;e.classList.remove('call');void e.offsetWidth;e.classList.add('call');NM.t=NMS.d}
-function nmCall(k){const x=NMS.atk[k];if(!x||!nmOn()||!G)return;const u=G.nmS||(G.nmS={});if(u[k])return;u[k]=1;nmShow(x)}
+function nmCall(k){const x=(NMS.atk[BD.id]||{})[k];if(!x||!nmOn()||!G)return;const u=G.nmS||(G.nmS={});if(u[k])return;u[k]=1;nmShow(x)}
 function nmPhase(){const x=NMS.p2[BD.id];if(!x||!nmOn()||!FOE||FOE.k!=='boss'&&!RUN)return '';NM.base=x+(BNAME_ROLE?'':' · '+G.T.n);nmShow(NM.base);return x}
 function nmTick(dt){if(NM.t>0&&(NM.t-=dt)<=0){const e=$('bname');e.textContent=NM.base;e.classList.remove('call')}}
 // v1.79 BUILDING PATHS: Earth's bounce (test, Developer mode with the wall button on earth). A boss's projectile that meets a stone wall flies back at him.
