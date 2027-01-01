@@ -3,6 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
+- **Dain's picture for his voxel model:** yes or no before the model is ordered (`art/reference/dain-picture-1.webp`). Portrait upload and up to 60 Meshy credits approved 2027-01-01; 9 spent, about 35 more planned (model 30, skeleton 5). Lantern, sword, cloak and chains will be built in code, his glow amber instead of red. (asked 2027-01-01)
 - **Check the restyled cast on your phone** (v2.44): does the Drowned Hart's hunt still run smoothly (about 7% slower on the test machine), and are the Toll Collector and the Choir of Two too busy to read? (asked 2027-01-01)
 - **Check the new Ser Fenwick on his phone** (v2.42): does his fight run smoothly, and is his cloak too dark from behind? (asked 2026-12-31)
 - **Check the new Ser Caspian on his phone** (v2.40): does his fight run smoothly, and is his silver bright enough? (asked 2026-12-31)
