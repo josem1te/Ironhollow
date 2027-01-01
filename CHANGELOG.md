@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.53 the Squire as a voxel skeleton (test, waiting for approval)
+Alonzo: "I feel more of a skeleton vibe with him", then "That's good" to the second picture.
+- **New look, in the Cast lineup and in fights with Developer mode on:** a skeleton in a dead knight's armor, blindfolded with a strip of Vael's banner, the Order's lamp swinging over his head, a longsword too big for him. Cold blue light in his sockets, chest and lamp; it dies out when he falls.
+- **Same tutorial:** moves, damage, timing and lessons are unchanged. Players still get the drawn Squire, who also steps in if the new files don't load.
+- 35 Meshy credits used (53 of the approved 60).
+
 ## 2027-01-01: v2.52 Ser Aldric and the Toll are live
 Alonzo: "Both go live!! Love it".
 - **Live for players:** voxel Ser Aldric in his fight, and his sound attack, the Toll. His fight tip now says how to answer it.
