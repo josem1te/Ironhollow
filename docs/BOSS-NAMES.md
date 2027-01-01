@@ -9,6 +9,6 @@ Shown on the boss's name line (`NMS` in `game/index.html`). Each needs Alonzo's 
 | The Magma Colossus | Lava geyser | Forty Days of Warmth | Warmth Without Mercy | Approved 2027-01-01, live |
 | The Pale Wraith | Grasping hands | None Shall Be Buried | The Mother of Graves | Approved 2027-01-01, live |
 | The Crimson Seraph | Light swords | Let None Pass | The Unanswered | Approved 2027-01-01, live |
-| The Storm Wyrm | Breath | What Was Owed | He Who Knows Your Name | Approved 2027-01-01, not in yet |
+| The Storm Wyrm | Breath | What Was Owed | He Who Knows Your Name | Approved 2027-01-01, live |
 
 Where they come from (`docs/LORE-BIBLE.md`): the Warden guards the silent bell and doesn't remember why; the miners counted forty days without sun before the forge asked its price; the Wraith's vow is that none shall be buried, and she was the Mother of Graves; the Seraph still keeps the last command of a god who is gone; the Wyrm collects names as the bargain's price.

@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.68 the Seraph's hush live, the Wyrm last
+Alonzo: "Let's do it".
+- **Live for players:** the Seraph's hush. Also the Wyrm's approved names: "What Was Owed" for his breath (first use each try) and "He Who Knows Your Name" from phase two.
+- **Developer mode only:** the Wyrm's hush. The names on him wake with the roar.
+- Checked: full fights as a player for both, retry, pause, death and quitting during the hush, both layouts, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.67 the Wraith's hush live, the Seraph next
 Alonzo: "Make it live, then do the Seraph".
 - **Live for players:** the Wraith's hush. Also the Seraph's approved names: "Let None Pass" for the light swords (first use each try) and "The Unanswered" from phase two.
