@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.49 layered lava (test, Developer mode only)
+Alonzo: "make it more layered, like actual lava walls".
+- **Eruptions:** cubes in layers (black crust, orange sheets, bright crest) burst up, throw drops and slump back. They replace the plain cones.
+- **Lava lines:** a whole wall breaks out of the floor, in Branna's omen and the Colossus's three lines.
+- **Pools:** dark crust plates drifting over glowing cracks, with broken rock round the rim and bubbles. They cool before they fade. The axe trail uses them too.
+- **Unchanged:** reach, damage, timing and the red edge. Columns stay low near the hero and in front of them, so nobody is hidden.
+- **Where:** Molten Deep only. Settings, Developer mode, "Layered lava (test)". Players still see the old lava.
+- **Checked:** Branna's and the Colossus's fights to a win, next arena clean, the switch, Reduce flashing (no flash), about 0.3 ms of work per frame at its busiest on this computer. Not tried on a phone.
+- Undo: `LAV.ok=false`. Rollback tag: `pre-lava`.
+
 ## 2027-01-01: v2.48 voxel Ser Branna is live in her fight
 Alonzo: "Approved".
 - **Live for players:** the lava Branna fights in the Molten Deep. Looks only: damage, reach, health and timings are unchanged.
