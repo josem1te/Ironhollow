@@ -7149,15 +7149,15 @@ function fan(n,fire){const b=B,base=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);
  for(let i=0;i<cnt;i++){const a=base+(i-(cnt-1)/2)*.32;mkOrb(b.pos.x+Math.sin(a)*b.r,b.pos.z+Math.cos(a)*b.r,a,9*b.spd,fire?0xff7a2a:BMod.fx,0,3,14);if(b.fly)orbs[orbs.length-1].m.position.y=1.6}}
 // v2.62 the hush (Alonzo: "do the next 3"): half a second of silence before the boss's phase two. Sound, light and the roar's timing only: his health, state and rest are set at once, exactly as before.
 // One boss first (HSH.id). HSH.dim is how dark it gets; it stays light if a warning is on the floor. The same switch turns two reds that aren't danger to pale gold: the visceral flash and the phase-two shockwave.
-const HSH={ok:true,live:false,on:true,id:'beast',d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
+const HSH={ok:true,live:true,on:true,id:'beast',d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
 const hshOn=()=>HSH.ok&&(DEV.on?HSH.on:HSH.live),noRed=(r,g)=>hshOn()?g:r;let HS=null;
 function hushSet(q){const c=SND.ctx;if(c&&SND.mst){const g=SND.mst.gain,t=c.currentTime,v=SND.on?.9:0;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(q?0:v,t,q?.03:.012)}$('hush').style.opacity=q&&!hzs.length&&!rings.length&&!(BRAND&&BRAND.tel)?HSH.dim:0}
 function hushEnd(roar){const h=HS;if(!h)return;HS=null;hushSet(0);if(roar)p2Roar()}
 function hushTick(dt){if(!HS)return;if(HS.G!==G||!G.run||G.over||B.dead||P.dead){hushEnd(false);return}HS.t+=dt;if(HS.t>=HSH.d)hushEnd(true)}
 function p2Roar(){const b=B;sfx('roar');buzz(350);BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,BD.id==='beast'?DK_HEX:noRed(0xff3a3a,0xffe2b0),.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);if(!nmPhase())toast(BD.n+' rages. Phase two.',2500)}
 function phase2(){const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;if(hshOn()&&BD.id===HSH.id){HS={G,t:0};hushSet(1)}else p2Roar()}
-// v2.62 names (draft, for Alonzo's approval; docs/48-LIVING-WORLD.md §48e): the first time an attack is used in a try, its name takes the boss's name line for a moment, so nothing covers the fight. Phase two gives the boss a new name there.
-const NMS={ok:true,live:false,on:true,d:2,atk:{lstr:'The Long Walk Home'},p2:{beast:'What Wore the Crown'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
+// v2.62 names (approved 2027-01-01; docs/48-LIVING-WORLD.md §48e): the first time an attack is used in a try, its name takes the boss's name line for a moment, so nothing covers the fight. Phase two gives the boss a new name there.
+const NMS={ok:true,live:true,on:true,d:2,atk:{lstr:'The Long Walk Home'},p2:{beast:'What Wore the Crown'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
 const nmOn=()=>NMS.ok&&(DEV.on?NMS.on:NMS.live);let NM={t:0,base:''};
 function nmReset(){NM={t:0,base:$('bname').textContent};$('bname').classList.remove('call')}
 function nmShow(x){const e=$('bname');e.textContent=x;e.classList.remove('call');void e.offsetWidth;e.classList.add('call');NM.t=NMS.d}
@@ -8065,8 +8065,8 @@ function stormTick(dt,tt){if(!STM){if(!STORM.ok||!ARENAS[5].gG)return;stormBuild
  STM.cu.t.value=tt%600;STM.cu.o.value=.92*p2;STM.cu.lf.value=LF*rf;STM.cw.visible=p2>.01}
 {const lab=()=>$('kmbtn').textContent='Demon King\'s new moves (test): '+(KM.on?'on':'off');lab();$('kmbtn').addEventListener('click',()=>{KM.on=!KM.on;try{localStorage.setItem('ih259-king',KM.on?'1':'0')}catch(e){}lab()})}// v2.59
 {const lab=()=>$('khbtn').textContent='Cruel Demon King (test): '+(KH.on?'on':'off');lab();$('khbtn').addEventListener('click',()=>{KH.on=!KH.on;try{localStorage.setItem('ih260-cruel',KH.on?'1':'0')}catch(e){}lab()})}// v2.60
-{const lab=()=>$('hushbtn').textContent='Hush and pale hits (test): '+(HSH.on?'on':'off');lab();$('hushbtn').addEventListener('click',()=>{HSH.on=!HSH.on;try{localStorage.setItem('ih262-hush',HSH.on?'1':'0')}catch(e){}lab()})}// v2.62
-{const lab=()=>$('nmbtn').textContent='Attack and phase names (test): '+(NMS.on?'on':'off');lab();$('nmbtn').addEventListener('click',()=>{NMS.on=!NMS.on;try{localStorage.setItem('ih262-names',NMS.on?'1':'0')}catch(e){}lab()})}// v2.62
+{const lab=()=>$('hushbtn').textContent='Hush and pale hits: '+(HSH.on?'on':'off');lab();$('hushbtn').addEventListener('click',()=>{HSH.on=!HSH.on;try{localStorage.setItem('ih262-hush',HSH.on?'1':'0')}catch(e){}lab()})}// v2.62
+{const lab=()=>$('nmbtn').textContent='Attack and phase names: '+(NMS.on?'on':'off');lab();$('nmbtn').addEventListener('click',()=>{NMS.on=!NMS.on;try{localStorage.setItem('ih262-names',NMS.on?'1':'0')}catch(e){}lab()})}// v2.62
 {const lab=()=>$('tufbtn').textContent='Tougher foes (test): '+(TUF.on?'on':'off');lab();$('tufbtn').addEventListener('click',()=>{TUF.on=!TUF.on;try{localStorage.setItem('ih256-tuf',TUF.on?'1':'0')}catch(e){}lab()})}// v2.56
 {const lab=()=>$('stormbtn').textContent='Living storm (test): '+(STORM.on?'on':'off');lab();$('stormbtn').addEventListener('click',()=>{STORM.on=!STORM.on;try{localStorage.setItem('ih196-storm',STORM.on?'1':'0')}catch(e){}lab()})}// v1.96
 // v1.97 falling fire (approved with docs/DROWNED-FOREST-BRIEF.md: build this first; a gameplay change, test, Developer mode only). A burning stone falls where the

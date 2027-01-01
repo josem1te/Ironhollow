@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.63 the hush and the Demon King's names are live
+Alonzo: "Approved". For every player: the silence before his phase two, "The Long Walk Home", "What Wore the Crown", and the two stray reds in pale gold for every boss.
+
 ## 2027-01-01: v2.62 falling fire live, the hush, and two names (tests)
 Alonzo: "Do the next 3, the conflicts are valid and I think we stay away from them for now."
 - **Live for players:** falling fire in the Storm Wyrm's fight, on every level. A red circle warns first; lead it onto the Wyrm to hurt and stagger him.
