@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.60 the King's moves live, and the cruel King (test)
+Alonzo: "It's good, fair isn't something I'm not worried about with the demon king, need a boss that feels more difficult then they should be".
+- **Live for players:** the long string and the last stand.
+- **The cruel King** (Developer mode only, Knight and Hollow; Settings: "Cruel Demon King (test)"): 25% more damage, rests 40% shorter, lunges or swings when you drink (at most every 5 seconds), a string that picks one of four rhythms, and a second blow after the last stand, wider and faster.
+- Kept on purpose: every attack still shows its red warning and the white glint. Initiate is unchanged.
+- Scripted players, Knight, 3 fights each: a careless one takes 844 damage (284 before), a sharp one 122 (65 before) against 115 health and three flasks. On Hollow the sharp one takes 510 (330 before).
+- Checked: an Echo of a player killed by either new move, both layouts, normal players don't get the cruel version, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.59 tougher bosses live, and the Demon King's two new moves (test)
 Alonzo on the tougher bosses: "They feel good". They are on for every player, same numbers as v2.58.
 **New, Developer mode only, Demon King only** (Settings: "Demon King's new moves (test)"):
