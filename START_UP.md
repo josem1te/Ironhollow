@@ -3,7 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
-- **Approve Aldric's picture** (`art/reference/aldric-pictures-compare.png`): bare body only; bell, shield, mace, candles and cloak are added in cubes. (asked 2027-01-01)
+- **Approve Aldric's picture** (`art/reference/aldric-pictures-compare.png`): picture 2, the bell is his head; also approve his sound attack, the Toll (`docs/ALDRIC-TOLL-BRIEF.md`). (asked 2027-01-01)
 - **Check the lava on your phone** (v2.50, live): any stutter when the Colossus raises three walls at once, and is the room too busy? (asked 2027-01-01)
 - **Check voxel Branna on your phone** (v2.48, live in her fight): is it smooth, and does she stand out from the orange room? (asked 2027-01-01)
 - **Check voxel Dain on your phone** (v2.46, live in his fight): is it smooth, and does the lantern read? His intro painting still shows a red lantern; say if you want it amber. (asked 2027-01-01)
@@ -39,7 +39,7 @@ Last updated: 2026-12-27 (Exit)
 - **Bosses:** the Warden, the Oath Unbroken, the Gravedigger, the Kite Knight and the Slag Hound (all fights approved) are live 3D from Alonzo's Meshy models. The other main bosses are painted sprites with scanlines.
 - **Voxel look:** approved for all five live 3D bosses and live in their fights.
 - **Gatekeepers go voxel (Alonzo, 2026-12-29: "Let's do voxel"):** Caspian is live in his fight (v2.08), 44 of his approved 60 Meshy credits spent. Next is Fenwick, then Elian and Branna, one at a time, each approved in the Cast lineup first. Each needs Alonzo's yes for sending the portrait to Meshy and about 44 credits.
-- **Voxel Fenwick:** live in his fight since v2.10, 44 of 60 approved Meshy credits spent. Elian is live since v2.18, Dain since v2.46 (53 of 60 credits). Branna live since v2.48 (53 of 60 credits). Aldric started 2027-01-01: portrait upload and up to 60 credits approved, 9 spent, picture 1 (`art/reference/aldric-picture-1.webp`) waiting for approval before the model (30) and skeleton. To check on his phone: smoothness, and whether the lightning blade reads.
+- **Voxel Fenwick:** live in his fight since v2.10, 44 of 60 approved Meshy credits spent. Elian is live since v2.18, Dain since v2.46 (53 of 60 credits). Branna live since v2.48 (53 of 60 credits). Aldric started 2027-01-01: portrait upload and up to 60 credits approved, 18 spent, picture 2 (`art/reference/aldric-picture-2.webp`, his head is a bell) and `docs/ALDRIC-TOLL-BRIEF.md` waiting for approval before the model (30) and skeleton. To check on his phone: smoothness, and whether the lightning blade reads.
 - **Meshy:** works in cloud sessions through its plugin (3,379 credits on 2026-12-27, before the 44 spent on the Slag Hound). A new session may need a fresh login approval.
 - **Descent:** every fight is built: six chapters, all six side paths and the finale. All seven fragments can be found, and with them the Last Bell.
 - **Developer mode:** the first button in Settings opens every fight as practice. Before release set `DEV.ok=false`.
