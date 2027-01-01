@@ -3,6 +3,7 @@
 Last updated: 2026-12-27 (Exit)
 
 ## Waiting on me (Alonzo)
+- **Shorter CLAUDE.md:** approved in principle (2026-12-31); Claude showed the draft and what moves. Commit only after his yes. (asked 2027-01-01)
 - **Approve the rest of the cast in the character style** (v2.43, Cast lineup, bosses, "Style: new/old"): Elian, Gravedigger, Kite Knight, Slag Hound, Drowned Hart, Candle Acolyte, Toll Collector, Choir of Two, and the drawn knights Aldric, Branna, Dain and the Squire (asked 2026-12-31)
 - **Check the new Ser Fenwick on his phone** (v2.42): does his fight run smoothly, and is his cloak too dark from behind? (asked 2026-12-31)
 - **Check the new Ser Caspian on his phone** (v2.40): does his fight run smoothly, and is his silver bright enough? (asked 2026-12-31)

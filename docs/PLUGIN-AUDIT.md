@@ -1,6 +1,8 @@
 # §50 Plugin audit: Ponytail and Elephant-Goldfish (2026-12-31, against v2.43)
 
-Audit only. Nothing was installed, no plugin code was run, and no game file or rule was changed. Awaiting Alonzo's decision.
+Audit only. Nothing was installed, no plugin code was run, and no game file or rule was changed. 
+
+**Decision (Alonzo, 2026-12-31): "Leave both plugins for now — audit accepted, nothing installed."** Ponytail is parked for a possible efficiency pass, Elephant-Goldfish for big briefs only, "both locked to an exact copy if we ever test."
 
 **Result: USE NOW 0, TEST LATER 2, SKIP 0.** Neither plugin fixes something that is blocking the game. If only one is tested, test Elephant-Goldfish, once, on a new gameplay brief. Leave Ponytail until the efficiency pass.
 
