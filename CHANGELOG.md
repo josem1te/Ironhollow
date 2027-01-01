@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.48 voxel Ser Branna is live in her fight
+Alonzo: "Approved".
+- **Live for players:** the lava Branna fights in the Molten Deep. Looks only: damage, reach, health and timings are unchanged.
+- **Checked:** her fight from intro to win, upright and sideways, losing at 740x360, the style switch, the Colossus's fight after her, and missing model files (the drawn one steps in). No errors. Not tried on a phone.
+- Undo: `live:false` in `KN3.branna`. Rollback tag: `pre-branna-live`.
+
 ## 2027-01-01: v2.47 Ser Branna as a voxel model, in the Cast lineup (waiting for approval)
 Alonzo: "Definitely need more of a lava vibe, I do like the second one."
 - **Lineup only:** her real fight still shows the drawn Branna until he approves.
