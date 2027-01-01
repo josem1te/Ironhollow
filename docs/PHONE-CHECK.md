@@ -16,3 +16,6 @@ Then: Copy test log, paste it in the chat with the five answers.
 What the numbers mean: 55 to 60 frames a second is smooth; under 45, or more than 10% slow frames, gets a smoothness pass for that fight first. A phone in Low Power Mode may cap at 30, so switch that off.
 
 The older, smaller checks stay in `START_UP.md`. These five cover the heaviest fights; if they run well, the lighter knights very likely do too.
+
+## Results
+- 2027-01-01, first log: Ser Aldric 60 frames a second, 0% slow, longest hitch 33 ms, upright. The other nine fights in that log have no smoothness numbers, so they were most likely played before v2.55. Still to play: Squire, Colossus, Hart, Seraph.
