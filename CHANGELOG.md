@@ -2,6 +2,16 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.47 Ser Branna as a voxel model, in the Cast lineup (waiting for approval)
+Alonzo: "Definitely need more of a lava vibe, I do like the second one."
+- **Lineup only:** her real fight still shows the drawn Branna until he approves.
+- **The look:** black basalt armor with glowing seams, a furnace mouth in her chest, the big lamp as her face, a spiked slag shoulder, two lava-cracked axes, a braid that burns between its knots, a cloak with a smoldering hem, and embers drifting off her.
+- **New:** when she throws, the axe really leaves her hand, tumbles down the warning line and comes back. Looks only: damage, reach and timings are unchanged.
+- **Color:** her fire is amber-orange; only warnings are saturated red.
+- **Checked:** every lineup pose, her moves in a practice fight upright and sideways with a win, her real fight (still the drawn one), missing model files (the drawn one steps in), Dain and the Slag Hound. No errors. Not tried on a phone.
+- **Meshy:** 53 of the approved 60 credits.
+- Undo: remove `gk_branna` from `MINIS`. Rollback tag: `pre-branna-3d`.
+
 ## 2027-01-01: v2.46 voxel Ser Dain is live in his fight
 Alonzo: "Do it".
 - **Live for players:** the new Dain fights on Lantern Street. Looks only: damage, reach, health and timings are unchanged.
