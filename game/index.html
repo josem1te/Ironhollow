@@ -5016,7 +5016,7 @@ function r3Pick(b,run,tt,dt,sp){const Z=R3L,s=b&&b.s,k=b&&b.atk,C=(c,t)=>[c,Math
  if(!run||!b)return L('idle');
  if(b.dead){Z.dd=(Z.dd||0)+dt;return C('death',Z.dd*1.35)}Z.dd=0;
  if(G.intro>0){Z.pp=b.p2;Z.rage=9;Z.ps=null;Z.up=9;Z.wu=false;const t=3.2-G.intro;return t<1.45?C('emerge',t):C('wide',.15+(t-1.45)*.85)}// she climbs out of the ground, then spreads her arms
- if(b.p2&&!Z.pp)Z.rage=0;Z.pp=b.p2;Z.rage+=dt;
+ if(b.p2&&!Z.pp)Z.rage=0;Z.pp=b.p2;Z.rage+=HS?0:dt;
  const nw=s==='wind'&&(Z.ps!=='wind'||k!==Z.ak||b.t>Z.pt+.02);Z.pt=b.t;if(nw&&k==='swipe'){Z.n=(Z.n||0)+1;Z.side=Z.n%2?'swipe':'swipe2'}
  if(nw&&k==='swipe'&&Z.ak==='blink')Z.snap=1;// she has just appeared behind the hero: no turning from her old facing
  if(s!==Z.ps||k!==Z.ak||nw){Z.imp=0;Z.ps=s;Z.ak=k}else Z.imp+=dt;
@@ -5041,7 +5041,7 @@ function r3lDraw(V,b,dt,tt,run,fl,tc){const Z=R3L,on=r3lOn()&&Z.live&&UI!=='cast
  Z.want=Math.max(Z.want,1-op);// freed, she comes apart into light instead of fading
  Z.dz=Z.want>=(Z.dz||0)?Z.want:Math.max(Z.want,Z.dz-dt/.26);// she comes apart with the move and gathers again in a quarter of a second
  // her tears flare before and during a blow, a second warning; the light leaves her when she is laid down
- const w=run&&b&&!b.dead&&G.intro<=0,q=w&&b.s==='wind'?1-Math.max(0,b.t)/b.wt:0,f=w&&(q>.12||b.s==='act'||Z.rage<1.4)||run&&G.intro>0&&G.intro<1.6?1:0,dead=run&&b&&b.dead?Math.max(0,Math.min(1,(Z.dd-1.9)/1.3)):0;Z.fl+=(f-Z.fl)*(1-Math.exp(-(f>Z.fl?9:5)*dt));
+ const w=run&&b&&!b.dead&&G.intro<=0,q=w&&b.s==='wind'?1-Math.max(0,b.t)/b.wt:0,f=w&&(q>.12||b.s==='act'||Z.rage<1.4&&!HS)||run&&G.intro>0&&G.intro<1.6?1:0,dead=run&&b&&b.dead?Math.max(0,Math.min(1,(Z.dd-1.9)/1.3)):0;Z.fl+=(f-Z.fl)*(1-Math.exp(-(f>Z.fl?9:5)*dt));
  r3Parts(c,t,dt,tt,run&&b&&b.p2?1:0,Z.dz,Math.max(dead,1-op));Z.mat.emissive.setRGB(.022+(tc?tc.r:0)+fl*.42,.030+(tc?tc.g:0)+fl*.40,.032+(tc?tc.b:0)+fl*.36)}
 // the Wraith in the Cast lineup: label, clip, from, to, seconds shown
 const CASTR=[['Floating','idle',null,1,4],['Drifting','move',null,1,3.4],['Scythe','swipe',0,1,2.2],['Scythe, back again','swipe2',0,1,2.2],['Rush','dash',0,1,2.3],['Grave hands','hands',0,1,3],['Souls','souls',0,1,2.8],['Grave ring','ring',0,1,2.7],['Calling the dead','wide',0,1,3.1],['Sinking','sink',0,1,1.6],['Rising','emerge',0,1,2.4],['Blinking away','blink',0,1,2],['Stunned','stun',null,1,3],['Laid to rest','death',0,1,6.4]];
@@ -7151,7 +7151,7 @@ function fan(n,fire){const b=B,base=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);
  for(let i=0;i<cnt;i++){const a=base+(i-(cnt-1)/2)*.32;mkOrb(b.pos.x+Math.sin(a)*b.r,b.pos.z+Math.cos(a)*b.r,a,9*b.spd,fire?0xff7a2a:BMod.fx,0,3,14);if(b.fly)orbs[orbs.length-1].m.position.y=1.6}}
 // v2.62 the hush (Alonzo: "do the next 3"): half a second of silence before the boss's phase two. Sound, light and the roar's timing only: his health, state and rest are set at once, exactly as before.
 // HSH.who have it live; HSH.test only in Developer mode. HSH.dim is how dark it gets; it stays light if a warning is on the floor. The same switch turns two reds that aren't danger to pale gold: the visceral flash and the phase-two shockwave.
-const HSH={ok:true,live:true,on:true,who:['beast','warden'],test:['colossus'],d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
+const HSH={ok:true,live:true,on:true,who:['beast','warden','colossus'],test:['wraith'],d:.5,dim:.5};try{if(localStorage.getItem('ih262-hush')==='0')HSH.on=false}catch(e){}
 const hshOn=()=>HSH.ok&&(DEV.on?HSH.on:HSH.live),noRed=(r,g)=>hshOn()?g:r,hshHas=id=>hshOn()&&(HSH.who.includes(id)||DEV.on&&HSH.test.includes(id));let HS=null,HSR=-9;// HSR: when the last roar after a hush came
 function hushSet(q){const c=SND.ctx;if(c&&SND.mst){const g=SND.mst.gain,t=c.currentTime,v=SND.on?.9:0;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(q?0:v,t,q?.03:.012)}$('hush').style.opacity=q&&!hzs.length&&!rings.length&&!(BRAND&&BRAND.tel)?HSH.dim:0}
 function hushEnd(roar){const h=HS;if(!h)return;HS=null;hushSet(0);if(roar){HSR=G.t;p2Roar()}}
@@ -7159,7 +7159,7 @@ function hushTick(dt){if(!HS)return;if(HS.G!==G||!G.run||G.over||B.dead||P.dead)
 function p2Roar(){const b=B;sfx('roar');buzz(350);BMod.eye.color.set(0xff3a3a);G.shake=.8;shock(b.pos.x,b.pos.z,7,BD.id==='beast'?DK_HEX:noRed(0xff3a3a,0xffe2b0),.5);burst(b.pos.x,3,b.pos.z,BMod.fx,24,6,.8);if(!nmPhase())toast(BD.n+' rages. Phase two.',2500)}
 function phase2(){const b=B;b.p2=true;killTele();b.s='rec';b.t=1.4;b.vis=1;HSR=-9;if(hshHas(BD.id)){HS={G,t:0};hushSet(1)}else p2Roar()}
 // v2.62 names (approved 2027-01-01; docs/48-LIVING-WORLD.md §48e): the first time an attack is used in a try, its name takes the boss's name line for a moment, so nothing covers the fight. Phase two gives the boss a new name there.
-const NMS={ok:true,live:true,on:true,d:2,atk:{beast:{lstr:'The Long Walk Home'},warden:{chsweep:"The Bell's Leash"},colossus:{geyser:'Forty Days of Warmth'}},p2:{beast:'What Wore the Crown',warden:'He Who Forgot Why',colossus:'Warmth Without Mercy'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
+const NMS={ok:true,live:true,on:true,d:2,atk:{beast:{lstr:'The Long Walk Home'},warden:{chsweep:"The Bell's Leash"},colossus:{geyser:'Forty Days of Warmth'},wraith:{hands:'None Shall Be Buried'}},p2:{beast:'What Wore the Crown',warden:'He Who Forgot Why',colossus:'Warmth Without Mercy',wraith:'The Mother of Graves'}};try{if(localStorage.getItem('ih262-names')==='0')NMS.on=false}catch(e){}
 const nmOn=()=>NMS.ok&&(DEV.on?NMS.on:NMS.live);let NM={t:0,base:''};
 function nmReset(){NM={t:0,base:$('bname').textContent};$('bname').classList.remove('call')}
 function nmShow(x){const e=$('bname');e.textContent=x;e.classList.remove('call');void e.offsetWidth;e.classList.add('call');NM.t=NMS.d}

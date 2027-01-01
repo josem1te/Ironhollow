@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.66 the Colossus's hush live, the Wraith next
+Alonzo: "Make it live, then do the Wraith".
+- **Live for players:** the Colossus's hush. Also the Wraith's approved names: "None Shall Be Buried" for the grasping hands (first use each try) and "The Mother of Graves" from phase two.
+- **Developer mode only:** the Wraith's hush.
+- Checked: full fights as a player for both, retry, pause, death and quitting during the hush, both layouts, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.65 the Warden's hush live, the Colossus next
 Alonzo: "Make it go live".
 - **Live for players:** the Warden's hush and rear-up. Also the Colossus's approved names: "Forty Days of Warmth" for the lava geyser (first use each try) and "Warmth Without Mercy" from phase two.
