@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.56 tougher gatekeepers and side bosses (Developer mode only)
+Alonzo: "for now let's make them a bit more difficult". His log showed wins in 10 to 17 seconds.
+- **Health** on Knight: Aldric 490 to 1,225, Branna 539 to 1,186, Caspian 588 to 1,235, Dain 637 to 1,019, Elian 686 to 1,235, Fenwick 735 to 1,470, Acolyte 518 to 855, Slag Hound 673 to 1,346, Gravedigger 864 to 1,123, Toll Collector 842 to 1,010, Kite Knight 1,026 to 1,334.
+- **Poise** up 25%; **the hit after a parry** takes a quarter less from them.
+- Unchanged: their damage, speed and warnings, the Choir of Two, the Squire, the Hart, the finale, the main bosses, and how grades judge time.
+- Measured with a scripted player on Knight (median of 3 to 5 fights each): 10 to 34 seconds before, 31 to 55 after.
+- The frame clock can no longer run backwards (one guard in `loop`).
+- **Chapter plan** drafted in `docs/CHAPTERS-PLAN.md`.
+
 ## 2027-01-01: v2.55 the phone check
 Alonzo: "Let's do it".
 - **Phone check list** in `docs/PHONE-CHECK.md`: five fights, one question each, in place of about 20 separate checks.
