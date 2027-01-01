@@ -1,7 +1,7 @@
-# Combat ideas and harder arenas (brief, 2027-01-01, WAITING FOR ALONZO'S APPROVAL)
+# Combat ideas and harder arenas (brief, 2027-01-01, "They feel good"; step 2 built as a test in v2.59)
 
 Alonzo: "Make them tougher and see about adding new combat ideas, maybe make the arenas more difficult as well."
-The tougher bosses are built as a test (v2.58). Nothing below is built. One step at a time, each in Developer mode first.
+The tougher bosses are built as a test (v2.58). Since v2.59 A and B are built for the Demon King as a Developer mode test. One step at a time, each in Developer mode first.
 
 ## Combat: no new buttons, no new bars
 | | Idea | How it plays | Why |

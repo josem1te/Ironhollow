@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.59 tougher bosses live, and the Demon King's two new moves (test)
+Alonzo on the tougher bosses: "They feel good". They are on for every player, same numbers as v2.58.
+**New, Developer mode only, Demon King only** (Settings: "Demon King's new moves (test)"):
+- **The long string** (second half, Knight and Hollow): three cuts, each with its own timing and a white glint before it lands. A parry counts up instead of stopping him. Three of three: he falls to his knees for 3.6 seconds and the riposte is full strength. Parrying only the last still stuns him the normal way.
+- **The last stand** (once, at 20% health, every level): he kneels for 1.5 seconds, then brings down one huge blow after a 2.3 second warning. Leave the ring, roll through it or hide behind a wall, then he is wide open.
+- One tip for each, shown once.
+- **Checked:** all five ways to answer each move, walls, ice breaking his kneel, all four heroes across the two moves, three levels, upright and sideways, no page errors. Scripted fights last about 75 seconds on Knight. Normal players don't get the two moves yet. Not checked: a real phone, and an Echo that died to either move.
+
 ## 2027-01-01: v2.58 tougher main bosses (Developer mode only)
 Alonzo: "Make them tougher and see about adding new combat ideas, maybe make the arenas more difficult as well".
 - **Health** on Knight: Warden 720 to 1,440, Colossus 828 to 1,822, Wraith 612 to 1,071, Demon King 684 to 2,120, Seraph 684 to 1,778, Wyrm 1,152 to 1,958. Poise up 25%, the hit after a parry takes a quarter less. Damage, speed and warnings unchanged.
