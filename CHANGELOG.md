@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.61 the cruel Demon King is live
+Alonzo: "demon king is approved". Same numbers as v2.60, for every player on Knight and Hollow. Initiate is unchanged.
+
 ## 2027-01-01: v2.60 the King's moves live, and the cruel King (test)
 Alonzo: "It's good, fair isn't something I'm not worried about with the demon king, need a boss that feels more difficult then they should be".
 - **Live for players:** the long string and the last stand.

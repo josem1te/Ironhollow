@@ -6849,7 +6849,7 @@ const KM={ok:true,live:true,on:true,id:'beast',beat:[.85,.62,1.15],wide:[3.4,3.4
 const kmOn=()=>KM.ok&&(DEV.on?KM.on:KM.live)&&!!B&&BD.id===KM.id;
 // v2.60 the cruel King (Alonzo: "need a boss that feels more difficult then they should be"). Knight and Hollow only; Initiate stays the place to learn him. He hits harder, barely rests, lunges when you
 // drink, changes the string's rhythm every time, and follows the last stand's blow with a second, wider, faster one. Every warning still shows as red as before: he is cruel, not hidden.
-const KH={ok:true,live:false,on:true,dmg:1.25,rest:.6,odds:.7,cd:8,beats:[[.85,.62,1.15],[.6,1.05,.68],[1.05,.58,.72],[.62,.62,1.3]],sip:5,R:9.6,warn2:1.45,blow2:32,open:2.8};try{if(localStorage.getItem('ih260-cruel')==='0')KH.on=false}catch(e){}
+const KH={ok:true,live:true,on:true,dmg:1.25,rest:.6,odds:.7,cd:8,beats:[[.85,.62,1.15],[.6,1.05,.68],[1.05,.58,.72],[.62,.62,1.3]],sip:5,R:9.6,warn2:1.45,blow2:32,open:2.8};try{if(localStorage.getItem('ih260-cruel')==='0')KH.on=false}catch(e){}
 const khOn=()=>KH.ok&&(DEV.on?KH.on:KH.live)&&kmOn()&&!!G&&G.ti>0;
 function khTick(b){if(b.s==='rec'||b.s==='chase'){if(b.khS!==b.s){b.khS=b.s;b.t*=KH.rest}}else b.khS='';
  if(P.drink&&!P.drink.done&&!P.drink.seen&&!(b.ls===1)&&(b.s==='chase'||b.s==='rec')&&!gone()&&G.t>(b.sipT||0)){P.drink.seen=1;b.sipT=G.t+KH.sip;const d=dist(b.pos,P.pos);b.rend=0;b.cn=0;b.face=Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z);sfx('roar');startMove(d>b.r+2.6?'dash':'swipe',b.tele*(b.p2?.85:1)*.85,true)}}
