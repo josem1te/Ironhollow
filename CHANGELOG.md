@@ -2,6 +2,9 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.57 the tougher knights are live
+Alonzo: "Make them live". Same numbers as v2.56, now for every player. The "Tougher knights (test)" button only counts inside Developer mode.
+
 ## 2027-01-01: v2.56 tougher gatekeepers and side bosses (Developer mode only)
 Alonzo: "for now let's make them a bit more difficult". His log showed wins in 10 to 17 seconds.
 - **Health** on Knight: Aldric 490 to 1,225, Branna 539 to 1,186, Caspian 588 to 1,235, Dain 637 to 1,019, Elian 686 to 1,235, Fenwick 735 to 1,470, Acolyte 518 to 855, Slag Hound 673 to 1,346, Gravedigger 864 to 1,123, Toll Collector 842 to 1,010, Kite Knight 1,026 to 1,334.

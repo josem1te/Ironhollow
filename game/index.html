@@ -6742,8 +6742,8 @@ function recapHTML(){if(!RECAP_ON||!G.lastHit||P.fell)return '';const H=G.hits||
  return `<div class="tune recap" style="grid-column:1/-1;flex-basis:100%;width:100%;font:13px Inter,sans-serif;color:#f0b0a8;margin-top:6px">Killed by <span style="font-weight:700;color:#ffd8d0">${hitName(L.k)}</span> (${L.d} damage).`+(top&&top!==L.k?` Hurt most by ${hitName(top)}: ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''}.`:top?` It did ${H[top].d} over ${H[top].n} hit${H[top].n>1?'s':''} this fight.`:'')+'</div>'}
 // v2.56 tougher gatekeepers and side bosses (Alonzo 2027-01-01: "let's make them a bit more difficult"): more health and poise, and the big hit after a parry takes a smaller share.
 // Their damage, speed and tells are untouched. Not the Choir of Two (already long enough), the Squire, the Hart, the finale or the main bosses. live:false = Developer mode only; ok:false removes it
-const TUF={ok:true,live:false,on:true,poise:1.25,rip:.75,hp:{aldric:2.5,branna:2.2,caspian:2.1,dain:1.6,elian:1.8,fenwick:2,acolyte:1.65,slag:2,grave:1.3,toll:1.2,kite:1.3}};try{if(localStorage.getItem('ih256-tuf')==='0')TUF.on=false}catch(e){}
-const tufOn=()=>TUF.ok&&TUF.on&&(TUF.live||DEV.on);
+const TUF={ok:true,live:true,on:true,poise:1.25,rip:.75,hp:{aldric:2.5,branna:2.2,caspian:2.1,dain:1.6,elian:1.8,fenwick:2,acolyte:1.65,slag:2,grave:1.3,toll:1.2,kite:1.3}};try{if(localStorage.getItem('ih256-tuf')==='0')TUF.on=false}catch(e){}
+const tufOn=()=>TUF.ok&&(DEV.on?TUF.on:TUF.live);
 function tufStart(){if(!tufOn()||!FOE||(FOE.k!=='gk'&&FOE.k!=='side'))return;const m=TUF.hp[BD.id];if(!m)return;B.hp0=B.max;B.hp=B.max=Math.round(B.max*m);B.poise=B.maxPoise=Math.round(B.maxPoise*TUF.poise);B.tuf=1}
 // v2.55 smoothness: real time between frames while a fight runs. f = frames, ms = their sum, s = frames slower than 30 a second, x = the slowest. Pauses and a switched-off screen don't count
 function smTick(raw){if(!G||!G.run)return;if(G.over||G.paused||G.intro>0||document.hidden){G.smg=0;return}if(!G.smg){G.smg=1;return}if(raw>1000)return;const q=G.sm||(G.sm={f:0,ms:0,s:0,x:0});q.f++;q.ms+=raw;if(raw>34)q.s++;if(raw>q.x)q.x=raw}
