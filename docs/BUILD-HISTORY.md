@@ -3,6 +3,7 @@
 Moved out of `CLAUDE.md` word for word on 2027-01-01, to shorten what every session reads. Search it, don't read it whole. Entries are in the order they stood there, not strictly by date. Where two disagree, the highest version number wins, then the code.
 
 ## New notes (newest on top)
+- **v2.67 the Wraith's hush live, the Seraph's (test):** `wraith` in `HSH.who`, `seraph` in `HSH.test`; `e3Pick`, her glow and the phase-two stain passed to `e3Parts` wait for `HS`. Tag `pre-wraith-hush-live`.
 - **v2.66 the Colossus's hush live, the Wraith's (test):** `colossus` in `HSH.who`, `wraith` in `HSH.test`; `r3Pick` and her glow wait for `HS`. Tag `pre-colossus-hush-live`.
 - **v2.65 the Warden's hush live, the Colossus's (test):** `warden` in `HSH.who`, `colossus` in `HSH.test`; `c3Pick` and the Colossus's fire wait for `HS`, like the Demon King's. Tag `pre-warden-hush-live`.
 - **v2.64 the Warden's names and hush:** `HSH.who` lists bosses whose hush is live, `HSH.test` those in Developer mode only; `hshHas(id)`. `HSR` is the game time of the roar after a hush (-9 = none), used by `w3lPick` for the rear-up. `NMS.atk` is now per boss id, and `startMove` calls `nmCall(k)` for every move. Tag `pre-warden-hush`.

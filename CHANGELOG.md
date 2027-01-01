@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.67 the Wraith's hush live, the Seraph next
+Alonzo: "Make it live, then do the Seraph".
+- **Live for players:** the Wraith's hush. Also the Seraph's approved names: "Let None Pass" for the light swords (first use each try) and "The Unanswered" from phase two.
+- **Developer mode only:** the Seraph's hush. Her crimson stain waits for the roar.
+- Checked: full fights as a player for both, retry, pause, death and quitting during the hush, both layouts, wings fully open before her rest ends, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.66 the Colossus's hush live, the Wraith next
 Alonzo: "Make it live, then do the Wraith".
 - **Live for players:** the Colossus's hush. Also the Wraith's approved names: "None Shall Be Buried" for the grasping hands (first use each try) and "The Mother of Graves" from phase two.
