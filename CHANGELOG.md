@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.65 the Warden's hush live, the Colossus next
+Alonzo: "Make it go live".
+- **Live for players:** the Warden's hush and rear-up. Also the Colossus's approved names: "Forty Days of Warmth" for the lava geyser (first use each try) and "Warmth Without Mercy" from phase two.
+- **Developer mode only:** the Colossus's hush. He curls over his furnace, its fire low, until the roar.
+- Checked: full fights as a player for both, retry, pause, death and quitting during the hush, both layouts, no page errors. Not checked: a real phone.
+
 ## 2027-01-01: v2.64 the Warden's names live, his hush (test)
 Alonzo: "Approve the names, start with the Warden". All five bosses' names are approved; each goes in with its boss.
 - **Live for players:** "The Bell's Leash" the first time he swings a chain, "He Who Forgot Why" from phase two.
