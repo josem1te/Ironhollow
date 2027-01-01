@@ -1,5 +1,7 @@
 # Integration backlog (§51)
 
+**Update v2.62 (2027-01-01):** Alonzo approved the next three slices and agreed to stay away from the conflicts for now. Falling fire (3) is live. The hush with the two stray reds (5) and one attack name plus one phase-two name (1) are built on the Demon King as Developer mode tests. The table below is the v2.61 check.
+
 Checked against the build at v2.61, 2027-01-01. **A document only: nothing here is approved to build.** One pass at a time, proof first, Alonzo's approval before rollout.
 
 How it was checked: by reading and searching the code and the repo's documents, not by playing each system again. "Not found" means a search of `game/index.html` turned up nothing. Line numbers are for `game/index.html` at v2.61 and will drift, so search for the names.

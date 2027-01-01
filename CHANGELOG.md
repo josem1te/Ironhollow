@@ -2,6 +2,15 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.62 falling fire live, the hush, and two names (tests)
+Alonzo: "Do the next 3, the conflicts are valid and I think we stay away from them for now."
+- **Live for players:** falling fire in the Storm Wyrm's fight, on every level. A red circle warns first; lead it onto the Wyrm to hurt and stagger him.
+- **The hush** (Developer mode, Demon King only): at half health the sound cuts, the light drops and he hangs his head for half a second, then the roar. His rest and health are set at once, as before. The light does not drop if a warning is on the floor.
+- **Two reds that weren't danger** are pale gold with the hush switch on: the visceral flash and the phase-two shockwave (also the Choir's).
+- **Names, drafts for approval** (Developer mode, Demon King only): "The Long Walk Home" for the long string, shown once per try, and "What Wore the Crown" from phase two. They use the boss's name line, so nothing covers the fight.
+- Scripted Wyrm fights, 2 each, same player with and without falling fire: damage taken 362 and 397 on Knight, 302 and 621 on Hollow. Too few to say it changes the difficulty; the fire did not make him harder in these.
+- Checked: retry, pausing, dying and quitting during the hush all bring the sound back; with Developer mode off phase two is unchanged; both layouts; no page errors. Not checked: a real phone, or how the silence sounds to an ear.
+
 ## 2027-01-01: v2.61 the cruel Demon King is live
 Alonzo: "demon king is approved". Same numbers as v2.60, for every player on Knight and Hollow. Initiate is unchanged.
 
