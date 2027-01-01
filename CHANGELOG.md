@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-01: v2.54 the skeleton Squire is live
+Alonzo: "Make him live".
+- **Live for players:** the voxel Squire in the tutorial. Every knight in the game is now voxel.
+- **Tutorial box moved:** with the phone sideways it sits at the bottom, between the thumbs, so it no longer covers him. Upright is unchanged.
+- **First meeting:** his files start loading during the opening, and the loading screen names him instead of the Warden.
+
 ## 2027-01-01: v2.53 the Squire as a voxel skeleton (test, waiting for approval)
 Alonzo: "I feel more of a skeleton vibe with him", then "That's good" to the second picture.
 - **New look, in the Cast lineup and in fights with Developer mode on:** a skeleton in a dead knight's armor, blindfolded with a strip of Vael's banner, the Order's lamp swinging over his head, a longsword too big for him. Cold blue light in his sockets, chest and lamp; it dies out when he falls.

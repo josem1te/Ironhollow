@@ -23,4 +23,4 @@ Built on his approved fragment: "Ser Vael carried the King's banner; I carried t
 ## Order
 1. Picture, for approval. 2. Model and skeleton. 3. Cast lineup, for approval. 4. Live, then tested as a new player from the opening onward.
 
-**Spent:** 53 of 60 (two pictures 18, model 30, skeleton 5). Built in v2.53, waiting for approval in the lineup. Alonzo on picture 1: "I feel more of a skeleton vibe with him". Picture 2 (`art/reference/squire-picture-2.webp`) makes him a skeleton in the same armor: blue light behind the ribs, one hook to be made when he is built. Approved 2027-01-01: "That's good".
+**Spent:** 53 of 60 (two pictures 18, model 30, skeleton 5). Built in v2.53, live since v2.54 ("Make him live"). Alonzo on picture 1: "I feel more of a skeleton vibe with him". Picture 2 (`art/reference/squire-picture-2.webp`) makes him a skeleton in the same armor: blue light behind the ribs, one hook to be made when he is built. Approved 2027-01-01: "That's good".
