@@ -2,6 +2,12 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-02: v2.71 the Masterless after Alonzo's picture, Cast lineup only
+Alonzo sent the concept picture: "Here's the concept image".
+- **New look, for approval:** wide ribbed straw hat with only the chin of the mask showing, near-black studded scales, torn skirt, gold sash with two flying tails, gold tassel, hilt end and scabbard tip. It stands in the Cast lineup as "The Masterless, from your picture". His real fight still uses the old look.
+- His moves, timings, damage and health are unchanged. No Meshy credits.
+- Checked in a test copy with the new look in the real fight: three phone sizes, his change, every sword pose. Not checked: a real phone.
+
 ## 2027-01-02: v2.70 the Masterless on the map, as a Hunt
 Alonzo: "As a hunt".
 - **Live for players:** the second hunt, at the end of the Descent map. It opens when the Drowned Hart has fallen. Embers, grades, the bloodstain, the Echo, the end screens and a journal entry all work. The six vows and both endings are untouched.

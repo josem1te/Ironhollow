@@ -4,7 +4,7 @@ Own bones: blade (rides the right hand, or sits in the scabbard: pose key sh), s
 behind him). The game scales crk and fan* to nothing until phase two."""
 import bpy,sys,json,math,struct,base64
 import numpy as np
-ROOT,OUT=sys.argv[1],sys.argv[2]
+ROOT,OUT=sys.argv[1],sys.argv[2];V2='_v2' in OUT # v2 follows art/reference/ronin-gatekeeper-concept.webp (wide low hat, gold sash, torn skirts)
 rad=math.radians
 def R(rx=0,ry=0,rz=0):
     a,b,c=map(rad,(rx,ry,rz));X=np.array([[1,0,0],[0,math.cos(a),-math.sin(a)],[0,math.sin(a),math.cos(a)]]);Y=np.array([[math.cos(b),0,math.sin(b)],[0,1,0],[-math.sin(b),0,math.cos(b)]]);Z=np.array([[math.cos(c),-math.sin(c),0],[math.sin(c),math.cos(c),0],[0,0,1]]);return Z@Y@X
@@ -27,16 +27,20 @@ def bone(name,parent,pos):
     M=np.eye(4);M[:3,3]=pos;names.append(name);par.append(B(parent));RW.append(M);return len(names)-1
 CH='Spine';c_=B(CH);n=0
 mix3=lambda a,b,t:np.array(a,float)*(1-t)+np.array(b,float)*t
-IR0,IR1=[18,20,28],[104,110,126];CLO=[40,28,46];CLL=[66,46,70];STW=[136,122,98];STD=[78,68,56];PALE=[226,222,212];LIT=[246,222,160];LIH=[255,246,214]
+IR0,IR1=[18,20,28],[104,110,126];CLO=[40,28,46];CLL=[66,46,70];STW=[136,122,98];STD=[78,68,56];PALE=[226,222,212];LIT=[246,222,160];LIH=[255,246,214];GLD=[204,164,82];GLH=[236,206,128];GLS=[142,106,48]
 XP,XT,XC,XW,XK=[],[],[],[],[]
 SWD=bone('blade','RightHand',J('RightHand')+np.array([-.045,-.015,-.070]))
 MO=np.array([.205,-.150,1.01]);SD=np.array([.20,.86,-.46]);SD/=np.linalg.norm(SD);SAY=bone('saya','Hips',MO)# scabbard: its mouth, and the way it points
-CRK=bone('crk','Head',np.array([0,-.10,1.74]));FANP=np.array([0,.10,1.36]);FAN=[bone(f'fan{i}',CH,FANP) for i in range(6)]
+CRK=bone('crk','Head',np.array([0,-.10,1.74]));FANP=np.array([0,1.10 if V2 else .10,1.36]);# v2 builds the folded blades a metre behind him and hangs them back in place below: built in place they run through the hat, and the blocks there vanish with them
+FAN=[bone(f'fan{i}',CH,FANP) for i in range(6)]
 # the cloak: five chains from the shoulders, and two cord ends at his belt
 CPT=[]
 for g in(128,154,180,206,232):
     a=math.radians(g);CPT.append([np.array([rx*math.sin(a),.05-ry*math.cos(a),z]) for rx,ry,z in((.25,.13,1.44),(.34,.22,1.10),(.40,.28,.76),(.46,.34,.36))])
-NA=5;NF=0;CPT.append([np.array(q,float) for q in((-.10,-.17,1.00),(-.11,-.20,.86),(-.12,-.21,.72),(-.12,-.21,.58))]);NC=len(CPT);PA=[CH]*NA+['Hips'];CBN=[]
+NA=5;NF=0;CPT.append([np.array(q,float) for q in((-.10,-.17,1.00),(-.11,-.20,.86),(-.12,-.21,.72),(-.12,-.21,.58))]);PA=[CH]*NA+['Hips']
+if V2:# the two flying ends of his sash, and the tassel under the hilt
+    CPT+=[[np.array(q,float) for q in Q] for Q in(((-.19,.13,1.05),(-.38,.24,1.06),(-.56,.34,1.02),(-.74,.42,1.00)),((-.18,.14,1.00),(-.34,.25,.93),(-.50,.35,.84),(-.66,.44,.78)),((.22,-.30,1.02),(.22,-.31,.95),(.22,-.315,.88),(.22,-.315,.72)))];PA+=['Hips','Hips','saya']
+NC=len(CPT);CBN=[]
 for k in range(NC):
     q=[]
     for j in range(3):q.append(bone(f'rb{k}{"abc"[j]}',f'rb{k}{"abc"[j-1]}' if j else PA[k],CPT[k][j]))
@@ -113,7 +117,16 @@ skin('body',[(0,.03,.985),(0,.03,1.075)],[.172,.168],[[58,42,62],[74,54,76]],[HI
 def pw(sd):
     U_=B(sd+'UpLeg');return lambda p:one_[HIP]*(1-.6*float(np.clip((1.0-p[2])/.3,0,1)))+one_[U_]*.6*float(np.clip((1.0-p[2])/.3,0,1))
 for g,sd in((-34,'Right'),(34,'Left'),(-92,'Right'),(92,'Left'),(-146,'Right'),(146,'Left')):
-    a=math.radians(g);o=np.array([math.sin(a),-math.cos(a),0]);slab(np.array([0,.03,.855])+o*np.array([.235,.205,0]),[math.cos(a),math.sin(a),0],[o[0]*.22,o[1]*.22,-1],o*.030,.098,.135,(IR1,IR0),pw(sd),rows=3,bow=.25)
+    a=math.radians(g);o=np.array([math.sin(a),-math.cos(a),0]);slab(np.array([0,.03,.80 if V2 else .855])+o*np.array([.262,.232,0] if V2 else [.235,.205,0]),[math.cos(a),math.sin(a),0],[o[0]*.30,o[1]*.30,-1] if V2 else [o[0]*.22,o[1]*.22,-1],o*.030,.118 if V2 else .098,.180 if V2 else .135,(IR1,IR0),pw(sd),rows=4 if V2 else 3,bow=.25)
+if V2:# torn cloth hanging under the plates, all the way round, in spikes of different lengths
+    for i in range(34):
+        a=2*math.pi*(i+.5)/34;o=np.array([math.sin(a),-math.cos(a),0]);t_=np.array([math.cos(a),math.sin(a),0]);ln=.36+.13*math.sin(i*2.7)+.05*math.sin(i*7.1);v=[];c=[];ws=[];fc=[];cl=[CLO,CLL][i%2]
+        for r_ in range(5):
+            q=r_/4;rx,ry=.17+.17*q,.155+.17*q;ce=np.array([0,.03,.90-(ln+.06)*q])+o*np.array([rx,ry,0])
+            for s_ in(-1,1):
+                P_=ce+t_*s_*(.040+.008*q)*(1-max(0,(q-.5)/.5)**1.4*.9);v.append(P_);c.append(np.array(cl,float)*(1.05-.35*q));h=float(np.clip((.95-P_[2])/.35,0,1))*.8;l=float(sm(-.12,.12,P_[0]));ws.append(one_[HIP]*(1-h)+one_[B('LeftUpLeg')]*h*l+one_[B('RightUpLeg')]*h*(1-l))
+        for r_ in range(4):b=r_*2;t3=[[b,b+1,b+2],[b+1,b+3,b+2]];fc+=t3+[z_[::-1] for z_ in t3]
+        part('cloth',v,fc,c,ws)
 # ---------- chest: six rows of blackened scales, laced with dark cloth
 z=1.03;pts=[];rs=[];cs=[];ks=[]
 for i in range(7):
@@ -130,18 +143,18 @@ for sx,sd in((1,'Left'),(-1,'Right')):
     skin('body',[lp(e,h,.22),lp(e,h,.50),lp(e,h,.53),lp(e,h,.82)],[.072,.078,.064,.070],[IR1,IR1,IR0,IR1],[E_2]*4,7,1.,.8)
     d=(h-e)/np.linalg.norm(h-e);skin('body',[h-d*.03,h+d*.05,h+d*.115],[.058,.066,.050],[44,40,50],[HA]*3,6)
     ax=(e-a)/np.linalg.norm(e-a);out=np.array([sx*.80,-.10,.60]);out-=ax*(out@ax);out/=np.linalg.norm(out);ac=np.cross(ax,out)
-    slab(a+ax*.085+out*.125,ac,ax*.94+out*.10,out*.030,.158,.165,(IR1,IR0),one_[A_]*.75+one_[SH]*.25,rows=4,bow=.35)
+    slab(a+ax*.085+out*.125,ac,ax*.94+out*.10,out*.030,.172 if V2 else .158,.195 if V2 else .165,(IR1,IR0),one_[A_]*.75+one_[SH]*.25,rows=5 if V2 else 4,bow=.35)
 # ---------- head: a cowl, the pale mask with no face on it, and the torn straw hat, tipped back so the mask looks up at you
 HC=np.array([0,.0,1.735])
-ell('body',HC+[0,.035,0],.150,.150,.195,lambda p,q:np.array([34,26,40],float)*(.8+.4*float(q@TLD)),H_,12,8)
+ell('body',HC+([0,.010,-.045] if V2 else [0,.035,0]),.150,.135 if V2 else .150,.160 if V2 else .195,lambda p,q:np.array([34,26,40],float)*(.8+.4*float(q@TLD)),H_,12,8)
 ell('body',HC+[0,-.040,-.015],.142,.158,.196,lambda p,q:mix3([150,146,142],PALE,float(np.clip(.55+.7*float(q@np.array([-.35,-.55,.75])),0,1))) if p[1]<.02 else np.array([34,26,40],float),H_,16,12)
-TH=R(-37,7,0);HZ=HC+[0,.095,.060]
-v=[];c=[];f=[];NU=36;RR=[.03,.11,.19,.27,.35,.43];LB=len(RR)*NU
+TH=R(-34,6,0) if V2 else R(-37,7,0);HZ=HC+([0,.105,.075] if V2 else [0,.095,.060])
+v=[];c=[];f=[];NU=36;RR=[.03,.14,.25,.35,.44,.53] if V2 else [.03,.11,.19,.27,.35,.43];LB=len(RR)*NU
 gap=lambda i,j:i==4 and(j%11==3 or j in(4,17,25))# a whole cone, pushed back off the mask; only its edge is torn
 for lay in(0,1):
     for i,r in enumerate(RR):
         for j in range(NU):
-            b=2*math.pi*(j+NU/2)/NU;rr=r+(.018*math.sin(j*2.9) if i==5 else 0);v.append(HZ+TH@np.array([rr*math.sin(b),rr*math.cos(b),.255-.64*r-(.034 if lay else 0)]));c.append(mix3(STD,STW,float(np.clip(.62+.28*math.sin(j*2.2)*(.4+r)+(.22 if i%2 else -.18)-.3*math.sin(b),0,1)))*(1 if not lay else .40)*(.74 if i==5 else 1))
+            b=2*math.pi*(j+NU/2)/NU;rr=r+(.018*math.sin(j*2.9) if i==5 else 0);v.append(HZ+TH@np.array([rr*math.sin(b),rr*math.cos(b),.255-.64*r-(.034 if lay else 0) if not V2 else .190-.36*r+.05*max(0,1-r/.14)-(.055 if lay else 0)]));c.append(mix3(STD,STW,float(np.clip((.62 if not V2 else .62+(.26 if j%3==0 else -.20))+.28*math.sin(j*2.2)*(.4+r)+(.22 if i%2 else -.18)-.3*math.sin(b),0,1)))*(1 if not lay else .40)*(.74 if i==5 else 1))
 for i in range(len(RR)-1):
     for j in range(NU):
         if gap(i,j):continue
@@ -149,11 +162,11 @@ for i in range(len(RR)-1):
         for (a,b_),open_ in(((p,p+NU),gap(i,(j-1)%NU)),((q+NU,q),gap(i,k)),((p+NU,q+NU),i==len(RR)-2 or gap(i+1,j))):
             if open_:f+=[[a,b_,a+LB],[b_,b_+LB,a+LB],[a,a+LB,b_],[b_,a+LB,b_+LB]]
 part('body',v,f,c,[one_[H_]]*len(v))
-skin('body',[HZ+TH@np.array([0,0,z_]) for z_ in(.215,.285)],[.050,.024],STW,[H_]*2,6)
-for s in(-1,1):skin('body',[HZ+TH@np.array([s*.17,.02,.11]),HC+[s*.145,-.06,-.06],HC+[s*.05,-.11,-.205]],[.017]*3,[52,38,56],[H_]*3,4)
+skin('body',[HZ+TH@np.array([0,0,z_]) for z_ in((.195,.255) if V2 else (.215,.285))],[.050,.024],STW,[H_]*2,6)
+for s in(-1,1):skin('body',[HZ+TH@np.array([s*.17,-.03 if V2 else .02,-.02 if V2 else .11]),HC+[s*.145,-.06,-.06],HC+[s*.05,-.11,-.205]],[.017]*3,[52,38,56],[H_]*3,4)
 # ---------- the cloak, in torn strips
 for u,w_,l_,cl,ph in((.25,.8,2.25,CLO,0),(1.0,1.0,2.75,CLL,1.2),(1.9,1.1,2.95,CLO,2.3),(2.8,1.0,2.6,CLL,3.9),(3.65,.8,2.9,CLO,5),(1.45,.7,2.1,CLL,.7),(2.45,.7,2.3,CLO,4.4)):strip(u,w_,l_,.012*(1 if ph<3 else 2),cl,ph,0,NA-1,15,.5)
-skin('body',[(-.21,-.06,1.475),(-.10,.14,1.49),(.10,.14,1.49),(.21,-.06,1.475)],[.052,.062,.062,.052],CLL,[S2]*4,7)
+skin('body',[(-.21,-.06,1.475),(-.10,.09 if V2 else .14,1.39 if V2 else 1.49),(.10,.09 if V2 else .14,1.39 if V2 else 1.49),(.21,-.06,1.475)],[.052,.045 if V2 else .062,.045 if V2 else .062,.052],CLL,[S2]*4,7)
 # ---------- the sword: hilt, round guard, a long blade with a slight curve. Local -z runs up it, x is its width
 GOLD=[214,184,116]
 def sword(K):
@@ -168,10 +181,21 @@ sword(SWD)
 # the scabbard, and his one colour: pale gold at its mouth and on the cord
 sp=lambda t,up=0:MO+SD*t+np.array([0,0,1.])*up
 skin('body',[sp(.03),sp(.35),sp(.70,.012),sp(1.0,.035),sp(1.10,.048)],[.050,.050,.048,.045,.030],[[30,31,42],[24,25,34],[30,31,42],[24,25,34],[86,90,106]],[SAY]*5,7,1.,.9)
-skin('lit',[sp(-.005),sp(.040)],[.060,.060],[LIT,LIH],[SAY]*2,7,1.,0)
-skin('lit',[sp(.215),sp(.250)],[.058,.058],[LIT,LIT],[SAY]*2,7,1.,0)
-ts=np.linspace(0,2.95,9);v,f=tube([along(5,t) for t in ts],[.020,.018,.018,.018,.018,.018,.030,.034,.012],5);part('lit',v,f,[LIT]*len(v),[cw(5,5,0,ts[i]) for i in range(9) for _ in range(5)]+[cw(5,5,0,0),cw(5,5,0,2.95)])
-skin('lit',[(-.155,-.120,1.03),(-.10,-.172,1.03),(0,-.190,1.03),(.10,-.172,1.03),(.155,-.120,1.03)],[.016]*5,LIT,[HIP]*5,4,1.,0)
+skin('lit',[sp(-.005),sp(.040)],[.060,.060],[GLD,GLH] if V2 else [LIT,LIH],[SAY]*2,7,1.,0)
+skin('lit',[sp(.215),sp(.250)],[.058,.058],[GLD,GLD] if V2 else [LIT,LIT],[SAY]*2,7,1.,0)
+if V2:
+    def band(z0,rise,r,cl):# once round the waist, lower at his right hip
+        n_=17;P_=[(.282*math.sin(2*math.pi*i/(n_-1)),.03-.262*math.cos(2*math.pi*i/(n_-1)),z0+rise*math.sin(2*math.pi*i/(n_-1))) for i in range(n_)];skin('lit',P_,[r]*n_,[cl if i%4 else mix3(GLS,cl,.5) for i in range(n_)],[HIP]*n_,8,.6,.22)
+    band(1.075,.024,.060,GLH);band(.985,.046,.052,GLD)
+    skin('lit',[(.02,-.275,1.06),(.05,-.305,1.00),(.05,-.29,.93)],[.040,.056,.036],[GLH,GLH,GLD],[HIP]*3,6,1.,.3)
+    for k,fo in((6,1),(7,-1)):
+        for d_,w_,cl in((0,.054,GLD),(.044*fo,.032,GLH),(-.048*fo,.026,GLS)):
+            ts=np.linspace(0,2.95-abs(d_)*9,10);rs_=[w_*q for q in(.7,.8,.9,1,1.05,1.1,1.2,1.25,1.0,.25)];v,f=tube([along(k,t)+np.array([0,0,d_*t/3+.022*math.sin(t*3+k)]) for t in ts],rs_,5);c=[mix3(GLS,cl,float(np.clip(.55+.45*math.sin(ts[min(9,i//5)]*4+k+(i%5)),0,1))) for i in range(len(v))];part('lit',v,f,c,[cw(k,k,0,ts[i]) for i in range(10) for _ in range(5)]+[cw(k,k,0,0),cw(k,k,0,ts[-1])])
+    ts=[0,.5,1.,1.5,1.8,1.9,2.2,2.6,2.95];v,f=tube([along(8,t) for t in ts],[.014,.014,.014,.020,.034,.026,.044,.054,.050],7);part('lit',v,f,[mix3(GLS,GLH,.25+.5*((i%7)%2)+.2*(i//7==4)) for i in range(len(v))],[cw(8,8,0,ts[i]) for i in range(9) for _ in range(7)]+[cw(8,8,0,0),cw(8,8,0,2.95)])
+    skin('lit',[sp(1.03,.039),sp(1.11,.050)],[.050,.036],[GLD,GLS],[SAY]*2,7,1.,.4);O_=RW[SWD][:3,3];skin('lit',[O_+[0,0,.225],O_+[0,0,.262]],[.040,.036],[GLD,GLH],[SWD]*2,7,1.,.3)
+    for s in(-1,1):skin('lit',[(s*.105,-.150,1.50),(s*.055,-.198,1.42),(s*.006,-.222,1.33)],[.012]*3,GLS,[S2]*3,4,1.,0)
+ts=np.linspace(0,2.95,9);v,f=tube([along(5,t) for t in ts],[.020,.018,.018,.018,.018,.018,.030,.034,.012],5);part('lit',v,f,[GLD if V2 else LIT]*len(v),[cw(5,5,0,ts[i]) for i in range(9) for _ in range(5)]+[cw(5,5,0,0),cw(5,5,0,2.95)])
+if not V2:skin('lit',[(-.155,-.120,1.03),(-.10,-.172,1.03),(0,-.190,1.03),(.10,-.172,1.03),(.155,-.120,1.03)],[.016]*5,LIT,[HIP]*5,4,1.,0)
 # ---------- phase two. The mask splits and light stands in the crack; six black blades open behind him
 fz=lambda x,z:np.array([x,-.040-.158*math.sqrt(max(0,1-(x/.142)**2-((z+.015)/.196)**2))-.012,1.735+z])
 cq=[(.035,.165),(.010,.11),(.040,.055),(-.005,0),(.028,-.055),(-.012,-.11),(.008,-.165)]
@@ -324,7 +348,10 @@ def quat(m):
     q=np.array(q);return q/np.linalg.norm(q)
 AP0=AP.copy();AP=np.array([gp(p) for p in AP]);perm=order;at={o:i for i,o in enumerate(perm)};g0=[G(RW[o]) for o in perm];pr=[at[par[o]] if par[o]>=0 else -1 for o in perm];assert pr.count(-1)==1 and perm[0]==root
 loc=lambda X:[X[i] if pr[i]<0 else np.linalg.inv(X[pr[i]])@X[i] for i in range(nb)]
-bones=[{'n':names[o],'p':pr[i],'lp':l[:3,3].tolist(),'lq':quat(l[:3,:3]).tolist(),'ls':[1,1,1]} for i,(o,l) in enumerate(zip(perm,loc(g0)))]
+gT=[m.copy() for m in g0]
+if V2:
+    for o in FAN:gT[at[o]][:3,3]=gp(FANP-[0,1.,0])
+bones=[{'n':names[o],'p':pr[i],'lp':l[:3,3].tolist(),'lq':quat(l[:3,:3]).tolist(),'ls':[1,1,1]} for i,(o,l) in enumerate(zip(perm,loc(gT)))]
 clips=[]
 for nm,(dur,fn) in CL.items():
     loop=nm in LOOP;nf=round(dur*30)+1;Xs=[pose(fn(min(dur,f/30))) for f in range(nf)]

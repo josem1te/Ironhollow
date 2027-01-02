@@ -4,7 +4,7 @@
 
 To fight him: Settings, Developer mode, "Fight the Masterless (test)".
 
-The picture `ronin-gatekeeper-concept.webp` was not in the message, so he is built from the written brief alone.
+The picture `ronin-gatekeeper-concept.webp` was not in the first message, so v2.69 was built from the written brief alone. It arrived on 2027-01-02 (`art/reference/ronin-gatekeeper-concept.webp`); v2.71 is his look after it, waiting for approval.
 
 ## Names and lines (DRAFT, need Alonzo's approval)
 | What | Draft | Other choices |
