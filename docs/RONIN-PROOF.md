@@ -4,7 +4,7 @@
 
 To fight him: Settings, Developer mode, "Fight the Masterless (test)".
 
-The picture `ronin-gatekeeper-concept.webp` was not in the first message, so v2.69 was built from the written brief alone. It arrived on 2027-01-02 (`art/reference/ronin-gatekeeper-concept.webp`); v2.71 is his look after it, waiting for approval.
+The picture `ronin-gatekeeper-concept.webp` was not in the first message, so v2.69 was built from the written brief alone. It arrived on 2027-01-02 (`art/reference/ronin-gatekeeper-concept.webp`); his look after it is live since v2.72.
 
 ## Names and lines (DRAFT, need Alonzo's approval)
 | What | Draft | Other choices |
@@ -51,3 +51,16 @@ Full scripted fights as all four heroes, on Initiate, Knight and Hollow, at 390x
 
 ## Files
 `game/index.html`, `game/ronin3d.json`, `game/ronin3d_rp.bin`, `art/pipeline/ronin_build.py`, `art/reference/ronin-proof/`, this file.
+
+## Addendum §53, animation principles (v2.72, Developer mode only)
+| Rule | Before | Now |
+|---|---|---|
+| Wind-up | sank slowly the whole time | sinks in the first third, then holds still |
+| Strike, freeze | no freeze | blade held at full stretch for 0.14 s |
+| Follow-through, return | there | kept, same length of opening |
+| Cloak lag | swung with the body | 3 to 5 frames behind at 60 frames a second, more toward the tips; still moving in the freeze |
+| Slash arc = hitbox | thin arcs, gold one slightly narrow | the exact sector that hurts; the passing cut is as wide as its warning |
+| Flash | red burst on the hero | white and gold. The hero still turns red and the damage number stays red, as in every fight |
+| Dash-in | walked in | one dash before the first draw, then the normal wind-up |
+| Stillness | circled you | stands still between exchanges |
+| Shadow | faint on this floor | darker. No reflection: the floor is dry stone |

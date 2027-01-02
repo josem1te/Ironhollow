@@ -2,6 +2,14 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-02: v2.72 the Masterless's new look live; §53 key poses, Developer mode only
+Alonzo: "Yes go live and then review Addendum §53 — animation principles (apply to this pass)".
+- **Live for players:** the look from his picture, in the hunt and the lineup. The v2.69 look stays in the files (`RON_NEW=false`).
+- **Test only, for approval:** "Masterless key poses" in Developer mode (on by default there). Deep still wind-up, a cut frozen at full stretch, cloak and sash a few frames behind, a slash that covers exactly the ground that hurts, a white and gold flash on a hit, a darker shadow.
+- **Two rules change play, also test only:** he dashes in before his first draw, and he stands still between exchanges instead of circling.
+- Damage, health, wind-up lengths, openings and parry timing are unchanged.
+- Checked: all three draws parried, a hit, a kick, full fights on three difficulties at three phone sizes, losing, quitting, the real hunt with Developer mode off, two other bosses. Not checked: a real phone.
+
 ## 2027-01-02: v2.71 the Masterless after Alonzo's picture, Cast lineup only
 Alonzo sent the concept picture: "Here's the concept image".
 - **New look, for approval:** wide ribbed straw hat with only the chin of the mask showing, near-black studded scales, torn skirt, gold sash with two flying tails, gold tassel, hilt end and scabbard tip. It stands in the Cast lineup as "The Masterless, from your picture". His real fight still uses the old look.
