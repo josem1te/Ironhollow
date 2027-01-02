@@ -17,8 +17,9 @@ New chapters are **Hunts**: places the bargain touched that no vow covers. The D
 | Hunt | Who | The idea | What it reuses |
 |---|---|---|---|
 | 1. The Drowned Forest | The Drowned Hart (built) | Needs a side boss: someone who came looking for the nameless knight | Breaking trees, deep water |
-| 2. The Sunken Bellfoundry | A founder still casting a bell to replace the one that must not ring | Molten bronze poured across the floor, cooling into walls | Layered lava, Aldric's Toll |
-| 3. The Hollow Court | The King's empty court, still holding audience | Falling chandeliers and a throne nobody sits on | Chains, pews |
+| 2. The Reed Ford | The Masterless (built, live since v2.70) | Needs a side boss | Cuttable reeds and candles |
+| 3. The Sunken Bellfoundry | A founder still casting a bell to replace the one that must not ring | Molten bronze poured across the floor, cooling into walls | Layered lava, Aldric's Toll |
+| 4. The Hollow Court | The King's empty court, still holding audience | Falling chandeliers and a throne nobody sits on | Chains, pews |
 
 ## Order of work
 One Hunt at a time: brief, picture, model, fight, story text, each with his approval. A new boss model has cost about 50 to 60 Meshy credits.

@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-02: v2.70 the Masterless on the map, as a Hunt
+Alonzo: "As a hunt".
+- **Live for players:** the second hunt, at the end of the Descent map. It opens when the Drowned Hart has fallen. Embers, grades, the bloodstain, the Echo, the end screens and a journal entry all work. The six vows and both endings are untouched.
+- The names and lines shown to him in `docs/RONIN-PROOF.md` are in the game. The only new words are plain map labels.
+- Not built: a seat or body in the hub, a weapon reward, an Ashkeeper line.
+- Checked as a player: locked, open, lost, retried, won, journal; the Echo against all four attacks; three phone sizes; three other fights. Not checked: a real phone.
+
 ## 2027-01-02: v2.69 the ronin proof (§52), Developer mode only
 Alonzo: "New idea, let me know what I think and if u like it let's run".
 - **New, test only:** the Masterless, a ronin who keeps his sword sheathed and only hurts you when he draws. Full fight with a phase two, a death and a soul release, in a new arena, the Reed Ford. "Fight the Masterless (test)" in Developer mode.

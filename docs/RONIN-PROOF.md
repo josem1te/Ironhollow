@@ -1,6 +1,6 @@
 # The ronin proof (§52), v2.69, 2027-01-02
 
-**Status: proof, Developer mode only. Waiting for Alonzo's playtest.** Not on the map, not in the hub. Practice fights earn nothing.
+**Status: live since v2.70 as the second Hunt (Alonzo: "As a hunt").** Not in the hub yet. What follows describes the v2.69 proof.
 
 To fight him: Settings, Developer mode, "Fight the Masterless (test)".
 
