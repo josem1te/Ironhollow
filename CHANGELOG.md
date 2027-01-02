@@ -2,6 +2,13 @@
 
 Append-only. Newest entry on top. Never edit a past entry; correct it with a new entry.
 
+## 2027-01-02: v2.69 the ronin proof (§52), Developer mode only
+Alonzo: "New idea, let me know what I think and if u like it let's run".
+- **New, test only:** the Masterless, a ronin who keeps his sword sheathed and only hurts you when he draws. Full fight with a phase two, a death and a soul release, in a new arena, the Reed Ford. "Fight the Masterless (test)" in Developer mode.
+- Nothing changes for players. He is not on the map or in the hub. No Meshy credits spent.
+- All names and lines are drafts. The concept picture did not arrive. Details: `docs/RONIN-PROOF.md`.
+- Checked: full fights on all three difficulties and as all four heroes, existing foes unchanged, no page errors. Not checked: a real phone, the sound.
+
 ## 2027-01-01: v2.68 the Seraph's hush live, the Wyrm last
 Alonzo: "Let's do it".
 - **Live for players:** the Seraph's hush. Also the Wyrm's approved names: "What Was Owed" for his breath (first use each try) and "He Who Knows Your Name" from phase two.
